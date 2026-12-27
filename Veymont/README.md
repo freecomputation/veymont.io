@@ -2,6 +2,10 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Sermon index and New Park Street
+
+The sermon index includes the six volumes of Charles Haddon Spurgeon's The New Park Street Pulpit. The Classic Christian Library transcription has some modernized wording. The record for each volume in curriculum/directory.json identifies the scanned source and its SHA-256 digest. The supplementary files volumes/park1.json.gz through volumes/park6.json.gz contain the complete numbered texts, headings, KJV reference keys and Veymont notes. Install the recovery files using the instructions below. The original printed numbers 1–347 include joint issues, expositions, tracts and meetings. Keep this numbering when updating links.
+
 ## Interactive Lecture Hall and sermon library
 
 Open Watch and choose Interactive Lecture Hall or Sermon library. Ten illustrated studies have searchable lecture texts and sixty practice questions. The eight historical studies include separately credited works, scene maps and timelines. Keep the sources, artist credits and the separate CC BY 3.0 notice for Sailko’s photograph with any copies. Lectures and the sixty-six written sermons can be printed or downloaded from the reader. Notes entered here can be saved to the local commonplace book. Explicit scene bookmarks stay on this browser. Answers clear on reload.

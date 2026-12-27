@@ -1735,3 +1735,6 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm [data-group] .pulpit-more{display:block;margin:1.35rem auto}
 .vm [data-group] .pulpit-more[hidden]{display:none}
 @media(max-width:38rem){.vm [data-pulpit] .hall-filters{grid-template-columns:minmax(0,1fr)}.vm .study-hall [data-pulpit]{padding:.85rem}.vm #historical .screen-row{display:block}.vm #historical .screen-row>span:last-child{font-size:.92rem}}
+
+.vm .study-text .park-reference{margin:1.05rem 0 1.6rem;padding:.75rem 1rem;border-inline-start:3px solid #98532e;line-height:1.65;background:#ad853814}
+.vm .study-text .park-reference a{white-space:normal}

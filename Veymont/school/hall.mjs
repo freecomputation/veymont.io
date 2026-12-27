@@ -131,8 +131,8 @@ function pulpit(talks){
  ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">SermonAudio hosts the recordings. Guest speakers present their own views and may quote other translations. Follow along in the KJV.</p>${recordings.join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">One original sermon from each book of the Bible. Each closes with a question and a prayer.</p>${modern.join('')}</section>
  <section data-group id="historical"><h2>From the historical shelves</h2>
- <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings'}[type]||type.toLowerCase())).join(' · ')}</p>
- <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a></p>
+ <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings','Historical item':'historical items'}[type]||type.toLowerCase())).join(' · ')}</p>
+ <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a> · <a href="/bibliography/sets#park">All six volumes of <i>The New Park Street Pulpit</i></a></p>
  ${historic.join('')}</section><nav class="actions"><a href="/watch/hall">Lecture hall</a><a href="/sermons">Prepare a sermon</a></nav>`;
 }
 function manuscript(s,gb,talks){

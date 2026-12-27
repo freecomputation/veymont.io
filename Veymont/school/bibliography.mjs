@@ -160,11 +160,21 @@ async function volumeReader(id,asset){
  const {author,title,source,note}=volumes[id];
  const opening=`<p class="eyebrow">${safe(author)}</p><h1>${safe(title)}</h1>${inSeries(id)}`;
  if(!asset)return opening+`<p><a href="https://veymont.io${archiveURL(id)}">Read this volume on Veymont</a></p>`;
- const {paragraphs,headings}=await asset('/research/volumes/'+id+'.json');
+ const {paragraphs,headings,citations={},notes={}}=await asset('/research/volumes/'+id+'.json');
+ const verseNote=i=>{
+  const refs=citations[i]||[],note=notes[i];
+  if(!refs.length&&!note)return '';
+  const links=refs.map(key=>{
+   const [b,c,v]=key.split('/');
+   const name=books.find(x=>x.id===b)?.name;
+   return `<a href="/bible/${b}/${c}#v${v.split('-')[0]}">${safe(name==='Psalms'?'Psalm':name)} ${c}:${v.replace('-','–')}</a>`;
+  });
+  return `<aside class="small park-reference">${note?'<strong>Veymont note</strong> · '+safe(note)+' ':''}${links.length?'Compare the KJV · '+links.join(' · '):''}</aside>`;
+ };
  const marked=new Set(headings);
  return opening+`<p class="small">${safe(note)} Transcription errors may remain. <a href="${safe(source)}" rel="noreferrer">Check the scanned edition</a> before quoting.</p>
  <details class="ed-contents" id="sections"><summary>Contents · ${headings.length} sections</summary><ol>${headings.map(i=>`<li><a href="#p-${i+1}">${safe(paragraphs[i].slice(0,170))}</a></li>`).join('')}</ol></details>
- <article class="study-text">${paragraphs.map((p,i)=>marked.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
+ <article class="study-text">${paragraphs.map((p,i)=>marked.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>${verseNote(i)}`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
  <a class="small" href="#sections">Back to contents</a>${inSeries(id)}`
 }
 
