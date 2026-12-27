@@ -10,7 +10,7 @@ import {settings,words,stacks,bookList,psalmHeading,stanza,chapterPlayer,audioPa
 import {theatre,watchBeside} from './media.mjs';
 import {view,readingProgress,record,journeyNotebook} from './path.mjs';
 import {requestState,unpack} from './progress.mjs';
-import {assets,courses,books,passes,guides,films} from '../.local/data.mjs';
+import {assets,courses,books,passes,guides,films,directory} from '../.local/data.mjs';
 const lessons=courses.flatMap(c=>c.lessons);
 const N=lessons.length, numerals='I II III IV V VI VII VIII IX X XI XII'.split(' ');
 const esc=x=>String(x).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));

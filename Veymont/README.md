@@ -10,7 +10,7 @@ The editable lessons, maps, checks and sermons are in curriculum/lectures.json. 
 
 ## Books in series
 
-Open /bibliography/sets for the ordered catalogue. Each volume retains its edition identifier and previously saved paragraph links. Complete sequences, incomplete sets and related works have separate lists. The independent edition includes the catalogue, index and navigation. Install matching Gutenberg source files to read them locally. The additional historical reading transcriptions, including Luther, Newman, Spurgeon and the homiletical commentary, open on Veymont and require a connection.
+Open /bibliography/sets for the ordered catalogue. Each volume retains its edition identifier and previously saved paragraph links. Complete sequences, incomplete sets and related works have separate lists. The independent edition includes the catalogue, index and navigation. Install matching Gutenberg source files to read them locally. The additional historical reading transcriptions, including Luther, Newman, Spurgeon and the homiletical commentary, can be opened directly on Veymont. Download and extract the book collection first to use them offline with the private reader.
 
 ## Academic subjects
 
@@ -51,14 +51,26 @@ node check.mjs
 
 An integrity error stops setup. Restore an unchanged copy from your archive and run setup again with --source. Do not bypass the verse checks.
 
+## Save the complete Gutenberg collection
+
+The file book-manifest.json identifies the original texts and source records for this release. Save the collection while the hosted files are available. From this directory, run the command below. Existing correct parts are checked and reused.
+
+    node recover-library.mjs --download
+
+Keep the resulting book-parts folder with the public school files on an independent drive. Each part contains full editions with their original notices and source records. To restore with no connection, run the following command in the same directory. The program checks every edition against the curriculum and extracts its .txt and .rdf files to a new recovered-books folder. Run this in a fresh directory if you have already extracted a copy.
+
+    node recover-library.mjs --extract
+
+The folder contains public catalogue material only. Check each edition’s rights and keep every original notice. The supplementary files restore the historical transcriptions, The Treasury of David and the homiletical commentary for direct local reading. Recordings and on-demand acquisitions are outside this set. Keep the extracted files separate from public hosting. This does not back up personal writing or accounts.
+
 ## Optional local library for US readers
 
 The release includes a searchable catalogue, edition dates, source checksums, a reading index and subject guides. It contains no book files. You can use the catalogue, write and print manuscripts at /writing, and save your own quotations without installing any volumes.
 
-Only use this option while in the United States and where authorized to keep and read these texts. The flag confirms that you meet both conditions. The local program cannot check your location. It never downloads a book. Run setup first, then place the permitted original Project Gutenberg plain-text files in a separate folder. Name each file by number, for example `130.txt` or `11935.txt`. Do not change line endings, encoding, headers or licence notices. The text checksum under **Source files and verification** on each edition page identifies the exact copy this release accepts.
+Only use this option while in the United States and where authorized to keep and read these texts. The flag confirms that you meet both conditions. The local program cannot check your location. The installer itself does not download books. Run setup first, then place the permitted original Project Gutenberg plain-text files in a separate folder. Name each file by number, for example `130.txt` or `11935.txt`. Do not change line endings, encoding, headers or licence notices. The text checksum under **Source files and verification** on each edition page identifies the exact copy this release accepts.
 
 ```sh
-node install-library.mjs --us --source "/path/to/texts"
+node install-library.mjs --us --source recovered-books
 node start.mjs
 ```
 

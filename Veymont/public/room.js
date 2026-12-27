@@ -3,6 +3,30 @@
 (function(){
  'use strict';
  function by(id){return document.getElementById(id)}
+ var recording=by('sermon-audio'),publisher=by('publisher-player');
+ if(recording&&publisher){
+  var player=publisher.querySelector('iframe'),status=by('sermon-status');
+  var playerURL=player.getAttribute('src');
+  function trouble(){
+   status.textContent='Audio did not load. Try the player below or open the recording at SermonAudio.';
+   status.hidden=false;
+  }
+  function togglePlayer(){
+   if(publisher.open){
+    recording.pause();
+    if(!player.hasAttribute('src'))player.setAttribute('src',playerURL);
+   }else player.removeAttribute('src');
+  }
+  publisher.addEventListener('toggle',togglePlayer);
+  recording.addEventListener('error',trouble);
+  var sources=recording.querySelectorAll('source');
+  sources[sources.length-1].addEventListener('error',trouble);
+  recording.addEventListener('playing',function(){
+   status.hidden=true;
+   if(publisher.open)publisher.open=false;
+  });
+  if(recording.error)trouble();
+ }
  var guide=by('print-guide');
  if(guide&&typeof window.print==='function'){
   guide.hidden=false;

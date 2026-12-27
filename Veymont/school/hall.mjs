@@ -117,7 +117,7 @@ function pulpit(talks){
  ${select('Book','book','All books',books.map(b=>[b.id,b.name]))}
  <button type="button" class="text-button" data-clear>Reset</button></div>
  <p class="small" role="status"></p></div>
- ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">Guest speakers present their own views and may quote other translations. SermonAudio supplies the player on each recording page. Follow along in the KJV.</p>
+ ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">Guest speakers present their own views and may quote other translations. Listen here using your device’s controls. SermonAudio hosts the recordings. Follow along in the KJV.</p>
  ${talks.map(([slug,title,ref,name,length,,key,topic,collection])=>row('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,key.split('/')[0],collection,collection)).join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">Original short messages for reading, printing and sharing. Each ends with a question and a prayer.</p>
  ${sermons.map(s=>row(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,s.id,[...s.tags,...s.paragraphs,s.question].join(' '))).join('')}</section>

@@ -1,11 +1,30 @@
 import {readFileSync} from 'node:fs'
 import {school,header,footer} from './school/pages.mjs'
 import {stream} from './school/stream.mjs'
+import {gunzipSync,brotliDecompressSync} from 'node:zlib'
+import {existsSync} from 'node:fs'
+import {digest} from './book-format.mjs'
 import {installedEdition} from './install-library.mjs'
 import {books,red,directory} from './.local/data.mjs'
 
 const read = path=>readFileSync(new URL(path,import.meta.url))
 const load = path=>JSON.parse(read(path))
+const extras=load('book-manifest.json').extras
+function supplement(path) {
+  const match=/^\/bibliography\/(?:volume\/([a-z0-9-]+)|treasury\/(\d+|indexes)|(luther)|homiletic\/([a-z0-9-]+)\/\d+)$/.exec(path)
+  if(!match)return null
+  const name=match[1]?'volumes/'+match[1]:match[4]?'phc/'+match[4]:'treasury/'+(match[2]||match[3])
+  const file=name+'.json.'+(match[4]?'br':'gz')
+  if(!Object.hasOwn(extras,file))return null
+  const url=new URL('recovered-books/'+file,import.meta.url)
+  if(!existsSync(url))return null
+  const raw=readFileSync(url)
+  if(digest(raw)!==extras[file][0])return null
+  return async requested=>{
+   if(requested!=='/research/'+name+'.json')throw Error('Mismatched supplement')
+   return JSON.parse((match[4]?brotliDecompressSync:gunzipSync)(raw))
+  }
+}
 const files = new Set(load('static.json').map(p=>'/'+p))
 const types = {woff:'font/woff',jpg:'image/jpeg',png:'image/png',svg:'image/svg+xml',css:'text/css',
   js:'text/javascript',json:'application/json',mp4:'video/mp4',txt:'text/plain',md:'text/plain'}
@@ -90,7 +109,7 @@ export async function respond(request,peer) {
   // Only a directly connected local reader may open an installed edition.
   // Public adapters receive no private book loader, regardless of request metadata.
   const id=get && /^\/bibliography\/read\/(pg-[1-9]\d{0,6})\/?$/.exec(p)?.[1]
-  const bookAsset=id && directReader(request,url,peer) ? installedEdition(id) : null
+  const bookAsset=get && directReader(request,url,peer) ? (id?installedEdition(id):supplement(p)) : null
   let response = await school(request,asset,null,bookAsset || null)
   if(!response && get) {
     const body=localPage(url)

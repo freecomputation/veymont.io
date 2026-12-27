@@ -1,2 +1,5 @@
 .local/
 .env*
+book-parts/
+recovered-books/
+books-pending-*/
