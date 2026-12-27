@@ -1,4 +1,4 @@
-import {books,directory} from '../.local/data.mjs';
+import {books,directory,pulpitIndex} from '../.local/data.mjs';
 import {citationText} from './margins.mjs';
 
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -156,11 +156,32 @@ async function homileticPage(b,n,asset){
 
 const volumes=directory.transcriptions||{};
 const archiveURL=id=>'/bibliography/volume/'+id;
+function readingNav(id,entries,index,pg=false){
+ if(index<0)return '';
+ const row=entries[index],links=[];
+ const to=r=>pg?readAt(id,r[1]):'#'+r[1];
+ const prev=entries[index-1],next=entries[index+1];
+ if(prev)links.push(`<a href="${to(prev)}">Previous reading</a>`);
+ links.push(`<a href="/watch/pulpit#find?series=${encodeURIComponent(row[4])}">Search this series</a>`);
+ if(next)links.push(`<a href="${to(next)}">Next reading</a>`);
+ return `<nav class="reading-step" aria-label="Reading ${index+1} of ${entries.length}"><small>${index+1} of ${entries.length}</small>${links.join('')}</nav>`;
+}
+function bookPreaching(id){
+ const entries=pulpitIndex.filter(r=>r[0]===id).sort((a,b)=>Number(a[1].slice(2))-Number(b[1].slice(2)));
+ const position=new Map(entries.map((r,i)=>[r[1],i]));
+ return (p,pg=false)=>{
+  if(!position.has(p))return '';
+  const index=position.get(p),item=entries[index];
+  const refs=pg&&item[6].length?`<aside class="small park-reference">${item[11]?'Compare the KJV':'Opening match in the KJV'} · ${item[6].map(key=>passage(key)).join(' · ')}</aside>`:'';
+  const note=pg&&item[12]?'<aside class="small park-reference"><strong>Veymont note</strong> · '+safe(item[12])+'</aside>':'';
+  return note+refs+readingNav(id,entries,index,pg);
+ };
+}
 async function volumeReader(id,asset){
  const {author,title,source,note}=volumes[id];
  const opening=`<p class="eyebrow">${safe(author)}</p><h1>${safe(title)}</h1>${inSeries(id)}`;
  if(!asset)return opening+`<p><a href="https://veymont.io${archiveURL(id)}">Read this volume on Veymont</a></p>`;
- const {paragraphs,headings,citations={},notes={}}=await asset('/research/volumes/'+id+'.json');
+ const {paragraphs,headings,citations={},notes={},labels={}}=await asset('/research/volumes/'+id+'.json');
  const verseNote=i=>{
   const refs=citations[i]||[],note=notes[i];
   if(!refs.length&&!note)return '';
@@ -171,10 +192,11 @@ async function volumeReader(id,asset){
   });
   return `<aside class="small park-reference">${note?'<strong>Veymont note</strong> · '+safe(note)+' ':''}${links.length?'Compare the KJV · '+links.join(' · '):''}</aside>`;
  };
- const marked=new Set(headings);
- return opening+`<p class="small">${safe(note)} Transcription errors may remain. <a href="${safe(source)}" rel="noreferrer">Check the scanned edition</a> before quoting.</p>
- <details class="ed-contents" id="sections"><summary>Contents · ${headings.length} sections</summary><ol>${headings.map(i=>`<li><a href="#p-${i+1}">${safe(paragraphs[i].slice(0,170))}</a></li>`).join('')}</ol></details>
- <article class="study-text">${paragraphs.map((p,i)=>marked.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>${verseNote(i)}`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
+ const marked=new Set(headings),nav=bookPreaching(id);
+ const sourceLabel=volumes[id].edition==='NPNF'?'Check the historical edition':'Check the scanned edition';
+ return opening+`<p class="small">${safe(note)} Transcription errors may remain. <a href="${safe(source)}" rel="noreferrer">${sourceLabel}</a> before quoting.</p>
+ <details class="ed-contents" id="sections"><summary>Contents · ${headings.length} sections</summary><ol>${headings.map(i=>`<li><a href="#p-${i+1}">${safe(labels[i]||paragraphs[i].slice(0,170))}</a></li>`).join('')}</ol></details>
+ <article class="study-text">${paragraphs.map((p,i)=>marked.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>${verseNote(i)}${nav('p-'+(i+1))}`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
  <a class="small" href="#sections">Back to contents</a>${inSeries(id)}`
 }
 
@@ -333,6 +355,7 @@ async function readPage([id,title,credit],ed,url,asset){
   part=rows.slice(from%320,from%320+40).map((text,i)=>({id:'p-'+String(from+i+1).padStart(5,'0'),text}))
  }else part=await asset('/research/'+idx.chunks[from/40]);
  if(p&&!part.some(r=>r.id===p))return bad;
+ const nav=bookPreaching(id);
  const moves=`<nav class="actions">${from?`<a rel="prev" href="?offset=${from-40}">Previous page</a>`:''}<span>Page ${grouped(from/40+1)} of ${grouped(Math.ceil(ed.total/40))}</span>${from+40<ed.total?`<a rel="next" href="?offset=${from+40}">Next page</a>`:''}</nav>`;
  return start+`<section id="library-reader" data-book="${id}">
  <p class="small">Project Gutenberg · <a href="${readAt(id,ed.last)}">Licence</a>. Outside the US, check local law before use.</p>
@@ -345,7 +368,7 @@ async function readPage([id,title,credit],ed,url,asset){
  <div class="actions"><button class="primary">Save to shelf</button><button class="text-button" type="button" id="reader-cancel">Cancel</button></div>
  <p id="reader-warning" role="alert"></p></form>
  <p id="reader-status" role="status"></p>${moves}
- ${part.map(row=>`<article class="ed-paragraph${row.id===p?' ed-current':''}" id="${row.id}"><div class="ed-tools"><a href="${readAt(id,row.id)}">${row.id}</a><button class="text-button" data-quote="${row.id}" hidden>Save quotation</button></div><p class="ed-prose">${safe(row.text)}</p></article>`).join('')}
+ ${part.map(row=>`<article class="ed-paragraph${row.id===p?' ed-current':''}" id="${row.id}"><div class="ed-tools"><a href="${readAt(id,row.id)}">${row.id}</a><button class="text-button" data-quote="${row.id}" hidden>Save quotation</button></div>${nav(row.id,true)}<p class="ed-prose">${safe(row.text)}</p></article>`).join('')}
  ${moves}${from+40>=ed.total?inSeries(id):''}<nav class="actions"><a href="${record(id)}">Edition and contents</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav></section>`
 }
 export async function libraryView(path,url,asset,store){

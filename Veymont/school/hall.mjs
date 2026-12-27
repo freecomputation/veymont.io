@@ -114,25 +114,32 @@ function pulpit(talks){
   return present(href,title,author+' · '+series+where+text,type,'history',topic,author,refs,subject,series,tags,type);
  });
  const total=index.length+talks.length+sermons.length;
+ const sermonTotal=index.filter(r=>r[10]==='Sermon').length+talks.length+sermons.length;
  return `${bar}<header class="hall-head"><p class="eyebrow">The pulpit · ${total.toLocaleString('en-US')} entries</p><h1>Sermon library</h1>
  <p class="lead">Choose a preacher, follow a passage or compare messages on a doctrine. Open the text at its heading or play a recording here.</p>
  <nav class="pulpit-jumps">${talks.length?`<a href="#recordings">${talks.length} recordings</a>`:''}<a href="#written">${sermons.length} written sermons</a><a href="#historical">${index.length} historical readings</a></nav></header>
- <div data-finder data-pulpit hidden><label>Find a sermon<input type="search" placeholder="Try John 3:16, forgiveness or Why We Use the KJV" autocomplete="off"></label>
- <div class="hall-filters">${select('Format','kind','All formats',[['paper','Written sermons'],...(talks.length?[['talk','Recordings']]:[]),['history','Historical readings'],...sorted(index.map(s=>s[10])).map(type=>['type-'+type,'Historical · '+type])])}
+ <div data-finder data-pulpit hidden>
+ <nav class="pulpit-choices" aria-label="Quick sermon searches"><strong>Explore</strong>
+ <a href="#find?kind=sermons">${sermonTotal.toLocaleString('en-US')} sermons</a>
+ <a href="#find?topic=Grief+and+hope">Grief and hope</a>
+ <a href="#find?topic=Prayer+and+worship">Prayer and worship</a>
+ <a href="#find?topic=Family+and+friendship">Family and friendship</a>
+ <a href="#find?topic=Faith+and+doubt">Faith and doubt</a></nav><label>Find a sermon<input type="search" placeholder="Try John 3:16, forgiveness or Why We Use the KJV" autocomplete="off"></label>
+ <div class="hall-filters">${select('Format','kind','All formats',[['sermons','All sermons'],['paper','Written sermons'],...(talks.length?[['talk','Recordings']]:[]),['history','Historical readings'],...sorted(index.map(s=>s[10])).map(type=>['type-'+type,'Historical · '+type])])}
  ${select('Preacher or author','author','All names',options([...index.map(r=>r[3]),...talks.map(r=>r[3]),'Veymont']))}
  ${select('Bible book','book','All books',books.map(b=>[b.id,b.name]))}
  ${select('Doctrine','doctrine','All doctrines',options([...index.flatMap(r=>r[9]),...Object.values(topicKeys)]))}
  ${select('Subject','topic','All subjects',options([...index.map(r=>r[8]),...sermons.map(s=>s.topic),...talks.map(t=>t[7])]))}
  ${select('Series','series','All series',options([...talks.map(t=>t[8]),...index.map(r=>r[4])]))}
  <button type="button" class="text-button" data-clear>Reset</button></div>
- <p class="small" role="status"></p>
+ <div class="pulpit-line"><span role="status"></span><a data-results-link hidden>Link to these results</a></div>
  <details><summary>How to use the index</summary><p>Use a full book name with a chapter or verse, such as Psalm 23 or John 3:16. A verse search includes passages that span that verse. A chapter-only entry appears when searching the chapter. Omit the passage to include readings without a verified reference.</p>
- <p>Subjects and doctrines are suggested search terms based on titles, descriptions and opening paragraphs. An opening match identifies wording shared with a KJV verse. It may be a supporting quotation. Two alternate printings preserve the original positions of Robertson’s “The Loneliness of Christ” and Maclaren’s “The Pattern of Service” in the anthology. Historical authors sometimes quote other translations. Check their conclusions in the KJV.</p></details></div>
+ <p>Subjects and doctrines are suggested search terms based on titles, descriptions and opening paragraphs. An opening match identifies wording shared with a KJV verse. It may be a supporting quotation. The “All sermons” filter includes recordings, written sermons and historical preaching, including homilies. Expositions, addresses and alternate printings have separate filters. Use “Link to these results” to open a bookmarkable search. The search terms stay in the part of the link after the # sign. Historical authors sometimes quote other translations. Check their conclusions in the KJV.</p></details></div>
  ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">SermonAudio hosts the recordings. Guest speakers present their own views and may quote other translations. Follow along in the KJV.</p>${recordings.join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">One original sermon from each book of the Bible. Each closes with a question and a prayer.</p>${modern.join('')}</section>
  <section data-group id="historical"><h2>From the historical shelves</h2>
  <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings','Historical item':'historical items'}[type]||type.toLowerCase())).join(' · ')}</p>
- <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a> · <a href="/bibliography/sets#park">All six volumes of <i>The New Park Street Pulpit</i></a></p>
+ <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#earlyjohn">Chrysostom on John</a> · <a href="/bibliography/sets#earlyaugustine">Augustine on the New Testament</a> · <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a> · <a href="/bibliography/sets#park">All six volumes of <i>The New Park Street Pulpit</i></a></p>
  ${historic.join('')}</section><nav class="actions"><a href="/watch/hall">Lecture hall</a><a href="/sermons">Prepare a sermon</a></nav>`;
 }
 function manuscript(s,gb,talks){

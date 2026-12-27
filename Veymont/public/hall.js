@@ -245,12 +245,14 @@ function pulpitSearch(finder,one,all){
   for(const [key,v] of selected){
    if(key==='book'){if(!refs.some(r=>r.id===v))return false}
    else if(key==='doctrine'){if(!d.doctrine.split('|').includes(v))return false}
+   else if(key==='kind'&&v==='sermons'){if(d.kind==='history'&&d.type!=='Sermon')return false}
    else if(key==='kind'&&v.startsWith('type-')){if(d.type!==v.slice(5))return false}
    else if(d[key]!==v)return false;
   }
   return terms.every(t=>text.includes(t));
  }
  const size=40;
+ const link=one('[data-results-link]',finder);
  const groups=all('[data-group]').map(section=>{
   const rows=all('[data-result]',section).map(row);
   const more=document.createElement('button');
@@ -280,13 +282,38 @@ function pulpitSearch(finder,one,all){
   const q=query(),terms=q.terms.split(' ').filter(Boolean);
   const selected=filters.filter(x=>x.value).map(x=>[x.dataset.filter,x.value]);
   const count=groups.reduce((n,update)=>n+update(q,terms,selected),0);
+  if(link){
+   const params=new URLSearchParams(selected);
+   if(input.value.trim())params.set('q',input.value.trim());
+   link.hidden=!count||!params.toString();
+   link.href='#find?'+params;
+  }
   one('[role=status]',finder).textContent=count?count.toLocaleString('en-US')+(count===1?' result':' results'):'No matches. Clear a filter or try fewer words.';
  }
- function reset(){input.value='';for(const f of filters)f.value='';filter()}
+ function readLink(){
+  const hash=window.location?.hash||'';
+  if(!hash.startsWith('#find?'))return false;
+  const query=new URLSearchParams(hash.slice(6));
+  input.value=query.get('q')||'';
+  for(const field of filters){
+   const item=query.get(field.dataset.filter);
+   field.value=item&&Array.from(field.options).some(o=>o.value===item)?item:'';
+  }
+  filter();
+  return true;
+ }
+ function reset(){
+  input.value='';for(const f of filters)f.value='';
+  if(window.location?.hash.startsWith('#find?'))window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+  filter();
+ }
  one('[data-clear]',finder).onclick=()=>{reset();input.focus()};
  all('.pulpit-jumps a').forEach(a=>a.addEventListener('click',reset));
  input.oninput=filter;
  for(const f of filters)f.onchange=filter;
- filter();finder.hidden=false;
- window.addEventListener('pageshow',e=>{if(!e.persisted)filter()});
+ if(!readLink())filter();
+ finder.hidden=false;
+ window.addEventListener('hashchange',()=>{if(!readLink())reset()});
+ for(const anchor of all('.pulpit-choices a')||[])anchor.addEventListener('click',()=>{if(window.location.hash===anchor.hash)readLink()});
+ window.addEventListener('pageshow',e=>{if(!e.persisted&&!readLink())filter()});
 }

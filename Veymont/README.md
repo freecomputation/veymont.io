@@ -4,6 +4,8 @@ This independent edition preserves Veymont’s school, curriculum and study tool
 
 ## Sermon index and New Park Street
 
+The sermon library includes 16 further Gutenberg books and 17 numbered series of historical English translations from the first series of Nicene and Post-Nicene Fathers. These include preaching by John Chrysostom and Augustine of Hippo. Augustine’s 124 tractates on John appear as expositions. The library preserves the translated quotations and links separately to the King James Version. Historical introductions and footnotes are omitted from these 17 series. The source credits, checksums and links in curriculum/directory.json travel with the school. Keep the supplemental files with their release when restoring the archive.
+
 The sermon index includes the six volumes of Charles Haddon Spurgeon's The New Park Street Pulpit. The Classic Christian Library transcription has some modernized wording. The record for each volume in curriculum/directory.json identifies the scanned source and its SHA-256 digest. The supplementary files volumes/park1.json.gz through volumes/park6.json.gz contain the complete numbered texts, headings, KJV reference keys and Veymont notes. Install the recovery files using the instructions below. The original printed numbers 1–347 include joint issues, expositions, tracts and meetings. Keep this numbering when updating links.
 
 ## Interactive Lecture Hall and sermon library
