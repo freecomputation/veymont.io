@@ -19,7 +19,7 @@ const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('h
 const sha = load('kjv-sha256.json')
 const keys = ['aramaic','books','closeReadings','courses','directory','films','guided',
   'guides','lamInitials','lectures','proverbPairs','psalter','red','shelves','stanzas',
-  'themes','seminary','tutorials','voices']
+  'themes','seminary','pulpitIndex','tutorials','voices']
 const data = Object.fromEntries(keys.map(k=>[k,load('curriculum/'+k+'.json')]))
 const {books, guides, courses} = data
 const ref = 'a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9'

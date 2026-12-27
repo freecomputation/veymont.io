@@ -3,7 +3,8 @@
  'use strict';
  const one=(q,p=document)=>p.querySelector(q),all=(q,p=document)=>Array.from(p.querySelectorAll(q));
  const finder=one('[data-finder]');
- if(finder){
+ if(finder?.hasAttribute('data-pulpit'))pulpitSearch(finder,one,all);
+ else if(finder){
   finder.hidden=false;
   const query=one('input',finder),filters=all('select',finder),rows=all('[data-result]');
   const clean=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -211,3 +212,81 @@
  window.addEventListener('pagehide',()=>{stop();music?.pause()});
 })();
 
+
+// Text and reference queries stay on this device. A verse must be inside
+// an indexed span. A whole-chapter entry does not imply verse coverage.
+function pulpitSearch(finder,one,all){
+ const input=one('input',finder),filters=all('select',finder);
+ const clean=s=>s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const bibles=Array.from(one('[data-filter="book"]',finder).options).filter(x=>x.value).map(x=>[x.value,clean(x.textContent)]);
+ bibles.push(['psalms','psalm']);
+ function query(){
+  const s=input.value.toLowerCase().trim().replace(/\s+/g,' ');
+  for(const [id,name] of bibles){
+   if(!s.startsWith(name+' '))continue;
+   const match=s.slice(name.length+1).match(/^([1-9]\d{0,2})(?:\s*:\s*([1-9]\d{0,2})(?:\s*[-–]\s*([1-9]\d{0,2}))?)?(?:\s+|$)/);
+   if(!match)continue;
+   const [,c,a,z=a]=match;
+   return {id,c,a:+a,z:+z,terms:clean(s.slice(name.length+1+match[0].length))};
+  }
+  return {terms:clean(s)};
+ }
+ function row(node){
+  const d=node.dataset;
+  const refs=d.refs.split(' ').filter(Boolean).map(key=>{
+   const [id,c,v='']=key.split('/'),[a,z=a]=v.split('-').map(Number);
+   return {id,c,a,z};
+  });
+  const text=clean([node.textContent,d.topic,d.author,d.doctrine,d.type,d.search].join(' '));
+  return {node,refs,text,d};
+ }
+ function matches({refs,text,d},q,terms,selected){
+  if(q.id&&!refs.some(r=>r.id===q.id&&r.c===q.c&&(!q.a||q.a<=q.z&&q.a<=r.z&&r.a<=q.z)))return false;
+  for(const [key,v] of selected){
+   if(key==='book'){if(!refs.some(r=>r.id===v))return false}
+   else if(key==='doctrine'){if(!d.doctrine.split('|').includes(v))return false}
+   else if(key==='kind'&&v.startsWith('type-')){if(d.type!==v.slice(5))return false}
+   else if(d[key]!==v)return false;
+  }
+  return terms.every(t=>text.includes(t));
+ }
+ const size=40;
+ const groups=all('[data-group]').map(section=>{
+  const rows=all('[data-result]',section).map(row);
+  const more=document.createElement('button');
+  more.type='button';more.className='text-button pulpit-more';more.hidden=true;section.append(more);
+  let visible=[],limit=size;
+  const show=()=>{
+   more.hidden=limit>=visible.length;
+   more.textContent='Show '+Math.min(size,Math.max(0,visible.length-limit))+' more · '+visible.length.toLocaleString('en-US')+' matches';
+  };
+  more.onclick=()=>{
+   const start=limit;limit+=size;
+   for(const item of visible.slice(start,limit))item.node.hidden=false;
+   show();visible[start]?.node.focus();
+  };
+  return (q,terms,selected)=>{
+   visible=[];limit=size;
+   for(const r of rows){
+    const ok=matches(r,q,terms,selected);
+    if(ok)visible.push(r);
+    const hidden=!ok||visible.length>size;
+    if(r.node.hidden!==hidden)r.node.hidden=hidden;
+   }
+   section.hidden=!visible.length;show();return visible.length;
+  };
+ });
+ function filter(){
+  const q=query(),terms=q.terms.split(' ').filter(Boolean);
+  const selected=filters.filter(x=>x.value).map(x=>[x.dataset.filter,x.value]);
+  const count=groups.reduce((n,update)=>n+update(q,terms,selected),0);
+  one('[role=status]',finder).textContent=count?count.toLocaleString('en-US')+(count===1?' result':' results'):'No matches. Clear a filter or try fewer words.';
+ }
+ function reset(){input.value='';for(const f of filters)f.value='';filter()}
+ one('[data-clear]',finder).onclick=()=>{reset();input.focus()};
+ all('.pulpit-jumps a').forEach(a=>a.addEventListener('click',reset));
+ input.oninput=filter;
+ for(const f of filters)f.onchange=filter;
+ filter();finder.hidden=false;
+ window.addEventListener('pageshow',e=>{if(!e.persisted)filter()});
+}

@@ -1726,3 +1726,12 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  body.sem-print #sem-copy[hidden]{display:block!important;line-height:1.5;font-size:12pt}
  body.sem-print .work{display:block!important;break-inside:auto}
 }
+
+.vm [data-pulpit] .hall-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.4rem 1rem;align-items:end}
+.vm [data-pulpit] select{box-sizing:border-box;max-width:100%;text-overflow:ellipsis}
+.vm [data-pulpit] summary{cursor:pointer}
+.vm [data-pulpit] details{font-size:1rem}
+.vm [data-group] .screen-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.vm [data-group] .pulpit-more{display:block;margin:1.35rem auto}
+.vm [data-group] .pulpit-more[hidden]{display:none}
+@media(max-width:38rem){.vm [data-pulpit] .hall-filters{grid-template-columns:minmax(0,1fr)}.vm .study-hall [data-pulpit]{padding:.85rem}.vm #historical .screen-row{display:block}.vm #historical .screen-row>span:last-child{font-size:.92rem}}

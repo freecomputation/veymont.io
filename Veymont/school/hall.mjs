@@ -1,4 +1,4 @@
-import {books,lectures,directory,listening} from '../.local/data.mjs';
+import {books,lectures,directory,listening,pulpitIndex} from '../.local/data.mjs';
 import {listeningChapter} from './reading.mjs';
 
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -88,42 +88,52 @@ function hall(){
  <a data-resume hidden></a><details><summary>Choose a scene</summary>${l.scenes.map((s,i)=>`<a class="screen-row" href="/watch/${l.slug}#scene-${i+1}" data-search="${esc([s.place,reference(s.ref),s.text,...(s.paragraphs||[]),s.question].join(' '))}"><span>${esc(s.title)}<small>${esc(s.place)}</small></span><span>${reference(s.ref)}</span></a>`).join('')}</details>
  </article>`).join('')}</div>`;
 }
+// The assignment of subjects is an index for discovery. It does not rate
+// an author's agreement with a doctrine. Keep separate sources visible.
+const topicKeys={'Faith and doubt':'Faith','The church':'The church','Christ and eternity':'Christ','Grace and salvation':'Salvation','Temptation and repentance':'Sin','Prayer and worship':'Christian living','Scripture and teaching':'Scripture','Creation and providence':'God and creation'};
 function pulpit(talks){
- const anthology="The World's Great Sermons";
- const world=new Set(directory.data.books.filter(([,title])=>title.startsWith(anthology+', Volume ')).map(([id])=>id));
- const historical=directory.data.items.filter(([id])=>world.has(id)||['pg-6047','pg-31090','pg-42518','pg-27316','pg-33015','pg-33340','pg-33520','pg-7351','pg-15836'].includes(id));
- const older=historical.flatMap(([id,ranges])=>{
-  const [,book,author]=directory.data.books.find(b=>b[0]===id);
-  return ranges.map(([title,start])=>({id,title,start,book,author}));
- });
- const collections=[...new Set(talks.map(t=>t[8]).filter(Boolean))];
- if(world.size)collections.push(anthology);
- for(const [series,id,number,author,title,start] of directory.collectionSermons||[]){
-  if(!collections.includes(series))collections.push(series);
-  const url=id.startsWith('pg-')?'/bibliography/read/'+id+'?paragraph='+start:'/bibliography/volume/'+id;
-  older.push({id,title,author,book:series+' · Volume '+number,start,series,
-   href:url+'#'+start});
- }
- const categories=[...new Set(sermons.map(s=>s.topic).concat(talks.map(t=>t[7])))].sort();
+ const sorted=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en'));
+ const options=values=>sorted(values).map(v=>[v,v]);
+ const index=pulpitIndex;
  const select=(label,attr,first,values)=>`<label>${label}<select data-filter="${attr}"><option value="">${first}</option>${values.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
- const row=(url,title,subtitle,tag,kind,topic='',book='',extra='',collection='')=>`<a href="${url}" class="screen-row" data-result data-kind="${kind}" data-topic="${esc(topic)}" data-book="${book}" data-series="${esc(collection)}" data-search="${esc(extra)}"><span>${esc(title)}<small>${esc(subtitle)}</small></span><span>${tag}</span></a>`;
- return `${bar}<header class="hall-head"><p class="eyebrow">From Genesis to Revelation</p><h1>Sermon library</h1>
- <p class="lead">Read one short sermon from each book of the Bible${talks.length?', hear a guest preacher':''} or study a historical exposition.</p>
- <nav class="pulpit-jumps">${talks.length?`<a href="#recordings">${talks.length} recordings</a>`:''}<a href="#written">${sermons.length} written sermons</a><a href="#historical">${older.length} historical readings</a></nav></header>
- <div data-finder hidden><label>Find a sermon<input type="search" placeholder="Try forgiveness, worry or John 20" autocomplete="off"></label>
- <div class="hall-filters">${select('Format','kind','All formats',[['paper','Written sermons'],...(talks.length?[['talk','Recordings']]:[]),['history','Historical readings']])}
- ${collections.length?select('Series','series','All series',collections.map(t=>[t,t])):''}
- ${select('Topic','topic','All topics',categories.map(t=>[t,t]))}
- ${select('Book','book','All books',books.map(b=>[b.id,b.name]))}
+ const present=(url,title,subtitle,tag,kind,topic,author,refs,extra,collection='',doctrine=[],type='')=>{
+  const tags=doctrine.length?doctrine:kind==='history'?[]:[topicKeys[topic]||'Christian living'];
+  return `<a href="${esc(url)}" class="screen-row" data-result data-kind="${kind}" data-topic="${esc(topic)}" data-author="${esc(author)}" data-refs="${esc(refs.join(' '))}" data-series="${esc(collection)}" data-doctrine="${esc(tags.join('|'))}" data-type="${esc(type)}" data-search="${esc(extra)}"><span>${esc(title)}<small>${esc(subtitle)}</small></span><span>${esc(tag)}</span></a>`;
+ };
+ const recordings=talks.map(([slug,title,ref,name,length,,key,topic,collection])=>{
+  const [,chapter]=key.split('/');
+  const verses=ref.match(new RegExp('\\b'+chapter+':(\\d+(?:[-–]\\d+)?)\\b'));
+  const citation=ref==='Hebrews 4 · Psalm 23:2'?key:verses?key+'/'+verses[1].replace('–','-'):key;
+  return present('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,name,ref==='Hebrews 4 · Psalm 23:2'?[citation,'psalms/23/2']:[citation],collection||'',collection,/king-james/.test(slug)?['Scripture']:[]);
+ });
+ const modern=sermons.map(s=>present(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,'Veymont',[s.ref],[...s.tags,...s.paragraphs,s.question].join(' ')));
+ const historic=index.map(([id,start,title,author,series,volume,refs,subject,topic,tags,type,explicit])=>{
+  const href=(id.startsWith('pg-')?'/bibliography/read/'+id+'?paragraph='+start:'/bibliography/volume/'+id)+'#'+start;
+  const where=volume?' · Vol. '+volume:'';
+  const text=refs.length?' · '+(explicit?'':'Opening match · ')+refs.map(reference).join(', '):'';
+  return present(href,title,author+' · '+series+where+text,type,'history',topic,author,refs,subject,series,tags,type);
+ });
+ const total=index.length+talks.length+sermons.length;
+ return `${bar}<header class="hall-head"><p class="eyebrow">The pulpit · ${total.toLocaleString('en-US')} entries</p><h1>Sermon library</h1>
+ <p class="lead">Choose a preacher, follow a passage or compare messages on a doctrine. Open the text at its heading or play a recording here.</p>
+ <nav class="pulpit-jumps">${talks.length?`<a href="#recordings">${talks.length} recordings</a>`:''}<a href="#written">${sermons.length} written sermons</a><a href="#historical">${index.length} historical readings</a></nav></header>
+ <div data-finder data-pulpit hidden><label>Find a sermon<input type="search" placeholder="Try John 3:16, forgiveness or Why We Use the KJV" autocomplete="off"></label>
+ <div class="hall-filters">${select('Format','kind','All formats',[['paper','Written sermons'],...(talks.length?[['talk','Recordings']]:[]),['history','Historical readings'],...sorted(index.map(s=>s[10])).map(type=>['type-'+type,'Historical · '+type])])}
+ ${select('Preacher or author','author','All names',options([...index.map(r=>r[3]),...talks.map(r=>r[3]),'Veymont']))}
+ ${select('Bible book','book','All books',books.map(b=>[b.id,b.name]))}
+ ${select('Doctrine','doctrine','All doctrines',options([...index.flatMap(r=>r[9]),...Object.values(topicKeys)]))}
+ ${select('Subject','topic','All subjects',options([...index.map(r=>r[8]),...sermons.map(s=>s.topic),...talks.map(t=>t[7])]))}
+ ${select('Series','series','All series',options([...talks.map(t=>t[8]),...index.map(r=>r[4])]))}
  <button type="button" class="text-button" data-clear>Reset</button></div>
- <p class="small" role="status"></p></div>
- ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">Guest speakers present their own views and may quote other translations. Listen here using your device’s controls. SermonAudio hosts the recordings. Follow along in the KJV.</p>
- ${talks.map(([slug,title,ref,name,length,,key,topic,collection])=>row('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,key.split('/')[0],collection,collection)).join('')}</section>`:''}
- <section data-group id="written"><h2>Written sermons</h2><p class="small">Original short messages for reading, printing and sharing. Each ends with a question and a prayer.</p>
- ${sermons.map(s=>row(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,s.id,[...s.tags,...s.paragraphs,s.question].join(' '))).join('')}</section>
- <section data-group id="historical"><h2>From the historical shelves</h2><p class="small">${older.length} sermons, addresses and expositions indexed by author and title. ${localAudio?'Choose a reading to open the full text here.':'Reading requires a locally installed edition.'} Use the search field to find these readings.</p>
- ${world.size?`<p><a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a></p>`:''}
- ${older.map(s=>row(s.href||'/bibliography/read/'+s.id+'?paragraph='+s.start+'#'+s.start,s.title,s.series?s.author+' · '+s.book:world.has(s.id)?s.book:s.author,'Read','history','','',s.book+' '+s.author,s.series||(world.has(s.id)?anthology:''))).join('')}</section><nav class="hall-links"><a href="/sermons">Prepare a sermon</a><a href="/writing">Writing desk</a></nav>`;
+ <p class="small" role="status"></p>
+ <details><summary>How to use the index</summary><p>Use a full book name with a chapter or verse, such as Psalm 23 or John 3:16. A verse search includes passages that span that verse. A chapter-only entry appears when searching the chapter. Omit the passage to include readings without a verified reference.</p>
+ <p>Subjects and doctrines are suggested search terms based on titles, descriptions and opening paragraphs. An opening match identifies wording shared with a KJV verse. It may be a supporting quotation. Two alternate printings preserve the original positions of Robertson’s “The Loneliness of Christ” and Maclaren’s “The Pattern of Service” in the anthology. Historical authors sometimes quote other translations. Check their conclusions in the KJV.</p></details></div>
+ ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">SermonAudio hosts the recordings. Guest speakers present their own views and may quote other translations. Follow along in the KJV.</p>${recordings.join('')}</section>`:''}
+ <section data-group id="written"><h2>Written sermons</h2><p class="small">One original sermon from each book of the Bible. Each closes with a question and a prayer.</p>${modern.join('')}</section>
+ <section data-group id="historical"><h2>From the historical shelves</h2>
+ <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings'}[type]||type.toLowerCase())).join(' · ')}</p>
+ <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a></p>
+ ${historic.join('')}</section><nav class="actions"><a href="/watch/hall">Lecture hall</a><a href="/sermons">Prepare a sermon</a></nav>`;
 }
 function manuscript(s,gb,talks){
  const i=sermons.indexOf(s),next=sermons[(i+1)%sermons.length],v=s.ref.split('/')[2];
