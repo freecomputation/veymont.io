@@ -14,8 +14,8 @@
   var form=by('reader-save'),quote=by('reader-quote'),shelf=by('reader-shelf'),info=by('reader-status'),alert=by('reader-warning');
   var key='veymont-shelves',current,baseline,rows,p,trigger;
   function close(){form.hidden=true;quote.value='';current=null;if(trigger)trigger.focus()}
-  function edit(){
-   var id=this.dataset.quote,article=by(id),para=article.querySelector('.ed-prose');
+  function edit(triggerButton){
+   var id=triggerButton.dataset.quote,article=by(id),para=article.querySelector('.ed-prose');
    if(!form.hidden&&p!==id){alert.textContent='Save or cancel the current quotation first.';form.scrollIntoView({block:'center'});return}
    if(!form.hidden)return;
    var selection=window.getSelection(),raw=para.textContent,words='';
@@ -24,7 +24,7 @@
     baseline=localStorage.getItem(key);rows=baseline===null?[]:JSON.parse(baseline);
     if(!window.validShelves(rows))throw Error();
    }catch(e){info.textContent='Shelves unavailable. You can still read the text and copy words manually.';article.after(info);return}
-   trigger=this;p=id;current=raw;
+   trigger=triggerButton;p=id;current=raw;
    var names=by('reader-shelves');names.textContent='';
    new Set(rows.map(function(r){return r.shelf})).forEach(function(v){option(names,v,v)});
    by('reader-label').textContent='Save paragraph '+p;
@@ -50,7 +50,7 @@
    info.scrollIntoView({block:'nearest'})
   };
   by('reader-cancel').onclick=close;
-  root.querySelectorAll('[data-quote]').forEach(function(b){b.hidden=false;b.onclick=edit})
+  root.querySelectorAll('[data-quote]').forEach(function(b){b.hidden=false;b.onclick=function(){edit(b)}})
  }
  if(by('library-reader')){reader(by('library-reader'));return}
 

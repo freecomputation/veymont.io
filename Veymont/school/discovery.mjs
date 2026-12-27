@@ -21,6 +21,7 @@ const indexes={
  '/bibliography':['Search the Christian library | Books and sermons','Find historical books, homilies and sermons by author or subject. Follow annotated Bible reading guides and prepare a bibliography for preaching or study.'],
  '/library':['Theological library and Bible reference works','Browse historical Christian books, dictionaries, commentaries and reference tools. Follow a passage from Scripture to the authors who discussed it.'],
  '/desk-tools':['Bible Study Desk | KJV study tools','Compare KJV passages, search a concordance, practise verses and look up Bible words. Save your reading notes and research in this browser.'],
+ '/institute':['Historical Research Institute','Read manuscript studies, examine primary sources, explore biblical maps and follow the history of the King James Bible.'],
  '/languages':['School of Biblical Languages','Learn Biblical Hebrew, New Testament Greek and Biblical Aramaic through 36 lessons, guided KJV readings and independent passage exercises.'],
  '/seminary':['Pastoral Seminary','Study six advanced pastoral courses with KJV case readings, examinations, research papers and written ministry practice.'],
  '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in short studies and full courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
@@ -44,7 +45,7 @@ const art={
  scripture:['folio.jpg','Still Life with Bible by Vincent van Gogh',740,626],
  books:['books.jpg','Books and Pamphlets by Jan Davidsz. de Heem',740,576]
 };
-export const privateStudy=path=>/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
+export const privateStudy=path=>path==='/institute/desk'||/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
 export function metadata(path,publicTitle='',summary='',hide=false){
  const [,section,id,n,k]=path.split('/'),book=guides.find(x=>x.id===id);
  let [title,description]=indexes[path]||[publicTitle,summary];
@@ -53,7 +54,7 @@ export function metadata(path,publicTitle='',summary='',hide=false){
  const root='/'+section;
  if(path==='/bibliography')add('Library','/library');
  if(id&&indexes[root])add(indexes[root][0].split(' | ')[0],root);
- let entity,collection=['/languages','/seminary','/bible','/bibliography','/courses','/library','/topics','/close-reading','/watch','/questions','/seminars'].includes(path);
+ let entity,collection=['/institute','/languages','/seminary','/bible','/bibliography','/courses','/library','/topics','/close-reading','/watch','/questions','/seminars'].includes(path);
  if(book&&['bible','courses','close-reading'].includes(section)){
   const name=id==='psalms'&&n?'Psalm':book.name;
   const ref=name+(n?' '+n:'');
@@ -86,6 +87,9 @@ export function metadata(path,publicTitle='',summary='',hide=false){
   const lesson=lessons[+id-1];add('Seminars','/seminars');
   title=lesson.title+' · '+lesson.ref;
   description=lesson.ref+'. '+lesson.text[0];entity='LearningResource';
+ }else if(section==='institute'&&id){
+  if(n){add(({timeline:'Church history',kjv:'KJV history',atlas:'Biblical atlas',manuscripts:'Manuscripts',documents:'Primary documents'})[id],root+'/'+id);entity='LearningResource'}
+  else collection=id!=='desk';
  }else if(section==='languages'&&id){
   const course=languageCourses.find(c=>c.slug===id);
   if(n)add(course.name,root+'/'+id);

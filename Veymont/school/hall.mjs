@@ -1,4 +1,4 @@
-import {books,lectures,directory,listening,pulpitIndex} from '../.local/data.mjs';
+import {books,lectures,listening,pulpitIndex} from '../.local/data.mjs';
 import {listeningChapter} from './reading.mjs';
 
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

@@ -150,7 +150,7 @@
  window.addEventListener('pageshow',function(e){if(e.persisted){leave();memoryState(savedScene())}});
  // Selecting a scene in the transcript also moves an enabled bookmark.
  scenes.forEach(function(scene,i){
-  scene.addEventListener('focusin',function(e){
+  scene.addEventListener('focusin',function(){
    if(single||i===index)return;
    halt();index=i;show();saveScene();
   })

@@ -26,7 +26,7 @@ function supplement(path) {
   }
 }
 const files = new Set(load('static.json').map(p=>'/'+p))
-const types = {woff:'font/woff',jpg:'image/jpeg',png:'image/png',svg:'image/svg+xml',css:'text/css',
+const types = {webp:'image/webp',woff:'font/woff',jpg:'image/jpeg',png:'image/png',svg:'image/svg+xml',css:'text/css',
   js:'text/javascript',json:'application/json',mp4:'video/mp4',txt:'text/plain',md:'text/plain'}
 const lessons = new Map()
 const margins = load('curriculum/margins.json')
@@ -79,7 +79,7 @@ function localPage(url) {
   }
   if(path==='/library'&&url.searchParams.has('catalogue'))return '<h1>Historical catalogue</h1><p><a href="/bibliography">Find a reading</a></p><ol>'+directory.data.books.map(([id,title,author])=>`<li><a href="/bibliography/read/${id}">${esc(title)}</a> · ${esc(author)}</li>`).join('')+'</ol>'
   if(path==='/privacy')return '<h1>Your privacy</h1><p>Study records and notebook entries stay in this browser. This copy has no accounts or automatic synchronization. Clearing site data can erase your work. Keep a private backup from your <a href="/notebook">notebook</a>.</p>'
-  if(path==='/standards')return '<h1>Sources</h1><p id="rights">Only the King James Version is used for Scripture. See the <a href="/scripture/SOURCE.md">source</a>, <a href="/scripture/LICENSE.txt">transcription licence</a>, <a href="/research/crossrefs-manifest.json">cross references</a>, <a href="/research/atlas/README.md">atlas</a> and <a href="/about#art">art credits</a>.</p><p>The portable edition includes reference records. For private reading in the United States, the operator can install verified local copies of individual books as described in README.md. This release omits book texts, historical scans and audio recordings.</p>'
+  if(path==='/standards')return '<h1>Sources</h1><p id="rights">Only the King James Version is used for Scripture. See the <a href="/scripture/SOURCE.md">source</a>, <a href="/scripture/LICENSE.txt">transcription licence</a>, <a href="/research/crossrefs-manifest.json">cross references</a>, <a href="/research/atlas/README.md">atlas</a> and <a href="/about#art">art credits</a>.</p><p>The portable edition includes reference records. For private reading in the United States, the operator can install verified local copies of individual books as described in README.md. This release includes the Institute plates and omits the separate bulk scan archive, book texts and audio recordings.</p>'
   if(path==='/preserve')return '<h1>Preserve Veymont</h1><p>Share the original release with its README and <a href="/LICENSE">licence</a>. Omit the .local directory and all personal data. Keep the name Veymont, use the KJV alone and keep access free. No profit, ads, donations or fundraising.</p>'
   if(/^\/(?:research|journal|atlas|library|errata|terms|study|archive|language|dictionary|collections|cross-references|encyclopedia|morphology|museum)(?:\/|$)/.test(path)&&!path.endsWith('.json'))return '<h1>Study desk</h1><p>This independent copy includes the KJV, guided lessons and a private notebook. Some research and account tools are unavailable here.</p><nav class="actions"><a href="/desk-tools">Search Scripture</a><a href="/guided/plan">Daily reading</a><a href="/notebook">Notebook</a><a href="/bibliography">Search the catalogue</a><a href="/standards">Sources</a></nav>'
 }

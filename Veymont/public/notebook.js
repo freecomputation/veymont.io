@@ -113,8 +113,15 @@
  }
  if(!window.validWriting)window.validWriting=valid;
  })();
+ window.validInstitute=function(v){
+  return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===3&&
+   typeof v.title==='string'&&v.title.length<=180&&!/[\r\n\0]/.test(v.title)&&
+   typeof v.body==='string'&&v.body.length<=80000&&!v.body.includes('\0')&&
+   !!v.notes&&typeof v.notes==='object'&&!Array.isArray(v.notes)&&Object.keys(v.notes).length<=250&&
+   Object.entries(v.notes).every(([id,n])=>/^[a-z0-9-]{1,100}$/.test(id)&&typeof n==='string'&&n.length<=8000&&!n.includes('\0'))
+ };
  var deskKeys=['archive-bookmarks','course-record','dark','entries','folios','last','memory-history','path-pace','projects','read','size'];
- var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan','curriculum']);
+ var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan','curriculum','institute']);
  for(var i=1;i<=total;i++)keys.push('response-'+i);
  function deskData(){
   var data={};
@@ -146,6 +153,7 @@
    if(key==='daily')return window.dailyBible&&window.dailyBible.valid(v);
    if(key==='record')return window.validStudyRecord&&window.validStudyRecord(v);
    if(key==='guided')return v&&typeof v==='object'&&Object.keys(v).length===2&&Number.isInteger(v.last)&&v.last>0&&v.last<=9999&&v.lessons&&typeof v.lessons==='object'&&!Array.isArray(v.lessons)&&Object.keys(v.lessons).every(function(k){return /^[1-9]\d{0,3}$/.test(k)&&[1,2,3].indexOf(v.lessons[k])!==-1});
+   if(key==='institute')return window.validInstitute(v);
    if(key==='writing')return window.validWriting(v);
    if(key==='shelves')return window.validShelves(v);
    if(key==='collections')return window.studyArchive&&window.studyArchive.validCollections(v);
@@ -215,6 +223,13 @@
   ['entries','read','projects','course-record','memory-history','archive-bookmarks'].forEach(function(k){
    if(here[k]&&file[k])result[k]=Object.assign({},file[k],here[k])
   });
+  if(file.institute&&here.institute){
+   result.institute={...here.institute,notes:{...file.institute.notes,...here.institute.notes}};
+   if(!here.institute.title&&!here.institute.body){
+    result.institute.title=file.institute.title;
+    result.institute.body=file.institute.body;
+   }
+  }
   if(file.academics&&here.academics){
    result.academics={...here.academics};
    for(const [k,n] of Object.entries(file.academics))result.academics[k]=Math.max(n,result.academics[k]||0)
@@ -280,6 +295,7 @@
   row('Saved verses',function(f){return count(f.data.entries)});
   row('Seminar responses',function(f){return Object.keys(f.data).filter(function(k){return k.indexOf('response-')===0&&f.data[k]}).length});
   row('Commonplace entries',function(f){return f.data.journal?1:0});
+  row('Historical research drafts',function(f){return f.data.institute?1:0});
   row('Writing desk documents',function(f){return count(f.data.writing)});
   row('Collections and shelf items',function(f){return count(f.data.collections)+count(f.data.shelves)});
   row('Days with recorded time',function(f){return count(f.data.record&&f.data.record.days)});

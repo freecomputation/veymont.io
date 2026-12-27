@@ -1,0 +1,136 @@
+/* Adapt the school's letterpress headings and paper stock to the reading room. */
+.vm .institute{--rule:#bcaa86;--ox:#783a28;--pine:#2e4b40;max-width:1110px;padding:2.7rem 0 5rem;overflow-wrap:anywhere}
+.institute #institute>*{min-width:0}
+.vm .institute h1{font-size:clamp(2.65rem,5.6vw,4.75rem);line-height:1.02}
+.vm .institute h2{font-size:clamp(1.85rem,3.3vw,2.45rem);margin:1.2em 0 .45em}
+.vm .institute h3{font-size:1.75rem}
+.institute :is(input,textarea,select){display:block;background:#fffaf0d6;border:1px solid #a7936e;border-radius:2px;padding:.62rem .75rem;width:100%;min-width:0;max-width:100%;font:1.08rem/1.45 Georgia,serif;color:#372419;margin:.36rem 0 0}
+.institute label{display:block;min-width:0;font:600 .98rem/1.4 Georgia,serif;color:#573926}
+.institute textarea{line-height:1.7;resize:vertical}
+.vm .institute button:not(.primary):not(.va-map button){border:1px solid #957d59;background:#fff9ea80;border-radius:2px;min-height:44px;padding:.5rem .9rem;color:#63321e;font:1.03rem/1.45 Georgia,serif}
+.vm .institute button:not(.primary):not(.va-map button):hover{background:#eddfbf}
+.institute button:disabled{opacity:.48}
+.hi-actions,.hi-nav,.hi-tally,.hi-pages,.hi-shelf-item{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.35rem}
+.hi-actions{margin:1.25rem 0}
+.hi-cover{display:grid;align-items:center;grid-template-columns:1.55fr 1fr;gap:3.5%;margin:0 0 1.9rem}
+.hi-cover>div{padding:1.6rem 0 .9rem}
+.vm .hi-cover h1{font-size:clamp(3.4rem,6.75vw,5.85rem);letter-spacing:-.035em}
+.vm .hi-cover .lead{max-width:34rem}
+.hi-cover .hi-actions{margin:1.8rem 0 0}
+.vm .hi-front{display:block;position:relative;overflow:hidden;background:#372418;border:5px double #957d59;box-shadow:0 7px 17px #5b391b2b;color:#fff6e2}
+.hi-front img{display:block;width:100%;height:clamp(300px,34vw,420px);object-fit:cover;object-position:50% 33%}
+.hi-front span{position:absolute;inset:auto 0 0;padding:3.4rem 1.3rem 1rem;font:italic 1.05rem/1.4 Georgia,serif;background:linear-gradient(transparent,#251509ed 71%)}
+.hi-front:hover span{text-decoration:underline}
+.hi-nav{gap:0 1.45rem;border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:.35rem 0;margin-bottom:2rem}
+.vm .hi-nav a{display:block;padding:.54rem 0;color:#5c351f;font-size:1.08rem;text-decoration:none;white-space:nowrap}
+.vm .hi-nav a:hover,.vm .hi-nav a[aria-current]{text-decoration:underline;text-underline-offset:.4em}
+.vm .hi-nav a[aria-current]{font-weight:bold;color:var(--ox)}
+.vm .hi-nav .hi-desk{margin-left:auto;font-style:italic;color:var(--pine);font-weight:bold}
+.hi-find{display:grid;grid-template-columns:minmax(14rem,1fr) 11.25rem 11.25rem auto;align-items:end;gap:1rem;margin-top:1.6rem}
+.hi-find :is(button,select,input){height:3rem}
+.hi-tally{justify-content:space-between;margin:1.4rem 0 .6rem;gap:.4rem 1rem;font-size:1rem}
+.vm .hi-tally p{margin:0;color:var(--pine);font-weight:bold}
+.hi-catalog{padding:0;margin:0;list-style:none;border-top:1px solid var(--rule)}
+.hi-catalog li{border-bottom:1px solid #cebe9e;position:relative}
+.vm .hi-catalog a{display:grid;align-items:center;gap:3%;grid-template-columns:18% minmax(0,1fr) auto;text-decoration:none;color:#38281a;padding:1.5rem .5rem}
+.hi-catalog a:hover{background:#fffbee7a}
+.hi-date,.vm .hi-heading>p:first-child{font:italic 1.2rem/1.35 Georgia,serif;color:var(--ox)}
+.hi-caption>*{display:block}
+.vm .hi-caption small{font-size:.98rem;color:var(--pine);font-style:italic}
+.hi-caption strong{font:700 clamp(1.6rem,2.55vw,2rem)/1.15 Veymont,Georgia,serif;letter-spacing:-.01em;margin:.18em 0}
+.hi-catalog a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.hi-caption>span{max-width:44rem;line-height:1.45}
+.hi-catalog img{width:5.7rem;height:7rem;object-fit:cover;border:1px solid var(--rule)}
+.hi-line li::before{content:"";width:1px;background:var(--rule);position:absolute;left:18.8%;top:0;bottom:0}
+.hi-line li::after{content:"";position:absolute;left:18.8%;top:50%;width:.55rem;height:.55rem;transform:translate(-45%,-50%) rotate(45deg);background:var(--ox);outline:3px solid #f8f0df}
+.hi-line .hi-date{padding-right:1.2rem}
+#hi-method{margin:2.2rem 0;max-width:44rem}
+.institute summary{cursor:pointer;color:var(--ox);padding:.4rem 0}
+.hi-heading{max-width:55rem;margin:2.4rem 0}
+.hi-spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:7%;margin:1.5rem 0 2.8rem}
+.hi-reading{font:1.23rem/1.68 Georgia,serif}
+.vm .hi-reading blockquote,.vm .hi-compare blockquote{padding:.3rem 0 .3rem 1.25rem;border-left:3px double var(--ox)}
+.vm .hi-reading blockquote+.small{margin-bottom:2rem}
+.hi-bible{border-top:3px double var(--rule);border-bottom:1px solid var(--rule);padding:1.5rem 0;margin:2rem 0}
+.vm .hi-bible h2,.vm .hi-source h2:first-child{margin-top:0}
+.hi-plate{padding:0;margin:0 0 2rem}
+.hi-plate img{display:block;cursor:zoom-in;width:100%;max-height:36rem;object-fit:contain;background:#e2d5b9;border:1px solid var(--rule);padding:.35rem;box-shadow:0 5px 15px #4e391b24}
+.hi-plate figcaption{font:1rem/1.46 Georgia,serif;color:#5a4831;margin:1rem 0}
+.vm .hi-plate figcaption p{margin:.55rem 0}
+.vm .hi-source{border-top:3px double var(--rule);padding-top:1.35rem;font-size:1.07rem}
+.vm .hi-source h2{font-size:1.8rem}
+.vm .hi-cite a{display:block;margin-top:.5rem}
+.hi-pages{justify-content:space-between;padding-top:1.4rem;border-top:3px double var(--rule);align-items:start}
+.hi-pages div{max-width:46%}
+.hi-pages div:last-child{text-align:right}
+.hi-pages small,.hi-pages a{display:block}
+#hi-zoom{background:#fbf2dc;border:1px solid var(--rule);padding:.6rem;width:94vw;max-width:1240px;height:94vh;height:94dvh;max-height:none;overflow:hidden}
+#hi-zoom::backdrop{background:#20170fd1}
+#hi-zoom .hi-actions{margin:0 0 .6rem;gap:.45rem;justify-content:center}
+#hi-canvas{height:calc(100% - 3.6rem);overflow:auto;background:#2d2119}
+#hi-canvas img{display:block;max-width:none;margin:auto;height:auto;width:100%}
+#hi-canvas img.hi-scale-0{height:100%;object-fit:contain}
+#hi-canvas img.hi-scale-2{width:160%}
+#hi-canvas img.hi-scale-3{width:240%}
+#hi-canvas img.hi-scale-4{width:360%}
+.hi-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.hi-compare{min-width:0;border-top:3px double var(--rule);padding:1.1rem 0}
+.hi-compare h3,.hi-compare details,.hi-paper label,.hi-compare .hi-private,.hi-shelf-item details p{margin-top:1rem}
+.hi-compare img{display:block;width:100%;object-fit:contain;height:18rem;background:#e9dcc0;margin:0 0 1rem}
+.hi-preview,.hi-private{min-width:0}
+.hi-preview details,.hi-private{margin-bottom:1rem}
+.hi-shelf-item{padding:.65rem 0;border-bottom:1px solid var(--rule)}
+.hi-shelf-item a{flex:1 1 50%}
+.hi-shelf-item details{width:100%}
+.hi-shelf-item p,.hi-private,.hi-print>p{white-space:pre-wrap}
+.hi-private{padding:.7rem 1rem;background:#fff8e8;border-left:3px solid var(--rule)}
+.hi-paper{max-width:50rem;margin:auto;border-top:3px double var(--rule)}
+.vm .hi-paper input{font-weight:bold}
+.hi-print{display:none}
+@media(max-width:950px){
+ .hi-find{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .hi-find label:first-child{grid-column:1/-1}
+ .hi-nav{column-gap:1.15rem}
+ .vm .hi-nav .hi-desk{margin-left:0}
+ .hi-cover{grid-template-columns:1.35fr 1fr}
+ .vm .hi-cover h1{font-size:clamp(2.7rem,7vw,4.4rem)}
+ .hi-spread{gap:4%}
+}
+@media(max-width:700px){
+ .vm .institute{padding:1.5rem 0 3.5rem;width:90%}
+ .vm .institute h1,.vm .hi-cover h1{font-size:clamp(2.55rem,11vw,3.6rem)}
+ .hi-cover,.hi-spread,.hi-columns{display:flex;flex-direction:column;align-items:stretch;gap:1.1rem}
+ .hi-cover>div{padding:0}
+ .hi-cover .hi-actions{margin-top:.9rem}
+ .hi-front img{height:13rem}
+ .hi-nav{gap:0 1.25rem;margin-bottom:1.45rem}
+ .vm .hi-nav a{font-size:1.02rem}
+ .hi-heading{margin:1.65rem 0}
+ .hi-find{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .hi-find button{grid-column:1/-1}
+ .hi-find select{padding:.4rem;font-size:1rem}
+ .vm .hi-catalog a{padding:1.1rem 0;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+ .hi-catalog .hi-caption{grid-column:1/-1}
+ .hi-catalog img{grid-column:2;grid-row:1;width:3.7rem;height:3.7rem}
+ .hi-line li::before,.hi-line li::after{left:0}
+ .hi-line li{padding-left:1.1rem}
+ .hi-plate img{max-height:24rem}
+ .hi-spread aside:has(.hi-plate){order:-1}
+ .hi-spread aside:has(.hi-plate) .hi-source{font-size:1rem}
+ #hi-zoom button{padding:.3rem .58rem}
+}
+@media print{
+ .hi-nav,.hi-actions,.hi-live,.hi-note,.hi-pages,.hi-find,.hi-saved,.hi-private,.hi-tally,.hi-print,.hi-compare,.hi-paper,#hi-status,#hi-zoom,.hi-print~*,.hi-columns{display:none!important}
+ .institute:has(#hi-desk) #institute>:not(#hi-desk),#hi-desk>:not(.hi-print){display:none!important}
+ .vm .institute{width:100%;max-width:none;padding:0}
+ .vm #hi-desk .hi-print{display:block!important}
+ .hi-print p{font:12pt/1.55 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+ .hi-spread{display:block}
+ .hi-plate{break-inside:avoid}
+ .hi-plate img{max-height:18rem}
+ .hi-print h1{font-size:24pt!important}
+}
+@media screen{
+ .vm .institute .hi-print.hi-visible{display:block;margin:2rem auto 0;max-width:50rem;background:#fffdf4;box-shadow:0 .3rem 1.2rem #39221712;padding:clamp(1.1rem,4vw,3rem)}
+ .vm .hi-print.hi-visible h1{font-size:2.4rem}
+}

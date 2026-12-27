@@ -2,6 +2,14 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Historical Research Institute
+
+Open /institute to search the five collections. The 82 studies, private research desk, 23 historical illustrations and eight interactive maps are part of the local school. Each study supplies a KJV reference, a question and a source. The primary documents use short extracts. Follow the citations online to check the wider context. Reading a complete Gutenberg edition requires its separately restored library files.
+
+Keep curriculum/institute.json, the contents of public/institute-plates, the two institute and two atlas-map browser files and school/institute.mjs together. Retain the per-image credits and original source links. Maps use generalized Natural Earth physical features (public domain) and selected OpenBible.info coordinates (CC BY 4.0). Each map includes the credit, licence and explanation of the changes.
+
+Annotations, saved studies and the active research paper stay in the browser. Download a full notebook backup before moving devices. The paper’s text download and print view include cited sources and omit the private annotations. Copy a paper to the writing desk to keep an editable version before starting another.
+
 ## Sermon index and New Park Street
 
 The sermon library includes 16 further Gutenberg books and 17 numbered series of historical English translations from the first series of Nicene and Post-Nicene Fathers. These include preaching by John Chrysostom and Augustine of Hippo. Augustine’s 124 tractates on John appear as expositions. The library preserves the translated quotations and links separately to the King James Version. Historical introductions and footnotes are omitted from these 17 series. The source credits, checksums and links in curriculum/directory.json travel with the school. Keep the supplemental files with their release when restoring the archive.
@@ -94,7 +102,7 @@ The .local folder contains the verified KJV, generated lessons and fresh complet
 
 The curriculum folder contains editable JSON for all 66 book courses, chapter essays, guided readings, seminars, reference links, topics, illustrated lectures and short studies. The school folder contains the page and progress logic. The public folder provides browser scripts, styles, artwork and six silent films. Four additional films appear as complete text studies. Run setup and checks after curriculum changes, then restart the server.
 
-This edition includes local bibliographic records and the source catalogue numbers. It omits imported book texts, scans, OCR, specialist language datasets, third-party recordings and embeds, and music. Some links lead to external sources or explain unavailable tools. Artwork credits appear under About the school. The font licenses accompany the fonts. [Atlas](public/research/atlas/README.md) and [cross-reference](public/research/crossrefs-manifest.json) credits apply separately. The cross-reference selection is shortened and indexed by book, chapter and verse for the reader.
+This edition includes local bibliographic records and the source catalogue numbers. It omits imported book texts, the separate bulk scan archive, OCR, specialist language datasets, third-party recordings and embeds, and music. Some links lead to external sources or explain unavailable tools. Artwork credits appear under About the school. The font licenses accompany the fonts. [Atlas](public/research/atlas/README.md) and [cross-reference](public/research/crossrefs-manifest.json) credits apply separately. The cross-reference selection is shortened and indexed by book, chapter and verse for the reader.
 
 ## Independent public installations
 
