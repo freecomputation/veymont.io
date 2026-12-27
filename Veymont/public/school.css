@@ -1676,3 +1676,17 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  .vm .lecture-scene h2,.vm .study-hall h2{break-after:avoid}
 }
 .vm .pulpit-jumps{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem}.vm .study-hall [data-group]{scroll-margin-top:2rem}
+
+/* Long works and historical commentary */
+.vm .book-set{border-top:1px solid #b8a789;padding:.85em 0;scroll-margin-top:6rem}
+.vm .book-set summary{cursor:pointer;line-height:1.6}
+.vm .book-set summary small{font: .85em Georgia,serif;margin-left:.5em}
+.vm .book-set[open] summary{color:#732e20}
+.vm .book-set:target,.vm .study-text :target{background:#d4b66825}
+.vm .book-set .unnumbered{list-style:disc}
+.vm .ed-series{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.1rem;border-block:1px solid #b8a789;padding-block:.85rem;margin-block:1.2em}
+.vm .ed-series span{font-size:.9em}
+.vm .study-text p{font:1.19rem/1.76 Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
+.vm .study-text h2{font-size:1.35rem;line-height:1.45;overflow-wrap:anywhere}
+.vm .study-text :is(h2,p){scroll-margin-top:5rem}
+@media print{.vm .ed-series,.vm .book-set summary small{display:none}.vm .study-text p{font-size:12pt}}

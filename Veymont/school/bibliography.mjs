@@ -38,7 +38,7 @@ export function bibliography(available=new Set()){
  return `<p class="crumb"><a href="/library">Library</a></p>
  <p class="eyebrow">Books and preaching</p><h1>Find a reading</h1>
  <p class="lead">Browse records for ${grouped(local.size)} complete editions. Search ${grouped(passages)} individual sermons, stories, devotions and reference entries within the collection.</p>
- <nav class="actions"><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
+ <nav class="actions"><a href="/bibliography/sets">Books in series</a><a href="/bibliography/treasury">The Treasury of David</a><a href="/bibliography/homiletic">Homiletical commentary</a><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
  <section id="search"><h2>Library search</h2>
  <p class="small">Search here in your browser. Save a reading with a short quotation and a page or paragraph. Choose a shelf to download its bibliography. Your shelves and private quotations travel with your <a href="/notebook">notebook backup</a>.</p>
  <p class="small">Full texts require a separately installed, verified local copy in the United States. Select an edition to see its source and terms.</p>
@@ -130,7 +130,86 @@ for(const b of local.values()){
 const alpha=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
 const readAt=(id,p)=>'/bibliography/read/'+id+(p?'?paragraph='+p+'#'+p:'');
 const record=id=>'/bibliography/edition/'+id;
-const top=`<nav class="crumb"><a href="/library">Library</a> · <a href="/bibliography">Find a reading</a> · <a href="/bibliography/authors">Authors</a> · <a href="/bibliography/subjects">Subjects</a> · <a href="/writing">Writing desk</a></nav>`;
+const top=`<nav class="crumb"><a href="/library">Library</a> · <a href="/bibliography">Find a reading</a> · <a href="/bibliography/sets">Books in series</a> · <a href="/bibliography/authors">Authors</a> · <a href="/bibliography/subjects">Subjects</a> · <a href="/writing">Writing desk</a></nav>`;
+const commentary='/bibliography/homiletic';
+const commentaryLink=(id,n)=>commentary+'/'+id+'/'+n;
+function homileticIndex(){
+ return `<p class="eyebrow">Historical commentary</p><h1>The Preacher’s Complete Homiletical Commentary</h1>
+ <p class="lead">Choose a book and chapter for preaching outlines and notes. Open the King James passage alongside your study.</p>
+ <nav class="actions"><a href="#ot">Old Testament</a><a href="#nt">New Testament</a><a href="/bibliography/sets#preacher">Print volumes</a></nav>
+ <p class="small">The 66-book digital edition from SermonIndex is arranged by passage. Headings and original-language terms may contain transcription errors. The commentary quotes historical translations. Isaiah 15, 18, 20 and 23 have no separate entries in this edition. See the <a href="/bibliography/read/pg-58062?paragraph=p-00231#p-00231">printed table of contents</a> for the arrangement of the material.</p>
+ ${books.map(({id,name,chapters},i)=>`${i===0?'<h2 id="ot">Old Testament</h2>':i===39?'<h2 id="nt">New Testament</h2>':''}<details id="book-${id}" class="book-set"><summary><strong>${name}</strong> <small>${chapters} chapter${chapters===1?'':'s'}</small></summary>
+ <nav class="chapters" aria-label="${name}">${Array.from({length:chapters},(_,j)=>`<a href="${commentaryLink(id,j+1)}">${j+1}</a>`).join('')}</nav></details>`).join('')}`
+}
+async function homileticPage(b,n,asset){
+ const {id,name,chapters}=books[b],title=name+' '+n;
+ const start=`<p class="eyebrow"><a href="${commentary}">The Preacher’s Complete Homiletical Commentary</a></p><h1>${title}</h1>`;
+ if(!asset)return start+`<p><a href="https://veymont.io${commentaryLink(id,n)}">Read the commentary on Veymont</a></p>`;
+ const rows=(await asset('/research/phc/'+id+'.json'))[n-1];
+ const step=(book,c)=>book?`<a href="${commentaryLink(book.id,c)}">${book.name} ${c}</a>`:'';
+ const moves=`<nav class="actions">${n>1?step(books[b],n-1):step(books[b-1],books[b-1]?.chapters)}<a href="${commentary}#book-${id}">Chapters</a><a href="/bible/${id}/${n}">Read ${title} in the KJV</a>${n<chapters?step(books[b],n+1):step(books[b+1],1)}</nav>`;
+ const label=([a,z])=>a?title+':'+a+(z>a?'–'+z:''):'Introduction';
+ return start+moves+`<p class="small">SermonIndex digital edition · Historical exposition. Compare all quotations with the King James text.${id==='daniel'&&n===6?' The notes for Daniel 6:11–23 were transcribed from Thomas Robinson’s 1892 edition.':''}</p>`+
+ (!rows.length?`<p>This edition has no separate entry for ${title}. Consult the <a href="/bibliography/read/pg-58062?paragraph=p-00231#p-00231">printed Isaiah volume and its outline</a>.</p>`:
+ `<nav class="actions">${rows.map((r,i)=>`<a href="#entry-${i+1}">${label(r)}</a>`).join('')}</nav><article class="study-text">${rows.map((r,i)=>`<h2 id="entry-${i+1}"><a href="/bible/${id}/${n}${r[0]?'#v'+r[0]:''}">${label(r)}</a></h2>${r[2].split(/\n+/).filter(Boolean).map(p=>'<p>'+safe(p)+'</p>').join('')}`).join('')}</article>`)+moves
+}
+
+const collections=directory.sets||[];
+const members=new Map();
+for(const group of collections)for(const [number,id] of group.volumes)members.set(id,{group,number});
+const setURL='/bibliography/sets',treasuryURL='/bibliography/treasury';
+const partURL=id=>id==='luther'?'/bibliography/luther':readAt(id);
+const partName=id=>id==='luther'?'Epistle Sermons, Vol. 1 · Advent and Christmas':local.get(id)[1];
+function inSeries(id){
+ if(id==='pg-131')return '<nav class="ed-series" aria-label="The Pilgrim’s Progress"><a href="/bibliography/read/pg-6048?paragraph=p-00020#p-00020">Part I in Bunyan’s collected works</a><a href="/bibliography/read/pg-6048?paragraph=p-01265#p-01265">Read Part II · Christiana’s journey</a></nav>';
+ const entry=members.get(id);
+ if(!entry)return '';
+ const {group,number}=entry;
+ const adjacent=n=>group.volumes.find(([v])=>v===number+n)?.[1];
+ const move=(n,label)=>adjacent(n)&&group.kind!=='related'?`<a href="${partURL(adjacent(n))}">${label}</a>`:'';
+ return `<nav class="ed-series" aria-label="Collection"><a href="${setURL}#${group.slug}">${safe(group.title)}</a><span>${group.kind==='set'?group.volumes.length>1?number+' of '+group.volumes.length:'In one edition':group.kind==='partial'?'Partial set':'Related editions'}</span>
+ ${group.slug==='preacher'?'<a href="/bibliography/homiletic">Commentary on all 66 books</a>':''}${move(-1,'Previous volume')}${move(1,'Next volume')}${group.slug==='treasury'?'<a href="/bibliography/treasury">All 150 psalms</a>':''}</nav>`
+}
+function setPage(){
+ function card({slug,title,note,volumes,kind}){
+  return `<details class="book-set" id="${slug}"><summary><strong>${safe(title)}</strong> <small>${volumes.length===1?'1 edition':volumes.length+' editions'}</small></summary>
+  <p>${safe(note)}</p>
+  ${slug==='preacher'?'<p><a href="/bibliography/homiletic">Read the separate 66-book digital edition</a></p>':''}${slug==='treasury'?'<p><a href="/bibliography/treasury">Read all 150 psalms with Spurgeon</a></p>':''}
+  <ol class="ed-list${kind==='related'?' unnumbered':''}">${volumes.map(([n,id])=>`<li value="${n}"><a href="${partURL(id)}">${safe(partName(id))}</a>${id.startsWith('pg-')?` <a class="small" href="${record(id)}">Contents</a>`:''}</li>`).join('')}</ol>
+  <a class="small" href="#collections">Return to the shelves</a></details>`
+ }
+ const shelves=[['set','Complete sets','Read in the order shown. Some editions bind several volumes together.'],['partial','Partial sets','These entries identify the volumes still missing. The original numbering is preserved.'],['related','Other collections','Related editions and continuing series for which a final volume has not been established.']];
+ return `<p class="eyebrow">Historical library</p><h1 id="collections">Books in series</h1>
+ <p class="lead">Choose a work to see its volumes in order. Open a volume to read it, or use its contents to find an indexed sermon.</p>
+ <nav class="actions">${shelves.map(([key,label])=>`<a href="#${key}">${label} (${collections.filter(s=>s.kind===key).length})</a>`).join('')}</nav>
+ <section class="reading-guide"><p class="eyebrow">From the pulpit</p><h2><a href="#world">The World’s Great Sermons</a></h2>
+ <p>Ten volumes, from Basil to the early twentieth century. Find all 113 sermons by speaker or title in the <a href="/watch/pulpit">pulpit index</a>.</p>
+ <nav class="actions"><a href="/bibliography/read/pg-11981">Begin volume I</a><a href="/bibliography/treasury">Spurgeon on all 150 psalms</a><a href="/bibliography/homiletic">Homiletical commentary on 66 books</a></nav></section>
+ ${shelves.map(([key,label,intro])=>`<section id="${key}"><h2>${label}</h2><p>${intro}</p>${collections.filter(s=>s.kind===key).map(card).join('')}</section>`).join('')}`
+}
+function treasuryIndex(){
+ return `<p class="eyebrow">Charles H. Spurgeon</p><h1>The Treasury of David</h1>
+ <p class="lead">Read the exposition, collected observations and preaching hints for any psalm. Each chapter links to the King James text.</p>
+ <nav class="actions"><a href="${treasuryURL}/0">Six prefaces</a><a href="${treasuryURL}/indexes">Author indexes</a><a href="/bible/psalms">KJV Psalms</a><a href="${setURL}#treasury">Other editions</a></nav>
+ ${[1,42,73,90,107].map((a,i)=>{const b=[41,72,89,106,150][i];return `<section><h2>Book ${['I','II','III','IV','V'][i]} · Psalms ${a}–${b}</h2><nav class="chapters" aria-label="Psalms ${a} to ${b}">${Array.from({length:b-a+1},(_,j)=>`<a href="${treasuryURL}/${a+j}">${a+j}</a>`).join('')}</nav></section>`}).join('')}
+ <h2>About this reading text</h2><p>This historical reading transcription follows the six-volume Marshall Brothers edition held by the University of Toronto. The six prefaces and author indexes are collected separately. Selected bibliographies draw on CrossWire’s TDavid transcription. The historical commentary quotes many writers. Transcription errors may remain, especially in names, languages other than English and index page numbers. Consult the cited scan before quoting.</p>`
+}
+async function studyVolume(n,asset){
+ const luther=n==='luther',indexes=n==='indexes',title=indexes?'Author indexes':luther?'Epistle Sermons · Volume I':n?'Psalm '+n:'Six prefaces';
+ const path=luther?'/bibliography/luther':treasuryURL+'/'+n;
+ const first=`<p class="eyebrow">${luther?'Martin Luther · Advent and Christmas':'<a href="/bibliography/treasury">The Treasury of David</a> · C. H. Spurgeon'}</p><h1>${title}</h1>`;
+ if(!asset)return first+`<p>This transcription is held in the main library. <a href="https://veymont.io${path}">Read it on Veymont</a>.</p>`;
+ const {paragraphs,headings,scan}=await asset('/research/treasury/'+n+'.json');
+ const index=new Set(headings);
+ const name=i=>i===0?'Preface':'Psalm '+i;
+ const moves=indexes?'<nav class="actions"><a href="/bibliography/treasury">All psalms</a></nav>':luther?inSeries('luther'):`<nav class="actions">${n>0?`<a rel="prev" href="${treasuryURL}/${n-1}">${name(n-1)}</a><a href="/bible/psalms/${n}">Psalm ${n} in the KJV</a>`:''}<a href="${treasuryURL}">All psalms</a>${n<150?`<a rel="next" href="${treasuryURL}/${n+1}">Psalm ${n+1}</a>`:''}</nav>`;
+ const source=luther?'John Nicholas Lenker edition, Minneapolis, 1908. Reading text prepared from the Wellesley scan (precioussacredwr07luth) with the passage missing from pages 210–211 supplied from two matching digital copies. Historical quotations reflect this edition. Check the scan before quoting.':`Spurgeon, The Treasury of David · Marshall Brothers. ${scan?`<a rel="noreferrer" href="${safe(scan.url)}">Check the scan · Vol. ${scan.volume}, PDF pages ${scan.first}–${scan.last}</a>`:''}`;
+ return first+moves+`<p class="small">${source} Transcription errors are possible.</p>
+ ${headings.length?`<details class="ed-contents" id="sections"><summary>Go to a section</summary><ol>${headings.map(i=>`<li><a href="#p-${i+1}">${safe(paragraphs[i].slice(0,125))}</a></li>`).join('')}</ol></details>`:''}
+ <article class="study-text">${paragraphs.map((p,i)=>index.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
+ <a class="small" href="#main">Back to the beginning</a>${moves}`
+}
+
 function list(entries,credits=true){
  return '<ol class="ed-list">'+entries.map(([id,title,author])=>`<li><a href="${readAt(id)}">${safe(title)}</a>${credits?' · '+safe(lead(author)):''} <a class="small" href="${record(id)}">Edition ${id.slice(3)}</a></li>`).join('')+'</ol>'
 }
@@ -185,7 +264,7 @@ function editionPage([id,title,credit,,subjects],ed){
  return `<p class="eyebrow">Project Gutenberg · No. ${number}</p><h1>${safe(title)}</h1><p>${safe(credit)}</p>
  <nav class="actions"><a href="${readAt(id)}">Read on Veymont</a>${authors.has(key)?`<a href="/bibliography/authors#author-${authors.get(key)[0][0]}">More by this author</a>`:''}<a href="/bibliography#find-${id}">Save to a shelf</a></nav>
  <p class="small">${safe(subjects)}</p>${related.length?'<p>On the '+related.map(([slug,name])=>`<a href="/bibliography/subjects#${slug}">${name}</a>`).join(' and ')+' shelf.</p>':''}
- <h2>Edition and use</h2>
+ ${inSeries(id)}<h2>Edition and use</h2>
  <p>The original edition uses the complete English transcription, issued ${ed.issued}. The source record identifies it as public domain in the USA. Outside the United States, check local copyright law before use. Read the <a href="${readAt(id,ed.last)}">licence at the end</a> before redistributing a copy.</p>
  <p>For a citation, give the author, title, Project Gutenberg number ${number}, and the paragraph identifier from this copy. There are ${grouped(ed.total)} paragraphs in the transcription, including the front matter and licence.</p>
  <details class="ed-contents"><summary>Source files and verification</summary><p>Veymont archived the text and catalogue evidence on ${safe(ed.checked)}. These SHA-256 checksums identify the original files.</p>
@@ -200,7 +279,7 @@ export function writingSources(){
  }
  for(const [id,title,author] of local.values()){
   const ed=data.editions[id],label='Project Gutenberg #'+id.slice(3)+' · '+ed.issued;
-  entries[id]=[title,author,readAt(id),label];
+  entries[id]=[title,author,readAt(id),label];entries['ext-'+id.slice(3)]=entries[id];
   for(const [piece,start] of toc.get(id)||[])entries[id+'-'+start]=[piece+' · '+title,author,readAt(id,start),label];
  }
  return '<script type="application/json" id="writing-sources">'+JSON.stringify(entries).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')+'</script>'
@@ -208,7 +287,7 @@ export function writingSources(){
 
 
 async function readPage([id,title,credit],ed,url,asset){
- const start=`<p class="eyebrow"><a href="${record(id)}">Edition ${id.slice(3)} and contents</a></p><h1>${safe(title)}</h1><p class="small">${safe(credit)}</p>`;
+ const start=`<p class="eyebrow"><a href="${record(id)}">Edition ${id.slice(3)} and contents</a></p><h1>${safe(title)}</h1><p class="small">${safe(credit)}</p>${inSeries(id)}`;
  if(!asset)return start+`<p>This book needs a verified local copy. See the installation instructions in README.md.</p><p><a href="${record(id)}">Edition and contents</a> · <a href="/bibliography#reading-guides">Reading guides</a></p>`;
  const bad=start+`<p>This location does not occur in the edition. <a href="${readAt(id)}">Return to the first page</a>.</p>`;
  let p=url.searchParams.get('paragraph');
@@ -241,10 +320,24 @@ async function readPage([id,title,credit],ed,url,asset){
  <p id="reader-warning" role="alert"></p></form>
  <p id="reader-status" role="status"></p>${moves}
  ${part.map(row=>`<article class="ed-paragraph${row.id===p?' ed-current':''}" id="${row.id}"><div class="ed-tools"><a href="${readAt(id,row.id)}">${row.id}</a><button class="text-button" data-quote="${row.id}" hidden>Save quotation</button></div><p class="ed-prose">${safe(row.text)}</p></article>`).join('')}
- ${moves}<nav class="actions"><a href="${record(id)}">Edition and contents</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav></section>`
+ ${moves}${from+40>=ed.total?inSeries(id):''}<nav class="actions"><a href="${record(id)}">Edition and contents</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav></section>`
 }
 export async function libraryView(path,url,asset,store){
  const show=(title,description,html)=>({section:'Library',title,description,body:top+html,cls:'narrow bibliography'});
+ if(path===commentary)return show('The Preacher’s Complete Homiletical Commentary','Choose a biblical book to read the SermonIndex historical commentary by chapter.',homileticIndex());
+ const section=/^\/bibliography\/homiletic\/([a-z0-9-]+)\/([1-9]\d{0,2})$/.exec(path);
+ if(section){
+  const b=books.findIndex(x=>x.id===section[1]),n=+section[2];
+  if(b<0||n>books[b].chapters)return null;
+  const ref=books[b].name+' '+n;
+  return show('Homiletical commentary · '+ref,'Find historical preaching notes and the King James reading for '+ref+'.',await homileticPage(b,n,asset));
+ }
+ if(path===setURL)return show('Books in series','Find multipart editions in reading order, check for missing volumes and go straight to the books.',setPage());
+ if(path===treasuryURL)return show('The Treasury of David','Charles Spurgeon’s exposition and notes for Psalms 1–150. Choose a psalm to begin.',treasuryIndex());
+ if(path===treasuryURL+'/indexes')return show('The Treasury of David · Author indexes','Find the writers cited in the six volumes of Spurgeon’s commentary on the Psalms.',await studyVolume('indexes',asset));
+ if(path==='/bibliography/luther')return show('Epistle Sermons · Volume I','Martin Luther’s sermons for Advent and Christmas, edited by John Nicholas Lenker.',await studyVolume('luther',asset));
+ const psalm=/^\/bibliography\/treasury\/(0|[1-9]\d{0,2})$/.exec(path);
+ if(psalm&&+psalm[1]<=150)return show('The Treasury of David · '+(+psalm[1]?'Psalm '+psalm[1]:'Preface'),'Read Spurgeon’s '+(+psalm[1]?'observations on Psalm '+psalm[1]:'preface to The Treasury of David')+'. Compare the historical reading with the King James text.',await studyVolume(+psalm[1],asset));
  if(path==='/bibliography/authors')return show('Authors and editors','Browse the historical library by author or editor and open a complete edition on Veymont.',authorPage(store?await store.list():[]));
  if(path==='/bibliography/subjects')return show('Subject shelves for Bible study','Consult eleven subject bibliographies, each with a King James passage and a question to guide your reading.',subjectPage());
  const match=/^\/bibliography\/(edition|read)\/(pg-\d+)$/.exec(path);

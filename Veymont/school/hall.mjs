@@ -89,29 +89,35 @@ function hall(){
  </article>`).join('')}</div>`;
 }
 function pulpit(talks){
- const historical=directory.data.items.filter(([id])=>['pg-6047','pg-31090','pg-42518','pg-27316','pg-33015','pg-33340','pg-33520','pg-7351','pg-15836'].includes(id));
+ const anthology="The World's Great Sermons";
+ const world=new Set(directory.data.books.filter(([,title])=>title.startsWith(anthology+', Volume ')).map(([id])=>id));
+ const historical=directory.data.items.filter(([id])=>world.has(id)||['pg-6047','pg-31090','pg-42518','pg-27316','pg-33015','pg-33340','pg-33520','pg-7351','pg-15836'].includes(id));
  const older=historical.flatMap(([id,ranges])=>{
   const [,book,author]=directory.data.books.find(b=>b[0]===id);
   return ranges.map(([title,start])=>({id,title,start,book,author}));
  });
+ const collections=[...new Set(talks.map(t=>t[8]).filter(Boolean))];
+ if(world.size)collections.push(anthology);
  const categories=[...new Set(sermons.map(s=>s.topic).concat(talks.map(t=>t[7])))].sort();
  const select=(label,attr,first,values)=>`<label>${label}<select data-filter="${attr}"><option value="">${first}</option>${values.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
- const row=(url,title,subtitle,tag,kind,topic='',book='',extra='')=>`<a href="${url}" class="screen-row" data-result data-kind="${kind}" data-topic="${esc(topic)}" data-book="${book}" data-search="${esc(extra)}"><span>${esc(title)}<small>${esc(subtitle)}</small></span><span>${tag}</span></a>`;
+ const row=(url,title,subtitle,tag,kind,topic='',book='',extra='',collection='')=>`<a href="${url}" class="screen-row" data-result data-kind="${kind}" data-topic="${esc(topic)}" data-book="${book}" data-series="${esc(collection)}" data-search="${esc(extra)}"><span>${esc(title)}<small>${esc(subtitle)}</small></span><span>${tag}</span></a>`;
  return `${bar}<header class="hall-head"><p class="eyebrow">From Genesis to Revelation</p><h1>Sermon library</h1>
  <p class="lead">Read one short sermon from each book of the Bible${talks.length?', hear a guest preacher':''} or study a historical exposition.</p>
- <nav class="pulpit-jumps">${talks.length?'<a href="#recordings">24 recordings</a>':''}<a href="#written">66 written sermons</a><a href="#historical">${older.length} historical readings</a></nav></header>
+ <nav class="pulpit-jumps">${talks.length?`<a href="#recordings">${talks.length} recordings</a>`:''}<a href="#written">${sermons.length} written sermons</a><a href="#historical">${older.length} historical readings</a></nav></header>
  <div data-finder hidden><label>Find a sermon<input type="search" placeholder="Try forgiveness, worry or John 20" autocomplete="off"></label>
  <div class="hall-filters">${select('Format','kind','All formats',[['paper','Written sermons'],...(talks.length?[['talk','Recordings']]:[]),['history','Historical readings']])}
+ ${collections.length?select('Series','series','All series',collections.map(t=>[t,t])):''}
  ${select('Topic','topic','All topics',categories.map(t=>[t,t]))}
  ${select('Book','book','All books',books.map(b=>[b.id,b.name]))}
  <button type="button" class="text-button" data-clear>Reset</button></div>
  <p class="small" role="status"></p></div>
  ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">Guest speakers present their own views and may quote other translations. SermonAudio supplies the player on each recording page. Follow along in the KJV.</p>
- ${talks.map(([slug,title,ref,name,length,,key,topic])=>row('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,key.split('/')[0])).join('')}</section>`:''}
+ ${talks.map(([slug,title,ref,name,length,,key,topic,collection])=>row('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,key.split('/')[0],collection,collection)).join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">Original short messages for reading, printing and sharing. Each ends with a question and a prayer.</p>
  ${sermons.map(s=>row(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,s.id,[...s.tags,...s.paragraphs,s.question].join(' '))).join('')}</section>
  <section data-group id="historical"><h2>From the historical shelves</h2><p class="small">${older.length} sermons, addresses and expositions indexed by author and title. ${localAudio?'Choose a reading to open the full text here.':'Reading requires a locally installed edition.'} Use the search field to find these readings.</p>
- ${older.map(s=>row('/bibliography/read/'+s.id+'?paragraph='+s.start+'#'+s.start,s.title,s.author,'Read','history','','',s.book)).join('')}</section><nav class="hall-links"><a href="/sermons">Prepare a sermon</a><a href="/writing">Writing desk</a></nav>`;
+ ${world.size?`<p><a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a></p>`:''}
+ ${older.map(s=>row('/bibliography/read/'+s.id+'?paragraph='+s.start+'#'+s.start,s.title,world.has(s.id)?s.book:s.author,'Read','history','','',s.book+' '+s.author,world.has(s.id)?anthology:'')).join('')}</section><nav class="hall-links"><a href="/sermons">Prepare a sermon</a><a href="/writing">Writing desk</a></nav>`;
 }
 function manuscript(s,gb,talks){
  const i=sermons.indexOf(s),next=sermons[(i+1)%sermons.length],v=s.ref.split('/')[2];

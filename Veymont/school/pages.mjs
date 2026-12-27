@@ -160,7 +160,7 @@ const links=groups=>`<div class="shelves">${groups.map(([title,items])=>`<sectio
 function library(done){
  return page('Library','Library',`${stacks()}
  <section class="finder-intro"><h2><a href="/bibliography">Find a reading</a></h2>
- <nav class="actions"><a href="/bibliography/subjects">Subject shelves</a><a href="/bibliography/authors">Authors</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav>\n <p>Search by author, title or subject. Go straight to a homily within a volume, collect quotations on your own shelf or follow a <a href="/bibliography#reading-guides">pastor’s reading guide</a>.</p></section>
+ <nav class="actions"><a href="/bibliography/sets">Books in series</a><a href="/bibliography/treasury">Spurgeon on Psalms</a><a href="/bibliography/homiletic">Homiletical commentary</a><a href="/bibliography/subjects">Subject shelves</a><a href="/bibliography/authors">Authors</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav>\n <p>Search by author, title or subject. Go straight to a homily within a volume, collect quotations on your own shelf or follow a <a href="/bibliography#reading-guides">pastor’s reading guide</a>.</p></section>
  ${links([
  ['Scripture',[['Read the Bible','/bible'],['Bible concordance','/concordance'],['Parallel passages','/desk-tools#research'],['Cross-references','/cross-references']]],
  ['Historical texts',[['Authors and books','/bibliography/authors'],['Subject shelves','/bibliography/subjects'],['Original archive','/library?catalogue=1'],['Selected volumes','/desk-tools#archive'],['Manuscripts and early editions','/museum'],['Compare editions','/museum/compare'],['Research collections','/collections']]],
@@ -184,7 +184,7 @@ async function biblePage(path,done,asset,gb){
  const compare=[info.name+' '+k,...guides[b].studies[k-1].refs.map(([,i,ch,a,z])=>books[i].name+' '+ch+':'+a+(z>a?'-'+z:''))].join('; ');
  return page('Bible',title,`<div class="running">${crumb}${settings}</div><header class="chapter-title"><p class="eyebrow">King James Version</p><h1 id="chapter">${title}</h1></header>
  <p hidden id="missing-verse" role="status">That verse is beyond the end of the chapter.</p>
- <div class="actions annotations"><a href="/desk-tools#read/${b}/${k}">Study Desk</a><a href="/courses/${id}/${k}">Chapter study</a>${closeLink(id,+k)}<a href="/desk-tools#research/${encodeURIComponent(compare)}">Compare passages</a><a href="/sermons#text-${id}-${k}">Prepare a sermon</a>${watchBeside(id+'/'+k)}</div>
+ <div class="actions annotations"><a href="/desk-tools#read/${b}/${k}">Study Desk</a><a href="/courses/${id}/${k}">Chapter study</a>${closeLink(id,+k)}<a href="/bibliography/homiletic/${id}/${k}">Preaching notes</a>${id==='psalms'?`<a href="/bibliography/treasury/${k}">Spurgeon on Psalm ${k}</a>`:''}<a href="/desk-tools#research/${encodeURIComponent(compare)}">Compare passages</a><a href="/sermons#text-${id}-${k}">Prepare a sermon</a>${watchBeside(id+'/'+k)}</div>
  ${chapterPlayer(id,+k,data,!gb)}
  ${psalmHeading(id,+k)}${inReader(b,k,1,data[+k-1].length,true)}
  <article class="verses" id="scripture">${verses(data[+k-1],1,id,+k)}</article>

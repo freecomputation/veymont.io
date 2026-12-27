@@ -3,6 +3,13 @@
  'use strict';
  function by(id){return document.getElementById(id)}
 
+ function openSet(){
+  var target=by(window.location.hash.slice(1));
+  if(!target||!target.classList.contains('book-set'))return;
+  target.open=true;
+  target.scrollIntoView({block:'start'});
+ }
+ if(window.location&&by('collections')){openSet();window.addEventListener('hashchange',openSet)}
  function reader(root){
   var form=by('reader-save'),quote=by('reader-quote'),shelf=by('reader-shelf'),info=by('reader-status'),alert=by('reader-warning');
   var key='veymont-shelves',current,baseline,rows,p,trigger;

@@ -8,6 +8,10 @@ Open Watch and choose Interactive Lecture Hall or Sermon library. Ten illustrate
 
 The editable lessons, maps, checks and sermons are in curriculum/lectures.json. The independent school does not load the hosted edition’s music, LibriVox recordings or guest players. Reading a historical book still requires a verified local edition.
 
+## Books in series
+
+Open /bibliography/sets for the ordered catalogue. Each volume retains its edition identifier and previously saved paragraph links. Complete sequences, incomplete sets and related works have separate lists. The independent edition includes the catalogue, index and navigation. Install matching Gutenberg source files to read them locally. The additional historical transcriptions for Luther, Spurgeon and the homiletical commentary open on Veymont and require a connection.
+
 ## Academic subjects
 
 From Courses, choose Academic subjects. Each of the eleven subjects includes sixteen open lessons, an examination and a research assignment. The editable course material is in curriculum/themes.json. Preserve course IDs, slugs and lesson numbers when correcting an edition so readers keep their notes and progress. The paper, notebook and personal transcript are for private study. The independent edition saves these in the current browser. Source links to external editions and archival works may require internet access.
