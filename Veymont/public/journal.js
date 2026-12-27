@@ -118,10 +118,17 @@ function replaceNotes(expected,notes,commit,cb){
   })
  }catch(e){if(tx)try{tx.abort();return}catch(ignore){}cb(false)}
 }
+function validEarlier(note){
+ return note&&typeof note==='object'&&!Array.isArray(note)&&
+  Object.keys(note).every(k=>['body','later','date'].includes(k))&&
+  typeof note.body==='string'&&note.body.length<=80000&&typeof note.later==='string'&&note.later.length<=2500&&
+  Number.isSafeInteger(note.date)&&note.date>=0&&note.date<8640000000000000;
+}
 function valid(notes){
  return notes&&typeof notes==='object'&&!Array.isArray(notes)&&Object.keys(notes).every(function(k){
   var n=notes[k],m=k.match(/^close-([a-z0-9-]+)-([1-9]\d{0,2})-([1-4])$/);
   if(!n||typeof n.title!=='string'||n.title.length>=300||typeof n.body!=='string'||n.body.length>80000||typeof n.later!=='string'||n.later.length>2500||typeof n.href!=='string'||typeof n.date!=='number'||typeof n.verse!=='string'||n.verse.length>3)return false;
+  if('earlier' in n&&(!/^tutorial-[a-z-]+$/.test(k)||n.href!=='/questions/'+k.slice(9)||!validEarlier(n.earlier)))return false;
   if(/^sermon-[a-z0-9]{8,36}$/.test(k)){
    var a=n.sermon;
    function str(x,len){return typeof x==='string'&&x.length<=len}
@@ -266,8 +273,9 @@ function el(tag,s){var node=document.createElement(tag);node.textContent=s;retur
 function show(container,notes,match,extra){
  container.textContent='';var count=0;
  Object.keys(notes).sort(function(a,b){return notes[b].date-notes[a].date}).forEach(function(k){
-  var item=notes[k];if(!match(item,k)||(!item.body&&!item.later))return;
+  var item=notes[k];if(!match(item,k)||(!item.body&&!item.later&&!item.earlier))return;
   var section=el('section',''),a=el('a',item.title);a.href=item.href;section.appendChild(a);
+  if(item.earlier)section.appendChild(el('small',' · Earlier judgment saved'));
   if(item.verse)section.appendChild(el('small',' Verse '+item.verse));
   var short=item.body.slice(0,340)+(item.body.length>340?'…':'');
   var p=el('p',short);section.appendChild(p);
@@ -388,6 +396,7 @@ function exchange(onCommit){
    for(const p of s.points)lines.push(p.heading,p.ref,p.notes,p.ask);
    lines.push(s.appeal);
   }
+  if(n.earlier)lines.push('Earlier judgment · '+new Date(n.earlier.date).toLocaleString(),n.earlier.body,n.earlier.later?'Earlier question · '+n.earlier.later:'');
   return lines.filter(Boolean).join('\n\n');
  }
  // Export only the fields this interface displays. Unexpected fields on
@@ -396,7 +405,7 @@ function exchange(onCommit){
   function fields(o,names){return Object.keys(o).every(k=>names.includes(k))}
   return valid(notes)&&Object.entries(notes).every(([k,n])=>
    Number.isSafeInteger(n.date)&&n.date>=0&&n.date<8640000000000000-1&&
-   fields(n,['title','href','body','verse','later','date','sermon'])&&
+   fields(n,['title','href','body','verse','later','date','sermon','earlier'])&&
    (k.startsWith('sermon-')?
     fields(n.sermon,['title','passage','claim','appeal','points'])&&
     n.sermon.points.every(p=>fields(p,['heading','ref','notes','ask'])):
@@ -448,6 +457,7 @@ function exchange(onCommit){
    cb.onchange=()=>{if(cb.checked)selected.add(k);else selected.delete(k);count()};
    label.appendChild(cb);
    label.appendChild(document.createTextNode(' '+(newFile?'Include':conflict?'Replace my copy of':'Add')+' “'+(n.title||'Untitled')+'”'));
+   if(n.earlier)label.appendChild(document.createTextNode(' · Includes earlier judgment'));
    section.appendChild(label);
    if(conflict)details(section,'In this browser',local[k]);
    details(section,newFile?'What will be included':'From the file',n);
@@ -1029,9 +1039,56 @@ function wordCount(){
 }
 function printCopy(){print.textContent=paper?field.value:field.value+'\n'+later.value}
 var print=el('p','');print.className='print-note';work.appendChild(print);
+// An earlier judgment is part of this one notebook entry. Nothing is
+// captured by default. It never becomes a second note, mark or sermon.
+var earlier=null,comparison=get('judgment-tools');
+function judgments(){
+ var copy=get('judgment-copy'),question=get('judgment-question'),stamp=get('judgment-date');
+ var panel=get('old-judgment'),keep=get('keep-judgment'),swap=get('swap-judgment'),forget=get('forget-judgment');
+ var message=get('judgment-status'),busy=false;
+ function draw(){
+  keep.hidden=!!earlier;
+  panel.hidden=!earlier;
+  stamp.textContent=earlier?'Earlier copy · '+new Date(earlier.date).toLocaleString():'';
+  copy.textContent=earlier?earlier.body:'';
+  question.textContent=earlier&&earlier.later?'Question · '+earlier.later:'';
+ }
+ function update(action){
+  if(busy)return;
+  if(action==='keep'&&!field.value.trim()&&!later.value.trim()){
+   message.textContent='Write your judgment or a question first.';
+   field.focus();return
+  }
+  if(action==='forget'&&!window.confirm('Remove the earlier copy from this study? Your current writing will stay.'))return;
+  var prior=earlier,now={body:field.value,later:later.value,date:Date.now()};
+  busy=field.readOnly=later.readOnly=keep.disabled=swap.disabled=forget.disabled=true;
+  earlier=action==='forget'?null:now;
+  if(action==='swap'){field.value=prior.body;later.value=prior.later}
+  message.textContent='Saving…';
+  save(function(ok){
+   busy=field.readOnly=later.readOnly=keep.disabled=swap.disabled=forget.disabled=false;
+   if(!ok){
+    earlier=prior;field.value=now.body;later.value=now.later;printCopy();
+    message.textContent='The change could not be saved. Both versions are unchanged here. Check the notebook message above.';
+    return
+   }
+   draw();
+   panel.open=action==='swap';
+   message.textContent=action==='keep'?'Earlier copy saved. Revise your writing above.':
+    action==='swap'?'Versions swapped. You can swap them again.':'Earlier copy removed. Your current writing is unchanged.';
+   if(action==='forget')keep.focus();else field.focus();
+  })
+ }
+ keep.onclick=function(){update('keep')};
+ swap.onclick=function(){update('swap')};
+ forget.onclick=function(){update('forget')};
+ comparison.hidden=false;draw();
+}
+
 var baseline=null,pending=[],writing=false,unsaved=false;
 function changed(current){
  if(!current||!baseline)return Boolean(current)!==Boolean(baseline);
+ if(JSON.stringify(current.earlier)!==JSON.stringify(baseline.earlier))return true;
  return ['date','body','later','verse','title','href'].some(function(prop){return current[prop]!==baseline[prop]})
 }
 function drain(){
@@ -1059,6 +1116,7 @@ function drain(){
 function save(then){
  selected();printCopy();
  var entry={title:name,href:location.pathname.replace(/\/$/,''),body:field.value,later:later.value,verse:ev?ev.value:'',date:Date.now()};
+ if(comparison&&earlier)entry.earlier=earlier;
  saved.textContent='Saving…';unsaved=true;
  // Coalesce typing while a write is in flight. Keep explicit submit actions.
  if(!then&&pending.length&&!pending[pending.length-1].then)pending.pop();
@@ -1070,6 +1128,13 @@ window.addEventListener('beforeunload',function(e){
 function initialize(data){
  baseline=data||null;
  if(data){field.value=data.body;later.value=data.later;if(ev)ev.value=data.verse;selected();printCopy()}
+ if(comparison&&/^tutorial-[a-z-]+$/.test(key)){
+  if(data&&data.earlier&&!validEarlier(data.earlier)){
+   saved.textContent='The earlier copy is unreadable. Keep a backup before making further changes.';return
+  }
+  earlier=data&&data.earlier||null;
+  judgments()
+ }
  if(get('term-submit'))window.saveAcademicWriting=save;
  field.disabled=later.disabled=false;if(record)record.disabled=false;
  saved.textContent=data?'Saved on this device · '+wordCount()+' words':'Your writing saves in this browser as you type.';

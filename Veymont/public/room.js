@@ -3,6 +3,11 @@
 (function(){
  'use strict';
  function by(id){return document.getElementById(id)}
+ var guide=by('print-guide');
+ if(guide&&typeof window.print==='function'){
+  guide.hidden=false;
+  guide.onclick=function(){window.print()};
+ }
  function get(key){try{return localStorage.getItem('vm-'+key)}catch(e){return null}}
  function save(key,value){try{localStorage.setItem('vm-'+key,value)}catch(e){/* preferences are optional */}}
  var prefs=by('reader-prefs'),size=Number(get('type'))||21,red=get('red')!=='no';

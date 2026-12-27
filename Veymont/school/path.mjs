@@ -1,3 +1,4 @@
+import {debatePage} from './debate.mjs';
 import {inReader,citationText} from './margins.mjs';
 import {requestState,unpack} from './progress.mjs';
 import {closeCourse,companion,closeLink} from './close.mjs';
@@ -221,42 +222,6 @@ async function chapter(g,c,marks,asset,gb){
  ${link(project&&num<total?slug(guides[g.number]):next.url,project&&num<total?'Begin '+guides[g.number].name:next.title,'primary')}
  ${project?'':recall(g,c,marks)}</div></div></section>`,'narrow chapter')
 }
-function debateHall(t){
- const {hinge,sides,decision}=t.debate;
- const choice=(s,i)=>link('#case-'+(i+1),s.title);
- return `<section class="debate" id="debate" aria-labelledby="debate-title">
- <p class="eyebrow">The debate hall</p>
- <h2 id="debate-title">${citationText(hinge)}</h2>
- <p>Start with the case you find harder to accept. Try to answer the objection before opening the reply. The two arguments are exercises written for this discussion. Follow the sources to see where earlier writers agree or differ.</p>
- <nav aria-label="Compare the arguments"><ol>${sides.map((s,i)=>'<li>'+choice(s,i)+'</li>').join('')}</ol></nav>
- ${sides.map((s,i)=>{
-  const [label,url,note]=s.voice;
-  return `<article id="case-${i+1}" tabindex="-1">
-  <p class="eyebrow">Case ${i+1} of 2</p>
-  <h3>${safe(s.title)}</h3>
-  <p>${citationText(s.case)}</p>
-  <p class="challenge"><strong>Objection</strong> &nbsp; ${citationText(s.objection)}</p>
-  <details><summary>Read a reply</summary><p>${citationText(s.reply)}</p></details>
-  <details><summary>Consult the historical source</summary><p><a href="${safe(url)}" rel="noreferrer">${safe(label)}</a></p><p>${citationText(note)}</p></details>
-  <nav class="actions">${link('#case-'+(i?1:2),i?'Return to the first case':'Read the second case')}${link('#judgement','Weigh the evidence')}</nav>
-  </article>`;
- }).join('')}
- <section id="judgement" tabindex="-1"><h3>Weigh the evidence</h3><p>${citationText(decision)}</p>
- <p class="small">Use the notebook below for this exercise, the tutorial assignment or both. If the question is still open, record what you would need to settle it.</p></section>
- </section>`;
-}
-function tutorialPage(id){
- if(!id)return result('Questions of faith',`<p class="eyebrow">Personal tutorials &nbsp; · &nbsp; The debate hall</p><h1>Questions of faith</h1><p class="lead">Write down what you believe before you begin. Read the strongest difficulty for that position slowly. You can leave a question open for as long as you need.</p>
- ${tutorials.map(t=>`<article class="unit"><h2>${link('/questions/'+t.slug,t.title)}</h2><p>${safe(t.lead)}</p><small>${t.refs.map(safe).join(' &nbsp; · &nbsp; ')}</small><p>${link('/questions/'+t.slug+'#debate','Compare the two cases')}</p></article>`).join('')}`)
- const t=tutorials.find(x=>x.slug===id);if(!t)return null;
- return result(t.title,`${crumb(link('/courses','Courses'),link('/questions','Questions of faith'))}<h1>${safe(t.title)}</h1><p class="lead">${safe(t.lead)}</p>
- <nav class="actions" aria-label="Reading and debate">${link('#debate','Enter the debate hall')}${link('#judgement','Weigh the evidence')}</nav>
- <nav class="passages">${t.readings.map(x=>link(x.url,x.ref,'citation')).join('')}</nav>
- ${t.sections.map(([heading,...prose])=>`<h2>${safe(heading)}</h2>${prose.map(p=>'<p>'+citationText(p)+'</p>').join('')}`).join('')}
- ${t.slug==='preservation'?'<p>'+link('/museum/compare','Compare editions')+' &nbsp; · &nbsp; '+link('/dictionary/historical','Historical wordbook')+'</p>':''}
- ${debateHall(t)}
- ${writing('tutorial-'+t.slug,t.title,t.assignment,0)}<p>${link('/notebook','Open my notebook')}</p></section>`,'narrow prose')
-}
 export function readingProgress(request){return requestState(request,'vm_books',milestones)}
 export function record(input,marks,reply,restore){
  if(restore){
@@ -317,7 +282,7 @@ export async function view(path,d,asset,gb){
  if(path==='/sermons')return sermons(gb);
  if(path==='/')return home(d);
  if(path==='/courses')return catalogue(d);
- if(path==='/questions'||/^\/questions\/[a-z-]+$/.test(path))return tutorialPage(path.split('/')[2]);
+ if(path==='/questions'||path.startsWith('/questions/'))return debatePage(path,writing);
  const m=path.match(/^\/courses\/([a-z0-9-]+)(?:\/([1-9]\d{0,2}|paper))?$/);
  if(!m)return null;
  const g=guides.find(x=>x.id===m[1]);if(!g)return null;

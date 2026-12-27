@@ -91,7 +91,15 @@ export function metadata(path,publicTitle='',summary='',hide=false){
    n==='paper'?course.term.paper.task:n?(course.subject||course.title)+' · Lesson '+n+'. '+course.lessons[n-1].text:course.term?.goal||course.lead;
   entity=n?'LearningResource':'Course';
  }else if(section==='questions'&&id){
-  description=tutorials.find(t=>t.slug===id).debate.hinge;entity='LearningResource';
+  if(id==='sources'){
+   description='Trace fourteen historical positions to their original sections. Check the limits of each comparison and learn how to report a misquotation or an unfair account.';
+   entity='CollectionPage';
+  }else{
+   const topic=tutorials.find(t=>t.slug===id);
+   if(n==='guide')add(topic.title,root+'/'+id);
+   description=n==='guide'?'A printable discussion guide for two readers or a group. '+topic.debate.test:topic.debate.hinge;
+   entity='LearningResource';
+  }
  }else if(section==='watch'&&id){
   const film=films.find(f=>f.slug===id);
   description=film?film.ref+'. '+film.desc:summary||'Watch '+title+' in the Veymont lecture hall.';

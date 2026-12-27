@@ -6,6 +6,12 @@ This independent edition preserves Veymont’s school, curriculum and study tool
 
 From Courses, choose Academic subjects. Each of the eleven subjects includes sixteen open lessons, an examination and a research assignment. The editable course material is in curriculum/themes.json. Preserve course IDs, slugs and lesson numbers when correcting an edition so readers keep their notes and progress. The paper, notebook and personal transcript are for private study. The independent edition saves these in the current browser. Source links to external editions and archival works may require internet access.
 
+## The debate hall
+
+Visit /questions for seven debates. Each has a printable guide at /questions followed by the topic and /guide. The historical register at /questions/sources explains the difference between an author’s argument and the application made in the lesson. Following links to outside editions needs a network connection. The KJV readings, study exercises, source notes and handouts work locally.
+
+Keep curriculum/tutorials.json with the rest of this edition. Preserve each slug and the two case numbers when editing. An optional earlier judgment lives in the same private notebook entry as the current answer. A notebook backup or selected writing export includes both versions. Group guides contain only public teaching material. Do not add readers’ notes to a correction record. An independent operator needs to maintain a separate correction log.
+
 ## Start your own copy
 
 Install Node.js 22 or later. Extract the entire release to a writable folder. In that folder, run these commands in order. No package install, private key, domain, database, account or registration is required.

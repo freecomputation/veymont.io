@@ -31,7 +31,7 @@ const routes=['/','/courses','/courses/genesis/1','/courses/revelation/22','/bib
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters',
   '/library','/bibliography','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
-  '/lesson/1','/lesson/36','/about','/help','/questions','/privacy','/preserve','/standards',
+  '/lesson/1','/lesson/36','/about','/help','/questions','/questions/sources','/questions/security','/questions/faith/guide','/privacy','/preserve','/standards',
   '/desk-tools',...films.map(f=>'/watch/'+f.slug)]
 for (const route of routes) {
   const r=await request(route)
