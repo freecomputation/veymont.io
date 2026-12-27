@@ -8,12 +8,19 @@
   const value=JSON.parse(localStorage.getItem(key)||'{}');
   if(!value||typeof value!=='object'||Array.isArray(value))throw Error('storage');
   if(key===storage&&!Object.entries(value).every(([k,n])=>
-   /^(?:[1-9]|1[01])-(?:[1-9]|1[0-8])$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1)))throw Error('invalid');
+   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1)))throw Error('invalid');
   return value;
  }
  function subject(id){
   try{
    const marks=read(storage),has=n=>marks[id+'-'+n]||0;
+   if(/^s[1-6]$/.test(id)){
+    const steps=['1','2','3','4','5','6','exam','paper','practice'],score=has(17),paper=has(18),practice=has(7);
+    const finished=part=>part==='exam'?score>=6:part==='paper'?!!paper:part==='practice'?!!practice:!!has(+part);
+    const next=steps.find(part=>!finished(part))||'';
+    const count=steps.slice(0,6).filter(finished).length,total=steps.filter(finished).length;
+    return {count,score,paper,practice,has,finished,total,next,complete:total===9};
+   }
    let first=1,count=0;
    for(let i=1;i<=16;i++)if(has(i)){count++;if(first===i)first++}
    const score=has(17),paper=has(18),complete=count===16&&score>=6&&!!paper;
@@ -63,6 +70,38 @@
   out.textContent=end;
  }
  function refresh(){
+  if(get('pastoral-school')){
+   let tally=0,complete=0,next;
+   for(const a of document.querySelectorAll('[data-sem-resume]')){
+    const s=subject(a.dataset.semResume);
+    if(!s){get('sem-summary').textContent=missing;return}
+    const base='/seminary/'+a.dataset.slug;
+    tally+=s.total;if(s.complete)complete++;
+    a.textContent=s.complete?'Complete · Review':s.total+' of 9 · Course outline';
+    if(!s.complete&&!next)next=base+'/'+s.next;
+   }
+   get('sem-summary').textContent=complete+' of 6 courses · '+tally+' of 54 requirements complete';
+   get('sem-progress').value=tally;
+   const start=get('sem-continue');
+   start.textContent=!next?'See my record':tally?'Resume my studies':'Begin the first case';
+   start.href=next||'/my-stats#transcript';
+   return;
+  }
+  if(get('sem-counter')){
+   const s=subject(article.dataset.seminaryCourse);
+   if(!s){get('sem-counter').textContent=missing;return}
+   get('sem-counter').textContent=s.complete?'Course complete':s.total+' of 9 requirements complete';
+   get('sem-meter').value=s.total;
+   const next=get('sem-next');
+   next.textContent=s.complete?'View my record':s.total?'Continue':'Begin case one';
+   next.href='/my-stats#transcript';
+   for(const row of document.querySelectorAll('[data-sem-step]')){
+    const part=row.dataset.semStep;
+    row.querySelector('.term-marks').textContent=part==='exam'&&s.score?s.score+'/8 · '+(s.score>=6?'Passed':'Retry'):s.finished(part)?'Complete':'';
+    if(part===s.next)next.href=row.href;
+   }
+   return;
+  }
   if(resume){
    const list=JSON.parse(resume.parentElement.dataset.academicList),rows=[];
    let plans={};
@@ -94,7 +133,7 @@
   if(submit&&submit.hidden&&!s.has(+submit.dataset.slot)){submit.hidden=false;warn('')}
   if(submit&&s.has(+submit.dataset.slot)){
    submit.hidden=true;
-   warn(+submit.dataset.slot===18?'Paper recorded. You may keep revising your private copy.':'Lesson complete. You can revise your writing at any time.');
+   warn(id[0]==='s'?'Recorded. You may keep revising your private copy.':+submit.dataset.slot===18?'Paper recorded. You may keep revising your private copy.':'Lesson complete. You can revise your writing at any time.');
   }
   if(!outline)return;
   outline.textContent=s.count+' of 16 lessons'+(s.complete?' · Course complete':'');
@@ -143,17 +182,17 @@
   return refs.size;
  }
  if(submit)submit.onclick=()=>{
-  const field=get('study-text'),slot=+submit.dataset.slot,limit=slot===18?600:20;
+  const field=get('study-text'),slot=+submit.dataset.slot,limit=+submit.dataset.min||(slot===18?600:20),required=+submit.dataset.refs||(slot===18?2:0);
   if(field.disabled||!window.saveAcademicWriting){warn('Open your notebook before recording this work.');return}
   const text=field.value.replace(/^\[From my notebook · .*\]$/gm,'');
   const count=text.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
   if(count<limit){warn('You have '+count+' words. Write at least '+limit+' to record this work.');field.focus();return}
-  if(slot===18){
-   if(citations(text,JSON.parse(get('paper-sources').dataset.books))<2){
-    warn('Include two different KJV references with the book name, chapter and verse each time.');field.focus();return;
+  if(required){
+   if(citations(text,JSON.parse(get('paper-sources').dataset.books))<required){
+    warn('Include '+required+' different KJV references with the book name, chapter and verse each time.');field.focus();return;
    }
    const box=get('term-criteria').querySelector('input:not(:checked)');
-   if(box){warn('Check your paper against each point before recording it.');box.focus();return}
+   if(box){warn('Check your work against each point before recording it.');box.focus();return}
   }
   const draft=field.value;
   submit.disabled=true;
@@ -164,6 +203,27 @@
    mark(slot);
   });
  };
+ if(get('sem-download')){
+  function copy(){
+   const body=get('study-text').value.trim(),question=get('open-question').value.trim();
+   if(!body){warn('Write a response before exporting.');return ''}
+   return document.querySelector('[data-writing]').dataset.title+'\n\n'+body+(question?'\n\nQuestion for review\n'+question:'')+'\n';
+  }
+  get('sem-download').onclick=()=>{
+   const text=copy();if(!text)return;
+   const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+   a.href=url;a.download=document.querySelector('[data-writing]').dataset.writing+'.txt';
+   document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),60000);
+  };
+  get('sem-print').onclick=()=>{
+   const text=copy();if(!text)return;
+   const box=get('sem-copy');box.textContent=text;
+   document.body.classList.add('sem-print');
+   const restore=()=>{document.body.classList.remove('sem-print');box.textContent=''};
+   window.addEventListener('afterprint',restore,{once:true});
+   try{window.print()}catch{restore();warn('Printing is unavailable. Download a copy to print.')};
+  };
+ }
  if(exam){
   const sets=[...exam.querySelectorAll('fieldset')],result=get('term-result');
   grade.onclick=()=>{
@@ -192,7 +252,7 @@
     }
    });
    result.textContent=correct+' of 8 correct. '+(correct>=6?'You met the exam requirement. ':'Review the explanations and try again. ')+
-    'Read the feedback under each answer.';
+    (id[0]==='s'?'Read the explanation with each correct answer.':'Read the feedback under each answer.');
    if(correct)mark(17,correct);
    grade.hidden=true;retry.hidden=false;result.focus();
    const review=document.createElement('button');

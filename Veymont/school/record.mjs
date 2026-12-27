@@ -1,4 +1,4 @@
-import {guided,guides,themes} from '../.local/data.mjs';
+import {guided,guides,themes,seminary} from '../.local/data.mjs';
 
 const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
 const metric=(label,id)=>`<div><dt>${label}</dt><dd id="rec-${id}">—</dd></div>`;
@@ -31,7 +31,7 @@ export function recordPage(progress){
  <section class="rec-daily" id="daily-record" data-books="${JSON.stringify(guides.map(g=>[g.name,g.chapters])).replaceAll('"','&quot;')}">
  <h2><a href="/guided/plan">Daily Bible plan</a></h2>
  ${meter('Readings','/guided/plan','readings',0,1189)}
- <p class="small" id="daily-totals"></p>
+ <p class="small" id="daily-totals"></p><a href="/guided/plan#school">My curriculum</a>
  <details id="rec-calendar" hidden>
  <summary>My study calendar</summary>
  <div class="month-spread">
@@ -53,7 +53,7 @@ export function recordPage(progress){
  <label for="rec-search">Find a book or a date</label>
  <input type="search" autocomplete="off" id="rec-search" placeholder="Psalm 23 or 2028-02-29">
  <p id="rec-hits" class="small" role="status"></p><div id="daily-history"></div></details>
- <details id="transcript" data-academic-list="${JSON.stringify(themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject])).replaceAll('"','&quot;')}" data-ledger="${JSON.stringify(books).replaceAll('"','&quot;')}">
+ <details id="transcript" data-academic-list="${JSON.stringify([...themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject]),...seminary.map((t,i)=>['s'+(i+1),t.slug,t.title])]).replaceAll('"','&quot;')}" data-ledger="${JSON.stringify(books).replaceAll('"','&quot;')}">
  <summary>Study transcript and certificates</summary>
  <p class="small" id="transcript-local">This transcript uses work saved in this browser. Your writing and individual answers stay private.</p>
  <p id="transcript-empty" role="status">Checking this browser for study progress…</p>
@@ -70,7 +70,7 @@ export function recordPage(progress){
  <button type="button" class="text-button" id="print-transcript">Print transcript</button></div>
  <p class="small">On iPhone, open the PDF, tap Share and choose Save to Files.</p>
  <p class="small" id="transcript-status" role="status"></p>
- <p class="small" id="certificate-tip">Finish a book in the daily plan to print a personal certificate. Finish all 66 for a whole Bible certificate. For a subject certificate, finish 16 lessons, score at least 6 of 8 and complete the paper.</p>
+ <p class="small" id="certificate-tip">Finish a book in the daily plan to print a personal certificate. Finish all 66 for a whole Bible certificate. For a subject certificate, finish 16 lessons, score at least 6 of 8 and complete the paper. A seminary course requires six cases, 6 of 8, a paper and a practicum.</p>
  <div id="certificate-tools" hidden>
  <div class="daily-settings"><label for="certificate-book">Completed book or subject</label><select id="certificate-book"></select></div>
  <button type="button" class="text-button" id="print-certificate">Print certificate</button>
@@ -97,7 +97,7 @@ export function recordPage(progress){
  ${meter('Chapter studies','/courses','chapters',chapters,1189)}
  ${meter('Final papers','/courses','papers',papers,guides.length)}
  ${meter('Seminar lessons','/seminars','seminars',0,36)}
- <div id="term-record"><a href="/topics#subjects">Academic subjects</a><p class="small" id="term-tally"></p></div>
+ <div id="term-record"><a href="/topics#subjects">Academic subjects</a><p class="small" id="term-tally"></p><a href="/seminary">Pastoral Seminary</a><p class="small" id="sem-tally"></p></div>
  <p class="small">Chapter studies, papers and seminars count the work you marked complete. Guided lessons count after the third question.</p></section>
  <section><h2>Last seven days</h2><div id="rec-weekdays"></div>
  <p id="rec-change" class="small"></p></section></div>

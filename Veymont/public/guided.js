@@ -6,6 +6,7 @@
  const home=get('daily-home'),card=get('daily-card'),article=get('daily-reading'),record=get('daily-record');
  if(!plan||!(home||card||article||record))return;
  const root='/guided/plan',base=root+'/',notice=get('daily-warning')||get('daily-totals');
+ function enrolled(){try{return !!localStorage.getItem('veymont-curriculum')}catch{return false}}
  let memory=plan.blank(),failed=false;
  function warn(){
   failed=true;
@@ -264,26 +265,29 @@ ${table(['Reading date','Chapters'],days)}</main>
   if(academicRows&&panel.dataset.academicList&&window.academicProgress){
    academicRows.textContent='';
    const list=JSON.parse(panel.dataset.academicList);
-   let done=0;
+   let done=0,seminaryDone=0,seminaryComplete=0;
    for(const [id,slug,name] of list){
     const result=window.academicProgress(id);
     if(!result)continue;
     const {count,score,paper,complete}=result;
-    if(!count&&!score&&!paper)continue;
-    done+=count;
-    const row=[name,count+' / 16',score?score+' / 8':'—',paper?'Done':'—'];
+    const advanced=typeof id==='string'&&/^s[1-6]$/.test(id);
+    if(!count&&!score&&!paper&&!result.practice)continue;
+    if(advanced){seminaryDone+=result.total;if(complete)seminaryComplete++}else done+=count;
+    const row=[name,advanced?count+'/6 · '+(result.practice?'Practicum done':'Practicum due'):count+' / 16',score?score+' / 8':'—',paper?'Done':'—'];
     subjects.push(row);
     const tr=el('tr',''),th=el('th',''),a=el('a',name);
-    th.scope='row';a.href='/topics/'+slug;th.appendChild(a);
+    th.scope='row';a.href=(advanced?'/seminary/':'/topics/')+slug;th.appendChild(a);
     tr.append(th,...row.slice(1).map(cell=>el('td',cell)));academicRows.appendChild(tr);
     if(complete){
      subjectTitles.add(name);
-     certificates.set(name,'16 lessons · Exam '+score+' of 8 · Independent research paper');
+     certificates.set(name,advanced?'Six cases · Exam '+score+' of 8 · Paper and practicum':'16 lessons · Exam '+score+' of 8 · Independent research paper');
      select.appendChild(el('option',name));
     }
    }
    get('transcript-subjects').hidden=!subjects.length;
-   get('term-tally').textContent=done+' of '+list.length*16+' lessons · '+subjectTitles.size+' of '+list.length+' subjects complete';
+   const terms=list.filter(([id])=>!/^s[1-6]$/.test(id)).length;
+   get('term-tally').textContent=done+' of '+terms*16+' lessons · '+(subjectTitles.size-seminaryComplete)+' of '+terms+' subjects complete';
+   if(get('sem-tally'))get('sem-tally').textContent=seminaryDone+' of 54 requirements · '+seminaryComplete+' of 6 courses complete';
   }
   const any=Boolean(subjects.length||books.length||stats?.guided||stats?.partial||seminars);
   const empty=get('transcript-empty');
@@ -460,13 +464,14 @@ ${table(['Reading date','Chapters'],days)}</main>
   const s=read(),o=plan.overview(s),g=o.active;
   today=o.today;
   if(home){
+   if(enrolled()){target(home,'Today’s study',root+'#school');return}
    target(home,o.complete?'Bible plan complete':o.last?'Today complete':'Today’s reading',o.last||o.complete?root:base+g.next);
    return;
   }
   if(record){history(s,o);return}
   if(card){
    get('daily-date').textContent=dates(o.today)+' · Day '+g.day+' of '+s.pace;
-   get('daily-range').textContent=o.complete?'Genesis to Revelation complete':o.last?'Today’s work is complete':label(g);
+   get('daily-range').textContent=o.complete?'Genesis to Revelation complete':o.last?'Today’s reading is complete':label(g);
    get('daily-copy').textContent=o.complete?'You’ve studied all 1,189 chapters. Every reading is open for review.':(get('daily-plan')?'Read each chapter, then answer one question. ':'Follow the whole Bible, one day at a time. ')+(scale(s)?percent(s)+' complete.':'No writing required.');
    if(o.last&&o.next){
     const copy=get('daily-copy'),next=el('a',names[o.next.next]);
@@ -515,6 +520,7 @@ ${table(['Reading date','Chapters'],days)}</main>
   }else{
    result.textContent=group.finished===o.today?'Today’s work is complete':'Day '+day+' complete';
    line.textContent=label(group)+' · '+(failed?'Completed here.':'Completed '+dates(group.finished)+'.')+' Your next reading is '+names[o.next.next]+'.';
+   if(enrolled()){result.textContent='Today’s reading is complete';target(go,'Check my assignments',root+'#school');target(extra,'Read ahead',base+o.next.next);return}
    target(go,'Return to My Study','/my-study');target(extra,'Read ahead',base+o.next.next);
   }
  }
@@ -588,7 +594,7 @@ ${table(['Reading date','Chapters'],days)}</main>
  window.setInterval(checkDate,60000);
  window.addEventListener('pageshow',refresh);
  window.addEventListener('storage',e=>{
-  if(e.key===null||e.key===plan.key||(record&&['veymont-guided','veymont-record','veymont-academics'].includes(e.key)))refresh();
+  if(e.key===null||e.key==='veymont-curriculum'||e.key===plan.key||(record&&['veymont-guided','veymont-record','veymont-academics'].includes(e.key)))refresh();
  });
 })();
 
@@ -802,4 +808,165 @@ ${table(['Reading date','Chapters'],days)}</main>
  const state=save(0);
  work.hidden=false;
  show(count(state,n),false);
+})();
+
+// Living School calendar
+// Treat ISO dates as calendar days. UTC arithmetic avoids skipped or repeated
+// local hours. Reading progress and academic marks remain the only ledgers.
+function schoolCalendar(pref,syllabus,progress){
+ const order={
+  scripture:[1,3,2,5,4,6,11,8,7,9,10],
+  ministry:[10,9,1,5,3,2,4,7,8,6,11],
+  history:[2,11,6,1,3,8,7,5,4,10,9]
+ }[pref.path],result=[],unit=86400000;
+ const anniversary=n=>{
+  const d=new Date(pref.start);
+  d.setUTCFullYear(d.getUTCFullYear()+n);
+  return d.getTime();
+ };
+ for(let i=0;i<pref.years;i++){
+  const ids=order.slice(Math.round(i*11/pref.years),Math.round((i+1)*11/pref.years));
+  const days=[],end=anniversary(i+1);
+  for(let t=anniversary(i);t<end;t+=unit){
+   const d=new Date(t);
+   if(pref.days==='any'||(d.getUTCDay()!==0&&d.getUTCDay()!==6))days.push(d.toISOString().slice(0,10));
+  }
+  // One unit for a lesson, two for an exam, four for the final paper.
+  let weight=0;
+  for(const id of ids){
+   const [,slug,subject,lessons]=syllabus.find(row=>row[0]===id),marks=progress(id);
+   if(!marks)throw Error('Academic record unavailable');
+   for(let slot=1;slot<=18;slot++){
+    const part=slot===17?'exam':slot===18?'paper':slot;
+    const title=slot===17?'Examination':slot===18?'Research paper':lessons[slot-1];
+    const done=marks.has(slot)>=(slot===17?6:1);
+    result.push({id,slug,subject,title,slot,year:i+1,date:days[Math.floor(days.length*weight/(22*ids.length))],done,href:'/topics/'+slug+'/'+part});
+    weight+=slot===18?4:slot===17?2:1;
+   }
+  }
+ }
+ return result;
+}
+function schoolAgenda(tasks,today){
+ const due=tasks.filter(t=>!t.done&&t.date<=today),next=tasks.find(t=>!t.done);
+ return {due,next,scheduled:tasks.find(t=>t.date===today),upcoming:tasks.filter(t=>!t.done&&t.date>today).slice(0,5)};
+}
+// Living School interface
+(function(){
+ 'use strict';
+ const get=id=>document.getElementById(id),panel=get('school');
+ if(!panel||!panel.dataset.academicList)return;
+ const key='veymont-curriculum',syllabus=JSON.parse(panel.dataset.academicList);
+ const form=get('school-form'),editor=get('school-edit'),state=get('school-state');
+ const calendar=get('school-years-list'),agenda=get('school-today'),print=get('school-print'),stop=get('school-stop');
+ const path=get('school-path'),years=get('school-years'),start=get('school-start'),days=get('school-days');
+ const date=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ const newDay=()=>window.dailyBible.dateKey(new Date());
+ const el=(name,text,cls)=>{
+  const x=document.createElement(name);
+  if(text)x.textContent=text;
+  if(cls)x.className=cls;
+  return x;
+ };
+ const link=(label,href,cls)=>{const a=el('a',label,cls);a.href=href;return a};
+ const label=t=>t.subject+' · '+(t.slot<=16?'Lesson '+t.slot+' · ':'')+t.title;
+ const valid=p=>p&&Object.keys(p).length===4&&['scripture','ministry','history'].includes(p.path)&&
+  [1,2,3,4].includes(p.years)&&['any','weekdays'].includes(p.days)&&typeof p.start==='string'&&
+  /^\d{4}-\d\d-\d\d$/.test(p.start)&&p.start>='1900-01-01'&&p.start<='9995-12-31'&&Number.isFinite(Date.parse(p.start))&&new Date(p.start).toISOString().slice(0,10)===p.start;
+ let last='',saved,dirty=false;
+ function refresh(){
+  const today=last=newDay(),open=new Set(Array.from(calendar.querySelectorAll('details[open]'),x=>x.dataset.row));
+  agenda.textContent='';calendar.textContent='';state.textContent='';
+  agenda.hidden=print.hidden=stop.hidden=editor.hidden=get('school-lead').hidden=true;
+  try{
+   const raw=localStorage.getItem(key),p=raw===null?null:JSON.parse(raw);
+   if(raw!==null&&!valid(p))throw Error('Invalid schedule');
+   if(!dirty||saved!==raw){
+    start.value=p?.start||today;path.value=p?.path||'scripture';years.value=String(p?.years||2);days.value=p?.days||'any';
+   }
+   if(saved!==raw)editor.open=!p;
+   saved=raw;editor.hidden=false;
+   get('school-lead').hidden=!!p;
+   if(!p)return;
+   stop.hidden=false;
+   const reading=window.dailyBible.read();
+   if(!reading)throw Error('Reading record unavailable');
+   const o=window.dailyBible.overview(reading,today),tasks=schoolCalendar(p,syllabus,window.academicProgress);
+   const {due,next,scheduled,upcoming}=schoolAgenda(tasks,today);
+   const count=tasks.filter(t=>t.done).length,subjects=tasks.filter(t=>t.slot===18&&tasks.every(x=>x.id!==t.id||x.done)).length;
+   const summary=el('p',path.options[path.selectedIndex].text+' · '+p.years+' '+(p.years===1?'year':'years')+' from '+date(p.start),'small');
+   const finished=o.complete||!!o.last;
+   const heading=el('h3',!next&&o.complete?'Curriculum complete':finished&&!due.length?'Today’s study is complete':'Today · '+date(today));
+   const status=el('p',subjects+' of 11 subjects complete · '+count+' of 198 assignments · '+Object.keys(reading.done).length.toLocaleString('en-US')+' of 1,189 chapters','small');
+   const meter=el('progress');meter.max=198;meter.value=count;meter.setAttribute('aria-label','Academic assignments complete');
+   const list=el('ol',null,'school-agenda');
+   const bible=el('li');
+   bible.append(link(o.complete?'Whole Bible complete':finished?'Reading complete · review day '+o.last.day:get('daily-go').textContent,finished?'#daily-card':'/guided/plan/'+o.active.next));
+   list.append(bible);
+   if(scheduled){
+    const row=el('li');row.append(link((scheduled.done?'Complete · ':'')+label(scheduled),scheduled.href));list.append(row);
+   }else list.append(el('li',next?'No new course assignment today.':'All academic assignments complete.'));
+   agenda.append(heading,list);
+   const missed=due.filter(t=>t.date<today);
+   if(missed.length){
+    const p=el('p','Earlier work remaining · '+missed.length+'. ');
+    p.append(link('Resume '+label(missed[0]),missed[0].href));agenda.append(p);
+   }
+   if(upcoming.length){
+    const box=el('details'),ul=el('ul');
+    box.append(el('summary','Up next · '+date(upcoming[0].date)+' · '+upcoming[0].subject));
+    for(const t of upcoming){const li=el('li',date(t.date)+' · ');li.append(link(label(t),t.href));ul.append(li)}
+    box.append(ul);agenda.append(box);
+   }
+   agenda.append(summary,meter,status);
+   for(let y=1;y<=p.years;y++){
+    const rows=tasks.filter(t=>t.year===y),year=el('details'),done=rows.filter(t=>t.done).length;
+    year.dataset.row='year'+y;year.open=open.has(year.dataset.row);
+    year.append(el('summary','Year '+y+' · '+date(rows[0].date)+' · '+done+' of '+rows.length+' complete'+(next?.year===y?' · Next assignment':'')));
+    for(const id of new Set(rows.map(t=>t.id))){
+     const term=rows.filter(t=>t.id===id),box=el('details'),ul=el('ol');
+     box.dataset.row='course'+id;box.open=open.has(box.dataset.row);
+     const completed=term.filter(t=>t.done).length;
+     box.append(el('summary',term[0].subject+' · '+(completed===18?'Complete':completed+' of 18')));
+     for(const t of term){
+      const li=el('li');
+      li.append(link(t.title,t.href),el('small',date(t.date)+(t.done?' · Complete':t.date===today?' · Today':t.date<today?' · Catch up':'')));
+      ul.append(li);
+     }
+     box.append(ul);year.append(box);
+    }
+    calendar.append(year);
+   }
+   calendar.append(el('p','The dates show when to start each assignment. Extra time follows exams and papers. To finish a subject, complete its 16 responses, earn at least 6 of 8 on the exam and review the paper. You can open any assignment today.','small'));
+   agenda.hidden=print.hidden=false;
+  }catch{state.textContent='Unable to read your schedule or study record. Check browser storage. Your saved work is unchanged.'}
+ }
+ form.addEventListener('input',()=>{dirty=true});
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const p={path:path.value,years:+years.value,days:days.value,start:start.value};
+  if(!valid(p)){state.textContent='Choose a valid start date and study path.';return}
+  try{localStorage.setItem(key,JSON.stringify(p))}
+  catch{state.textContent='Could not save your schedule. Check available browser storage.';return}
+  dirty=false;editor.open=false;refresh();
+  if(!agenda.hidden){state.textContent='Plan saved on this device.';panel.scrollIntoView({block:'start'})}
+ };
+ stop.onclick=()=>{
+  try{localStorage.removeItem(key)}catch{state.textContent='Could not remove the schedule.';return}
+  dirty=false;refresh();state.textContent='Schedule removed. All reading and subject progress is intact.';
+ };
+ print.onclick=()=>{
+  const closed=Array.from(calendar.querySelectorAll('details:not([open])'));
+  for(const d of closed)d.open=true;
+  document.body.classList.add('school-print');
+  const restore=()=>{for(const d of closed)d.open=false;document.body.classList.remove('school-print')};
+  window.addEventListener('afterprint',restore,{once:true});
+  try{window.print()}catch{restore();state.textContent='Use Print in your browser menu.'}
+ };
+ refresh();
+ window.addEventListener('pageshow',refresh);
+ window.addEventListener('storage',e=>{if(!e.key||[key,'veymont-academics','veymont-daily'].includes(e.key))refresh()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ get('daily-pace').addEventListener('change',refresh);
+ window.setInterval(()=>{if(!document.hidden&&last!==newDay())refresh()},60000);
 })();

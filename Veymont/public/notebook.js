@@ -114,7 +114,7 @@
  if(!window.validWriting)window.validWriting=valid;
  })();
  var deskKeys=['archive-bookmarks','course-record','dark','entries','folios','last','memory-history','path-pace','projects','read','size'];
- var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan']);
+ var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan','curriculum']);
  for(var i=1;i<=total;i++)keys.push('response-'+i);
  function deskData(){
   var data={};
@@ -138,7 +138,9 @@
    if(key==='size'||key==='path-pace')return typeof v==='number';
    if(key==='dark')return typeof v==='boolean';
    if(key==='academics')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,n])=>
-    /^(?:[1-9]|1[01])-(?:[1-9]|1[0-8])$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1));
+    /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1));
+   if(key==='curriculum')return !!v&&typeof v==='object'&&Object.keys(v).length===4&&['scripture','ministry','history'].includes(v.path)&&
+    [1,2,3,4].includes(v.years)&&['any','weekdays'].includes(v.days)&&typeof v.start==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.start)&&v.start>='1900-01-01'&&v.start<='9995-12-31'&&Number.isFinite(Date.parse(v.start))&&new Date(v.start).toISOString().slice(0,10)===v.start;
    if(key==='academic-plan')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,a])=>
     /^(?:[1-9]|1[01])$/.test(k)&&Array.isArray(a)&&a.length===2&&typeof a[0]==='string'&&/^\d{4}-\d\d-\d\d$/.test(a[0])&&Number.isFinite(Date.parse(a[0]))&&[1,2,4].includes(a[1]));
    if(key==='daily')return window.dailyBible&&window.dailyBible.valid(v);
@@ -268,6 +270,7 @@
   function sermons(f){return Object.keys(notes(f)).filter(function(k){return k.indexOf('sermon-')===0}).length}
   row('Daily chapters',function(f){return count(f.data.daily&&f.data.daily.done)});
   row('Subject lessons, exams and papers',function(f){return count(f.data.academics)});
+  row('Living School schedule',function(f){return f.data.curriculum?1:0});
   row('Subject schedules',function(f){return count(f.data['academic-plan'])});
   row('Short lessons completed',function(f){return Object.values(f.data.guided&&f.data.guided.lessons||{}).filter(function(n){return n===3}).length});
   row('Chapter and paper marks',function(f){return f.studies?f.studies.place.done:0});

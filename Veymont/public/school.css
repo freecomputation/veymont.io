@@ -1690,3 +1690,39 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .study-text h2{font-size:1.35rem;line-height:1.45;overflow-wrap:anywhere}
 .vm .study-text :is(h2,p){scroll-margin-top:5rem}
 @media print{.vm .ed-series,.vm .book-set summary small{display:none}.vm .study-text p{font-size:12pt}}
+
+.vm #school{border-block:1px solid var(--rule,#b69c77);padding-block:1.5rem;margin-block:2rem;scroll-margin-top:5.5rem;overflow-wrap:anywhere}
+.vm #school h2,.vm #school h3{margin:.4rem 0 .8rem}
+.vm #school details{margin:.55rem 0}
+.vm #school summary{cursor:pointer;padding:.65rem 0;line-height:1.45}
+.vm #school .term-planner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.vm #school :is(select,input){display:block;max-width:100%;min-width:0;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;min-height:2.9rem;padding:.35rem}
+.vm #school .term-planner label{min-width:0}
+.vm #school progress{width:100%;height:.8rem;accent-color:#78442e}
+.vm #school-years-list>details{border-bottom:1px solid #b99c774f}
+.vm #school-years-list details details{padding-left:1rem}
+.vm #school ol,.vm #school ul{padding-left:1.35rem}
+.vm #school li{padding:.4rem 0;line-height:1.55}
+.vm #school li small{display:block;line-height:1.45}
+.vm #school .school-agenda{border-left:3px solid #966334;padding:.55rem .8rem .55rem 2.35rem;background:#b9904f12}
+.vm #school-state:empty{display:none}
+@media print{
+ body.school-print #daily-plan>:not(#school),body.school-print #school-edit,body.school-print #school .actions,body.school-print #school-state{display:none!important}
+ body.school-print #school{border:0;padding:0;margin:0;font-size:11pt}
+ body.school-print #school details{break-inside:auto}
+ body.school-print #school summary{break-after:avoid}
+ body.school-print #school li{break-inside:avoid;padding:.12em 0}
+ body.school-print #school li small{display:inline;margin-left:.55em}
+ body.school-print #school a:after{content:none}
+}
+
+.vm #pastoral-school .term-list h2{font-size:1.66rem;line-height:1.2;margin:.45rem 0}
+.vm #pastoral-school .term-list article{min-width:0;overflow-wrap:anywhere}
+.vm [data-seminary-course] .term-marks{white-space:nowrap}
+.vm #term-exam .term-reason:empty{display:none}
+.vm #sem-copy{white-space:pre-wrap;overflow-wrap:anywhere}
+@media print{
+ body.sem-print .term>:not(.work),body.sem-print .work>:not(#sem-copy){display:none!important}
+ body.sem-print #sem-copy[hidden]{display:block!important;line-height:1.5;font-size:12pt}
+ body.sem-print .work{display:block!important;break-inside:auto}
+}

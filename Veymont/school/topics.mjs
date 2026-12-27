@@ -1,5 +1,5 @@
 import {citationText} from './margins.mjs';
-import {themes,books} from '../.local/data.mjs';
+import {themes,books,seminary} from '../.local/data.mjs';
 import {words} from './reading.mjs';
 import {watchBeside} from './media.mjs';
 
@@ -7,7 +7,7 @@ const safe=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').
 const route=t=>'/topics/'+t.slug;
 const render=(title,body,cls='narrow prose')=>({title,body,cls,section:'Courses'});
 const link=(url,t)=>`<a href="${url}">${safe(t)}</a>`;
-const trail='<a href="/courses">Courses</a> &nbsp; / &nbsp; <a href="/topics">Topical courses</a>';
+const trail='<a href="/guided/plan#school">My curriculum</a> &nbsp; / &nbsp; <a href="/courses">Courses</a> &nbsp; / &nbsp; <a href="/topics">Topical courses</a>';
 function reference(key){
  const [id,c,vs]=key.split('/'),[a,b=a]=vs.split('-').map(Number);
  const name=id==='psalms'?'Psalm':books.find(x=>x.id===id).name;
@@ -49,7 +49,7 @@ const levels=['Foundations','Intermediate','Advanced','Research'];
 const aims=['Observe who is speaking and what each passage says.','Compare the readings and trace a line of reasoning.','Test an objection and weigh a second source.','Form a claim, document it and revise it against the evidence.'];
 function subjectsHTML(){
  return `<section id="subjects" class="term-catalogue" data-academic>
- <p class="eyebrow">Theology and ministry</p><h2>Academic subjects</h2>
+ <p class="eyebrow">Theology and ministry</p><h2>Academic subjects</h2><p><a href="/guided/plan#school">Plan one to four years of study</a></p>
  <p>Each course has four units of four lessons. Start anywhere. You can follow a weekly plan or set your own pace.</p>
  <div class="term-list">${themes.filter(t=>t.term).map(t=>`<article>
  <h3>${link(route(t),t.subject)}</h3><p>${safe(t.term.goal)}</p>
@@ -148,7 +148,7 @@ function paper(t,writing,paperLibrary){
 export async function topics(path,writing,asset,gb,paperLibrary){
  if(path==='/topics')return render('Topical courses',`<p class="crumb"><a href="/courses">Courses</a></p><p class="eyebrow">Independent studies</p><h1>Topical courses</h1>
  <p class="lead">Choose a subject for a full term or follow a single theme through four short lessons. Every reading is open.</p>
- <nav class="term-nav" aria-label="Choose a course list"><a href="#subjects">Academic subjects</a><a href="#themes">Bible themes</a><a href="/my-study">My Study</a></nav>
+ <nav class="term-nav" aria-label="Choose a course list"><a href="/seminary">Pastoral Seminary</a><a href="#subjects">Academic subjects</a><a href="#themes">Bible themes</a><a href="/my-study">My Study</a></nav>
  ${subjectsHTML()}
  <h2 class="part" id="themes">Bible themes</h2>${listCourses(themes.filter(t=>!t.subject))}`,'medium');
  const [, ,slug,k,...extra]=path.split('/'),t=themes.find(x=>x.slug===slug);
@@ -175,4 +175,73 @@ export async function topics(path,writing,asset,gb,paperLibrary){
  <div class="actions"><a class="primary" href="${next?route(t)+'/'+(+k+1):t.term?route(t)+'/exam':'/notebook'}">${next?'Next lesson · '+safe(next.title):t.term?'Take the examination':'Review my work'}</a>
  ${t.subject&&+k%4===0?link('/notebook#collection','Make a study collection')+link('/topics#subjects','Choose another subject'):''}
  ${+k>1?link(route(t)+'/'+(+k-1),'Previous lesson'):''}${link(route(t),'Course outline')}</div></section>${t.term?'</div>':''}`);
+}
+
+// Each course has a stable public slug and a separate numeric mark namespace.
+// Written work is stored by the notebook, never sent to the progress service.
+const semRoot='/seminary';
+const semOrder=['1','2','3','4','5','6','exam','paper','practice'];
+const semLabel=(c,part)=>part==='exam'?'Examination':part==='paper'?'Research paper':part==='practice'?'Ministry practicum':c.lessons[+part-1].title;
+function semOutline(c,index){
+ const base=semRoot+'/'+c.slug;
+ return `<article class="term" data-academic data-seminary-course="s${index+1}">
+ <p class="crumb">${link(semRoot,'Pastoral Seminary')} &nbsp; / &nbsp; Course ${index+1}</p>
+ <h1>${safe(c.title)}</h1><p class="lead">${safe(c.goal)}</p>
+ <div class="term-head"><div><p id="sem-counter">Six cases · Exam · Paper · Practicum</p>
+ <progress id="sem-meter" max="9" value="0" aria-label="Requirements complete"></progress></div><a href="${base}/1" class="primary" id="sem-next">Begin case one</a></div>
+ <div class="term-unit">${semOrder.map((part,i)=>`${i===6?'<h2>Assessment and practice</h2>':''}
+ <a href="${base}/${part}" class="screen-row" data-sem-step="${part}"><span>${i<6?(i+1)+'. ':''}${safe(semLabel(c,part))}<small>${i<6?c.lessons[i].refs.map(key=>safe(reference(key).ref)).join(' · '):part==='exam'?'Eight questions · Six correct to pass':safe(c[part].title)}</small></span><span class="term-marks"></span></a>`).join('')}</div>
+ <h2>Work through the course</h2><p>Allow a week per case. Write your reading of the evidence before opening the example. Reserve a week for the exam, two for the paper and one for the practicum. The schedule is a suggestion. Every part is open.</p>
+ <details><summary>Review with a pastor or study partner</summary><p>Show a fictional case and your response. Ask the reader to identify the strongest verse, the largest inference and one sentence a hearer could misunderstand. Revise that sentence and keep both versions with your notes.</p></details>
+ <nav class="actions">${link('/notebook','My notebook')}${link('/my-stats#transcript','Study record')}${link(semRoot,'All six courses')}</nav></article>`;
+}
+export async function seminaryPage(path,writing,asset,gb,paperLibrary){
+ if(path===semRoot)return render('Pastoral Seminary',`<article data-academic id="pastoral-school">
+ <p class="crumb">${link('/courses','Courses')} &nbsp; / &nbsp; Advanced study</p>
+ <p class="eyebrow">King James Version · Independent study</p><h1>Pastoral Seminary</h1>
+ <p class="lead">Bring a passage to the pulpit, a hard conversation or a church meeting. Read the text, make a decision and explain what warrants it.</p>
+ <div class="term-head"><div><p id="sem-summary">36 cases · Six courses</p><progress id="sem-progress" max="54" value="0" aria-label="Seminary requirements complete"></progress></div><a id="sem-continue" class="primary" href="/seminary/exposition/1">Begin the first case</a></div>
+ <p>Choose any course. Each has six KJV case studies, an exam with explanations, a research paper and a written ministry practicum. The last course brings your work together in a capstone project. You can complete every task without a recording or a public submission.</p>
+ <div class="term-list">${seminary.map((c,i)=>`<article><p class="eyebrow">Course ${i+1}</p><h2>${link(semRoot+'/'+c.slug,c.title)}</h2><p>${safe(c.goal)}</p><a class="term-start" data-sem-resume="s${i+1}" data-slug="${c.slug}" href="${semRoot}/${c.slug}">Course outline</a></article>`).join('')}</div>
+ <h2>Keep a ministry portfolio</h2><p>Use fictional details in every exercise. In <a href="/notebook#collection">My Notebook</a>, collect your six papers and six practicum drafts. Print a copy for review or keep it for your own use. The <a href="/my-stats#transcript">study record</a> lists your progress.</p>
+ <p class="small">Veymont offers independent, non-degree study. Papers and practical work are self-reviewed. Completion carries no academic credit, ordination or appointment to ministry.</p>
+ <nav class="actions">${link('/guided/plan#school','My curriculum')}${link('/topics#subjects','Academic subjects')}${link('/writing','Pastoral writing desk')}</nav></article>`,'medium');
+ const [,,slug,part,...rest]=path.split('/'),i=seminary.findIndex(c=>c.slug===slug),c=seminary[i];
+ if(!c||rest.length)return null;
+ if(!part)return render(c.title,semOutline(c,i));
+ if(!semOrder.includes(part))return null;
+ const base=semRoot+'/'+slug,step=semOrder.indexOf(part),title=semLabel(c,part);
+ const next=semOrder[step+1],following=seminary[i+1];
+ const nav=`<nav class="actions">${next?link(base+'/'+next,'Next · '+semLabel(c,next)):following?link(semRoot+'/'+following.slug,'Next course · '+following.title):link('/notebook#collection','Gather my portfolio')}${link(base,'Course outline')}${link(semRoot,'Pastoral Seminary')}</nav>`;
+ const head=`<article class="term" data-academic="s${i+1}"><p class="crumb">${link(semRoot,'Pastoral Seminary')} &nbsp; / &nbsp; ${link(base,c.title)}</p>
+ <p class="eyebrow">${step<6?'Case '+part+' of 6':'Course '+(i+1)+' · '+title} · KJV</p>`;
+ if(part==='exam')return render(title,head+`<h1>Examination</h1><p>Choose one answer per question. Six of eight meets the requirement. The best score is recorded. Individual choices stay on this page.</p>
+ <p id="term-best"></p><noscript>Enable JavaScript to grade your answers.</noscript>
+ <div id="term-exam">${c.exam.map(({ask,choices,why},j)=>`<fieldset><legend>${j+1}. ${safe(ask)}</legend>
+ ${[0,1,2].map(k=>(k+[1,0,2,2,1,2,0,1][j]+i)%3).map((n,k)=>`<label><input type="radio" name="sem-${j}" value="${k}"${n===0?' data-key':''}><span>${safe(choices[n])}<span class="term-reason" hidden>${n===0?safe(why):''}</span></span></label>`).join('')}
+ <p class="small" hidden>${link(base,'Review the cases in '+c.title)}</p></fieldset>`).join('')}</div>
+ <p id="term-result" tabindex="-1" role="status"></p><p id="term-status" role="status"></p>
+ <div class="actions"><button class="primary" type="button" id="term-grade">Check my answers</button><button type="button" class="text-button" hidden id="term-retry">Try again</button></div>${nav}</article>`);
+ const isCase=step<6,paper=part==='paper',item=isCase?c.lessons[step]:c[part];
+ const slot=isCase?+part:paper?18:7,min=isCase?80:paper?1200:350,refs=isCase?0:paper?3:2;
+ let body=`<h1>${safe(item.title)}</h1>`;
+ if(isCase){
+  body+=`<p class="lead">${safe(item.case)}</p>${gb?'<p>Read the following passages in your own Bible.</p>':''}`;
+  for(const key of item.refs){
+   const {id,c:chapter,a,b,url,ref}=reference(key);
+   const text=gb?[]:(await asset('/scripture/'+id+'.json'))[+chapter-1].slice(a-1,b);
+   body+=`<section class="topic-note"><h2>${link(url,ref)}</h2><div class="verses">${text.map((v,n)=>`<p><sup>${a+n}</sup>${words(id,chapter,a+n,v)}</p>`).join('')}</div></section>`;
+  }
+  body+=`<h2>Work through the evidence</h2><p>${citationText(item.method)}</p>
+  <details><summary>Compare a worked example</summary><p>${citationText(item.example)}</p></details>`;
+ }else{
+  body+=`<p class="lead">${citationText(item.task)}</p>
+  <p>${paper?'State your thesis. Trace each claim to the KJV in context. Identify a historical or pastoral source by author, title, edition and page or section. Answer a substantial objection and document any revision.':'Use a fictional setting. Include the words you would use, a reason for each decision and a way to check the outcome. A written rehearsal is sufficient.'}</p>
+  <nav class="actions">${link('/bibliography','Find sources')}${link('/writing','Writing desk')}${link('/notebook','Review my notes')}</nav>`;
+ }
+ body+=`<p class="small">Write at least ${min.toLocaleString('en-US')} words. ${refs?'Cite '+refs+' distinct KJV verses using full references such as John 1:1. The word and reference counts are automatic. Assess the quality yourself using the checklist. ':''}Use fictional details only.</p>`;
+ body+=writing('seminary-'+slug+'-'+part,c.title+' · '+item.title,isCase?item.task:paper?'Write and revise your argument.':'Write your ministry rehearsal.',min,refs?paperLibrary():'').replace('Write your paper',paper?'Write your paper':'Prepare your practicum').replace('Put it in your own words','Your response');
+ if(!isCase)body+=`<fieldset id="term-criteria"><legend>Review your work</legend>${item.rubric.map(r=>`<label><input type="checkbox"><span>${safe(r)}</span></label>`).join('')}</fieldset>`;
+ body+=finish(slot).replace('data-slot=',`data-min="${min}" data-refs="${refs}" data-slot=`).replace('Mark lesson complete',isCase?'Record case study':'Record practicum');
+ return render(item.title,head+body+`<div class="actions"><button type="button" class="text-button" id="sem-download">Download my writing</button><button class="text-button" type="button" id="sem-print">Print my writing</button></div><div hidden id="sem-copy"></div></section>${nav}</article>`);
 }

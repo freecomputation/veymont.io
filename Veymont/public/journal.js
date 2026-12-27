@@ -137,6 +137,8 @@ function valid(notes){
      return p&&str(p.heading,300)&&str(p.ref,250)&&str(p.notes,80000)&&str(p.ask,2400)
     });
   }
+  var sem=k.match(/^seminary-(exposition|doctrine|care|stewardship|teaching|capstone)-([1-6]|paper|practice)$/);
+  if(sem)return n.href==='/seminary/'+sem[1]+'/'+sem[2];
   if(m){
    var list=(document.body.getAttribute('data-volumes')||'').split(' ');
    return n.href==='/close-reading/'+m[1]+'/'+m[2]+'/'+m[3]&&list.some(function(v){
@@ -157,7 +159,7 @@ function validCollections(v){
      titles.has(row.title.toLowerCase())||typeof row.author!=='string'||row.author.length>120||
      !Array.isArray(row.keys)||!row.keys.length||new Set(row.keys).size!==row.keys.length)return false;
   titles.add(row.title.toLowerCase());
-  return row.keys.every(function(k){return typeof k==='string'&&/^(study|topic|tutorial|close)-[a-z0-9-]{1,120}$/.test(k)})
+  return row.keys.every(function(k){return typeof k==='string'&&/^(study|topic|tutorial|close|seminary)-[a-z0-9-]{1,120}$/.test(k)})
  })
 }
 window.studyArchive={
@@ -676,7 +678,7 @@ if(notebook){
    keys.forEach(function(k,i){
     var n=notes[k],row=el('li',''),a=el('a',n.title),part=el('section',''),source=el('a','Return to this study');
     part.id='reading-'+(i+1);a.href='#'+part.id;row.appendChild(a);contents.appendChild(row);
-    var category=k.indexOf('close-')===0?'Close reading':k.indexOf('study-')===0?'Book course':k.indexOf('topic-')===0?'Topical study':'Question of faith';
+    var category=k.indexOf('seminary-')===0?'Pastoral Seminary':k.indexOf('close-')===0?'Close reading':k.indexOf('study-')===0?'Book course':k.indexOf('topic-')===0?'Topical study':'Question of faith';
     part.appendChild(el('small',String(i+1).padStart(2,'0')+'   ·   '+category));
     part.appendChild(el('h3',n.title));
     if(n.verse&&/^\d{1,3}$/.test(n.verse))part.appendChild(el('em','Verse '+n.verse));
@@ -869,7 +871,7 @@ function paperSources(panel){
    rows.push({id:id,type:type,title:title.replace(/\s+/g,' ').trim(),body:body,date:date||0})
   }
   Object.keys(notes).forEach(function(k){
-   if(k===key||!/^(?:study|close|topic|tutorial|sermon)-/.test(k))return;
+   if(k===key||!/^(?:study|close|topic|tutorial|sermon|seminary)-/.test(k))return;
    var n=notes[k],check={},chapter=chapters[k];check[k]=n;
    if(!valid(check)){partial=true;return}
    if(n.sermon){
@@ -885,7 +887,7 @@ function paperSources(panel){
     add(k,'chapter','Chapter study · '+n.title+verse,n.body,n.date,80000)
    }else if(k.indexOf('close-')===0){
     add(k,'close','Close reading · '+n.title,n.body,n.date,80000)
-   }else if(/^(?:topic|tutorial)-/.test(k)&&/^\/(?:topics|questions)\//.test(n.href)){
+   }else if(/^(?:topic|tutorial|seminary)-/.test(k)&&/^\/(?:topics|questions|seminary)\//.test(n.href)){
     add(k,'note','Notebook note · '+n.title,n.body,n.date,80000)
    }
   });

@@ -195,11 +195,11 @@ test('backgrounding sends a pending local save immediately with keepalive, even 
 
 test('two browsers retain subject marks and the best exam total without transmitting drafts or local plans',async()=>{
  const r=cloud();
- const a=browser(r,{academics:{'3-1':1,'3-17':7},studies:{'topic-bibliology-paper':{body:'PRIVATE'}},'academic-plan':{3:['2028-01-01',2]}});
- const b=browser(r,{academics:{'3-16':1,'3-17':5,'3-18':1}});
+ const a=browser(r,{academics:{'3-1':1,'3-17':7,'s2-17':6,'s5-7':1},studies:{'seminary-teaching-practice':{body:'PRIVATE'},'topic-bibliology-paper':{body:'PRIVATE'}},'academic-plan':{3:['2028-01-01',2]}});
+ const b=browser(r,{academics:{'3-16':1,'3-17':5,'3-18':1,'s2-17':8,'s6-18':1}});
  await a.open();await b.open();await a.event('focus');
  for(const profile of [a,b]){
-  assert.deepEqual(profile.get('academics'),{'3-1':1,'3-16':1,'3-17':7,'3-18':1});
+  assert.deepEqual(profile.get('academics'),{'3-1':1,'3-16':1,'3-17':7,'3-18':1,'s2-17':8,'s6-18':1,'s5-7':1});
   assert.doesNotMatch(JSON.stringify(profile.requests),/PRIVATE|academic-plan|2028-01-01/);
  }
  assert.equal(b.get('academic-plan'),null);

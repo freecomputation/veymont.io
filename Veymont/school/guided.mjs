@@ -1,4 +1,4 @@
-import {guided,books,assets,guides} from '../.local/data.mjs';
+import {guided,books,assets,guides,themes} from '../.local/data.mjs';
 import {words,psalmHeading,stanza,chapterPlayer} from './reading.mjs';
 import {inReader} from './margins.mjs';
 import {closeLink} from './close.mjs';
@@ -48,16 +48,37 @@ export function dailyCard(){
  <p class="eyebrow" id="daily-date">From Genesis to Revelation</p>
  <h2 id="daily-range">Your daily reading</h2>
  <p id="daily-copy">Read the whole Bible with one question and a study note for each chapter.</p>
- <div class="actions"><a id="daily-go" class="primary" href="${planRoot}/1">Begin Genesis 1</a><a href="${planRoot}#schedule">My schedule</a></div>
+ <div class="actions"><a id="daily-go" class="primary" href="${planRoot}/1">Begin Genesis 1</a><a href="${planRoot}#schedule">My schedule</a><a href="/guided/plan#school">My curriculum</a></div>
  <p id="daily-warning" class="small" role="status"></p></section>`;
 }
 const pace=`<label for="daily-pace">My pace</label>
  <select id="daily-pace"><option value="365">One year · 3–4 chapters a day</option><option value="730">Two years · 1–2 chapters a day</option><option value="1189">One chapter a day</option></select>`;
+const syllabus=themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject,t.lessons.map(l=>l.title)]);
+function livingSchool(){
+ return `<section id="school" aria-labelledby="school-heading" data-academic-list="${safe(JSON.stringify(syllabus))}">
+ <p class="eyebrow">The Living School</p><h2 id="school-heading">My curriculum</h2>
+ <p id="school-lead">Pair your daily KJV reading with 11 subjects. Choose where to begin. Every path includes 176 lessons, 11 examinations and 11 research papers.</p>
+ <div id="school-today" hidden></div><p id="school-state" class="small" role="status"></p>
+ <details id="school-edit" hidden><summary>Choose my study plan</summary>
+ <form id="school-form">
+ <div class="term-planner">
+ <label>Study path<select id="school-path"><option value="scripture">Bible and doctrine first</option><option value="ministry">Preaching and ministry first</option><option value="history">Languages and history first</option></select></label>
+ <label>Academic pace<select id="school-years"><option value="1">One year</option><option selected value="2">Two years</option><option value="3">Three years</option><option value="4">Four years</option></select></label>
+ <label>First day<input type="date" id="school-start" required min="1900-01-01" max="9995-12-31"></label>
+ <label>Course days<select id="school-days"><option value="any">Any day</option><option value="weekdays">Monday to Friday</option></select></label>
+ </div><p class="small">Academic dates are targets. The Bible keeps its <a href="#schedule">own pace</a>. Adjusting dates preserves your work and leaves individual course calendars alone. This plan stays in this browser and travels with your <a href="/notebook">notebook backup</a>.</p>
+ <div class="actions"><button type="submit" class="primary">Save my plan</button><button type="button" class="text-button" id="school-stop" hidden>Remove schedule and keep my work</button></div>
+ </form></details>
+ <div id="school-years-list"></div>
+ <div class="actions"><a href="/topics#subjects">Browse all subjects</a><a href="/seminary">Pastoral Seminary</a><a href="/my-stats#transcript">My transcript</a><button id="school-print" class="text-button" hidden>Print curriculum</button></div>
+ <noscript>Enable JavaScript to set your dates. You can always open individual courses.</noscript>
+ </section>`;
+}
 function schedule(){
  return render('Through the Bible','Daily Guided Study from Genesis to Revelation',`
  <nav class="crumb"><a href="/guided">Guided Study</a> &nbsp; / &nbsp; Daily plan</nav>
  <article id="daily-plan">
- <h1>Through the Bible</h1>${dailyCard()}
+ <h1>Through the Bible</h1>${dailyCard()}${livingSchool()}
  <section id="schedule">
  <div class="daily-settings" hidden>${pace}</div>
  <div class="guided-progress"><span id="daily-percent">All 66 books · 1,189 chapters</span><progress id="daily-meter" aria-label="Bible chapters studied" max="1189" value="0"></progress></div>
