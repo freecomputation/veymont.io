@@ -6,32 +6,30 @@ Anyone can reproduce the school. No recovery key, personal account, database, or
 
 **Keep the name Veymont. Use the King James Version alone for Scripture. Keep every part free. Never seek or accept donations, profit, advertising income, payments or fundraising of any kind through Veymont.** Identify independent operators separately. Keep the [license](LICENSE) and credits with each copy and make the editable materials available under the same terms.
 
-## Restore from this repository
+## Reproduce the school
 
-The [Veymont folder](Veymont/) contains the entire public edition, ready to copy. Read [the guide](Veymont/README.md) for public hosting and offline recovery. You can download this repository with **Code → Download ZIP** and open the inner Veymont folder. To retrieve just the independent school using Git, run the following commands.
+[Open the recovery guide](Veymont/README.md) before setup. Get a copy with **Code → Download ZIP** or clone this repository. Open the inner `Veymont` folder, where you will find `preserve.mjs`. Use Node.js 22 or later. No package installation is required.
 
-```sh
-git clone --depth=1 --filter=blob:none --sparse https://github.com/freecomputation/veymont.io.git
-cd veymont.io
-git sparse-checkout set Veymont
-cd Veymont
-```
-
-Install Node.js 22 or later. Open the Veymont directory and read README.md. Where legally permitted outside the UK, run the following commands in that directory.
+Check a fresh copy with `node preserve.mjs --verify`. Where permitted outside the UK, run the following commands in order. The first collects the matching KJV text while the source is still available. The last two work offline.
 
 ```sh
-node setup.mjs --outside-uk
-node check.mjs
+node collect.mjs --outside-uk
+node preserve.mjs --restore --outside-uk
 node start.mjs
 ```
 
-Open http://127.0.0.1:8080/ in your browser. Keep the server local until you have read the hosting and territorial requirements. First setup verifies a separately obtained KJV transcription against the included checksums. For recovery without a network, keep a permitted copy of [the exact Bible source](https://github.com/aruljohn/Bible-kjv/tree/a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9) and its license separately. Use `node setup.mjs --outside-uk --source "/path/to/Bible-kjv"` instead of the first command.
+For a **private US reading copy** where permitted, append `--us` to both the collection and restore commands. Collection then also saves 60 Gutenberg parts and 27 supplementary parts from Veymont. They contain the 593 complete editions with source records, plus 264 supplemental files including the historical transcriptions, The Treasury of David and the homiletical commentary. Save this material before losing access to the original servers. Run `node preserve.mjs --verify --us` to check all library parts. The [guide](Veymont/README.md) explains how to use a permitted local Bible source and where to find the source notices.
 
-The edition contains the editable curriculum for all 66 books, 1,189 chapter studies, 11 academic subjects with 176 lessons, examinations and research papers, seven theological debates with printable group guides and a historical source register, guided reading, seminars, a pastoral writing desk with private drafts, printing and file downloads, a research catalogue of 593 editions with 3,981 indexed readings, ten illustrated lectures with 60 questions and explanations, 66 short written sermons, sermon tools, local progress, transcripts and six silent films. The [series catalogue](https://veymont.io/bibliography/sets) separates 73 complete sets from partial runs and related works. All 113 sermons from the ten volumes of The World’s Great Sermons have paragraph links. The hosted edition also serves 45 more historical transcriptions. Its sermon library indexes 3,755 historical readings, including the complete runs of Parochial and Plain Sermons, The Village Pulpit, Duché’s Discourses and all five series of Robertson’s Sermons Preached at Brighton. The hosted book reader and book requests work without location checks. For a private US reading copy, the [local library instructions](Veymont/README.md) explain how to install separately held, checksum-matched book files. The public kit excludes regional texts, the live book request service and all reader notes. The maintenance folder includes reference code and tests for optional account sync. This copy has no production secrets, sign-in service or student records. External media, specialist collections and the hosted account system require separate arrangements. Never share your .local folder, passwords, notebook exports or student information.
+Store the exact school release with `bible-source` and any `book-parts` in two private locations. Test a fresh working copy offline. Open the address printed by `node start.mjs`. Try Genesis, Revelation, a map, an installed edition and a citation. Restore checks all 31,102 KJV verses. Full US restoration also checks each text, its source record, its opening and closing paragraphs and all supplements. A damaged file or a conflicting installation stops recovery.
 
-## Keep the library offline
+Keep the reading server local. Never publish `.local`, Bible or library files collected for private use, accounts, credentials or student work. Read the rights and public hosting instructions before opening a school. Keep the original notices, identify the operator and share the editable materials under the same license.
 
-The hosted school now serves all 593 Project Gutenberg editions from object storage. The collection has a 10,000-volume ceiling, including approved requests. Run `node recover-library.mjs --download` inside Veymont to save the 60 book files and 27 supplementary files, including the historical transcriptions and commentary. Save the book-parts folder with this exact release, outside public hosting. Run `node recover-library.mjs --verify` to check an offline copy and `node recover-library.mjs --extract` to restore it. Follow [the private reading instructions](Veymont/README.md) for the local installation. Never copy credentials or reader data.
+## What travels with the school
+
+The independent school includes the editable curriculum for all 66 books, 1,189 chapter studies, 11 academic subjects with 176 lessons, examinations, guided study, seven debates with group guides, seminars, a pastoral writing desk with printing and downloads, a library catalogue, ten illustrated lectures, six silent films, 66 written sermons, transcripts and local progress. A [separate guide](Veymont/README.md) explains how to keep the courses, illustrations, indexes and credit lines together.
+
+Online accounts, private notes, cloud sync, editorial queues, uploads, request-only volumes, specialist collections and external recordings are separate. The maintenance folder includes sync examples. Export personal writing and progress from My Notebook and keep them private.
+
 
 ## Curriculum and pastoral study
 
@@ -51,7 +49,25 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 217 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 133 (source `82c9df4c7b8b685baf5a5fcf84d0f7a4814e53fc`). The SHA-256 of the separately packaged Veymont.zip is `b1338b007a50d16bbd3676e09946b1ab44be104508f571ec344d706933cd0032`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 220 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 134 (source `22dd1b2fff4faeab0c5d181f8fd9ff735e82485e`). The SHA-256 of the separately packaged Veymont.zip is `df860d0a4187ca8230114a833ef2806ddb0ce23bf379c709d3c8a02504f3446c`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+
+### Back up the Git history
+
+Use Git on a private drive. The following example saves every advertised ref and its reachable history, then tests a clone from that file. Use a new folder and file name for each backup. Keep a copy away from GitHub.
+
+```sh
+git clone --mirror https://github.com/freecomputation/veymont.io.git veymont-mirror.git
+git -C veymont-mirror.git fsck --full
+git -C veymont-mirror.git bundle create ../Veymont.bundle --all
+git -C veymont-mirror.git bundle verify ../Veymont.bundle
+git clone Veymont.bundle rehearsal
+git -C rehearsal fsck --full
+cd rehearsal
+sha256sum -c SHA256SUMS
+node Veymont/preserve.mjs --verify
+```
+
+This bundle preserves Git history. Hosting settings, credentials, separately collected sources, GitHub issues and other services stay outside it. Retain the matching private reading archive alongside the bundle. Repeat the recovery check on each new release and periodically between releases.
 
 ## Historical files
 

@@ -1,4 +1,6 @@
 .local/
+.restore-*/
+bible-source/
 .env*
 book-parts/
 recovered-books/

@@ -46,7 +46,7 @@ for (const route of routes) {
 const files=read('static.json')
 assert.equal(files.filter(f=>f.endsWith('.mp4')).length,6)
 for (const f of files) assert.equal((await request('/'+f,{method:'HEAD'})).status,200,f)
-for (const path of ['/school/pages.mjs','/.local/marks.json','/.local/data.mjs','/start.mjs','/sync.js','/films/hands.mp4','/music']) {
+for (const path of ['/bible-source/genesis.json','/preserve.mjs','/collect.mjs','/preservation.json','/recovered-books/130.txt','/.local/library/pg-130.us.txt','/school/pages.mjs','/.local/marks.json','/.local/data.mjs','/start.mjs','/sync.js','/films/hands.mp4','/music']) {
   assert.equal((await request(path)).status,404,path)
 }
 const clip=await request('/films/mary.mp4',{headers:{Range:'bytes=0-15'}})

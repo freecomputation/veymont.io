@@ -1,5 +1,5 @@
 // Restore the public edition bytes only. No credentials, settings or private records.
-import {existsSync,readFileSync,writeFileSync,mkdirSync,renameSync,rmSync,mkdtempSync} from 'node:fs';
+import {lstatSync,existsSync,readFileSync,writeFileSync,mkdirSync,renameSync,rmSync,mkdtempSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {digest,unpackBook} from './book-format.mjs';
@@ -13,7 +13,8 @@ const mode=process.argv[2];
 if(!['--download','--verify','--extract'].includes(mode))throw Error('Choose --download, --verify or --extract. See README.md.');
 assert.equal(format,2);
 assert.deepEqual(groups.flatMap(g=>g.ids).sort(),Object.keys(records).sort());
-if(mode==='--download')mkdirSync(parts,{recursive:true});
+if(mode==='--download')mkdirSync(parts,{recursive:true,mode:0o700});
+if(!lstatSync(parts,{throwIfNoEntry:false})?.isDirectory())throw Error('Expected a private book-parts folder.');
 if(mode==='--extract'&&existsSync(target))throw Error('Keep your existing recovered-books folder. Extract in a fresh copy.');
 const dest=mode==='--extract'?mkdtempSync(join(root,'books-pending-')):null;
 let total=0;
@@ -22,7 +23,9 @@ try{
   assert.match(name,/^[a-f0-9]{64}\.vmb$/);
   const path=join(parts,name);
   let raw;
-  const fresh=!existsSync(path);
+  const saved=lstatSync(path,{throwIfNoEntry:false});
+  if(saved&&!saved.isFile())throw Error('Expected a regular file at '+name);
+  const fresh=!saved;
   if(!fresh)raw=readFileSync(path);
   else if(mode==='--download'){
    const res=await fetch('https://veymont.io/preserve/library/'+name,{redirect:'error',signal:AbortSignal.timeout(90000)});
@@ -53,7 +56,14 @@ try{
    offset+=bytes;total++;
   }
   assert.equal(offset,raw.length);
-  if(fresh)writeFileSync(path,raw,{flag:'wx'});
+  if(fresh){
+   const pending=mkdtempSync(join(parts,'pending-'));
+   try{
+    writeFileSync(join(pending,name),raw,{flag:'wx',mode:0o600});
+    if(lstatSync(path,{throwIfNoEntry:false}))throw Error('Part changed during download. Retry verification.');
+    renameSync(join(pending,name),path);
+   }finally{rmSync(pending,{recursive:true,force:true})}
+  }
   console.log(total+' of '+Object.keys(records).length+' verified.');
  }
  if(dest)renameSync(dest,target);

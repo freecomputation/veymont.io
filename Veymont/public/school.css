@@ -1382,6 +1382,12 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .sync-actions button:disabled{opacity:.7;cursor:wait}
 .vm .edition-download{display:inline-block;padding:.75rem 1rem;margin-block:.2rem;border-radius:2px}
 .vm .preservation li{margin-bottom:.75rem}
+.vm .preserve-links{display:flex;gap:.5rem 1.4rem;align-items:center;flex-wrap:wrap}
+.vm .preservation summary{cursor:pointer;color:#6e321f;min-height:44px;padding:.55rem 0}
+.vm .preservation details{border-block:1px solid #b59b7259}
+.vm .preservation dl{border-left:3px double #ac9267;padding:0 0 0 1rem}
+.vm .preservation dt{font-weight:600}
+.vm .preservation dd{margin:.2rem 0 1rem}
 .vm .preservation code{font-size:.95em;overflow-wrap:anywhere}
 @media(max-width:760px){.vm #sync-panel{grid-template-columns:1fr;gap:1rem}.vm .sync-actions{min-width:0}}
 

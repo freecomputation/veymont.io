@@ -2,6 +2,41 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Keep a copy that works offline
+
+The [public download](https://veymont.io/preserve) and the [Veymont folder on GitHub](https://github.com/freecomputation/veymont.io/tree/main/Veymont) carry the same school files for each mirrored release. Keep one complete release together. On a computer with Node.js 22 or later, open a terminal in the folder containing this guide. Check the ZIP checksum against an independent copy before running its scripts. On the GitHub copy, check SHA256SUMS from the repository root. An internal checksum detects damage but cannot authenticate a replacement archive.
+
+### 1. Check the files and collect the sources
+
+Run `node preserve.mjs --verify`. It checks each file listed in preservation.json including the curriculum, static assets, tools and maintenance examples. Preserve the original ZIP as well as the working files. Use a fresh folder when updating to a different release.
+
+Where permitted **outside the United Kingdom**, choose one of the following commands while online. The location flags confirm that the conditions in the rights notes and the private US library instructions below apply to you.
+
+| What to save | Command |
+| --- | --- |
+| School with the KJV | `node collect.mjs --outside-uk` |
+| School with the KJV, all books and supplements for authorized private US use | `node collect.mjs --outside-uk --us` |
+
+These commands save the matching 66 books in `bible-source`, with attribution. To use authorized local Bible files, append `--source "/path/to/Bible-kjv"`. With `--us`, collection also downloads the 87 parts listed in book-manifest.json to `book-parts`. They cover 593 Gutenberg editions, 593 source records and 264 supplements. No requests for fresh titles are made. Repeat a stopped download to check existing parts and fill gaps. If bytes have changed, set the damaged copy aside and retrieve the matching release from a different backup. Never edit the checksums to suppress an error.
+
+Keep this folder with the source notices and a compatible Node.js installer on two separate private drives, preferably in different places. Avoid mixing releases. Check the copies after each move. A clean school ZIP alone still needs a permitted KJV source for setup. Personal notebooks, passwords, sign-in, editorial activity and uploaded work are outside this archive. Export your private notebook separately from My Notebook.
+
+### 2. Rehearse in a fresh folder with the network disconnected
+
+Work on a copy of the saved folder. Allow at least 3 GB of spare space for the full library. Close the reading server first. Pick the same location and library options you used above.
+
+| What to restore | Command |
+| --- | --- |
+| KJV school outside the UK | `node preserve.mjs --restore --outside-uk` |
+| School and private US reading collection | `node preserve.mjs --restore --outside-uk --us` |
+
+Both commands read `bible-source` by default. Append `--source "/path/to/Bible-kjv"` to read a different saved folder. They never fetch missing material. They check every KJV book, prepare the lessons in a temporary directory and run the school checks. The US command also verifies the texts and source records, restores the supplements and checks the first and last paragraphs of every installed edition. Existing files that match are kept. A conflict stops the restore. Work from a new copy and keep your original folder intact.
+
+Run `node start.mjs`. Open the printed address and try Genesis 1, Revelation 22, an Institute map and an installed book. Stop the server with Ctrl+C. Test the saved copy periodically and after each release. `node preserve.mjs --verify --us` checks the public files and book parts without installing anything. Use a full restore to check the separate KJV files too.
+
+Keep `.local`, `bible-source`, `book-parts`, `recovered-books`, temporary folders and personal exports **out of public repositories and web roots**. Share only an unchanged public release or a reviewed source edition that meets the license and hosting instructions below. The rest of this guide describes the curriculum and the individual recovery steps.
+
+
 ## Historical Research Institute
 
 Open /institute to search the five collections. The 82 studies, private research desk, 23 historical illustrations and eight interactive maps are part of the local school. Each study supplies a KJV reference, a question and a source. The primary documents use short extracts. Follow the citations online to check the wider context. Reading a complete Gutenberg edition requires its separately restored library files.
