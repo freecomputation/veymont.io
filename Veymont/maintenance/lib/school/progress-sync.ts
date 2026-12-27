@@ -43,12 +43,13 @@ function location(o:unknown, kind:'courses'|'bible'|'close-reading') {
 }
 function validField(key:string, o:unknown) {
   switch (key) {
-    // Subject 1–11 with lessons 1–16 or seminary s1–s6 with cases 1–6 and practicum 7.
-    // Both use 17 for best examination score and 18 for a reviewed paper.
+    // Subjects 1–11 have 16 lessons. Seminary s1–s6 uses cases 1–6 and practicum 7.
+    // Language tracks l1–l3 have 12 lessons. All use 17 for the best examination
+    // score. Only subjects and seminary courses use 18 for a reviewed paper.
     // The server accepts only numeric marks, never text or individual answers.
     case 'academics':
       return object(o) && Object.entries(o).every(([k,v]) =>
-        /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k) && number(v,1,k.endsWith('-17') ? 8 : 1));
+        /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k) && number(v,1,k.endsWith('-17') ? 8 : 1));
     case 'daily':
       return fields(o,['done','pace']) && typeof o.pace === 'number' && [365,730,1189].includes(o.pace)
         && object(o.done) && Object.entries(o.done).every(([k,d])=>index(k,1189)&&date(d));

@@ -1747,3 +1747,40 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .ed-paragraph .park-reference{font-size:1rem;margin:.8rem 0}
 @media(max-width:38rem){.vm .reading-step a,.vm .pulpit-choices a{padding:.4rem 0}.vm .reading-step{gap:.15rem .9rem}}
 @media print{.vm .reading-step,.vm .pulpit-choices,.vm .pulpit-line{display:none}}
+
+/* Biblical Languages */
+.vm .lang-school{overflow-wrap:anywhere}
+.vm .lang-row{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.6rem;border-top:1px solid #bda989;padding:1.6rem 0}
+.vm .lang-row:first-of-type{margin-top:2.4rem}
+.vm .lang-row>div:first-child{font:2.1rem/1.55 Georgia,"Times New Roman",serif;text-align:center;color:#753218}
+.vm .lang-row h2,.vm .lang-outline h2{font-size:1.5rem;line-height:1.22;margin:0}
+.vm .lang-row p,.vm .lang-outline p{margin:.5rem 0;font-size:1.08rem;line-height:1.5}
+.vm .lang-outline{padding-inline-start:1.75rem}
+.vm .lang-outline li{padding:1.1rem 0;border-bottom:1px solid #cebb9b}
+.vm .lang-outline li::marker{color:#845129;font-variant-numeric:tabular-nums}
+.vm .lang-school [id^=lang-step-]{color:#415727}
+.vm .lang-text{margin:1.6rem 0;padding:1.25rem 0 1rem;border-block:1px solid #bda989;break-inside:avoid}
+.vm .lang-text figcaption{font:600 1.12rem/1.5 Georgia,serif;color:#62381f;text-align:start}
+.vm .lang-text .verses p{margin:.65rem 0}
+.vm .lang-text .lang-line{font:clamp(1.45rem,3.6vw,1.95rem)/1.9 "Times New Roman",Times,serif;text-align:start;word-spacing:.1em;letter-spacing:normal;margin:1rem 0}
+.vm .lang-line>*{display:inline-block;max-width:100%;unicode-bidi:isolate}
+.vm .lang-line mark{background:#efd697;color:#3d2413;padding-inline:.1em;border-radius:.13em;text-decoration:underline #895121 1px;text-underline-offset:.3em}
+.vm .lang-text li{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1rem;padding:.5rem 0;font-size:1rem}
+.vm .lang-text ul{padding:0;margin:0}
+.vm .lang-text bdi{font:1.55rem/1.75 "Times New Roman",Times,serif}
+.vm .lang-source,.vm .lang-text details{font-size:1rem}
+.vm .lang-school summary{cursor:pointer;line-height:1.5;padding:.65rem 0;color:#693318}
+.vm .lang-solution,.vm .lang-guide{border-inline-start:3px solid #ad7e40;padding-inline-start:1.15rem;margin:1rem 0 2rem}
+.vm .lang-school fieldset,.vm .lang-school legend,.vm .lang-school label span{min-inline-size:0;max-inline-size:100%}
+.vm .lang-school #study{scroll-margin-top:5rem}
+@media(max-width:580px){
+ .vm .lang-row{grid-template-columns:minmax(0,1fr);gap:.2rem}
+ .vm .lang-row>div:first-child{text-align:left;font-size:1.8rem}
+ .vm .lang-row a,.vm #lang-next{display:inline-block;padding:.5rem 0}
+ .vm .lang-outline h2{font-size:1.3rem}
+}
+@media print{
+ .vm .lang-school #lang-progress,.vm .lang-school .actions{display:none}
+ .vm .lang-school fieldset,.vm .lang-text{break-inside:avoid}
+ .vm .lang-line mark{color:inherit;background:none;text-decoration:underline}
+}

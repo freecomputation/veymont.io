@@ -1,6 +1,6 @@
 // Metadata comes only from published lessons. Never use a cookie, a submitted
 // response, a query, a request host or the personalised part of a page.
-import {lectures,guides,guided,courses,closeReadings,films,themes,seminary,tutorials} from '../.local/data.mjs';
+import {lectures,guides,guided,courses,closeReadings,films,themes,seminary,languageCourses,tutorials} from '../.local/data.mjs';
 const base='https://veymont.io';
 const brand='Veymont';
 const lessons=courses.flatMap(course=>course.lessons);
@@ -21,6 +21,7 @@ const indexes={
  '/bibliography':['Search the Christian library | Books and sermons','Find historical books, homilies and sermons by author or subject. Follow annotated Bible reading guides and prepare a bibliography for preaching or study.'],
  '/library':['Theological library and Bible reference works','Browse historical Christian books, dictionaries, commentaries and reference tools. Follow a passage from Scripture to the authors who discussed it.'],
  '/desk-tools':['Bible Study Desk | KJV study tools','Compare KJV passages, search a concordance, practise verses and look up Bible words. Save your reading notes and research in this browser.'],
+ '/languages':['School of Biblical Languages','Learn Biblical Hebrew, New Testament Greek and Biblical Aramaic through 36 lessons, guided KJV readings and independent passage exercises.'],
  '/seminary':['Pastoral Seminary','Study six advanced pastoral courses with KJV case readings, examinations, research papers and written ministry practice.'],
  '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in short studies and full courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
  '/seminars':['Free Bible and theology seminars','Choose from twelve seminars in biblical reading, doctrine and interpretation. Each includes three lessons with Scripture, discussion and a self-check.'],
@@ -52,7 +53,7 @@ export function metadata(path,publicTitle='',summary='',hide=false){
  const root='/'+section;
  if(path==='/bibliography')add('Library','/library');
  if(id&&indexes[root])add(indexes[root][0].split(' | ')[0],root);
- let entity,collection=['/seminary','/bible','/bibliography','/courses','/library','/topics','/close-reading','/watch','/questions','/seminars'].includes(path);
+ let entity,collection=['/languages','/seminary','/bible','/bibliography','/courses','/library','/topics','/close-reading','/watch','/questions','/seminars'].includes(path);
  if(book&&['bible','courses','close-reading'].includes(section)){
   const name=id==='psalms'&&n?'Psalm':book.name;
   const ref=name+(n?' '+n:'');
@@ -85,6 +86,12 @@ export function metadata(path,publicTitle='',summary='',hide=false){
   const lesson=lessons[+id-1];add('Seminars','/seminars');
   title=lesson.title+' · '+lesson.ref;
   description=lesson.ref+'. '+lesson.text[0];entity='LearningResource';
+ }else if(section==='languages'&&id){
+  const course=languageCourses.find(c=>c.slug===id);
+  if(n)add(course.name,root+'/'+id);
+  title=n?publicTitle:course.name+' | School of Biblical Languages';
+  description=n==='exam'?'Review '+course.name+' with eight questions, explanations and links to the lessons.':n?course.name+' · Lesson '+n+'. '+course.lessons[+n-1].aim:course.description;
+  entity=n?'LearningResource':'Course';
  }else if(section==='seminary'&&id){
   const course=seminary.find(c=>c.slug===id);
   if(n)add(course.title,root+'/'+id);

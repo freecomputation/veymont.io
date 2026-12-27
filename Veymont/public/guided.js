@@ -265,29 +265,34 @@ ${table(['Reading date','Chapters'],days)}</main>
   if(academicRows&&panel.dataset.academicList&&window.academicProgress){
    academicRows.textContent='';
    const list=JSON.parse(panel.dataset.academicList);
-   let done=0,seminaryDone=0,seminaryComplete=0;
+   let done=0,terms=0,termComplete=0,seminaryDone=0,seminaryComplete=0;
+   let languages=0,languageDone=0,languageComplete=0;
    for(const [id,slug,name] of list){
+    const advanced=/^s[1-6]$/.test(id),language=/^l[1-3]$/.test(id);
+    if(language)languages++;
+    else if(!advanced)terms++;
     const result=window.academicProgress(id);
     if(!result)continue;
     const {count,score,paper,complete}=result;
-    const advanced=typeof id==='string'&&/^s[1-6]$/.test(id);
     if(!count&&!score&&!paper&&!result.practice)continue;
-    if(advanced){seminaryDone+=result.total;if(complete)seminaryComplete++}else done+=count;
-    const row=[name,advanced?count+'/6 · '+(result.practice?'Practicum done':'Practicum due'):count+' / 16',score?score+' / 8':'—',paper?'Done':'—'];
+    if(language){languageDone+=count;if(complete)languageComplete++}
+    else if(advanced){seminaryDone+=result.total;if(complete)seminaryComplete++}
+    else{done+=count;if(complete)termComplete++}
+    const row=[name,advanced?count+'/6 · '+(result.practice?'Practicum done':'Practicum due'):count+(language?' / 12':' / 16'),score?score+' / 8':'—',!language&&paper?'Done':'—'];
     subjects.push(row);
     const tr=el('tr',''),th=el('th',''),a=el('a',name);
-    th.scope='row';a.href=(advanced?'/seminary/':'/topics/')+slug;th.appendChild(a);
+    th.scope='row';a.href=(language?'/languages/':advanced?'/seminary/':'/topics/')+slug;th.appendChild(a);
     tr.append(th,...row.slice(1).map(cell=>el('td',cell)));academicRows.appendChild(tr);
     if(complete){
      subjectTitles.add(name);
-     certificates.set(name,advanced?'Six cases · Exam '+score+' of 8 · Paper and practicum':'16 lessons · Exam '+score+' of 8 · Independent research paper');
+     certificates.set(name,language?'12 lessons · Exam '+score+' of 8':advanced?'Six cases · Exam '+score+' of 8 · Paper and practicum':'16 lessons · Exam '+score+' of 8 · Independent research paper');
      select.appendChild(el('option',name));
     }
    }
    get('transcript-subjects').hidden=!subjects.length;
-   const terms=list.filter(([id])=>!/^s[1-6]$/.test(id)).length;
-   get('term-tally').textContent=done+' of '+terms*16+' lessons · '+(subjectTitles.size-seminaryComplete)+' of '+terms+' subjects complete';
+   get('term-tally').textContent=done+' of '+terms*16+' lessons · '+termComplete+' of '+terms+' subjects complete';
    if(get('sem-tally'))get('sem-tally').textContent=seminaryDone+' of 54 requirements · '+seminaryComplete+' of 6 courses complete';
+   if(get('lang-tally'))get('lang-tally').textContent=languageDone+' of '+languages*12+' lessons · '+languageComplete+' of '+languages+' courses complete';
   }
   const any=Boolean(subjects.length||books.length||stats?.guided||stats?.partial||seminars);
   const empty=get('transcript-empty');

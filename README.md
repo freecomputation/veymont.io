@@ -37,6 +37,8 @@ The hosted school now serves all 593 Project Gutenberg editions from object stor
 
 The [Living School](https://veymont.io/guided/plan#school) combines daily KJV readings with three paths through all 11 academic subjects. Choose one to four years and keep your previous work. The [Pastoral Seminary](https://veymont.io/seminary) includes six independent courses, 36 case studies, six exams, six research papers and six written practicums. No recording is required. Both programs run in the independent edition. The public archive excludes private writing and progress records.
 
+The [School of Biblical Languages](https://veymont.io/languages) offers 12 lessons each in Biblical Hebrew, New Testament Greek and Biblical Aramaic. Each lesson pairs two KJV passages with marked source words and three questions. Each course has its own eight-question examination. Study any lesson in any order. Lesson marks and best scores appear in the study record. The independent copy keeps these marks in the browser.
+
 ## Sermon archive
 
 The [sermon library](https://veymont.io/watch/pulpit) now includes 2,160 historical sermons, 61 addresses, 1,527 expositions, three other historical items and four alternate printings. The 66 original written sermons remain part of the public edition. The hosted school also offers 73 recordings supplied by their publisher. To open historical books locally, install the corresponding source volumes as described in the recovery guide. Subject and doctrine labels are suggested search terms. Opening matches indicate a KJV quotation found in the opening paragraphs.
@@ -47,7 +49,7 @@ The [six volumes of The New Park Street Pulpit](https://veymont.io/bibliography/
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 187 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 131 (source `62ac78e40f3e3f3af2074c02be905d1c71956cbc`). The SHA-256 of the separately packaged Veymont.zip is `7799feaef154b1e44fc187129f03e189e1580703fd5dd8ff44e46d2bc4d64077`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 188 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 132 (source `2c1ab48034975158dfb5aab4e88f7757f31838e7`). The SHA-256 of the separately packaged Veymont.zip is `f2c6a51b0ffbc6a1659884fdb8bdf09e07b7a1cd3108649514e6d7d6691dda9d`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ## Historical files
 

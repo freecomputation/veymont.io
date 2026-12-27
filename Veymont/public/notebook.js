@@ -138,7 +138,7 @@
    if(key==='size'||key==='path-pace')return typeof v==='number';
    if(key==='dark')return typeof v==='boolean';
    if(key==='academics')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,n])=>
-    /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1));
+    /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1));
    if(key==='curriculum')return !!v&&typeof v==='object'&&Object.keys(v).length===4&&['scripture','ministry','history'].includes(v.path)&&
     [1,2,3,4].includes(v.years)&&['any','weekdays'].includes(v.days)&&typeof v.start==='string'&&/^\d{4}-\d\d-\d\d$/.test(v.start)&&v.start>='1900-01-01'&&v.start<='9995-12-31'&&Number.isFinite(Date.parse(v.start))&&new Date(v.start).toISOString().slice(0,10)===v.start;
    if(key==='academic-plan')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,a])=>

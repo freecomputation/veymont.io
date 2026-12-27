@@ -44,7 +44,7 @@
   const out={},daily=local('daily'),guided=local('guided'),record=local('record');
   const marksBySubject=local('academics');
   if(marksBySubject)out.academics=validMap(marksBySubject,(k,v)=>
-   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=(k.endsWith('-17')?8:1));
+   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=(k.endsWith('-17')?8:1));
   if(daily){
    if(![365,730,1189].includes(daily.pace))throw Error('storage');
    out.daily={pace:daily.pace,done:validMap(daily.done,(k,v)=>index.test(k)&&+k<=1189&&typeof v==='string'&&stamp.test(v))};

@@ -1,5 +1,5 @@
 import {citationText} from './margins.mjs';
-import {themes,books,seminary} from '../.local/data.mjs';
+import {themes,books,seminary,languageCourses} from '../.local/data.mjs';
 import {words} from './reading.mjs';
 import {watchBeside} from './media.mjs';
 
@@ -148,7 +148,7 @@ function paper(t,writing,paperLibrary){
 export async function topics(path,writing,asset,gb,paperLibrary){
  if(path==='/topics')return render('Topical courses',`<p class="crumb"><a href="/courses">Courses</a></p><p class="eyebrow">Independent studies</p><h1>Topical courses</h1>
  <p class="lead">Choose a subject for a full term or follow a single theme through four short lessons. Every reading is open.</p>
- <nav class="term-nav" aria-label="Choose a course list"><a href="/seminary">Pastoral Seminary</a><a href="#subjects">Academic subjects</a><a href="#themes">Bible themes</a><a href="/my-study">My Study</a></nav>
+ <nav class="term-nav" aria-label="Choose a course list"><a href="/seminary">Pastoral Seminary</a><a href="/languages">Biblical Languages</a><a href="#subjects">Academic subjects</a><a href="#themes">Bible themes</a><a href="/my-study">My Study</a></nav>
  ${subjectsHTML()}
  <h2 class="part" id="themes">Bible themes</h2>${listCourses(themes.filter(t=>!t.subject))}`,'medium');
  const [, ,slug,k,...extra]=path.split('/'),t=themes.find(x=>x.slug===slug);
@@ -244,4 +244,69 @@ export async function seminaryPage(path,writing,asset,gb,paperLibrary){
  if(!isCase)body+=`<fieldset id="term-criteria"><legend>Review your work</legend>${item.rubric.map(r=>`<label><input type="checkbox"><span>${safe(r)}</span></label>`).join('')}</fieldset>`;
  body+=finish(slot).replace('data-slot=',`data-min="${min}" data-refs="${refs}" data-slot=`).replace('Mark lesson complete',isCase?'Record case study':'Record practicum');
  return render(item.title,head+body+`<div class="actions"><button type="button" class="text-button" id="sem-download">Download my writing</button><button class="text-button" type="button" id="sem-print">Print my writing</button></div><div hidden id="sem-copy"></div></section>${nav}</article>`);
+}
+
+const languageRoot='/languages';
+const sourceNote=`<details class="lang-source"><summary>About the texts and word numbers</summary>
+<p>The King James Bible is the reading text. Compare the two lines as whole verses. A single English word may stand for several forms, and the two lines often put words in different orders.</p>
+<p>Hebrew and Aramaic use the Westminster Leningrad Codex with word analysis by the <a href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> project, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A slash separates parts of a word. Greek uses <a href="https://github.com/byztxt/greektext-textus-receptus">Maurice A. Robinson’s parsed Textus Receptus</a> in the public domain. The Greek display uses unaccented letters.</p>
+<p>Veymont selects verses, formats the words and codes, and highlights the forms for each exercise. A number beginning with H or G identifies a dictionary entry. The other code describes how the word is used in that verse. Where a source gives several analyses, the list keeps them together.</p></details>`;
+async function languageFigure(course,item,practice,asset,gb){
+ const {lang}=course,{id,c,a,ref,url}=reference(practice?item.practice:item.ref);
+ const tokens=practice?item.exercise:item.example,selected=practice?item.target:item.focus;
+ const verse=gb?'':(await asset('/scripture/'+id+'.json'))[+c-1][a-1];
+ const line=tokens.map(([word],i)=>selected.includes(i)?`<mark>${safe(word)}</mark>`:`<span>${safe(word)}</span>`).join(' ');
+ const forms=tokens.map(([word,morph,lemma],i)=>selected.includes(i)?
+  `<li><bdi lang="${lang}">${safe(word)}</bdi><span>${safe(morph)}</span>${lemma?`<span>${safe(lemma)}</span>`:''}</li>`:'').join('');
+ return `<figure class="lang-text"><figcaption>${link(url,ref)} · KJV</figcaption>
+ ${verse?`<div class="verses"><p>${words(id,c,a,verse)}</p></div>`:'<p>Read this verse in your own Bible.</p>'}
+ <p class="lang-line" lang="${lang}" dir="${lang==='grc'?'ltr':'rtl'}">${line}</p>
+ <details><summary>Highlighted forms and word numbers</summary><ul>${forms}</ul></details></figure>`;
+}
+function languageCheck(course,part,questions){
+ const base=languageRoot+'/'+course.slug;
+ const exam=part==='exam';
+ return `<h2>${exam?'Course review':'Check your understanding'}</h2>
+ <p>${exam?'Answer at least six of eight correctly to pass. Your best score goes on your study record.':'Answer all three correctly to record this lesson. You can read the explanations and try again as often as you like.'}</p>
+ ${exam?'<p id="term-best"></p>':''}<noscript>Enable JavaScript to check your answers and record progress.</noscript>
+ <div id="term-exam">${questions.map(({prompt,options,why,lesson},j)=>{
+  const n=lesson||+part;
+  const offset=(Number(course.id[1])+n+[1,0,2,2,0,1,0,2][j])%3;
+  return `<fieldset><legend>${j+1}. ${safe(prompt)}</legend>
+  ${[0,1,2].map(k=>[(k+offset)%3,k]).map(([index,k])=>`<label><input type="radio" name="lang-${j}" value="${k}"${index===0?' data-key':''}><span>${safe(options[index])}<span class="term-reason" hidden>${index===0?safe(why):''}</span></span></label>`).join('')}
+  <p class="small" hidden>${link(base+'/'+n+'#study','Review lesson '+n+' · '+course.lessons[n-1].title)}</p></fieldset>`;
+ }).join('')}</div>
+ <p id="term-result" tabindex="-1" role="status"></p><p id="term-status" role="status"></p>
+ <div class="actions"><button class="primary" type="button" id="term-grade">Check my answers</button><button type="button" class="text-button" hidden id="term-retry">Try again</button></div>`;
+}
+export async function languagePage(path,asset,gb){
+ if(path===languageRoot)return render('School of Biblical Languages',`<article class="term lang-school">
+ <p class="crumb">${link('/courses','Courses')} &nbsp; / &nbsp; ${link('/my-stats#transcript','Study record')}</p>
+ <p class="eyebrow">Three introductory courses · 36 lessons · KJV</p><h1>School of Biblical Languages</h1>
+ <p class="lead">Read a verse in the King James Bible, trace the highlighted words in the original language, then try a second passage on your own.</p>
+ ${languageCourses.map((c,i)=>`<section class="lang-row"><div aria-hidden="true" lang="${c.lang}" dir="${i===1?'ltr':'rtl'}">${['אוֹר','λογος','שְׁלָם'][i]}</div><div><h2>${link(languageRoot+'/'+c.slug,c.name)}</h2><p>${safe(c.description)}</p>
+ <a href="${languageRoot}/${c.slug}/1">Begin lesson one</a> &nbsp; · &nbsp; ${link(languageRoot+'/'+c.slug,'All 12 lessons')}</div></section>`).join('')}
+ <h2>Where to begin</h2><p>Start with the first lesson of any course. Hebrew and Aramaic share a script, so a few lessons in Hebrew will help with Aramaic. Greek begins with its own alphabet. Every lesson and exam is open from the start.</p>
+ <p>Complete all 12 lesson checks and pass the eight-question exam for a course to appear as complete in your <a href="/my-stats#transcript">study record</a>. Your answers stay on the page. Your browser keeps your marks and can sync them with your other devices if you have linked them.</p>
+ ${sourceNote}<nav class="actions">${link('/language','Word studies')}${link('/morphology','Word forms')}${link('/dictionary/grammar','Grammar')}${link('/courses','All courses')}</nav></article>`);
+ const [,,slug,part,...rest]=path.split('/'),course=languageCourses.find(c=>c.slug===slug);
+ if(!course||rest.length||(part!==undefined&&!/^(?:[1-9]|1[0-2]|exam)$/.test(part)))return null;
+ const base=languageRoot+'/'+slug,exam=part==='exam',step=part&&!exam;
+ const head=`<article class="term lang-school" data-academic="${course.id}" data-language="${slug}"${step?` data-language-step="${part}"`:''}>
+ <p class="crumb">${link(languageRoot,'Biblical Languages')} &nbsp; / &nbsp; ${part?link(base,course.name):link('/my-stats#transcript','Study record')}</p>`;
+ const progress=`<div id="lang-progress" class="term-head"><div><span id="lang-count">12 lessons · One exam</span><progress aria-label="Lessons and exam passed" id="lang-meter" max="13" value="0"></progress></div><a id="lang-next" href="${base}/1">Begin lesson one</a></div>`;
+ if(!part)return render(course.name,head+`<p class="eyebrow">Biblical Languages · KJV</p><h1>${safe(course.name)}</h1><p class="lead">${safe(course.description)}</p>${progress}
+ <ol class="lang-outline">${course.lessons.map((item,i)=>`<li><h2>${link(base+'/'+(i+1),item.title)}</h2><span class="small" id="lang-step-${i+1}"></span><p>${safe(item.aim)}</p></li>`).join('')}</ol>
+ <h2>${link(base+'/exam','Course examination')}</h2><span id="lang-step-17"></span><p>Complete all twelve lessons and score at least six of eight on the exam to finish this course. Repeat any exercise for practice.</p>
+ ${sourceNote}<nav class="actions">${link('/my-stats#transcript','Study record')}${link(languageRoot,'All language courses')}</nav></article>`);
+ if(exam)return render(course.name+' examination',head+`<p class="eyebrow">Course examination · KJV</p><h1>${safe(course.name)}</h1>
+ ${languageCheck(course,part,course.exam)}${progress}<nav class="actions">${link(base,'Course outline')}${link('/my-stats#transcript','Study record')}</nav></article>`);
+ const lesson=course.lessons[+part-1];
+ const [example,exercise]=await Promise.all([false,true].map(practice=>languageFigure(course,lesson,practice,asset,gb)));
+ return render(lesson.title+' · '+course.name,head+`<p class="eyebrow">${safe(course.name)} · Lesson ${part} of 12</p><h1>${safe(lesson.title)}</h1>
+ <p class="lead">${safe(lesson.aim)}</p><section id="study">${example}${lesson.lesson.map(t=>`<p>${safe(t)}</p>`).join('')}<p class="lang-guide">${safe(lesson.guide)}</p></section>
+ <section><h2>Try another passage</h2><p>${safe(lesson.task)}</p>${exercise}
+ <details class="lang-solution"><summary>Compare your reading</summary><p>${safe(lesson.solution)}</p></details></section>
+ ${languageCheck(course,part,lesson.questions)}
+ <nav class="actions">${+part>1?link(base+'/'+(+part-1),'Previous lesson'):''}${link(base,'Course outline')}${+part===12?link(base+'/exam','Take the exam'):link(base+'/'+(+part+1),'Next lesson')}</nav>${progress}${sourceNote}</article>`);
 }

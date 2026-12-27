@@ -8,7 +8,7 @@
   const value=JSON.parse(localStorage.getItem(key)||'{}');
   if(!value||typeof value!=='object'||Array.isArray(value))throw Error('storage');
   if(key===storage&&!Object.entries(value).every(([k,n])=>
-   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78]))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1)))throw Error('invalid');
+   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1)))throw Error('invalid');
   return value;
  }
  function subject(id){
@@ -21,9 +21,14 @@
     const count=steps.slice(0,6).filter(finished).length,total=steps.filter(finished).length;
     return {count,score,paper,practice,has,finished,total,next,complete:total===9};
    }
+   const language=/^l[1-3]$/.test(id),lessons=language?12:16,score=has(17);
    let first=1,count=0;
-   for(let i=1;i<=16;i++)if(has(i)){count++;if(first===i)first++}
-   const score=has(17),paper=has(18),complete=count===16&&score>=6&&!!paper;
+   for(let i=1;i<=lessons;i++)if(has(i)){count++;if(first===i)first++}
+   if(language){
+    const next=first<=12?String(first):score<6?'exam':'';
+    return {count,score,has,next,complete:!next};
+   }
+   const paper=has(18),complete=count===16&&score>=6&&!!paper;
    const next=first<=16?String(first):score<6?'exam':!paper?'paper':'';
    return {count,score,paper,has,complete,next};
   }catch{return null}
@@ -31,6 +36,7 @@
  window.academicProgress=subject;
  if(get('daily-record'))return;
  const article=document.querySelector('[data-academic]'),id=article?.dataset.academic;
+ const language=/^l[1-3]$/.test(id),step=language?article.dataset.languageStep:undefined;
  const outline=get('term-count'),resume=get('term-resume'),submit=get('term-submit');
  const status=get('term-status'),date=get('term-date'),pace=get('term-pace');
  const exam=get('term-exam'),grade=get('term-grade'),retry=get('term-retry');
@@ -128,8 +134,25 @@
    return;
   }
   const s=subject(id);
-  if(!s){warn(missing);return}
+  if(!s){warn(missing);if(get('lang-count'))get('lang-count').textContent=missing;return}
   if(get('term-best'))get('term-best').textContent=s.score?'Best · '+s.score+'/8'+(s.score>=6?' · Passed':''):'';
+  if(language){
+   const passed=s.score>=6,total=s.count+Number(passed);
+   if(get('lang-progress')){
+    get('lang-count').textContent=s.count+' of 12 lessons'+(s.score?' · Exam '+s.score+'/8':'')+(s.complete?' · Course complete':'');
+    get('lang-meter').value=total;
+    const next=get('lang-next');
+    next.href='/languages/'+article.dataset.language+'/'+(s.next||'exam');
+    next.textContent=s.complete?'Review exam':s.next==='exam'?(s.score?'Retry exam':'Take the exam'):'Continue to lesson '+s.next;
+   }
+   for(let n=1;n<=12;n++){
+    const label=get('lang-step-'+n);
+    if(label)label.textContent=s.has(n)?'✓ Complete':'';
+   }
+   const score=get('lang-step-17');
+   if(score)score.textContent=s.score?(passed?'✓ Passed · ':'Retry · ')+s.score+'/8':'';
+   return;
+  }
   if(submit&&submit.hidden&&!s.has(+submit.dataset.slot)){submit.hidden=false;warn('')}
   if(submit&&s.has(+submit.dataset.slot)){
    submit.hidden=true;
@@ -251,13 +274,19 @@
      reason.prepend(prefix);
     }
    });
-   result.textContent=correct+' of 8 correct. '+(correct>=6?'You met the exam requirement. ':'Review the explanations and try again. ')+
-    (id[0]==='s'?'Read the explanation with each correct answer.':'Read the feedback under each answer.');
-   if(correct)mark(17,correct);
+   if(step!==undefined){
+    const passed=correct===3&&sets.length===3;
+    result.textContent=correct+' of 3 correct. '+(passed?'You met the lesson requirement.':'Review the explanations and try again.');
+    if(passed&&(!/^(?:[1-9]|1[0-2])$/.test(step)||!mark(+step)))result.textContent+=' This mark could not be saved.';
+   }else{
+    result.textContent=correct+' of 8 correct. '+(correct>=6?'You met the exam requirement. ':'Review the explanations and try again. ')+
+     (language||id[0]==='s'?'Read the explanation with each correct answer.':'Read the feedback under each answer.');
+    if(correct&&!mark(17,correct)&&language)result.textContent+=' This mark could not be saved.';
+   }
    grade.hidden=true;retry.hidden=false;result.focus();
    const review=document.createElement('button');
    review.type='button';review.className='text-button';review.id='term-review';
-   review.textContent=correct===8?'Read explanations':'Review first missed question';
+   review.textContent=correct===sets.length?'Read explanations':'Review first missed question';
    review.onclick=()=>{const target=sets[selected.findIndex(v=>!v.hasAttribute('data-key'))]||sets[0];target.tabIndex=-1;target.focus()};
    retry.before(review);
   };
