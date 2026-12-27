@@ -31,7 +31,7 @@ The edition contains the editable curriculum for all 66 books, 1,189 chapter stu
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 172 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 119 (source `708d17d89dff4b98f8c7827137ad103a3bf7af3b`). The SHA-256 of the separately packaged Veymont.zip is `5a4d668a1eb8d96bb097b303070414cb274ebedc1e737cbdddbb055587e860a7`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 172 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 120 (source `7953305268259bd349d5191152b42f57d0ae44c8`). The SHA-256 of the separately packaged Veymont.zip is `5a4d668a1eb8d96bb097b303070414cb274ebedc1e737cbdddbb055587e860a7`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ## Historical files
 
