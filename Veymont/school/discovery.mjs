@@ -1,6 +1,6 @@
 // Metadata comes only from published lessons. Never use a cookie, a submitted
 // response, a query, a request host or the personalised part of a page.
-import {guides,guided,courses,closeReadings,films,themes,tutorials} from '../.local/data.mjs';
+import {lectures,guides,guided,courses,closeReadings,films,themes,tutorials} from '../.local/data.mjs';
 const base='https://veymont.io';
 const brand='Veymont';
 const lessons=courses.flatMap(course=>course.lessons);
@@ -24,7 +24,7 @@ const indexes={
  '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in short studies and full courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
  '/seminars':['Free Bible and theology seminars','Choose from twelve seminars in biblical reading, doctrine and interpretation. Each includes three lessons with Scripture, discussion and a self-check.'],
  '/questions':['Questions of faith and Christian doctrine','Enter the debate hall to compare interpretations of Scripture. Read objections, replies and historical sources on faith, election, perseverance and more.'],
- '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and two illustrated lectures.'],
+ '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and the interactive lecture hall.'],
  
  '/about':['About the School of Scripture','Learn how Veymont teaches the King James Bible, why every course is free and how the school selects its art and red-letter readings.'],
  '/help':['Help with Bible study and the notebook','Learn how to follow a Bible course, compare Scripture, prepare a sermon, print a study collection and keep a backup of your notebook.'],
@@ -104,7 +104,9 @@ export function metadata(path,publicTitle='',summary='',hide=false){
  }else if(section==='watch'&&id){
   const film=films.find(f=>f.slug===id);
   description=film?film.ref+'. '+film.desc:summary||'Watch '+title+' in the Veymont lecture hall.';
-  if(['waters','voyage'].includes(id))entity='LearningResource';
+  if(['waters','voyage'].includes(id)||lectures.series.some(l=>l.slug===id))entity='LearningResource';
+  if(id==='hall'||id==='pulpit')collection=true;
+  if(id.startsWith('sermon-'))entity='Article';
  }
  title=clean(title);description=excerpt(description);
  const pageTitle=title+' | '+brand;

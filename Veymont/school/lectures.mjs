@@ -1,3 +1,4 @@
+import {tools,notes,endStudy,reading,quiz} from './hall.mjs';
 import {lectures} from '../.local/data.mjs';
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -33,16 +34,38 @@ function waters(){
  <span aria-label="Psalm ${ch}">Ps. ${ch}</span><div>${Array.from({length:b-a+1},(_,j)=>`<a aria-label="Psalm ${ch} verse ${a+j}" href="/bible/psalms/${ch}#v${a+j}">${a+j}</a>`).join('')}</div></div>`).join('')}
  <p class="small">Each row ends with the singer speaking to the soul. Read the three marked verses in sequence. What changes when the singer speaks about a face?</p></figure>`;
 }
-export function lecturePage(l){
- const journey=l.slug==='voyage',other=lectures.lessons.find(t=>t!==l);
+function chart(l){
+ const [first]=l.scenes;
+ const markers=l.scenes.map(({place,point:[x,y]},i)=>{
+  const side=x>320?-1:1;
+  return `<g data-pin="${i}"${i?' visibility="hidden"':''}><path stroke="#692619" stroke-width="1.5" d="M${x},${y}l${side*27},-12"/><circle cx="${x}" cy="${y}" fill="#8b291b" r="7" stroke="#fff7dc" stroke-width="3"/><text x="${x+side*30}" y="${y-5}" text-anchor="${side===1?'start':'end'}" font-size="23" fill="#442413" stroke="#ffefd0" stroke-width="5" paint-order="stroke">${esc(place)}</text></g>`
+ }).join('');
+ return `<section id="chart" class="hall-chart"><h2>Places and sequence</h2>
+ <figure><svg viewBox="0 0 640 320" aria-labelledby="locator" role="img">
+ <rect width="640" height="320" fill="#adcbcb"/><path fill="#e9dab5" stroke="#897041" stroke-width="1.3" fill-rule="evenodd" d="${l.chart}"/>
+ <path d="M80 0V320M240 0V320M400 0V320M560 0V320M0 80H640M0 160H640M0 240H640" stroke="#755829" stroke-opacity=".45" stroke-dasharray="3 7"/>
+ <g transform="translate(611,26)" fill="#512918"><text text-anchor="middle" font-size="16">N</text><path d="M0 4L-6 28L0 23L6 28Z"/></g>${markers}</svg>
+ <figcaption id="locator" aria-live="polite">${esc(first.place)} · ${esc(first.when)}</figcaption></figure>
+ <p class="small">Choose a moment to locate a place in the reading. Pins show approximate locations, including proposed identifications. North is up. Coastlines are modern.</p>
+ <ol class="hall-dates" id="timeline">${l.scenes.map((s,i)=>`<li><button type="button" hidden data-locate="${i}" aria-pressed="${!i}"><span>${esc(s.place)}</span>${esc(s.when)}</button><a href="#scene-${i+1}">${esc(s.title)}</a></li>`).join('')}</ol></section>`;
+}
+function plate(p){
+ return `<figure class="hall-plate"><a href="/${p.name}.jpg" target="_blank" rel="noopener"><img src="/${p.name}.jpg" alt="${esc(p.alt)}"></a>
+ <figcaption><b>Look closely</b><p>${esc(p.prompt)}</p>
+ <small><a href="${esc(p.url)}" rel="noreferrer">${esc(p.credit)}</a>${p.name==='harvest'?' <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a> · Web size.':''} A later artist’s interpretation.</small></figcaption></figure>`;
+}
+export function lecturePage(l,gb=false){
+ const journey=l.slug==='voyage',original=!!l.plate;
  const contents=l.scenes.map((s,i)=>`<li><a href="#scene-${i+1}">${esc(s.title)}</a></li>`).join('');
- return `<p class="crumb"><a href="/watch">Watch</a> &nbsp; / &nbsp; <a href="/watch#lectures">Illustrated lectures</a></p>
- <p class="eyebrow">${journey?'A voyage in Acts':'Poetry and place'} &nbsp; · &nbsp; ${l.ref}</p>
- <h1>${esc(l.title)}</h1><p class="lead">${esc(l.lead)}</p>
- <nav class="actions"><a href="#lecture">Begin the lecture</a><a href="#scenes">Choose a scene</a><a href="#sources">Sources</a></nav>
- ${journey?voyage():waters()}
- <nav id="scenes" aria-label="Lecture scenes"><ol>${contents}</ol></nav>
+ return `<p class="crumb"><a href="/watch">Watch</a> &nbsp; / &nbsp; <a href="/watch/hall">Interactive Lecture Hall</a></p>
+ <p class="eyebrow">${esc(l.period||l.ref)} &nbsp; · &nbsp; Six scenes</p>
+ <h1>${esc(l.title)}</h1><p class="lead">${esc(l.summary||l.lead)}</p>
+ <nav class="actions"><a class="primary" href="#lecture">Begin the lecture</a><a href="#chart">${l.slug==='waters'?'Refrain':'Map'}</a><a href="${original?'#timeline':'#scenes'}">Scenes</a><a href="#sources">Sources</a></nav>
+ ${original?plate(l.plate)+chart(l):journey?voyage():waters()}
+ <nav id="scenes" aria-label="Lecture scenes">${original?'':`<ol>${contents}</ol>`}</nav>
+ ${tools()}
  <section id="lecture" data-slug="${l.slug}" aria-label="Lecture and transcript">
+
  <div id="lecture-controls" hidden role="group" aria-label="Lecture player">
   <div class="actions">
     <button type="button" class="text-button" id="lecture-view">Show one scene</button>
@@ -60,10 +83,8 @@ export function lecturePage(l){
       <option value="180">180 words a minute</option>
     </select>
     <button type="button" class="primary" id="lecture-follow" aria-describedby="lecture-help">Follow silently</button>
-    <button type="button" class="text-button" id="lecture-read" aria-describedby="lecture-voice" disabled>Read aloud</button>
     <button type="button" class="text-button" id="lecture-stop" disabled>Stop</button>
   </div>
-  <p class="small" id="lecture-voice">Read aloud uses a computer voice on this device when available.</p>
   <p class="small" id="lecture-status" role="status" aria-atomic="true"></p>
   <div class="actions">
     <label for="lecture-remember"><input type="checkbox" id="lecture-remember" autocomplete="off"> Remember my scene</label>
@@ -73,15 +94,19 @@ export function lecturePage(l){
 </div>
  <div id="transcript">
  ${l.scenes.map((s,i)=>`<article class="lecture-scene" id="scene-${i+1}" tabindex="-1">
- <p class="eyebrow">Scene ${i+1} of 6 &nbsp; · &nbsp; ${passage(s.ref)}${s.also?' &nbsp; · &nbsp; '+passage(s.also):''}</p>
- <h2>${esc(s.title)}</h2><p class="narration">${esc(s.text)}</p>
- <p class="lecture-question">${esc(s.question)}</p>
- <nav class="actions" aria-label="Further study for scene ${i+1}">${s.atlas.map(id=>`<a href="/atlas/${id}">${locations[id]}</a>`).join('')}${passage(s.ref,true)}<a href="#chart">${journey?'Voyage map':'The refrain'}</a></nav>
+ <p class="eyebrow">Scene ${i+1} of 6 &nbsp; · &nbsp; ${esc(s.when||s.place)}${s.also?' &nbsp; · &nbsp; '+passage(s.also):''}</p>
+ <h2>${esc(s.title)}</h2>${reading(s.ref,gb)}
+ ${(s.paragraphs||[s.text]).map(p=>`<p class="narration">${esc(p)}</p>`).join('')}
+ ${s.check?`<p class="lecture-question">${esc(s.question)}</p>`:''}
+ ${quiz(s,i)}${notes()}
+ <nav class="actions" aria-label="Further study for scene ${i+1}">${(s.atlas||[]).map(id=>`<a href="/atlas/${id}">${locations[id]}</a>`).join('')}${passage(s.ref,true)}<a href="#chart" data-return="${i}">${l.slug==='waters'?'The refrain':'Map'}</a>
+ ${i<5?`<a href="#scene-${i+2}">Next scene</a>`:'<a href="#sources">Sources</a>'}</nav>
  </article>`).join('')}
  </div></section>
+ ${endStudy(l,gb)}
  <section id="sources"><h2>Sources and further reading</h2>
- <p>These scenes are Veymont’s commentary. Open the references to read the passages in the King James Bible.</p>
- <ol>${l.sources.map(([name,url,note])=>`<li><a href="${esc(url)}" rel="noreferrer">${esc(name)}</a><p>${esc(note)}</p></li>`).join('')}</ol>
- ${journey?`<p class="small">Map adapted from <a href="https://www.naturalearthdata.com/" rel="noreferrer">Natural Earth</a> land outlines at 1 ∶ 110 million, with representative locations from <a href="https://github.com/openbibleinfo/Bible-Geocoding-Data" rel="noreferrer">OpenBible.info</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. We selected the region, projected the coordinates and added labels. Small islands may be represented only by a dot.</p>`:''}
- <div class="actions"><a href="/watch/${other.slug}">${esc(other.title)}</a><a href="/watch">All lectures and films</a></div></section>`;
+ <p>These scenes are Veymont’s commentary. Read each passage in the King James Bible and distinguish what the text says from what an object or document can establish.</p>
+ <ol>${l.sources.map(source=>{const [name,url,note]=original?[source.label,source.url,source.note]:source;return `<li><a href="${esc(url)}" rel="noreferrer">${esc(name)}</a><p>${esc(note)}</p></li>`}).join('')}</ol>
+ ${journey||original?`<p class="small">Map adapted from <a href="https://www.naturalearthdata.com/" rel="noreferrer">Natural Earth</a> land outlines at 1 ∶ 110 million. See <a href="https://github.com/openbibleinfo/Bible-Geocoding-Data" rel="noreferrer">OpenBible.info</a> for ancient places, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. We selected the region, projected the coordinates and added labels. Small islands may be represented only by a dot.</p>`:''}
+ <div class="actions"><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a></div></section>`;
 }

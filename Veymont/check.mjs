@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {respond} from './portable.mjs'
-import {books,courses,films,guides,passes,milestones} from './.local/data.mjs'
+import {books,courses,lectures,films,guides,passes,milestones} from './.local/data.mjs'
 
 const origin='http://127.0.0.1:8080'
 const request=(path,opts)=>respond(new Request(origin+path,opts))
@@ -29,7 +29,7 @@ assert.equal(verses,31102)
 assert.equal(new Set([...passes,...milestones]).size,1291)
 const routes=['/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
-  '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters',
+  '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
   '/lesson/1','/lesson/36','/about','/help','/questions','/questions/sources','/questions/security','/questions/faith/guide','/privacy','/preserve','/standards',
   '/desk-tools',...films.map(f=>'/watch/'+f.slug)]

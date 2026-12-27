@@ -3,7 +3,7 @@
  'use strict';
  var root=document.getElementById('lecture');
  function control(id){return document.getElementById('lecture-'+id)}
- if(!root||!control('controls')||!/^(waters|voyage)$/.test(root.dataset.slug))return;
+ if(!root||!control('controls')||!/^[a-z][a-z-]{1,50}$/.test(root.dataset.slug))return;
 
  // Leave the complete, linked transcript alone unless every scene is usable.
  var scenes=Array.from(root.querySelectorAll('article.lecture-scene'));
@@ -16,11 +16,11 @@
  if(!lessons.length||lessons.some(function(s){return !s}))return;
  var links=Array.from(document.querySelectorAll('a[href^="#scene-"]'));
  var select=control('scene'),view=control('view'),prev=control('prev'),next=control('next');
- var follow=control('follow'),read=control('read'),stop=control('stop'),pace=control('pace');
- var status=control('status'),voiceInfo=control('voice');
+ var follow=control('follow'),stop=control('stop'),pace=control('pace');
+ var status=control('status');
  var remember=control('remember'),forget=control('forget'),memory=control('memory');
  var key='veymont-lecture-'+root.dataset.slug;
- var index=0,single=false,mode='',timer=null,utterance=null,run=0,synth=null;
+ var index=0,single=false,mode='',timer=null,run=0;
  lessons.forEach(function(s,i){
   var option=document.createElement('option');
   option.value=String(i+1);option.textContent=(i+1)+' · '+s.heading;select.appendChild(option)
@@ -77,19 +77,14 @@
   select.value=String(index+1);view.textContent=single?'Show transcript':'Show one scene';
   prev.disabled=index===0;next.disabled=index===scenes.length-1;
   follow.setAttribute('aria-pressed',String(mode==='silent'));
-  read.setAttribute('aria-pressed',String(mode==='voice'));
+  if(window.dispatchEvent)window.dispatchEvent(new CustomEvent('hallscene',{detail:index}));
   stop.disabled=!mode;
-  var label=message||(mode==='silent'?'Following silently.':mode==='voice'?'Reading aloud.':single?'Single scene.':'Full transcript.');
+  var label=message||(mode==='silent'?'Following silently.':single?'Single scene.':'Full transcript.');
   status.textContent=label+' Scene '+(index+1)+' of '+scenes.length+' · '+lessons[index].heading
  }
  function clearTimer(){if(timer!==null)clearTimeout(timer);timer=null}
  function halt(){
-  // An old voice can report completion after cancellation or another start.
   run++;mode='';clearTimer();
-  if(utterance){
-   utterance.onend=utterance.onerror=null;utterance=null;
-   try{synth.cancel()}catch(e){/* The device may already have stopped. */}
-  }
  }
  function finish(message){halt();show(message||'Stopped.')}
  function hidden(){return document.hidden||document.visibilityState==='hidden'}
@@ -98,69 +93,13 @@
   if(hidden()){finish();return false}
   return true
  }
- function localVoice(){
-  try{
-   if(!synth||typeof window.SpeechSynthesisUtterance!=='function'||
-     typeof synth.speak!=='function'||typeof synth.cancel!=='function')return null;
-   return Array.from(synth.getVoices()).find(function(v){
-    return v&&v.localService===true&&/^en(?:[-_]|$)/i.test(v.lang)
-   })||null
-  }catch(e){return null}
- }
- function voices(){
-  read.disabled=!localVoice();
-  voiceInfo.textContent=read.disabled?
-   'No local English voice is available. Follow silently or read the transcript.':
-   'Read aloud uses a computer voice on this device. Only the lesson text is spoken.';
-  if(read.disabled&&mode==='voice')finish('Local narration stopped.')
- }
- try{
-  synth=window.speechSynthesis;
-  if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',voices)
- }catch(e){synth=null}
- voices();
-
  function advance(token){
   if(!usable(token))return;
   if(index+1===scenes.length){finish('End of lecture.');return}
-  index++;saveScene();show();play(token)
- }
- function voiceFailure(){finish('The device could not read this scene. You can follow silently.')}
- // Short utterances keep long paragraphs usable on devices with speech limits.
- function speak(token,text){
-  if(!usable(token))return;
-  var voice=localVoice();
-  if(!voice){voices();return}
-  try{
-   if(synth.speaking||synth.pending||synth.paused){
-    finish('Another reading is active. Stop it before starting this lecture.');return
-   }
-   var cut=text.length;
-   if(cut>220){
-    var end=text.slice(0,220).search(/[.!?]\s+[^.!?]*$/);
-    cut=end>=0?end+1:text.lastIndexOf(' ',220);
-    if(cut<1)cut=220
-   }
-   var remaining=text.slice(cut).trim();
-   var speech=new window.SpeechSynthesisUtterance(text.slice(0,cut));
-   speech.voice=voice;speech.lang=voice.lang;
-   if(!speech.voice||speech.voice.localService!==true){voiceFailure();return}
-   utterance=speech;
-   speech.onerror=function(){if(utterance===speech&&token===run)voiceFailure()};
-   speech.onend=function(){
-    if(utterance!==speech||!usable(token))return;
-    utterance=null;clearTimer();
-    timer=setTimeout(function(){
-     if(remaining)speak(token,remaining);else advance(token)
-    },remaining?80:450)
-   };
-   timer=setTimeout(function(){if(token===run&&utterance===speech)voiceFailure()},90000);
-   synth.speak(speech)
-  }catch(e){voiceFailure()}
+  index++;saveScene();show();scenes[index].scrollIntoView?.({block:"start"});play(token)
  }
  function play(token){
   if(!usable(token))return;
-  if(mode==='voice'){speak(token,lessons[index].text);return}
   var wpm=/^(100|140|180)$/.test(pace.value)?+pace.value:140;
   timer=setTimeout(function(){advance(token)},Math.ceil(60000*lessons[index].words/wpm))
  }
@@ -168,7 +107,6 @@
   if(mode===kind){finish();return}
   halt();
   if(hidden()){show('Return to this tab to start.');return}
-  if(kind==='voice'&&!localVoice()){voices();return}
   single=true;mode=kind;show();saveScene();play(run)
  }
  function choose(i,player){
@@ -188,7 +126,6 @@
   }
  };
  follow.onclick=function(){start('silent')};
- read.onclick=function(){start('voice')};
  stop.onclick=function(){finish()};
  pace.onchange=function(){
   if(mode==='silent'){halt();start('silent')}
@@ -210,7 +147,14 @@
  function leave(){if(mode)finish()}
  window.addEventListener('pagehide',leave);
  document.addEventListener('visibilitychange',function(){if(hidden())leave()});
- window.addEventListener('pageshow',function(e){if(e.persisted){leave();memoryState(savedScene());voices()}});
+ window.addEventListener('pageshow',function(e){if(e.persisted){leave();memoryState(savedScene())}});
+ // Selecting a scene in the transcript also moves an enabled bookmark.
+ scenes.forEach(function(scene,i){
+  scene.addEventListener('focusin',function(e){
+   if(single||i===index)return;
+   halt();index=i;show();saveScene();
+  })
+ });
  var saved=savedScene(),linked=sceneNumber(location.hash);
  index=linked>=0?linked:saved?Number(saved)-1:0;
  memoryState(saved);show();control('controls').hidden=false

@@ -1591,3 +1591,88 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  .vm .ed-paragraph{padding:.2em 0;box-shadow:none!important}
  .vm .ed-prose{font-size:12pt}
 }
+
+/* Lecture hall and pulpit */
+.vm .hall-links,.vm .hall-tools,.vm .hall-choices,.vm .hall-filters{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.4rem}
+.vm .hall-links{border-block:3px double #ac8758;padding:.8rem 0;margin:0 0 2rem;font-size:1.1rem}
+.vm .hall-head{margin-bottom:1.6rem}
+.vm .study-hall [data-finder]{margin:1rem 0 2rem;padding:1.25rem 1.5rem;background:#af773217;border-block:1px solid #b99e74}
+.vm .study-hall [data-finder] label,.vm .hall-notes label{display:block;font-size:1rem;font-weight:bold;color:#533423;min-width:0}
+.vm .study-hall [data-finder] :is(input,select),.vm .hall-music select,.vm .hall-notes textarea{display:block;color:#342419;background:#fffaf1;border:1px solid #a58b61;padding:.55rem .65rem;width:100%;max-width:100%;font:normal 1.07rem/1.5 Georgia,serif;margin:.32rem 0 .6rem;border-radius:2px;min-height:46px}
+.vm .hall-filters{align-items:end;gap:.5rem 1rem}
+.vm .hall-filters label{flex:1 1 10rem}
+.vm .hall-filters button{margin-bottom:.75rem}
+.vm .study-hall [data-finder] .small{margin-top:.5rem}
+.vm .study-hall [data-group] h2{margin-top:2rem}
+.vm .hall-list{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem 2.4rem;align-items:start}
+.vm .hall-entry{border-top:3px double #ab8952;padding-top:1.3rem;min-width:0}
+.vm .hall-entry h2{font-size:2rem}
+.vm .hall-entry h2 a{color:inherit;text-decoration:none}
+.vm .hall-entry h2 a:hover{text-decoration:underline}
+.vm .hall-entry summary,.vm .hall-music summary,.vm .hall-notes summary{cursor:pointer;color:#77351f;padding:.5rem 0;min-height:44px}
+.vm .hall-entry .screen-row{font-size:1.04rem;gap:.5rem;align-items:start;flex-wrap:wrap}
+.vm .hall-entry .screen-row span:last-child{font-size:1rem}
+.vm .study-hall [data-result],.vm .hall-review,.vm .hall-paper,.vm .hall-chart,.vm .lecture-scene{overflow-wrap:anywhere}
+.vm .hall-plate{margin:2rem 0;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:center;gap:1.7rem;border-block:3px double #a98a5e;padding:1.5rem 0}
+.vm .hall-plate img{display:block;width:100%;height:auto;box-shadow:0 3px 8px #32160936}
+.vm .hall-plate figcaption b{font:700 1.65rem Veymont,Georgia,serif;color:#542718}
+.vm .hall-plate figcaption p{font:italic 1.19rem/1.55 Georgia,serif;margin:.55em 0 1em}
+.vm .hall-plate small{display:block;font-size:.95rem}
+.vm .hall-chart figure{margin:1.2rem 0 .65rem}
+.vm .hall-chart svg{display:block;width:100%;height:auto;border:1px solid #a9926e}
+.vm .hall-chart figcaption{padding:.6rem 1rem;background:#493322;color:#fff4d6;font-size:1.03rem}
+.vm .hall-dates{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.3rem 0 2rem;padding:0}
+.vm .hall-dates li{font-size:1rem;border-top:2px solid #a28254}
+.vm .hall-dates button{width:100%;min-height:5rem;padding:.55rem .65rem;font:1rem/1.32 Georgia,serif;text-align:left;border:0;background:#ad82491c}
+.vm .hall-dates button span{display:block;font-weight:bold}
+.vm .hall-dates button[aria-pressed=true]{color:#fff9e9;background:#743522}
+.vm .hall-dates a{display:inline-block;margin:.4rem 0}
+.vm .hall-dates a[aria-current=step]{font-weight:bold}
+.vm .hall-tools{margin:1.15rem 0;font-size:1rem;border-block:1px solid #bba175;padding:.5rem 0}
+.vm .hall-tools audio{max-width:100%;display:block}
+.vm .hall-music[open]{width:100%;padding-bottom:.8em}
+.vm .hall-music select{width:auto}
+.vm .hall-tools small{display:block;margin-top:.4em}
+.vm .hall-reading{margin:1.2rem 0 1.55rem;border-left:3px solid #ab854c;padding-left:1rem}
+.vm .hall-choices{gap:.55rem 1rem}
+.vm .hall-choices a{font-weight:bold}
+.vm .hall-choices button{padding:.4rem .75rem;background:#fff8e7;border:1px solid #a58251;color:#66311f;font-size:1rem;min-height:44px}
+.vm .hall-choices button:hover,.vm .hall-choices button[aria-pressed=true]{background:#643222;color:#fff8ef}
+.vm .hall-reading [data-text]{font-size:1.15rem;margin:1em 0}
+.vm .hall-reading [data-text] p{margin-bottom:.52em}
+.vm .hall-paper .hall-prose p:first-child:first-letter{float:left;font:700 3.85rem/.87 Veymont,Georgia,serif;margin:.07em .11em 0 0;color:#803e28}
+.vm .hall-test{margin:1.4rem 0;padding:1em 1.2em .75em;border:1px solid #b89766;background:#fffbeb70;min-width:0}
+.vm .hall-test legend{padding:0 .5em;font-weight:bold;font-size:1.15rem;line-height:1.4}
+.vm .hall-test label{cursor:pointer;display:flex;align-items:flex-start;gap:.7em;padding:.55em 0;min-height:44px;font-size:1.07rem}
+.vm .hall-test input{width:1.15rem;height:1.15rem;accent-color:#733923;margin:.28rem 0 0;flex:none}
+.vm .hall-test p:empty{display:none}
+.vm .hall-test [role=status]{font-weight:bold;font-size:1rem;margin:.8rem 0 .4rem;color:#873717}
+.vm .hall-test[data-result=yes] [role=status]{color:#315342}
+.vm .hall-test [data-reason]{font-size:1.08rem}
+.vm .hall-review{margin:2rem 0;padding:1.5rem 0;border-block:3px double #b69869}
+.vm .hall-notes{margin:1.2rem 0}
+.vm .hall-notes textarea{resize:vertical}
+.vm .hall-credits{margin:1.2rem 0}
+.vm #lecture,.vm .lecture-scene,.vm .hall-chart{scroll-margin-top:1rem}
+@media(max-width:730px){
+ .vm .hall-list,.vm .hall-plate{grid-template-columns:1fr}
+ .vm .hall-plate{gap:1rem}
+ .vm .hall-plate img{max-height:55vh;object-fit:contain;box-shadow:none}
+ .vm .hall-dates{grid-template-columns:1fr 1fr;gap:.8rem}
+ .vm .study-hall [data-finder]{padding:.85rem}
+ .vm .hall-test{padding:.8rem}
+ .vm .study-hall h1,.vm .lecture h1{font-size:2.7rem}
+ .vm .study-hall .screen-row{font-size:1.1rem}
+ .vm .hall-links{gap:.45rem 1.2rem}
+ .vm .hall-dates button{min-height:6rem}
+ .vm .hall-choices{gap:.55rem}
+ .vm .hall-choices a{width:100%}
+}
+@media print{
+ .vm .hall-notes,.vm .hall-tools,.vm .hall-links,.vm .hall-review,.vm .hall-further,.vm .study-hall .crumb,.vm .lecture .crumb,.vm .hall-choices button,.vm .hall-reading [role=status],.vm .hall-test button,.vm .hall-test [role=status],.vm .hall-test [data-reason],.vm .hall-credits,.vm .hall-test input,.vm .hall-dates button{display:none!important}
+ .vm .hall-test{break-inside:avoid}
+ .vm .hall-test label:before{content:"○"}
+ .vm .study-hall .hall-paper,.vm .lecture-scene{font-size:12pt}
+ .vm .lecture-scene h2,.vm .study-hall h2{break-after:avoid}
+}
+.vm .pulpit-jumps{display:flex;flex-wrap:wrap;gap:.55rem 1.25rem}.vm .study-hall [data-group]{scroll-margin-top:2rem}

@@ -2,6 +2,12 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Interactive Lecture Hall and sermon library
+
+Open Watch and choose Interactive Lecture Hall or Sermon library. Ten illustrated studies have searchable lecture texts and sixty practice questions. The eight historical studies include separately credited works, scene maps and timelines. Keep the sources, artist credits and the separate CC BY 3.0 notice for Sailko’s photograph with any copies. Lectures and the sixty-six written sermons can be printed or downloaded from the reader. Notes entered here can be saved to the local commonplace book. Explicit scene bookmarks stay on this browser. Answers clear on reload.
+
+The editable lessons, maps, checks and sermons are in curriculum/lectures.json. The independent school does not load the hosted edition’s music, LibriVox recordings or guest players. Reading a historical book still requires a verified local edition.
+
 ## Academic subjects
 
 From Courses, choose Academic subjects. Each of the eleven subjects includes sixteen open lessons, an examination and a research assignment. The editable course material is in curriculum/themes.json. Preserve course IDs, slugs and lesson numbers when correcting an edition so readers keep their notes and progress. The paper, notebook and personal transcript are for private study. The independent edition saves these in the current browser. Source links to external editions and archival works may require internet access.
