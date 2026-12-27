@@ -1,3 +1,5 @@
+> **Historical encrypted release 46 only.** Use the [public preservation edition](README.md) to reproduce Veymont without a key. This page documents the earlier private handoff.
+
 # Refresh the Veymont recovery copy
 
 Start with an authorized local copy of the Sites Git repository and a separate clone of this GitHub repository. Obtain the full commit ID from a successful Sites deployment. Keep the recovery key in private storage. The code below runs locally with Python 3.9+, Git and GnuPG 2.

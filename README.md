@@ -1,53 +1,38 @@
-# Veymont · Recovery copy
+# Veymont
 
-[Open the school](https://veymont.io) · [Browse application code](source/) · [Restoration guide](RESTORE.md)
+[Visit Veymont](https://veymont.io) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
 
-This repository preserves **Veymont, An Open School of Scripture**, as published on December 26, 2026. An authorized successor can use it to rebuild the school even if the original host is unavailable. Updating this repository does not publish to the live site.
+Anyone can reproduce the school. No recovery key, personal account, database, original server or domain is required. Save the public edition in more than one place. You can use the copy here if veymont.io ever disappears.
 
-| Snapshot | Value |
-| --- | --- |
-| Sites release | 46 |
-| Original commit | `96c7be2666ee88f000a1a920fe81a11fa3bd1ffc` |
-| Git tree of the restored source | `c2b3ae42f04220b21387cb8e07acb74b11716f69` |
-| Complete snapshot | 1,748 files, including all 66 courses, 1,189 chapter studies, research inputs, media, migrations, dependency lockfile and tests |
-| Encrypted base | 53 parts, 188,879,224 bytes |
-| SHA-256 of joined base | `79611a8ab97cde60c53fcd220431302ccb6dd99211ddac74d7335fe8be94627f` |
-| Encrypted update | `recovery/update.gpg`, 461,830 bytes |
-| SHA-256 of update | `d9e3b182fc42bd4d15d290b7b7ceb6adee3c26757d8fe93e1534444a6439e51e` |
+**Keep the name Veymont. Use the King James Version alone for Scripture. Keep every part free. Never seek or accept donations, profit, advertising income, payments or fundraising of any kind through Veymont.** Identify independent operators separately. Keep the [license](LICENSE) and credits with each copy and make the editable materials available under the same terms.
 
-## If you are taking over
+## Restore from this repository
 
-Obtain the **Veymont recovery key** from the owner's private handoff records. Anyone can verify this backup. Only someone with the key can restore the full release. The [444 readable files](source/) provide the application code for inspection. The [complete archive](recovery/) also includes server-side lesson data, original assets and [material with regional distribution limits](source/public/research/RIGHTS-AUDIT.md). Keep the decrypted copy private.
-
-Use a trusted computer with Git, Python 3.9 or newer, GnuPG 2 and tar. Allow at least 3 GB for extraction and additional space for a full build. If the key sheet specifies a GitHub commit, check out that exact revision. Work in a fresh directory.
+The [Veymont folder](Veymont/) contains the entire public edition, ready to copy. Read [the guide](Veymont/README.md) for public hosting and offline recovery. You can download this repository with **Code → Download ZIP** and open the inner Veymont folder. To retrieve just the independent school using Git, run the following commands.
 
 ```sh
-git clone https://github.com/freecomputation/veymont.io.git veymont-backup
-cd veymont-backup
-python3 assemble.py ../veymont.tar.gz.gpg
+git clone --depth=1 --filter=blob:none --sparse https://github.com/freecomputation/veymont.io.git
+cd veymont.io
+git sparse-checkout set Veymont
+cd Veymont
 ```
 
-Compare both SHA-256 values with the private key sheet. The base holds release 43. The update brings it directly to release 46. Both files use the same key. **Stop if they differ.** The assembly program does not need the key. Enter the key only at the GnuPG prompt. Never paste it into an issue or commit.
+Install Node.js 22 or later. Open the Veymont directory and read README.md. Where legally permitted outside the UK, run the following commands in that directory.
 
 ```sh
-cd ..
-set -e
-mkdir -m 700 restored
-gpg --output restored/veymont.tar.gz --decrypt veymont.tar.gz.gpg
-gpg --output restored/update.tar.gz --decrypt veymont-backup/recovery/update.gpg
-tar -xzf restored/veymont.tar.gz -C restored
-tar -xzf restored/update.tar.gz -C restored
-python3 veymont-backup/verify_restore.py restored/veymont
+node setup.mjs --outside-uk
+node check.mjs
+node start.mjs
 ```
 
-The last command checks the exact file list and SHA-256 digest of every restored file. Run it before any build or install. Continue with the [restoration guide](RESTORE.md) in `restored/veymont/`. If Python is unavailable, join the files in numerical order with `cat recovery/veymont.part-* > ../veymont.tar.gz.gpg` from the repository root and check both SHA-256 values separately. Each payload uses standard GnuPG symmetric encryption and a gzip-compressed tar archive.
+Open http://127.0.0.1:8080/ in your browser. Keep the server local until you have read the hosting and territorial requirements. First setup verifies a separately obtained KJV transcription against the included checksums. For recovery without a network, keep a permitted copy of [the exact Bible source](https://github.com/aruljohn/Bible-kjv/tree/a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9) and its license separately. Use `node setup.mjs --outside-uk --source "/path/to/Bible-kjv"` instead of the first command.
 
-## What this preserves
+The edition contains the editable curriculum for all 66 books, 1,189 chapter studies, guided reading, seminars, sermon tools, local progress, transcripts and six silent films. The maintenance folder includes reference code and tests for optional account sync. This copy has no production secrets, sign-in service or student records. External media, specialist collections and the hosted account system require separate arrangements. Never share your .local folder, passwords, notebook exports or student information.
 
-The archive contains a complete copy of the tracked files for this release. It excludes repository history, runtime secrets, live account records, R2 uploads, browser notebooks, external media services, DNS and hosting access. An empty installation can run the public school. Restoring existing accounts and uploads requires separate private backups. See [the handoff checklist](RESTORE.md#4-restore-data-and-access-privately).
+## Check and renew the archive
 
-**Recovery rehearsal.** All files matched the original source byte for byte. Six research collections were unpacked with checksum verification. The restored school generated 11,441 reference assets and passed 92 offline tests. Nine local routes returned HTTP 200. Testing covered the public school without a production database, external services or a full production deployment.
+The [file checksums](SHA256SUMS) cover all 167 editable source and asset files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 115 (source `ceecc0dc47e45664dd59ddac0e0e134d02327654`). The SHA-256 of the separately packaged Veymont.zip is `eeee269e939ea3a8a3fa25fea8049f9fa6b9bbb300d44210ec89d2e1d92e6934`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
-**Maintenance.** This is a dated snapshot. [Prepare the next backup](MAINTENANCE.md) using the local update tool. After each release, record the deployed commit, review public files for sensitive data, refresh the encrypted copy and repeat the recovery checks. Preserve working revisions and the matching keys. Keep an offline copy of the repository and store the key separately.
+## Historical files
 
-The original [license](LICENSE) and third-party terms continue to apply. Public visibility grants no additional license.
+The [older handoff](ARCHIVE-46.md), source/ and recovery/ preserve the earlier hosted release 46. Its encrypted files and original handoff instructions are for recovery of that historical system only. They are unnecessary for the independent school above. No private key is published here.

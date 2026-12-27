@@ -1,0 +1,14 @@
+{
+  "schema": "veymont.cross-references/1",
+  "source": "https://www.openbible.info/labs/cross-references/",
+  "mirror": "https://github.com/scrollmapper/bible_databases",
+  "blob": "63a67185fd17ca27ce2f6335c992c312c2422f38",
+  "sourceDate": "2024-11-04",
+  "imported": "2026-09-14",
+  "license": "CC-BY as stated in source header",
+  "sourceRows": 344799,
+  "retainedRows": 344794,
+  "rejectedRows": 5,
+  "sha256": "c7b1d99221f16c4e0c0e416c8384482cfa3b9d5be72938d1b58e6f42c751b8eb",
+  "method": "Source votes determine display order; votes are not confidence or doctrinal truth. References are validated against the local KJV verse enumeration. Target ordinals are zero-based."
+}

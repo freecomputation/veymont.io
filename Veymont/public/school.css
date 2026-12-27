@@ -1,0 +1,1386 @@
+@font-face{font-family:Veymont;src:url('/letter.woff') format('woff');font-weight:700;font-display:swap}
+.vm,.vm-head,.vm-foot{color:#36291e;font:18px/1.58 Georgia,'Times New Roman',serif}
+.vm,.vm *,.vm-head *,.vm-foot *{box-sizing:border-box}
+.vm{margin:0;background:#f7efdc;background-image:radial-gradient(ellipse at 50% 15%,#fff9eb95,transparent 66%),url('/grain.png');min-height:100vh}
+.vm [hidden],.vm-head [hidden]{display:none!important}
+.vm-wrap{width:88%;max-width:1170px;margin:0 auto}
+.vm a,.vm-head a,.vm-foot a,.vm .textlink{color:#813e2a;text-underline-offset:.24em;text-decoration-thickness:1px}
+.vm-skip{position:absolute;left:-9999px}.vm-skip:focus{left:1em;top:1em;z-index:2;background:white;padding:10px}
+.vm :focus-visible,.vm-head a:focus-visible{outline:3px solid #b57235;outline-offset:4px}
+.vm h1,.vm h2,.vm h3{color:#392217;font:700 2.45rem/1.08 Veymont,Georgia,serif;letter-spacing:-.025em;margin:0 0 .42em;text-wrap:balance}
+.vm h1{font-size:3.9rem}.vm h3{font-size:1.92rem}
+.vm p{margin:0 0 1em}.vm p:last-child{margin-bottom:0}.vm .lead{font-size:1.26rem;line-height:1.56;max-width:45rem}
+.vm .eyebrow{font:600 13px/1.45 Georgia,serif;color:#8b432b;text-transform:uppercase;letter-spacing:.16em;margin:0 0 14px}
+.vm .small,.vm small{font:16px/1.5 Georgia,serif;color:#675642}
+.vm .actions{gap:16px 28px;flex-wrap:wrap;margin:26px 0 0}
+.vm button,.vm input,.vm textarea{font:inherit;color:inherit;max-width:100%}
+.vm button,.vm .textlink{cursor:pointer}
+.vm .textlink{display:inline-block;text-decoration:underline;text-underline-offset:6px}
+.vm .primary{width:fit-content;display:inline-flex;gap:11px;border:1px solid #392217;border-radius:3px;background:#392217;color:#fffcf1;font:18px/1.4 Georgia,serif;text-decoration:none;padding:13px 23px;justify-content:center}
+.vm .primary:hover{background:#63361d;color:#fff;text-decoration:none}
+.vm .primary:disabled{opacity:.6;cursor:wait}
+.vm blockquote{font:italic 25px/1.43 Georgia,serif;color:#492917;margin:21px 0 15px}
+.vm .lesson-list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid #c9bfa7}
+.vm .lesson-list li{margin:0;border-bottom:1px solid #d8cfb9}
+.vm .lesson-list a,.vm .lesson-list li>div{display:flex;padding:14px 0;gap:14px;text-decoration:none;align-items:center;color:#675642}
+.vm .lesson-list a{color:#392217;font-weight:bold}
+.vm .lesson-list a:hover span:nth-child(2){text-decoration:underline}
+.vm .lesson-list .number{font:italic 22px Georgia;color:#865032}
+.vm .lesson-list small{display:block;font-size:15px}
+.vm .state{font:16px Georgia,serif;white-space:nowrap;gap:5px;margin-left:auto;color:#716651}
+.vm a .state{color:#833e29;text-decoration:underline}
+.vm .narrow,.vm .medium,.vm .library{padding:54px 0 85px}
+.vm .narrow{max-width:745px;font-size:20px;line-height:1.7}
+.vm .medium{max-width:920px}
+.vm .intro{margin-bottom:54px}
+.vm .part{margin:44px 0 0;padding-bottom:15px;border-bottom:3px double #ab9b76}
+.vm .course{display:flex;gap:30px;padding:30px 0;border-bottom:1px solid #c9bfa7}
+.vm .course>div{flex:1}
+.vm .course>.state{align-self:flex-start;width:150px;justify-content:flex-end;padding-top:8px}
+.vm .roman{color:#87432a;width:48px;font:700 28px Veymont,Georgia}
+.vm .crumb{font-size:17px;margin-bottom:32px}
+.vm .passage,.vm .teaching,.vm .work,.vm .chapter-end{padding:30px 0;border-top:1px solid #c9bfa7;margin:32px 0 0}
+.vm .passage,.vm .work{border-top:3px double #ae9f7d}
+.vm .verses{line-height:1.68;margin:24px 0}
+.vm .verses p{margin:0 0 .68em;scroll-margin-top:20vh}
+.vm .verses p:target{background:#f3e6c5}
+.vm .verses sup{color:#893c25;font-size:14px;font-weight:bold;margin-right:9px}
+.vm .lesson h2,.vm .prose h2,.vm .notebook h2{margin:1em 0 .42em}
+.vm h2:first-child{margin-top:0}
+.vm .ruled{display:block;width:100%;margin:18px 0 8px;resize:vertical;padding:10px 15px;border:1px solid #cbbd9e;border-radius:2px;background:#fffdf5 repeating-linear-gradient(transparent,transparent 33px,#d5d1bf 33px,#d5d1bf 34px) local;background-position:0 10px;line-height:34px}
+.vm fieldset{border:none;padding:0;margin:38px 0 20px;min-width:0}
+.vm legend{font:bold 22px/1.5 Georgia;padding:0 0 12px}
+.vm .option{display:flex;align-items:baseline;gap:10px;padding:9px 1px;border-top:1px solid #dbd0ba;cursor:pointer}
+.vm input[type=radio]{accent-color:#392217;flex-shrink:0}
+.vm #feedback,.vm #storage,.vm #restore-status{color:#823923}
+.vm #feedback:not(:empty),.vm #storage,.vm #restore-status:not(:empty){padding:18px 0}
+.vm #entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+.vm #entries section{border-bottom:1px solid #c9bfa7;padding:15px 0}
+.vm .shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 6%;padding:42px 0 0}
+.vm .shelves section{padding-top:22px;border-top:3px double #ac9a78}
+.vm .shelves h2{font-size:2rem;min-height:2.6rem}
+.vm .shelves a{display:block;border-bottom:1px solid #dfd7c2;padding:8px 0;color:#492917;text-decoration:none}
+.vm .shelves a:hover{color:#833e29;text-decoration:underline}
+.vm .chapters{display:flex;flex-wrap:wrap;gap:8px}
+.vm .chapters a{border:1px solid #c9bfa7;text-decoration:none;text-align:center;min-width:48px;padding:.3em}
+.vm .chapters a:hover{background:#eee6d1}
+.vm .recording{display:flex;flex-wrap:wrap;align-items:center;gap:10px 25px;padding:16px 0;border-bottom:1px solid #c9bfa7;font-size:16px}
+.vm audio{max-width:100%;height:40px}
+.vm .restore-label{position:relative}
+.vm #exchange-in{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(100%)}
+.vm .exchange{margin-top:1.5rem;padding:14px 0 0}
+.vm .exchange > summary{cursor:pointer;color:#70311f;font-size:1.3rem;line-height:1.4}
+.vm .exchange .actions{margin:.8rem 0}
+.vm .exchange .actions .text-button,.vm .exchange .actions .textlink{padding:10px 0}
+.vm .exchange input[type=checkbox]{accent-color:#812e22}
+.vm .exchange button:disabled{opacity:.58;cursor:default}
+.vm #exchange-rows>div{padding:.8rem 0;border-block-start:1px solid #c7ae8c}
+.vm #exchange-rows label,.vm #exchange-rows summary{display:block;padding:8px 0;cursor:pointer}
+.vm #exchange-rows summary{display:list-item;color:#73361e;font-size:1.04rem}
+.vm #exchange-rows details{padding-left:1rem}
+.vm #exchange-rows details p{white-space:pre-wrap;line-height:1.6;font-size:1.08rem}
+@media print{.vm .exchange{display:none!important}}
+.vm #file{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(100%)}
+.vm .restore-label:has(+ input:focus-visible){outline:2px solid #895432;outline-offset:6px}
+.vm .verses,.vm .teaching,.vm #entries,.vm .work{overflow-wrap:anywhere}
+.vm .state svg{flex-shrink:0}
+
+/* Shared masthead, also used by the reader and historical collections. */
+.vm-head,.vm-foot{position:relative;background:#30190f url('/walnut.jpg') center;background-blend-mode:normal,multiply;background-color:#a4654c;background-image:linear-gradient(#27100598,#1c0903b0),url('/walnut.jpg');color:#f7e8c6;text-shadow:0 1px 2px #120500}
+.vm-head{border-bottom:1px solid #c39a56;box-shadow:inset 0 -4px 0 #221208,inset 0 -5px 0 #cba56473;z-index:1}
+.vm-head .vm-wrap,.vm-foot .vm-wrap,.vm-head nav,.vm-head .vm-brand,.vm-head .vm-book,.vm .actions,.vm .primary,.vm .state{display:flex;align-items:center}
+.vm-head .vm-wrap{min-height:88px;justify-content:space-between;gap:20px;padding-bottom:3px}
+.vm-head a,.vm-foot a,.vm .vm-head a,.vm .vm-foot a{color:inherit;text-decoration:none}
+.vm-head .vm-brand{gap:11px;font:700 32px/1 Veymont,Georgia,serif;text-transform:uppercase;letter-spacing:.07em;color:#fae7bb}
+.vm-head .vm-brand img{width:49px;height:auto;display:block}
+.vm-head nav{gap:34px;gap:clamp(20px,2.75vw,44px);margin:0;padding:0;font:18px/1.4 Georgia,serif}
+.vm-head nav a{display:block;padding:9px 0;white-space:nowrap;border-bottom:1px solid transparent}
+.vm-head nav a[aria-current=page],.vm-head nav a:hover,.vm .vm-head nav a:hover,.vm .vm-head nav a[aria-current=page]{color:#f3cd86;border-bottom-color:#daa75f}
+.vm-head .vm-book{gap:9px;padding:10px 15px;border-radius:2px;border:1px solid #b69259;white-space:nowrap;font:17px/1.25 Georgia,serif}
+.vm-head .vm-book svg{color:#edc885}
+.vm-head .vm-book:hover,.vm-head .vm-book[aria-current]{background:#ffe4a918}
+.vm-foot{border-top:4px double #bd985d}
+.vm-foot .vm-wrap{padding:29px 0 34px;flex-wrap:wrap;gap:10px 30px;font-size:16px;justify-content:center}
+.vm-foot a:hover,.vm .textlink:hover{text-decoration:underline}
+.vm .primary{display:inline-flex}
+.vm .script{font:italic 1.25rem Georgia,serif;color:#853c29}
+.vm .home{width:100%;max-width:none}
+.vm .hall{position:relative;color:#fff3dc;background:#23140c url('/jerusalem.jpg') right center/72% auto no-repeat;background-image:linear-gradient(90deg,#1b0e07 0%,#23140c 28%,rgba(28,15,8,.87) 34%,rgba(26,14,6,.35) 46%,transparent 64%),url('/jerusalem.jpg');background-size:100% 100%,72% auto;box-shadow:inset 0 12px 24px #10060047,inset 0 -12px 18px #19090045;border-bottom:1px solid #cea553}
+.vm .plate{position:absolute;bottom:17px;right:4%;font:italic 15px/1.4 Georgia,serif;color:#fff2cf;text-shadow:0 1px 3px #210e05,0 0 6px #130804}
+.vm .hall .plate a{color:inherit;text-decoration:none}
+.vm .hall .plate a:hover{text-decoration:underline}
+.vm .hall:after{content:"";position:absolute;bottom:-8px;width:100%;height:6px;left:0;background:#412311 url('/walnut.jpg');background-blend-mode:multiply;border-bottom:1px solid #af864a;box-shadow:0 3px 8px #3f270e2b}
+.vm .hall .vm-wrap{display:flex;flex-direction:column;justify-content:center;min-height:468px;min-height:clamp(450px,35.5vw,560px);padding:43px 0}
+.vm .hall .eyebrow{color:#eac486;display:flex;align-items:center;gap:16px;font-weight:normal;font-size:14px;letter-spacing:.22em;margin-bottom:16px}
+.vm .hall .eyebrow:after,.vm .section-title:after{content:"";height:1px;display:block;width:67px;background:#bd9354}
+.vm .hall h1{color:#fff3da;font-size:84px;font-size:clamp(74px,6.35vw,99px);line-height:.93;letter-spacing:-.02em;margin:0 0 19px;text-shadow:0 2px 4px #1c0d07}
+.vm .hall h1 em{font:italic .78em/1 'Times New Roman',serif;color:#e9c380}
+.vm .hall .lead{font-size:20px;line-height:1.5;max-width:425px;max-width:min(445px,39vw);margin:0;color:#f5e8d2;text-shadow:0 1px 4px #1c0c03}
+.vm .hall .actions{gap:15px;margin:27px 0 0}
+.vm .hall .primary,.vm .ghost{display:inline-flex;align-items:center;border:1px solid #d5ae6c;border-radius:2px;padding:13px 24px;font:18px/1.32 Georgia,serif;text-decoration:none;min-height:52px}
+.vm .hall .primary{background:#e3bf7d linear-gradient(#efd096,#dfb674);color:#2c180d;box-shadow:inset 0 0 0 2px #f9db9e55,0 2px 4px #12070355}
+.vm .hall .primary:hover{background:#f7d69b}
+.vm .hall .primary svg{width:23px;height:23px}
+.vm .ghost{background:#27140a70;color:#fff0d4}
+.vm .ghost:hover{background:#59372099}
+.vm .home-columns,.vm .home-extra{display:grid;grid-template-columns:1.58fr 1fr;padding:48px 0 40px}
+.vm .home-columns>section,.vm .home-extra>div:first-child{padding-right:8%}
+.vm .home-columns>aside,.vm .home-extra>div+div{border-left:1px solid #c7b28f;padding-left:12%}
+.vm .section-title{display:flex;align-items:center;gap:20px;font-size:37px;letter-spacing:-.02em;margin:0 0 24px}
+.vm .section-title:after{flex:1;width:auto;background:#bfaa86}
+.vm .feature{display:flex;gap:29px;align-items:center}
+.vm .feature img,.vm .binding{display:block;width:34%;max-width:211px;height:auto;aspect-ratio:1;flex:none;border:3px solid #fffbeb;outline:1px solid #927346;box-shadow:0 3px 9px #48311433}
+.vm .feature .binding{background:#4b2014 url('/walnut.jpg');background-blend-mode:multiply;color:#dfba73;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:13px;font:700 40px Georgia,serif;box-shadow:inset 0 0 0 7px #361a10,inset 0 0 0 8px #d0ae77}
+.vm .feature .binding svg{width:42px;height:auto}
+.vm .feature h3{font-size:40px;margin-bottom:8px}
+.vm .feature h3 a,.vm .resource{color:#392217;text-decoration:none}
+.vm .feature h3 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.vm .feature p{line-height:1.47;margin-bottom:11px}
+.vm .feature .eyebrow{font-size:12px;margin:0 0 6px;letter-spacing:.15em}
+.vm .meta{font-size:16px;color:#725532;line-height:1.4}
+.vm .feature .textlink{margin:12px 0 0;font-size:17px}
+.vm .resource{display:flex;align-items:center;gap:20px;font:bold 21px/1.24 Georgia,serif;padding:13px 0;border-bottom:1px solid #d6c7aa}
+.vm .resource:first-of-type{padding-top:1px}
+.vm .resource:last-child{padding-bottom:0;border:0}
+.vm .resource svg{color:#875428;flex:none;width:35px;height:35px}
+.vm .resource small{display:block;margin-top:3px;line-height:1.3}
+.vm .resource:hover{color:#8b432b}
+.vm .home-extra{border-top:3px double #bda682;padding:34px 0 55px}
+.vm .home-extra a{display:block;padding:4px 0}
+.vm .home-extra h2{font-size:34px}
+
+
+/* Course outlines and the writing desk */
+.vm .supplement{border-block:1px solid #ccb997;padding:16px 0;margin-top:30px;color:#66513e;font-size:17px}
+.vm .collection{display:grid;grid-template-columns:27% 1fr;gap:3%;border-bottom:1px solid #b9a581;padding:24px 0}
+.vm .collection h3{margin:11px 0;color:#6a3920}
+.vm .bookrow{display:flex;gap:18px;align-items:center;padding:14px 6px;text-decoration:none;color:#3e271b;border-bottom:1px solid #d6c7ac;font-size:21px}
+.vm .bookrow:last-child{border:0}
+.vm .bookrow .no{width:51px;flex:none;color:#8d5936;font-size:17px}
+.vm .bookrow small{display:block}
+.vm .bookstatus{margin-left:auto;font-size:16px;color:#785533;white-space:nowrap}
+.vm .bookrow.current{font-weight:bold;color:#742418}
+.vm .bookrow:hover,.vm .bookrow:focus{background:#eee1c5}
+.vm .subtitle{font-size:2rem;color:#73412a;letter-spacing:-.01em;margin-top:-6px}
+.vm .opening:first-letter{float:left;font:bold 4.2rem/.86 Veymont,Georgia,serif;margin:7px 6px -1px 0;color:#872e19}
+.vm .actions+.small{margin-top:14px}
+.vm .unit,.vm #study{margin-top:34px;border-top:1px solid #bfaa87;padding-top:27px;scroll-margin-top:20px}
+.vm .unit h2,.vm .chapter h2{font-size:2.12rem}
+.vm .unit h2 a{color:#542819;text-decoration-thickness:1px;text-underline-offset:4px}
+.vm .unit .eyebrow{margin-bottom:9px}
+.vm .outline{margin-top:41px}
+.vm .chapters span{padding:.3em;min-width:48px;text-align:center;border:1px solid #dbceb6;color:#716756;background:#d6c6aa24}
+.vm .chapters .now,.vm .chapters .now:hover{background:#512b1a;color:#fff3de}
+.vm .chapters .finished{background:#e6d5ae;border-color:#ad8a4f}
+.vm .inset,.vm .comparison{margin:26px 0;border-left:3px solid #ac8045;background:#e9d8b555;padding:17px 23px}
+.vm .comparison p:not(.small){margin:0 0 7px}
+.vm .comparison .small{margin-top:16px}
+ .vm #show-pairs{font-size:17px;margin-bottom:15px}
+.vm .paired{border-left:1px solid #a98a55;margin:16px 0 24px;padding:0 0 0 16px}
+.vm .paired p{line-height:1.55;font-size:18px}
+.vm .paired .parallel{margin-top:16px}.vm .parallel sup{color:#8d422d}
+.vm .recall{margin-top:36px;padding:24px 0;border-top:1px solid #b8a078}
+.vm .recall p{margin-bottom:8px}
+.vm #remember{margin-top:20px}
+.vm #remember-text{white-space:pre-wrap;border-left:2px solid #c59a53;padding-left:20px}
+.vm #proceed{outline:none;scroll-margin:30px}
+.vm .comparison span{color:#645240;font-style:italic}
+.vm .passages{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:18px;border-block:1px solid #caba9e;padding:18px 0}
+.vm .chapter .focus{font-size:24px;font-style:italic;color:#633721}
+.vm .chapter .verses{border-top:3px double #bdab8b;padding-top:27px}
+.vm .work label[for=study-text]{display:block;font-size:22px;line-height:1.5;margin:8px 0 17px}
+.vm .later{display:block;margin-top:23px}
+.vm #open-question,.vm #find-notes,.vm #evidence{border:1px solid #b49c75;background:#fffdf5;border-radius:2px;padding:6px 10px;line-height:1.5}
+.vm #open-question{width:100%;display:block;margin:9px 0 18px;resize:vertical}
+.vm #evidence,.vm #find-notes{margin:6px 8px}
+.vm #find-notes{margin-left:0;max-width:100%}
+.vm #evidence{text-align:center}
+.vm .selected-verse{font-size:18px;font-style:italic;color:#67432b}
+.vm .text-button{border:none;color:#813e2a;text-decoration:underline;text-underline-offset:4px;padding:0;background:transparent}
+.vm #book-pages,.vm #prior-notes{margin:22px 0 0}
+.vm #book-pages section,.vm #prior-notes section{padding:16px 0;border-top:1px solid #cfbea0;font-size:18px}
+.vm .question{color:#743a22;font-style:italic}
+.vm #long-work h2{margin-top:0}
+.vm #course-message:not(:empty){color:#802a18}
+.vm #proceed{border-top:1px solid #caba9e;padding-top:26px}
+.vm .primary:disabled{cursor:default}
+.vm #storage{width:88%;max-width:745px;margin:auto;font-size:17px}
+
+@media(max-width:1080px){
+.vm .hall{background-size:100% 100%,auto 100%;background-position:center,calc(50% + 17vw) center;background-image:linear-gradient(90deg,#1b0e07 0%,#23140c 36%,#1e1108b3 47%,transparent 65%),url('/jerusalem.jpg')}
+.vm-wrap{width:91%}
+.vm-head .vm-brand{font-size:28px;gap:7px}.vm-head .vm-brand img{width:44px}.vm-head nav{font-size:17px;gap:19px}.vm-head .vm-book{padding:9px 12px}
+.vm .hall .lead{font-size:19px;max-width:40vw}
+.vm .feature{gap:21px}.vm .feature img{width:36%}.vm .feature .eyebrow{letter-spacing:.09em}
+.vm .home-columns>section,.vm .home-extra>div:first-child{padding-right:6%}
+.vm .home-columns>aside,.vm .home-extra>div+div{padding-left:9%}
+}
+@media(max-width:910px){
+.vm .hall{background-position:center,calc(50% + 20vw) center;background-image:linear-gradient(90deg,#1b0e07,#23140c 36%,#1e110887 52%,transparent 76%),url('/jerusalem.jpg')}
+.vm .plate{font-size:13px}
+.vm-head .vm-wrap{flex-wrap:wrap;min-height:0;padding:13px 0 9px;gap:6px}
+.vm-head nav{width:100%;justify-content:space-between;order:3;gap:8px}
+.vm-head nav a{padding:4px 0}
+.vm .shelves{grid-template-columns:1fr 1fr}
+.vm .course{gap:15px}.vm .course>.state{width:auto}
+.vm .hall .vm-wrap{min-height:400px;padding:33px 0}
+.vm .hall .eyebrow{font-size:12px}.vm .hall h1{font-size:68px}
+.vm .hall .lead{font-size:18px;max-width:44vw}
+.vm .hall .primary,.vm .ghost{padding:12px 16px;min-height:46px;font-size:17px}
+.vm .hall .actions{gap:13px}
+.vm .feature{align-items:start}
+.vm .home-columns{grid-template-columns:1.46fr 1fr}
+.vm .resource{gap:13px;font-size:19px}.vm .resource svg{width:29px}
+.vm .section-title{font-size:33px}
+.vm .feature h3{font-size:34px}
+.vm .collection{display:block;padding-top:17px}
+}
+@media(max-width:720px){
+.vm .hall{background-size:100% 100%,cover;background-position:center,center;background-image:linear-gradient(90deg,#160b04ef,#180904ae 48%,#140a0430),url('/jerusalem.jpg')}
+.vm .plate{bottom:9px}
+.vm .shelves,.vm .home-columns,.vm .home-extra{display:block}
+.vm .shelves section{margin-bottom:34px}
+.vm .actions{gap:13px 20px;margin-top:20px}
+.vm .lesson-list a,.vm .lesson-list li>div{gap:9px}.vm .state{font-size:14px}
+.vm .course{display:block;position:relative;padding:23px 0}.vm .course>.state{position:absolute;right:0;top:22px}.vm .roman{display:block;margin-bottom:11px}
+.vm .narrow,.vm .medium,.vm .library{padding:34px 0 50px}.vm .narrow{font-size:18px}
+.vm h1{font-size:2.8rem}.vm h2,.vm .unit h2,.vm .chapter h2{font-size:2rem}.vm h3{font-size:1.65rem}.vm .lead,.vm .work label[for=study-text]{font-size:1.16rem}
+.vm .chapter .focus{font-size:21px}
+.vm .passage,.vm .teaching,.vm .work{padding:23px 0 0;margin-top:28px}.vm .part{font-size:1.9rem}.vm .intro{margin-bottom:28px}
+.vm-foot .vm-wrap{gap:10px 20px}
+.vm .home-columns>section,.vm .home-extra>div:first-child{padding-right:0}
+.vm .home-columns>aside,.vm .home-extra>div+div{border-left:0;padding-left:0;margin-top:32px}
+.vm .home-extra>div+div{margin-top:13px}.vm .home-extra{padding:25px 0 37px}
+.vm .home-columns{padding:37px 0 28px}
+.vm .section-title{margin-bottom:19px}
+.vm .hall .lead{max-width:320px}.vm .hall h1{font-size:62px}
+.vm .bookrow{gap:12px;padding-inline:0}.vm .bookrow .no{font-size:14px;width:43px}.vm .bookrow small{font-size:15px}
+.vm .bookstatus{font-size:14px}
+.vm .chapters a,.vm .chapters span{min-width:44px}
+}
+@media(max-width:560px){
+.vm .hall{background-color:#1a0e08;background-size:100% 100%,100% auto;background-position:center,center bottom;background-image:linear-gradient(0deg,#14090392 0,transparent 10vw,transparent 31vw,#1a0e08 59vw),url('/jerusalem.jpg')}
+.vm .plate{right:5.5%}
+.vm-wrap{width:89%}
+.vm-head .vm-brand{font-size:24px}.vm-head .vm-brand img{width:37px}
+.vm-head .vm-book{font-size:15px;padding:8px;gap:5px}
+.vm-head nav{font-size:16px}
+.vm .hall .vm-wrap{padding:31px 0 51vw;min-height:0}
+.vm .hall .lead{max-width:385px;line-height:1.43;font-size:17px}
+.vm .hall .eyebrow{margin-bottom:13px;font-size:11px}.vm .hall h1{font-size:61px;margin-bottom:14px}
+.vm .hall .actions{margin-top:20px;gap:12px}
+.vm .hall .primary,.vm .ghost{font-size:16px;padding:10px 14px}
+.vm .hall .primary svg{width:19px;height:19px}
+.vm .feature{gap:17px}.vm .feature img,.vm .feature .binding{width:32%}
+.vm .feature .eyebrow{font-size:10px;letter-spacing:.07em}.vm .feature h3{font-size:32px}
+.vm .feature p{font-size:17px}.vm .meta{font-size:14px}
+.vm .subtitle{font-size:1.65rem}
+.vm .inset,.vm .comparison{padding:16px}
+}
+@media(max-width:380px){
+.vm-head nav{font-size:14px;gap:5px}.vm-head .vm-book svg,.vm .hall .primary svg{display:none}
+.vm-head .vm-brand{font-size:21px;letter-spacing:.04em}
+.vm .hall .primary,.vm .ghost{padding:11px}.vm .hall .actions{gap:10px}
+.vm .hall .eyebrow:after{width:36px}
+.vm .bookrow .no{display:none}
+}
+@media screen{.print-note{display:none}}
+@media print{
+.vm-head,.vm-foot,.vm .actions,.vm button,.vm audio,.vm form,.vm .ruled,.vm #open-question,.vm .later,.vm #study-status{display:none}
+.vm,.vm .hall{background:white;color:black}.vm .hall *{color:black!important;text-shadow:none!important}.vm .narrow{width:100%;padding:0}
+.vm p,.vm .unit{break-inside:avoid}.vm .print-note{white-space:pre-wrap}
+}
+/* The reading room and its shelves */
+.christ{font-weight:inherit;color:#98212a}.black-ink .christ{color:inherit}.dark .christ{color:#ff9b95}
+.vm .library{padding-top:34px}
+.vm .frontis{position:relative;display:flex;align-items:center;padding:48px 6%;min-height:259px;color:#f9e8c6;background:#21140e;box-shadow:0 4px 12px #452e1e23}
+.vm .frontis:after,.vm .listening:after{content:"";position:absolute;inset:9px;border:1px solid #dab46e83;pointer-events:none}
+.vm .frontis.books{background:linear-gradient(90deg,#1e130eef 1%,#21150e 33%,#21150ec7 44%,#21150e05 83%),url('/books.jpg') right 47% / 68% auto no-repeat,#21150e}
+.vm .frontis.folio{background:linear-gradient(90deg,#150f0c 8%,#150f0c 34%,#150f0cbd 43%,#150f0c0a 84%),url('/folio.jpg') right 53% / 67% auto no-repeat,#150f0c}
+.vm .frontis h1,.vm .listening h2{color:#ffefd2;margin:0 0 10px;font-weight:700}
+.vm .frontis h1{font-size:clamp(3rem,5.45vw,4.7rem)}
+.vm .frontis .eyebrow,.vm .listening .eyebrow{color:#ebc688;font-weight:400;letter-spacing:.21em}
+.vm .frontis p:last-child{max-width:360px;font-size:19px}
+.vm .opening-tools,.vm .folio-tabs,.vm .running,.vm .type-controls,.vm #reader-prefs,.vm .screen-row{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;justify-content:space-between}
+.vm .opening-tools,.vm .folio-tabs{padding:21px 0;border-bottom:3px double #bba47b;margin-bottom:38px}
+.vm .folio-tabs{justify-content:center;gap:12px 40px}
+.vm .opening-tools .actions{margin:0}
+.vm .opening-tools label{display:block;font-size:16px}
+.vm .opening-tools input,.vm .opening-tools select,.vm .opening-tools button,.vm .type-controls button{background:#fffaf0;color:#432818;border:1px solid #b69b6c;border-radius:2px;padding:10px 13px;font:17px Georgia,serif;max-width:100%;height:45px}
+.vm #passage div{display:flex;margin:4px 0}
+.vm #passage input{min-width:0;flex:1}
+.vm #passage button{background:#58271b;color:#fff3dc;border-color:#58271b}
+.vm #ref-error,.vm #found{font-size:16px}
+.vm #filters{justify-content:flex-start;padding-top:0;margin:0}
+.vm #filters input,.vm #filters select{display:block;margin-top:5px}
+.vm #filters input{width:350px}
+.vm #filters label,.vm #passage{min-width:0;max-width:100%}
+.vm .testaments{display:grid;grid-template-columns:3fr 2fr;gap:6%}
+.vm .testament{columns:2;column-gap:30px}
+.vm .testament h2{column-span:all;margin-bottom:13px}
+.vm .testament a,.vm .stack a{border-bottom:1px solid #cbbd9e91;padding:8px 0;display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#452615;text-decoration:none;break-inside:avoid}
+.vm .testament a:hover,.vm .stack a:hover,.vm .screen-row:hover,.vm .screen-row[aria-current=true]{color:#792817;background:#dfc99d40}
+.vm .testament small,.vm .stack small,.vm .screen-row small{color:#785734;font-size:15px}
+.vm .return-to{display:inline-block;margin:0 0 30px}
+.vm .three,.vm .stack>div,.vm .film-list,.vm .theme-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 4%;margin:22px 0 48px}
+.vm .three h3{font-size:1.68rem}.vm .three h3 a,.vm .theme-list h2 a{color:#512b18;text-decoration-color:#bb996a;text-decoration-thickness:1px}
+.vm .three p,.vm .theme-list p,.vm .stack p{font-size:17px}
+.vm .three small,.vm .film-list small{display:block;color:#863e21;text-transform:uppercase;font:12px/1.6 Georgia,serif;letter-spacing:.135em;margin-bottom:9px}
+.vm .stack{margin:30px 0 45px}.vm .stack p{max-width:750px}
+.vm .stack>div{row-gap:0;margin-top:10px}
+.vm .stack a,.vm .screen-row small{display:block;line-height:1.35}
+.vm .stack small,.vm .screen-row small{display:block;margin:4px 0}
+.vm .electives{padding:28px 0;border-top:3px double #c5a677;margin:32px 0 0}
+.vm .theme-list,.vm .film-list{grid-template-columns:repeat(2,1fr)}
+.vm .theme-list article,.vm .film-list a{border-top:3px double #b0956d;padding:22px 0}
+.vm .theme-list h2{font-size:30px}.vm .theme-list .eyebrow{font-size:12px}
+.vm .topic-note{margin-top:32px}.vm .topic-note h2{font-size:30px}
+.vm .topic-note .verses{padding:16px 0 0;border:0;margin:0}
+.vm .topic-note .verses p{margin-bottom:7px}
+.vm .topic-text{border-top:3px double #b0956d;padding-top:24px;margin-top:28px}
+.vm .reader{padding-top:28px}
+.vm .running{border-bottom:1px solid #beaa83;padding-bottom:14px;font-size:16px}
+.vm .running .crumb,.vm .reader .annotations{margin:0}
+.vm .type-controls{gap:16px}.vm #reader-prefs{gap:5px}
+.vm .type-controls label{margin-right:9px}.vm .type-controls input{accent-color:#932f23}
+.vm .type-controls button{height:34px;min-width:34px;background:transparent;padding:0;font-size:15px}
+.vm .type-controls #larger{font-size:21px}
+.vm .chapter-title{text-align:center;padding-top:32px}
+.vm .chapter-title h1{margin:0 0 16px;font-size:clamp(44px,6vw,65px)}
+.vm .chapter-title .eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.22em}
+.vm .reader .annotations{font-size:16px;justify-content:center;gap:8px 22px}
+.vm .reader .recording{margin:22px 0 0;font-size:15px}
+.vm #scripture{font-size:21px;line-height:1.78;letter-spacing:.004em;border-bottom:3px double #bdab8b;padding:30px 0 24px}
+.vm #scripture p{margin:0 0 .55em}
+.vm #scripture sup{display:inline-block;min-width:1.6em;font:normal .66em Georgia,serif;color:#805a2f;margin:0 .55em 0 0;text-align:right;user-select:none}
+.vm #scripture p:target{outline:1px solid #bf995b;background:#f4e5bf;outline-offset:3px}
+.vm .theatre .part{margin:36px 0 15px}
+.vm .film-list{gap:12px 3%}.vm .film-list a{padding:18px 20px;text-decoration:none;background:#e9d9b54a;color:#472b1a}
+.vm .film-list a:hover{background:#e5cf9c63}
+.vm .film-list strong{display:block;font:700 28px/1.15 Veymont,Georgia,serif;margin-bottom:6px}
+.vm .film-list span,.vm .screen-row span:last-child{font-size:16px}
+.vm .screen-row{gap:15px;flex-wrap:nowrap;text-decoration:none;border-bottom:1px solid #c6ad82;padding:14px 9px;color:#4b2a19;font-size:20px;line-height:1.32}
+.vm .screen-row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:#7a4527}
+.vm .screen-row+.small,.vm #live+.small{margin-top:22px}
+.vm .player{width:100%;display:block;aspect-ratio:16/9;border:0;background:#1b100b;margin:21px auto}
+@supports not (aspect-ratio:16/9){.vm iframe.player{height:49vw;max-height:510px}}
+.vm .listening{position:relative;text-align:center;padding:32px;background:linear-gradient(#25120ed9,#241509b5),url('/walnut.jpg') center;color:#f6e2c2}
+.vm .listening audio{display:block;width:92%;max-width:455px;margin:16px auto}.vm .listening label{font-size:16px}
+@media(max-width:1160px) and (min-width:911px){.vm-head nav{gap:1.55vw}.vm-head .vm-wrap{gap:10px}.vm-head .vm-book{padding:8px;font-size:16px}.vm-head .vm-brand{font-size:26px}}
+@media(max-width:980px){.vm .testaments{grid-template-columns:1fr 1fr;gap:5%}.vm .testament{columns:1}.vm .stack>div{grid-template-columns:1fr 1fr}.vm .frontis.folio,.vm .frontis.books{background-size:cover,cover}.vm .frontis.books,.vm .frontis.folio{background-position:50%,center}}
+@media(max-width:720px){.vm .frontis{min-height:205px;padding:32px 7%}.vm .frontis p:last-child{font-size:16px;max-width:230px}.vm .frontis .eyebrow{font-size:11px}.vm .frontis h1{font-size:2.6rem}.vm .folio-tabs{justify-content:flex-start;gap:8px 20px;font-size:16px}.vm .three,.vm .film-list,.vm .theme-list{grid-template-columns:1fr;gap:18px}.vm .three{margin-bottom:28px}.vm .theme-list article{padding:16px 0 4px}.vm .testament h2{font-size:26px}.vm .running{gap:13px}.vm .type-controls{width:100%}.vm .reader .recording{flex-wrap:wrap}.vm .screen-row{font-size:18px}.vm .library{padding-top:19px}.vm .opening-tools{gap:14px}.vm .opening-tools .actions{font-size:16px;gap:8px 16px}}
+@media(max-width:540px){.vm .frontis.folio,.vm .frontis.books{align-items:flex-end;min-height:219px;background-position:center,center;background-size:cover,cover}.vm .frontis:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#160f09eb,#160f0900 100%)}.vm .frontis>div{position:relative}.vm .frontis p:last-child{max-width:none}.vm .stack>div{grid-template-columns:1fr}.vm #filters label,.vm #filters select,.vm #passage{width:100%}.vm .testaments{gap:6%}.vm .testament a{font-size:16px}.vm .testament small{font-size:12px}.vm .testament h2{font-size:24px}.vm .section-title{font-size:29px}.vm .type-controls{font-size:15px}.vm .reader .annotations{font-size:15px}.vm .listening{padding:30px 15px}}
+@media(max-width:480px){.vm-head nav{font-size:14px;gap:5px}}
+@media(max-width:370px){.vm-head nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}.vm .testaments{display:block}.vm .testament{margin-bottom:25px}}
+@media print{.vm .running,.vm .opening-tools,.vm .player,.vm .folio-tabs{display:none}.vm .frontis{background:white!important;min-height:0}.vm .frontis h1{color:black}.vm .christ{color:#912222}}
+
+/* Choosing a study and keeping one's place */
+.vm .course-picker,.vm .lesson-nav,.vm .note-menu,.vm .note-filters,.vm .margin-bar{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.vm .course-picker{align-items:flex-end;border-block:3px double #b9a382;background:#e4cfa633;padding:17px 20px 21px;margin-bottom:20px}
+.vm .course-picker label{flex:1 1 118px;min-width:0;font-size:16px;color:#613c21}
+.vm .course-picker label:first-child{flex:2 1 190px}
+.vm .course-picker select,.vm .note-filters select,.vm .note-filters input[type=search]{width:100%;max-width:100%;background:#fffaf0;color:#432818;border:1px solid #b69b6c;border-radius:2px;padding:8px 10px;font:17px Georgia,serif;min-height:45px;display:block;margin-top:5px}
+.vm .course-picker .primary{min-height:45px;padding:9px 24px}
+.vm .lesson-nav,.vm .note-menu{font-size:17px;padding:0 0 15px;margin-bottom:24px;border-bottom:1px solid #c9bfa7}
+.vm .lesson-nav a,.vm .note-menu a{padding-block:4px}
+.vm .note-menu{border:0;padding-bottom:0}
+.vm .note-filters{gap:12px 16px;font-size:16px;margin-bottom:18px}
+.vm .note-filters select{flex:1 1 150px}
+.vm .note-filters input[type=search]{flex:2 1 212px;min-width:0}
+.vm .note-filters input[type=checkbox]{accent-color:#812e22}
+.vm .note-filters label{padding-top:5px}
+.vm .companion,.vm .review-notes article{margin:32px 0;padding:22px 26px;background:#e1cb9c38;border-left:3px solid #b18c52}
+.vm .companion .eyebrow{margin-bottom:8px}
+.vm .reread,.vm .close-nav{margin:32px 0}
+.vm .close-reading .close-row{padding-block:22px}
+.vm .close-row strong{display:block;font:700 1.8rem/1.18 Veymont,Georgia,serif}
+.vm .close-row .eyebrow{display:block;margin-bottom:7px}
+.vm .close-row small{font-size:17px;max-width:44em;line-height:1.49}
+.vm .review-notes article div p,.vm #verse-entries p{white-space:pre-wrap;overflow-wrap:anywhere}
+.vm .review-notes article div,.vm #verse-entries article{border-top:1px solid #cdb594;padding:16px 0}
+.vm .review-notes article div{padding-bottom:0;font-style:italic}
+.vm #verse-entries article>a{font-size:21px}
+.vm #verse-entries small{display:inline-block;margin-left:18px}
+.vm #verse-entries p{margin:9px 0 2px}
+.vm #verse-entries p+p{color:#624128;padding-left:1em;border-left:2px solid #bf9963}
+/* Verse numbers open a single margin in the current chapter. */
+.vm .reader-help{margin:22px auto 0;text-align:center;font:italic 16px/1.5 Georgia,serif;color:#705337}
+.vm #scripture sup button{display:inline-block;position:relative;background:none;color:#824326;font:inherit;padding:0;min-width:1.65em;border:0;border-radius:2px;text-align:center;line-height:1.42;vertical-align:baseline;text-decoration:underline;text-decoration-color:#b89a72;text-underline-offset:3px}
+.vm #scripture sup button:before{content:"";position:absolute;inset:-5px -4px}
+.vm #scripture sup button.annotated{font-weight:bold;text-decoration:underline double}
+.vm #scripture sup button.marked,.vm #scripture sup button:hover,.vm #scripture sup button[aria-expanded=true]{background:#7b3021;color:#fff7e2;text-decoration:none}
+.vm #scripture .annotating{background:#eddbb17a;outline:4px solid #eddbb17a}
+.vm #scripture .margin{font:17px/1.52 Georgia,serif;letter-spacing:normal;padding:18px 23px 20px;margin:18px 0 32px;background:#fbf4e3;border-top:3px double #b49a70;border-bottom:1px solid #b49a70}
+.vm #scripture .margin h2{font-size:1.95rem;margin:0 auto 0 0}
+.vm #scripture .margin h3{font-size:1.65rem;border-top:1px solid #d0bc97;margin:20px 0 12px;padding-top:18px}
+.vm .margin-bar{gap:8px 18px}
+.vm .margin-bar:first-child{margin-bottom:16px}
+.vm .margin button{border:1px solid #bd9968;border-radius:2px;color:#632e1d;background:#fffaf0;padding:6px 12px}
+.vm .margin button:hover,.vm .margin button[aria-pressed=true]{background:#f0dfbc}
+.vm #close-margin{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+.vm .margin .ruled{margin:5px 0 4px;font-size:18px}
+.vm #scripture .margin p{margin:9px 0 15px}
+.vm #scripture .margin .small{font-size:15px}
+.vm #scripture .margin .quotation{font:18px/1.55 Georgia,serif}
+.vm #scripture .margin sup{min-width:0;font-size:13px}
+.vm .margin ul{padding-left:20px}
+.vm .margin li{margin-bottom:10px}
+@media(max-width:640px){
+ .vm .course-picker{padding:13px 0 17px;gap:12px;background:none}
+ .vm .course-picker label:first-child{flex:2 1 138px}
+ .vm .course-picker label{flex:1 1 110px}
+ .vm .course-picker select{padding:8px 5px;font-size:16px}
+ .vm .course-picker .primary{width:100%}
+ .vm .lesson-nav{gap:5px 14px;font-size:16px}
+ .vm .companion,.vm .review-notes article{padding:17px}
+ .vm #scripture .margin{padding:15px 12px;margin-inline:-5px}
+ .vm .margin-bar{gap:10px 12px;font-size:16px}
+ .vm #scripture .margin h2{font-size:1.68rem}
+ .vm .margin button{padding:7px 9px}
+}
+@media print{
+ .vm .margin,.vm .reader-help,.vm .note-menu,.vm .note-filters,.vm .lesson-nav,.vm .course-picker,.vm .close-nav{display:none!important}
+ .vm #scripture sup button{display:inline;color:inherit!important;background:none!important;text-decoration:none!important}
+}
+
+/* The table of contents stays usable without a script or a pointing device. */
+.vm .close-contents,.vm .close-unit,.vm .close-neighbours{border-top:3px double #b29a74;margin-top:38px;padding-top:28px;scroll-margin-top:20px}
+.vm .close-contents nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 38px;margin:16px 0 22px}
+.vm .close-contents nav a{display:flex;align-items:baseline;padding:10px 0;border-bottom:1px solid #d6c3a2;color:#513321;text-decoration:none;line-height:1.36}
+.vm .close-contents nav a:hover,.vm .close-contents nav a:focus{color:#78251e;text-decoration:underline}
+.vm .close-contents nav span{flex:0 0 64px;color:#86432b;font:16px Georgia,serif;font-variant-numeric:tabular-nums}
+.vm .close-unit .eyebrow{margin-bottom:6px}
+.vm .close-unit h2{margin:0 0 8px}
+.vm .top-link{display:inline-block;margin-top:16px}
+.vm .close-row>:first-child{min-width:0}
+.vm .close-row>:last-child{flex:none}
+.vm .close-neighbours{padding-top:18px;border-width:1px;gap:9px 20px;font-size:17px}
+.vm .close-reading .actions .primary{max-width:100%;white-space:normal}
+@media(max-width:770px){.vm .close-contents nav{grid-template-columns:1fr}.vm .close-row strong{font-size:1.58rem}.vm .close-row small{font-size:16px}.vm .close-reading .close-row{padding-inline:1px;gap:10px}}
+@media print{.vm .close-neighbours,.vm .top-link{display:none}.vm .close-unit .screen-row{break-inside:avoid}}
+
+.vm #chapter-text{border-top:3px double #bdab8b;margin-top:30px;padding-top:23px}
+.vm #chapter-text .reader-help{text-align:left;margin-top:0}
+.vm #chapter-text #scripture,.vm .topic-note #scripture{font-size:20px;line-height:1.68;padding-top:15px;margin:0;border:0}
+.vm .topic-note .reader-help{text-align:left;margin-top:14px}
+.vm .topic-note #scripture .margin h3{font-size:1.6rem}
+.vm .topic-note #scripture .margin .margin-bar a{font:16px/1.5 Georgia,serif}
+
+.vm #prior-panel{margin:16px 0 25px}
+.vm #prior-notes section p,.vm #book-pages section p{white-space:pre-wrap;margin:10px 0}
+.vm .further-refs{margin-top:24px;padding-bottom:0;border:0}
+.vm .further-refs span{font-style:italic;color:#654328}
+.vm .pastoral{margin:2.4rem 0;padding:1.5rem clamp(1rem,4vw,2rem);border-block:3px double #b49865;background:#fffaf064}
+.vm .pastoral summary{color:#773b25;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.vm .pastoral blockquote{font-size:1.3rem;line-height:1.55;border-left:2px solid #b89969;padding-left:1rem}
+.vm .pastoral strong{font-variant:small-caps;letter-spacing:.05em}
+.vm .pastoral details p{margin-bottom:.3rem}
+/* The same paper and ink as the Bible and the commonplace book. */
+.vm .sermon-use{display:inline-block;margin:0 0 18px;font-size:1.04rem}
+.vm .sermons{max-width:850px}
+.vm .sermon-header{padding-bottom:1.7rem;border-bottom:3px double #ad9567}
+.vm .sermons .lead{margin:0}
+.vm .draft-bar,.vm .points-head,.vm .s-buttons,.vm .editions-info{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.vm .draft-bar{margin:1.4rem 0 .55rem}
+.vm .sermons label{display:block;font:bold 1.08rem/1.5 Georgia,serif;margin-top:1.15rem}
+.vm .sermons .draft-bar label{margin:0}
+.vm .sermons input,.vm .sermons select,.vm .sermons textarea{display:block;font:normal 1.08rem/1.5 Georgia,serif;background:#fffdf5;border:1px solid #bcac8b;padding:.7rem;width:100%;border-radius:2px;margin:.35rem 0 0;min-width:0}
+.vm .sermons textarea{padding:10px 14px;line-height:34px;background:#fffdf5 repeating-linear-gradient(transparent,transparent 33px,#ded9c9 33px,#ded9c9 34px) local;background-position:0 10px}
+.vm .sermons select{flex:1;min-width:155px;margin:0}
+.vm .sermons input::placeholder,.vm .sermons textarea::placeholder{color:#7b695b;opacity:1}
+.vm .paper-head{display:grid;grid-template-columns:1.6fr 1fr;gap:0 18px}
+.vm .sermon-text{padding:.75rem 0 .25rem}
+.vm .sermon-text summary{font-size:1.05rem}
+.vm .sermon-text>div{margin:.8rem 0 0;padding:1rem 1.15rem;background:#fffaed;border-left:2px solid #ae8750;overflow-wrap:anywhere}
+.vm .sermon-text .sermon-lines{max-height:45vh;overflow:auto;overscroll-behavior:contain;margin:.65em 0;padding-right:.55em}
+.vm .sermon-text .sermon-lines p{font:1.19rem/1.7 Georgia,serif;margin:.28em 0}
+.vm .sermon-text sup{color:#81532b}
+.vm .sermon-text .christ{font-weight:400;color:#972924}
+.vm .sermons #sources{margin:1.5rem 0;padding:1rem 1.3rem;border:1px solid #c6ae82;background:#eee2c77a}
+.vm .sermons summary{color:#6a351f;font-weight:bold;cursor:pointer}
+.vm .sermons #sources[open] summary{margin-bottom:.85rem}
+.vm #s-sources{max-height:28rem;overflow-y:auto;overflow-wrap:anywhere;padding:0 .4rem}
+.vm #s-sources article{border-bottom:1px solid #c6ae82;padding:1rem 0}
+.vm #s-sources button{margin-right:1.4rem}
+.vm .points-head{justify-content:space-between;margin:2.5rem 0 1rem}
+.vm .points-head h2{margin:0}
+.vm .sermons fieldset{border-block-start:1px solid #b69c70;margin:1.6rem 0}
+.vm .sermons legend{font:700 1.6rem Veymont,Georgia,serif;padding:0 1rem 0 0;color:#80432d}
+.vm .s-buttons{justify-content:flex-end;font-size:1rem;margin-top:12px}
+.vm .sermons .editions{flex-wrap:nowrap;gap:0;border-bottom:2px solid #4d2a19;position:sticky;top:0;z-index:1;background:#f6efdd;padding-top:.5rem}
+.vm .editions button{background:transparent;color:#5c341c;border:0;padding:.75rem clamp(.5rem,2.7vw,1.6rem);font-size:1.08rem;border-radius:3px 3px 0 0}
+.vm .editions button[aria-pressed=true]{background:#472615;color:#fff7e5}
+.vm .sermons .editions-info{margin:1rem 0 1.5rem;font-size:1rem}
+.vm .editions-info p{flex-basis:100%;margin:0}
+.vm .sermon-paper{padding:clamp(1.4rem,5vw,3.8rem);background:#fffbef;box-shadow:0 5px 22px #522b1214;border:1px solid #c1a878;outline:1px solid #d4bb8a;outline-offset:-9px;overflow-wrap:anywhere;scroll-margin-top:5rem}
+.vm .sermon-paper p{font-size:1.2rem;line-height:1.65;white-space:pre-wrap;break-inside:auto}
+.vm .sermon-paper .eyebrow{font-size:.9rem;text-align:center}
+.vm .sermon-paper h2{font-size:clamp(2rem,5vw,3.2rem);text-align:center;text-wrap:balance}
+.vm .sermon-paper h3{margin:1.35em 0 .5em;break-after:avoid}
+.vm .sermon-paper .s-reference{font-size:1.12rem;font-style:italic;color:#874031;break-after:avoid}
+.vm .sermon-paper h2+.s-reference{text-align:center}
+.vm .sermon-paper .s-thesis,.vm .sermon-paper .s-appeal{border-block-start:3px double #b59a6a;padding-top:1.1em;font-style:italic}
+.vm .sermon-paper .s-question{font-weight:bold}
+.vm .sermon-paper.pulpit p:not(.eyebrow){font-size:1.52rem;line-height:1.65}
+.vm .sermon-paper .s-lines{height:3.8rem;border-top:1px solid #b9ad9a;border-bottom:1px solid #b9ad9a;margin-top:2rem;break-inside:avoid}
+.vm .save-help{margin-top:1.6rem}
+@media(max-width:640px){
+ .vm .paper-head{display:block}
+ .vm .sermons .draft-bar label{width:100%}
+ .vm .sermons .draft-bar select{flex-basis:100%}
+ .vm .editions button{font-size:1rem;flex:1;white-space:nowrap}
+ .vm .points-head h2{font-size:1.9rem}
+ .vm .sermons .sermon-paper.pulpit p:not(.eyebrow){font-size:1.33rem}
+ .vm .sermon-header h1{font-size:2.7rem}
+}
+@media print{
+ .vm .sermons .sermon-header,.vm #sermon-desk>:not(.sermon-paper),.vm .sermon-use{display:none!important}
+ .vm .sermons,.vm .sermon-paper{margin:0;width:100%;max-width:none;padding:0;background:white;box-shadow:none;border:0;outline:0}
+ .vm .sermon-paper p{widows:3;orphans:3}
+ .vm .sermon-paper .s-question{break-after:avoid}
+}
+
+/* A narrow study leaf beside the passage, or a bottom sheet on small screens. */
+html.tray-open{overflow:hidden;scrollbar-gutter:stable}
+.vm #scripture [data-word]{cursor:pointer;border-radius:2px}
+@media(hover:hover){.vm #scripture [data-word]:hover{background:#e8cea0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.vm dialog.margin[open]{display:flex;flex-direction:column;position:fixed;inset:0 0 0 auto;margin:0;width:min(33rem,96vw);max-width:none;height:100vh;height:100dvh;max-height:none;border:0;border-left:1px solid #ac9064;background:#fbf5e6 url('/grain.png');color:#39291b;padding:0;font:17px/1.56 Georgia,serif;overflow:hidden;box-shadow:-6px 0 36px #28130424;z-index:15}
+.vm dialog.margin::backdrop{background:#23120645}
+.vm .tray-head{padding:1.3rem 1.55rem 0;border-bottom:1px solid #ba9c67;background:#f6ecd6}
+.vm .tray-head .margin-bar{gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.vm .tray-head h2{margin:0 auto 0 0;font-size:1.9rem}
+.vm .tray-nav{display:flex;justify-content:space-between;gap:3px}
+.vm .tray-nav button{color:#693521;background:transparent;padding:9px .35rem 11px;border:0;border-radius:0;border-bottom:3px solid transparent;min-height:44px;font-size:1.04rem}
+.vm .tray-nav button[aria-pressed=true]{color:#61311a;background:transparent;border-color:#793c24;font-weight:bold}
+.vm .tray-scroll{scrollbar-gutter:stable;overscroll-behavior:contain;overflow:auto;min-height:0;padding:1.45rem 1.6rem calc(1.6rem + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.vm .tray-scroll p{margin-bottom:1em}
+.vm .tray-scroll h3{font-size:1.63rem;margin:1.25rem 0 .65rem}
+.vm .tray-scroll summary{cursor:pointer;color:#763413;line-height:1.5;padding:.6rem 0}
+.vm .tray-scroll details{margin-bottom:1em}
+.vm .tray-scroll details[open] summary{margin-bottom:.6rem}
+.vm .tray-scroll details a{display:inline-block;margin-bottom:.4rem}
+.vm #tray-verse{font:normal 1.33rem/1.68 Georgia,serif;padding:0 0 1.25rem;margin:0 0 1.1rem;border-bottom:3px double #b99d6b;color:#332315}
+.vm #tray-verse button,.vm .tray-original button{display:inline;font:inherit;color:inherit;padding:0;border:0;background:none;transition:background-color .1s}
+.vm #tray-verse button[aria-pressed=true],.vm .tray-original button[aria-pressed=true],.vm #tray-verse button:hover,.vm .tray-original button:hover{background:#ecd6a4;box-shadow:0 0 0 1px #e0c288}
+.vm #tray-term{padding-bottom:1.4rem;margin-bottom:1.45rem;border-bottom:1px solid #ccb185}
+.vm #tray-term h3{display:inline;margin-right:1rem}
+.vm #term-clear{font-size:.95rem}
+.vm #term-uses{font-size:1rem}
+.vm .wordbook{margin:.6rem 0 .9rem;padding:.7rem 0;border-block:1px solid #ccb185;font-size:1rem}
+.vm .wordbook summary{color:#713b22;cursor:pointer;font-weight:bold}
+.vm .wordbook-link{display:block;margin:.45em 0}
+.vm .wordbook-excerpt{overflow-wrap:anywhere;white-space:pre-line;border-left:2px solid #b99d6b;padding-left:.9rem;font:1.08rem/1.55 Georgia,serif}
+.vm #term-uses details{background:#f1e6cc99;padding:.2rem .85rem;margin:0 0 .7rem}
+.vm #term-uses p{margin-top:.25rem}
+.vm .tray-original{font:normal 1.5rem/1.74 Georgia,serif}
+.vm .tray-original[dir=rtl]{font-size:1.8rem;line-height:1.95}
+.vm .tray-form{font-weight:bold;font-size:1.15rem}
+.vm #verse-saved{border-top:1px solid #cab893;margin-top:1.7rem;padding-top:1rem}
+.vm .tray-lesson{border-block:1px solid #ceb894;padding:.4rem 0}
+.vm .tray-lesson summary{font-weight:bold}
+.vm .verse-step:not([hidden]),.vm .quote-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem}
+.vm .verse-step{margin:-.75rem 0 .45rem}
+.vm .verse-step button,.vm .quote-actions button{background:transparent;color:#723316;font:normal 1rem/1.4 Georgia,serif;border:0;padding:.45rem .1rem;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.vm .verse-step button:disabled{opacity:.56;cursor:default;text-decoration:none}
+.vm .quote-actions{margin-bottom:.8rem}
+.vm .quote-actions #term-quote{font-weight:700}
+.vm .tray-scroll .quotation{padding-block:.6rem;font-size:1.1rem}
+.vm .tray-scroll .quotation p{margin:.4em 0}
+.vm .tray-scroll sup{color:#873d22}
+@media(max-width:690px){
+ .vm dialog.margin[open]{inset:auto 0 0;width:100%;border:0;border-top:3px double #9f8154;border-radius:18px 18px 0 0;height:79vh;height:79dvh;max-height:calc(100% - 8px)}
+ .vm .tray-head{padding:1rem 1.1rem 0}
+ .vm .tray-head h2{font-size:1.55rem}
+ .vm .tray-head .margin-bar{margin-bottom:.55rem}
+ .vm .tray-nav button{font-size:clamp(.83rem,4vw,1rem);padding-inline:3px}
+ .vm .tray-scroll{padding:1.1rem 1.2rem calc(2rem + env(safe-area-inset-bottom))}
+ .vm #tray-verse{font-size:1.18rem}
+}
+@media print{.vm dialog.margin[open]{display:none!important}html.tray-open{overflow:visible}}
+.vm #scripture .passage-mark{background:#ead3a175;box-shadow:0 0 0 .25em #ead3a175}
+
+/* The reader's own volume of studies. */
+.vm #collection{margin:1.4em 0;padding:.85em 1.25em;border-block:3px double #b39869;background:#eddcbc55}
+.vm #collection summary{color:#73432c;font:bold 1.45rem/1.6 Veymont,Georgia,serif;cursor:pointer}
+.vm #collection[open] summary{margin-bottom:.6em}
+.vm #collection input{display:block;width:100%;padding:.6em .7em;border:1px solid #bea982;background:#fffbef;margin:.25em 0 .9em;font:1.1rem/1.5 Georgia,serif}
+.vm #collection-count,.vm #collection-actions+p{margin:1em 0 .6em}
+.vm #collection-list>div{display:flex;align-items:baseline;gap:.4em 1em;flex-wrap:wrap;border-top:1px solid #cfbea0;padding:.65rem 0;font-size:1rem}
+.vm #collection-list span{flex:1 1 15rem;font-weight:bold}
+.vm .choose-study{display:block;margin-top:.7rem;color:#6b301b;cursor:pointer;font-size:1.06rem}
+.vm .choose-study input{accent-color:#67321d;vertical-align:middle;width:1.15rem;height:1.15rem}
+.vm.reading-collection main>:not(#long-work),.vm.reading-collection #long-work>:not(#collection-preview){display:none!important}
+.vm.reading-collection #long-work{margin:0;padding:0;border:none}
+.vm #collection-preview{scroll-margin-top:2.5em}
+.vm #collection-preview>.actions{margin:0 0 1.5em}
+.vm .collected{background:#fffbef;box-shadow:0 6px 26px #3b1e1519;border:1px solid #c8ac76;outline:1px solid #c5ac7d;outline-offset:-9px;padding:clamp(1.5em,6vw,3.6em);overflow-wrap:anywhere}
+.vm .collected header{padding:3.5em 0;text-align:center;border-block:3px double #bca474}
+.vm #collection-book h2{font-size:clamp(2.25rem,6vw,3.45rem);margin:.55em 0 .35em}
+.vm #collection-book h3{font:700 2rem/1.15 Veymont,Georgia,serif;margin:.65em 0}
+.vm .collected header p{font:italic 1.2rem Georgia,serif}
+.vm .collected small{color:#853d26;font:bold .8rem/1.5 Georgia,serif;letter-spacing:.135em;text-transform:uppercase}
+.vm .collected li{margin-bottom:.55rem}
+.vm .collected section{border-top:1px solid #bda46d;padding:2rem 0 0;margin-top:2rem;scroll-margin-top:2em}
+.vm .collected section p{font:1.18rem/1.78 Georgia,serif;white-space:pre-wrap}
+.vm .collected section p:first-letter{font:bold 2.2em/.9 Veymont,Georgia,serif;color:#813e2a}
+.vm .collected section>a{font-size:1rem}
+@media print{
+ .vm.reading-collection #collection-preview>.actions,.vm .collected section>a{display:none!important}
+ .vm.reading-collection main,.vm .collected{width:100%;max-width:none;background:white;box-shadow:none;outline:0;border:0;padding:0}
+ .vm .collected section{break-before:page}
+ .vm .collected section p{widows:3;orphans:3;break-inside:auto}
+}
+.vm #verse-places svg{width:100%;background:#bbd2cf;border:1px solid #ab976f;display:block;margin:1rem 0}
+.vm #verse-places ol{padding-left:1.7em}
+.vm #verse-places li{margin-bottom:0}
+.vm #verse-places small{font-style:italic}
+
+/* Personal reading choices leave the text, verse anchors and print edition intact. */
+.vm .reader .running{row-gap:12px}
+.vm .reader #page-style{padding-inline:12px;margin-left:6px}
+.vm .reader #page-style[aria-expanded=true]{background:#e7d5b2}
+.vm #style-options{display:flex;align-items:center;flex:1 0 100%;flex-wrap:wrap;gap:8px 21px;border-top:1px solid #ba9e71;padding:.85rem 0 0}
+.vm #style-options label{cursor:pointer;min-height:35px;display:inline-flex;align-items:center;gap:.35rem}
+.vm #style-options input{accent-color:#7c3019}
+.vm #style-options button{min-height:40px}
+@media screen{
+ .vm.quiet-view .vm-head,.vm.quiet-view .vm-foot,.vm.quiet-view .reader .annotations,.vm.quiet-view .reader .reader-help,.vm.quiet-view .reader .type-controls>a,.vm.quiet-view .recording{display:none}
+ .vm.quiet-view .chapter-title{padding-top:2.5rem}
+ .vm.quiet-view .chapter-title h1{margin-bottom:0}
+ .vm.wide-view #scripture{line-height:2.15}
+ .vm.wide-view #scripture>p{margin-bottom:.97em}
+ .vm.simple-view #scripture,.vm.simple-view #tray-verse{font-family:system-ui,sans-serif;letter-spacing:0}
+ .vm.night-view{background:#211a16;color:#f1e5ce}
+ .vm.night-view .reader .chapter-title h1{color:#ffefd4}
+ .vm.night-view .reader :is(.annotations,.running,.chapter-end) a:not(.primary),.vm.night-view #style-options button,.vm.night-view .reader .eyebrow,.vm.night-view .reader .reader-help{color:#e3be91}
+ .vm.night-view .type-controls button{color:#f1e5ce;border-color:#9b805f}
+ .vm.night-view .reader #page-style[aria-expanded=true]{background:#54422d}
+ .vm.night-view #scripture sup button{color:#debb84}
+ .vm.night-view #scripture sup button.marked,.vm.night-view #scripture sup button[aria-expanded=true]{background:#f1cda1;color:#371f17}
+ .vm.night-view #scripture .annotating,.vm.night-view #scripture .passage-mark,.vm.night-view #scripture p:target{background:#4a3929;outline:1px solid #826744;box-shadow:none}
+ .vm.night-view #scripture [data-word]:hover{background:#67492e}
+ .vm.night-view:not(.black-ink) #scripture .christ{color:#ffa39b}
+ .vm.night-view .chapter-end .primary{background:#e7c199;color:#311800}
+}
+@media(max-width:470px){
+ .vm .reader .type-controls{width:100%;gap:12px}
+ .vm .reader #reader-prefs{justify-content:flex-start;flex-wrap:wrap;row-gap:.5rem}
+ .vm .reader .type-controls button{min-height:40px;min-width:39px}
+ .vm .reader #page-style{margin-left:0;font-size:.94rem}
+}
+
+.vm a.citation{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.18em;text-decoration-thickness:1px}
+.vm a.citation:hover,.vm a.citation:focus-visible{text-decoration-style:solid}
+.vm #citation-lines{line-height:1.75;font-size:1.18rem}
+.vm #citation-lines sup{font-size:.73em}
+.vm #citation-page .margin-bar{flex-wrap:wrap}
+
+/* Guided Study */
+.vm .guided-open{display:grid;grid-template-columns:1fr 25%;gap:6%;align-items:center}
+.vm .guided-open img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:39% center;border:4px solid #f8eed9;outline:1px solid #a88453;box-shadow:1px 5px 13px #51351b25}
+.vm .guided-progress{display:flex;align-items:center;gap:22px;margin:32px 0 6px;color:#70452b}
+.vm .guided-progress progress{flex:1;min-width:30px;width:30%;height:7px;appearance:none;border:none;background:#d8c9ae;accent-color:#795234}
+.vm .guided-progress progress::-webkit-progress-bar{background:#d8c9ae}
+.vm .guided-progress progress::-webkit-progress-value{background:#795234}
+.vm .guided-progress progress::-moz-progress-bar{background:#795234}
+.vm #lessons{scroll-margin-top:1.4rem}
+.vm #lesson-finder{margin:2rem 0 0}
+.vm #lesson-finder .note-filters{margin-bottom:0;align-items:flex-end}
+.vm #lesson-finder .lesson-book{flex:1 1 11rem;min-width:0}
+.vm #lesson-finder .lesson-query{flex:2 1 15rem;min-width:0}
+.vm #lesson-finder .lesson-unfinished{padding-block:12px}
+.vm #lesson-finder label[for]{color:#6d321d;font-weight:600}
+.vm #lesson-status:empty{margin:0}
+.vm .guided-units,.vm .guided-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 6%;margin:32px 0 0}
+.vm .guided-unit{border-top:3px double #ab9b76;padding:24px 0 0;scroll-margin-top:16px}
+.vm .book-path{border-block:1px solid #b7a379;padding:6px 0;margin:1.5rem 0}
+.vm .book-path summary{padding:9px 0;cursor:pointer;color:#733722;font-size:1.2rem}
+.vm .book-path #path-count{font-size:1rem;color:#624937}
+.vm .book-path ol{list-style:none;margin:1.3rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:0 2rem}
+.vm .book-path li{padding:0;border-bottom:1px solid #ccb997}
+.vm .book-path li a{display:flex;gap:.6rem;justify-content:space-between;font-size:1.08rem;padding:12px 0;text-decoration:none}
+.vm .book-path li a:hover{text-decoration:underline}
+.vm .book-path li span{color:#614530;font-size:.94rem;white-space:nowrap}
+.vm .guided-unit h2,.vm .guided-spread h2{font-size:clamp(1.65rem,3vw,2.07rem);line-height:1.16}
+.vm .guided-unit .lesson-list{margin-top:16px}
+.vm .guided-unit .lesson-list a{padding:12px 0;gap:10px;line-height:1.32}
+.vm .guided-unit .lesson-list .state{text-decoration:none;font-size:1rem}
+.vm .guided-unit .lesson-list .guided-done .state{color:#37543b;font-style:italic}
+.vm .guided-spread{border-top:3px double #ab9b76;padding:30px 0 12px;align-items:start;gap:28px 4%}
+.vm .guided-reading .reader-help{text-align:left;margin:14px 0}
+.vm .guided-reading .verses{font-size:1.28rem;line-height:1.55;margin:20px 0 0}
+.vm .guided-reading h2 a{text-decoration:none;color:inherit}
+.vm .guided-reading h2 a:hover{text-decoration:underline}
+.vm .guided-reading h2 small{margin-left:.36em;letter-spacing:.1em}
+.vm #guided-work{padding:1.35rem 1.45rem .95rem;background:#fffaf07a;border:1px solid #c9b698;border-top:3px double #97663f;box-shadow:0 4px 10px #45290d0c;scroll-margin-top:.9rem}
+.vm .guided-question summary{display:inline-block;cursor:pointer;color:#813e2a;text-decoration:underline;text-underline-offset:4px;padding:.35rem 0 .6rem}
+.vm .guided-question details p{font-style:italic;line-height:1.45;margin:.25rem 0 .85rem}
+.vm .guided-options{display:grid;gap:9px;margin:6px 0 16px}
+.vm .guided-options button{display:flex;align-items:baseline;text-align:left;gap:13px;padding:13px;min-height:50px;width:100%;background:#fffdf7b3;border:1px solid #cdbd9f;border-radius:3px;line-height:1.38;color:#392217}
+.vm .guided-options button span{color:#884026;font:700 1rem Georgia,serif}
+.vm .guided-options button:hover:enabled{border-color:#805334;background:#fbf0d7}
+.vm .guided-options button:disabled{opacity:1;cursor:default}
+.vm .guided-options .guided-yes{border-color:#607653;background:#e6ecd9}
+.vm .guided-options .guided-retry{border-color:#a5793e;background:#f9e9c5}
+.vm .guided-feedback:not(:empty){margin:0 0 16px;font-size:1.125rem;line-height:1.48}
+.vm .guided-feedback.guided-explained{color:#374e30}
+.vm #guided-work .text-button{padding:.32rem 0;font-size:1.07rem}
+.vm #guided-work .primary{font-size:1.07rem;padding:.77rem 1.1rem}
+.vm #guided-work .small:not(:empty){margin:.9rem 0 0}
+.vm .guided-exits{padding-top:22px;border-top:1px solid #c5b28d}
+.vm .guided-deeper{margin-top:18px}
+.vm .guided-deeper a{margin-right:1em}
+.vm .guided :is(.eyebrow,.small){letter-spacing:normal}
+.vm .guided .eyebrow{font-size:.875rem;letter-spacing:.11em}
+@media(min-width:801px) and (min-height:700px){.vm .guided-reading{position:sticky;top:18px}}
+@media(max-width:800px){
+ .vm .guided-units,.vm .guided-spread{grid-template-columns:1fr}
+ .vm .guided-spread{margin-top:22px;padding-top:18px}
+ .vm .guided-reading .verses{font-size:1.17rem;margin-top:12px}
+ .vm #guided-work{padding:17px}
+ .vm .guided-open{display:block}
+ .vm .guided-open img{display:none}
+ .vm .guided h1{font-size:clamp(2.3rem,9vw,3rem)}
+ .vm .guided .lead{font-size:1.14rem}
+ .vm .guided .crumb{margin-bottom:20px}
+ .vm .guided-unit .lesson-list a{font-size:1.05rem}
+}
+@media(max-width:370px){.vm .guided-unit .lesson-list a{display:grid;grid-template-columns:1.7rem 1fr}.vm .guided-unit .lesson-list .state{grid-column:2;margin-left:0}}
+
+/* My Study */
+.vm .my-study{padding-top:34px}
+.vm .my-study .frontis.jerome{padding:36px 5.5%;min-height:264px;background-image:linear-gradient(90deg,#21150e 2%,#21150e 33%,#21150eda 46%,#21150e00 83%),url('/jerome.jpg')}
+.vm .my-study .frontis>div{max-width:25rem;position:relative}
+.vm .my-study .frontis p{margin:0 0 12px;text-wrap:pretty}
+.vm .my-study .frontis h1{margin-bottom:9px}
+.vm .my-study #ms-bible{display:inline-block;color:#ffdfa0;font-size:1.24rem;line-height:1.38;padding:7px 0 5px;text-underline-offset:.25em}
+.vm .my-study #ms-bible:hover{color:white}
+.vm .my-study #ms-bible:focus-visible{outline-color:#ffecbd}
+.vm .study-shortcuts,.vm .study-explore,.vm .study-pair-head,.vm .study-line,.vm #ms-picker,.vm .study-refs{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+.vm .study-shortcuts{justify-content:space-between;padding:13px 0;border-bottom:3px double #bba47b}
+.vm .study-shortcuts a,.vm .study-explore a,.vm .study-refs a{display:inline-block;padding:9px 0}
+.vm .study-shortcuts small{display:inline-block;margin-left:.45rem}
+.vm .study-spread{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;padding:35px 0}
+.vm .study-spread section{min-width:0}
+.vm .study-spread section+section{padding-left:12%;border-left:1px solid #ccbb98}
+.vm .study-spread h2{font-size:2.15rem;margin-bottom:16px}
+.vm .study-line{justify-content:space-between;gap:2px 14px;border-top:1px solid #d2c29f;padding:10px 0}
+.vm .study-line>div{flex:1 1 180px}
+.vm .study-line>div a{font-weight:bold;text-decoration:none;color:#482718}
+.vm .study-line>div a:hover{text-decoration:underline}
+.vm .study-line small{display:block}
+.vm .study-continue{font-size:17px;padding:9px 0}
+.vm #ms-local{margin:12px 0 0}
+.vm #ms-prepare{font-size:17px}
+.vm .study-pair{border-block:3px double #ab9060;background:#fffaee80;padding:20px 5% 24px;break-inside:avoid}
+.vm .study-pair-head{justify-content:space-between;margin-bottom:10px}
+.vm .study-pair-head .eyebrow{margin:0}
+.vm #ms-picker{gap:7px;font-size:16px;color:#6e4931}
+.vm #ms-picker button{background:transparent;font-size:17px;line-height:1.2;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:5px 4px;color:#7c3523}
+.vm #ms-picker button:hover{color:#30190f}
+.vm .study-pair h2{font-size:clamp(1.9rem,4vw,2.5rem)}
+.vm .study-pair article p{max-width:62ch;margin-bottom:5px;font-size:1.19rem}
+.vm .study-refs{gap:0 14px;font-size:19px}
+.vm .study-refs span{font-style:italic;color:#78552a}
+.vm .study-explore{margin-top:24px;gap:0 25px}
+.vm .study-explore h2{font-size:1.65rem;margin:0}
+@media(max-width:800px){
+ .vm .study-shortcuts small{display:none}
+ .vm .my-study .frontis.jerome{background-image:linear-gradient(90deg,#1a0e09f5 5%,#1a0e09cf 44%,#1a0e0925),url('/jerome.jpg')}
+ .vm .study-spread{gap:4%}
+ .vm .study-spread section+section{padding-left:8%}
+}
+@media(max-width:650px){
+ .vm .my-study{padding-top:22px}
+ .vm .my-study .frontis.jerome{padding:32px 8%;min-height:236px}
+ .vm .my-study .frontis>div{max-width:18rem}
+ .vm .study-shortcuts{justify-content:flex-start;gap:0 18px;font-size:17px;padding:8px 0}
+ .vm .study-spread{display:block;padding:25px 0}
+ .vm .study-spread section+section{padding:22px 0 0;border-left:0;border-top:1px solid #c8b48d;margin-top:23px}
+ .vm .study-spread h2{font-size:2rem}
+ .vm .study-pair-head{align-items:flex-start}
+ .vm .study-pair-head .eyebrow{flex:1 1 125px}
+ .vm .study-explore h2{width:100%;margin-bottom:6px}
+ .vm .study-refs{gap:0 8px;font-size:17px}
+ .vm .study-refs span{display:none}
+ .vm .study-refs{column-gap:16px}
+}
+@media print{
+ .vm .my-study .frontis.jerome{padding:0;min-height:auto;background:none!important}
+ .vm .my-study .frontis.jerome:before,.vm .my-study .frontis.jerome:after,.vm #ms-picker{display:none}
+ .vm .my-study .frontis.jerome,.vm .my-study .frontis .eyebrow,.vm .my-study #ms-bible{color:#000}
+}
+
+.vm .guided-start{border-top:1px solid #c9b48d;padding:19px 0 0;margin:25px 0 0}
+.vm .guided-start a{font:700 1.8rem/1.25 Veymont,Georgia,serif;text-decoration:none}
+.vm .guided-start a:hover{text-decoration:underline}
+.vm .guided-start span{display:block;color:#59432d;margin-top:5px;max-width:34em}
+.vm .rec-metrics,.vm .rec-spread{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 3%;border-block:3px double #b99d75;padding:22px 0;margin:30px 0}
+.vm .rec-metrics dt{font:1.04rem/1.45 Georgia,serif}
+.vm .rec-metrics dd{font:700 clamp(1.65rem,3vw,2.18rem)/1.2 Veymont,Georgia,serif;margin:6px 0 0;color:#753723}
+.vm .rec-spread{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:7%;border-top:0;padding:4px 0 28px}
+.vm .rec-row{display:grid;grid-template-columns:1fr auto;gap:4px;margin:0 0 17px}
+.vm .rec-row span{color:#67523d;font-size:1rem;align-self:center}
+.vm .study-record progress{width:100%;grid-column:span 2;border:0;height:8px;appearance:none;background:#dccdb2;accent-color:#75422c}
+.vm .study-record progress::-webkit-progress-bar{background:#dccdb2}
+.vm .study-record progress::-webkit-progress-value{background:#75422c}
+.vm .study-record progress::-moz-progress-bar{background:#75422c}
+.vm #rec-weekdays>div{display:grid;grid-template-columns:6.5em 1fr 5.25em;font-size:1rem;gap:12px;align-items:center;padding:4px 0}
+.vm #rec-weekdays progress{grid-column:2}
+.vm #rec-change{margin-top:12px}
+.vm .rec-practice table{width:100%;font-size:1.07rem;border-collapse:collapse;margin:1em 0}
+.vm .rec-practice :is(td,th){border-bottom:1px solid #c8b897;text-align:left;padding:11px 5px}
+.vm .rec-practice :is(td,th):last-child{text-align:right}
+.vm .rec-practice tbody th{font-weight:normal}
+.vm #rec-passages{margin-top:1.3rem;border-block:1px solid #bda783;padding:.35em 0}
+.vm #rec-passages summary{padding:.6rem 0;color:#763413;font-size:1.15rem;cursor:pointer}
+.vm #passage-results{list-style:none;padding:0}
+.vm #passage-results li{padding:.68rem 0;border-top:1px solid #d4c39d}
+.vm #passage-results p{margin:.12rem 0}
+.vm .rec-settings{padding-top:22px;border-top:3px double #b99d75;margin-top:28px}
+.vm .rec-settings p{max-width:43em}
+@media(max-width:720px){
+ .vm .rec-spread{grid-template-columns:1fr;row-gap:24px}
+ .vm .rec-metrics{grid-template-columns:1fr 1fr;margin:20px 0}
+ .vm .rec-practice table{font-size:1rem;line-height:1.4}
+ .vm .rec-practice :is(td,th){padding:10px 3px}
+ .vm .rec-practice th[scope=row]{width:46%}
+ .vm .rec-row{font-size:1rem}
+ .vm #rec-weekdays>div{gap:6px}
+}
+
+.vm .voice-note{margin:1rem 0;padding:.3rem .9rem;border-inline-start:2px solid #af894c;background:rgba(164,122,55,.065);overflow-wrap:anywhere}
+.vm .voice-note summary{cursor:pointer;color:#713b22;font-weight:bold;line-height:1.5;padding:.6rem 0}
+.vm #verse-voice p,.vm .sermon-text .voice-note p{margin:.55rem 0;line-height:1.55;font-size:1rem}
+@media print{.vm .voice-note{display:none}}
+.vm #verse-voice details{margin:0}
+.vm .hall .all-home{color:#f9e9c8;font-size:1.06rem}
+.vm .daily-art{margin:0;text-align:center}
+.vm .guided-open .daily-art img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.vm .daily-art figcaption{margin-top:.85rem;font-size:.96rem;line-height:1.45;color:#664a32}
+.vm .daily-art figcaption span{display:block}
+.vm .daily-card h2,.vm .short-lessons h2{margin:6px 0 12px;font-size:clamp(1.75rem,3vw,2.25rem)}
+.vm .daily-card p,.vm .short-lessons p{margin:0 0 14px;line-height:1.5}
+.vm #daily-warning:empty{display:none}
+.vm .daily-card .actions{margin:18px 0 0}
+.vm .short-lessons,.vm #schedule,.vm .rec-daily{border-top:3px double #ad8e63;padding-top:28px;margin-top:32px;scroll-margin-top:1.25rem}
+.vm .my-study .frontis.jerome{background-size:100% 100%,66% auto;background-repeat:no-repeat;background-position:center,right 46%}
+.vm .my-study .daily-card{padding:2rem 0 .5rem;border-bottom:0}
+.vm #daily-plan{max-width:46rem;margin:auto}
+.vm #daily-plan .guided-progress{margin-top:16px}
+.vm .daily-settings,.vm .daily-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:.8rem 1.3rem}
+.vm .daily-settings label{font-weight:bold}
+.vm .daily-settings select,.vm .daily-settings input{font:inherit;background:#fffaf0;color:#422817;border:1px solid #ab906e;border-radius:2px;padding:.45rem;max-width:100%;min-height:44px}
+.vm #daily-week .actions{margin:.75rem 0 1.2rem;gap:.45rem 1.2rem}
+.vm #daily-week button:disabled{opacity:.55;cursor:default}
+.vm #daily-week .text-button{min-height:44px}
+.vm #daily-list a{display:grid;grid-template-columns:5.3em 1fr auto;gap:.65rem;align-items:center;color:#512c19;padding:1rem .8rem;text-decoration:none;border-bottom:1px solid #cdb692;line-height:1.35}
+.vm #daily-list a[aria-current],.vm #daily-list a:hover{background:#b78e4926}
+.vm #daily-list a span{font-weight:bold}
+.vm #daily-list a:hover span{text-decoration:underline}
+.vm #daily-list small:last-child{color:#445331}
+.vm #daily-jump input{width:6em}
+.vm .daily-index,.vm .rec-daily{padding:1.1rem 0;margin-top:1.2rem;border-block:1px solid #c3af8e}
+.vm .daily-index summary,.vm .rec-daily summary{font-size:1.15rem;padding:.6rem 0;color:#763413;cursor:pointer}
+.vm .daily-index details{margin-left:1rem}
+.vm .daily-chapters{display:flex;flex-wrap:wrap;gap:.4rem}
+.vm .daily-chapters a{padding:.45rem;min-width:2.6rem;text-align:center;background:#efe1c6;text-decoration:none}
+.vm .daily-chapters .complete{color:#324d27;background:#dfe7d0;text-decoration:underline}
+.vm .month-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start;gap:6%;padding:.6rem 0 1rem}
+.vm .month-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border-block:1px solid #bda783}
+.vm .month-nav select{width:100%;min-width:0;text-align:center;font:700 1.1rem/1.3 Georgia,serif;background:transparent;color:#543321;padding:.45rem 0;border:0}
+.vm .month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;font:1rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.vm .month-grid[aria-hidden]{font-size:.9rem;padding:.7rem 0 .35rem}
+.vm .month-grid span{align-self:center;color:#735d47}
+.vm .month-nav button,.vm .month-grid button{background:none;color:#6c351d;border:0;font:inherit;min-height:42px;cursor:pointer;padding:0;min-width:0}
+.vm .month-nav button{font-size:1.6rem}
+.vm .month-nav button:disabled{opacity:.36;cursor:default}
+.vm #month-days{grid-auto-rows:minmax(42px,auto)}
+.vm .month-grid button{font-weight:bold;background:#e5d4b5;border:1px solid #ae8c5e;border-radius:3px}
+.vm .month-grid .has-reading{text-decoration:underline;text-underline-offset:4px}
+.vm .month-grid button:is([aria-pressed=true],:hover){background:#73331f;color:#fff6df}
+.vm .month-grid [aria-current=date]{outline:1px solid #814626;outline-offset:-2px}
+.vm .month-spread :is(button,select):focus-visible{outline:3px double #382015;outline-offset:1px}
+.vm .month-page p{margin:.1rem 0 .8rem}
+.vm #month-selection{border-top:1px solid #bda783;padding-top:.75rem}
+.vm #month-selection:empty{display:none}
+.vm #month-selection p{font-size:1rem}
+.vm #month-selection a{display:inline-block;padding:.25rem .75rem .25rem 0}
+@media(max-width:760px){.vm .month-spread{grid-template-columns:1fr;gap:1rem}.vm .month-page p{margin-bottom:.5rem}}
+.vm #daily-history{max-height:24rem;overflow:auto}
+.vm .daily-reading{max-width:40rem;margin:0 auto}
+.vm .daily-reading .reader-help{margin-top:1.5rem}
+.vm #check{margin:2rem 0 1.4rem;border-block:3px double #af8e61;padding:1.65rem 0;scroll-margin-top:1rem}
+.vm #check h2{font-size:clamp(1.65rem,3vw,2.1rem);line-height:1.2;margin-top:.45rem}
+.vm #daily-feedback{scroll-margin-top:2rem}
+.vm #daily-answer blockquote{border-left:2px solid #b7915f;margin:1rem 0;padding:.35rem 1.2rem;color:#56361f}
+.vm .daily-end{background:#ddd4ae44;padding:1.3rem}
+.vm .daily-end h2{color:#3b502e}
+@media(max-width:800px){
+ .vm .guided-open{display:flex;flex-direction:column-reverse;gap:1rem;align-items:stretch}
+ .vm .guided-open .daily-art{display:flex;align-items:center;gap:1rem;text-align:left}
+ .vm .guided-open .daily-art img{display:block;width:5.75rem}
+ .vm .daily-art figcaption{margin:0}
+}
+@media(max-width:720px){
+ .vm .my-study .frontis.jerome{background-size:cover,cover;background-position:center,center 47%}
+ .vm #daily-list a{grid-template-columns:4.2em 1fr;gap:.35rem .7rem;padding:.8rem .4rem}
+ .vm #daily-list a small:last-child{grid-column:2}
+ .vm .daily-settings select{width:100%;font-size:1.04rem}
+ .vm #daily-week .actions{font-size:.94rem;gap:.2rem 1rem}
+ .vm .daily-reading #scripture{font-size:1.18rem}
+}
+
+/* The Psalter. A heading is separate from the verse text and its controls. */
+.vm .psalm-heading,.vm .psalm-lead{font:italic 1.15rem/1.55 Georgia,serif;max-width:40em;margin:1.2em auto;text-wrap:pretty}
+.vm .psalm-heading{text-align:center;max-width:34em}
+.vm .verses .psalm-letter{font:1.1rem/1.6 Georgia,serif;letter-spacing:.08em;text-align:center;margin:2em auto 1em}
+.vm .psalm-letter span{font-size:1rem;letter-spacing:0;margin-inline-start:.65em}
+.vm .verses .psalm-letter+p{scroll-margin-top:5rem}
+@media print{.vm .psalm-heading,.vm .psalm-letter{break-after:avoid}}
+
+.vm #transcript{border-top:1px solid #c3af8e}
+.vm #transcript,.vm .lecture-scene,.vm #programme section{scroll-margin-top:1.2rem}
+.vm #transcript>summary,.vm #programme summary{font-size:1.25rem;cursor:pointer;min-height:48px;padding:.65rem 0}
+.vm #transcript[open]>summary{color:#4b2a19;font-weight:bold}
+.vm #transcript .actions,.vm .study-files{margin:.85rem 0;gap:.4rem 1.4rem}
+.vm #transcript :is(.text-button,.note-filters label),.vm #lecture-controls button,.vm .study-files a,.vm .file-ready a,.vm .theatre .folio-tabs a{display:inline-flex;align-items:center;min-height:44px;white-space:normal}
+.vm #transcript .note-filters label{gap:.4rem}
+.vm .transcript-move{margin:.6rem 0}
+.vm #transcript input[type=text]{width:100%;font-size:1.06rem}
+.vm #transcript-empty,.vm .file-ready{display:block;border-left:3px solid #906632;background:#eadbbf73;padding:.8rem 1rem}
+.vm .file-ready{flex-basis:100%;font-size:1.08rem;padding:.25rem 1rem}
+.vm .file-ready a{font-weight:bold}
+.vm.night-view .file-ready{background:#33251a}
+.vm.night-view .file-ready a{color:#f4dcac}
+.vm .theatre .folio-tabs{gap:0 1.7rem;justify-content:flex-start;padding:1rem 0}
+.vm .film-feature,.vm #guest-stage{background:radial-gradient(ellipse at top left,#623a24,#26150e 92%);color:#fffbec;outline:1px solid #bd965f;outline-offset:-8px;padding:clamp(1.6rem,4vw,3.1rem);display:flex;align-items:center;justify-content:space-between;gap:1.4rem;margin:1.45rem 0}
+.vm .film-feature>div{max-width:65%}
+.vm .film-feature .eyebrow{color:#ebce99;font-size:.76rem}
+.vm .film-feature strong{font:700 clamp(3rem,7vw,5.4rem)/1 Veymont,Georgia,serif;letter-spacing:.06em}
+.vm .film-feature p:last-child{margin:.7rem 0 0;font-size:1.14rem}
+.vm :is(.film-feature,#guest-stage) .primary{background:#f7eccf;color:#3d2417;border:1px solid #eac589;white-space:nowrap}
+.vm :is(.film-feature,#guest-stage) .primary:hover{background:#fffcf0}
+.vm #guest-stage{aspect-ratio:16/9;min-height:210px;flex-direction:column;justify-content:center;text-align:center}
+.vm #guest-stage p{color:#fae5bc;max-width:24rem;font-size:1rem}
+.vm .guest-film .player{min-height:200px}
+.vm #guest-switch{min-height:44px;margin-bottom:.75rem}
+.vm .film-passage{margin:2rem auto 1rem;border-block:3px double #ab8d68;padding:1.5rem 0;font-size:1.18rem}
+.vm .film-passage h2{font-size:2rem}
+.vm .guest-film h1{font-size:clamp(2.25rem,6vw,3.9rem);overflow-wrap:anywhere}
+.vm #watch-search{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.vm #find-film{flex:1 1 13rem;min-width:0;background:#fffaf0;border:1px solid #ad906e;padding:.65rem .8rem;min-height:46px;border-radius:3px}
+.vm #programme h2.part{margin:2.4rem 0 .6rem}
+.vm #programme details{border-bottom:1px solid #c6ad82}
+@media(max-width:600px){
+ .vm .film-feature{display:block}
+ .vm .film-feature>div{max-width:none;margin-bottom:1.3rem}
+ .vm #programme .screen-row{align-items:baseline;flex-wrap:wrap;gap:.15rem}
+ .vm #programme .screen-row>span:first-child{flex:1 0 100%}
+ .vm .theatre .folio-tabs{gap:0 1.2rem}
+ .vm #transcript-copy table{font-size:.94rem;overflow-wrap:anywhere}
+ .vm #transcript-copy th{hyphens:auto}
+ .vm #transcript .actions,.vm #transcript .note-filters{align-items:flex-start;flex-direction:column}
+ .vm #lecture-controls select,.vm #transcript select{max-width:100%;font-size:16px}
+}
+@media print{.vm :is(.file-ready,#guest-stage,#watch-search,.film-feature){display:none!important}}
+.vm #transcript-copy{margin:1.5rem 0;border-block:3px double #ad8e63;padding:1rem 0}
+.vm #transcript-copy table{border-collapse:collapse;width:100%;font-size:1rem}
+.vm #transcript-copy :is(th,td){padding:.52em .18em;text-align:left;border-bottom:1px solid #c8b997}
+.vm #transcript-copy tbody th{font-weight:normal}
+.vm #transcript-copy td{font-variant-numeric:tabular-nums}
+.vm #certificate-student,.vm #rec-search{width:100%;display:block;max-width:30rem;margin:.5rem 0}
+.vm #certificate-copy{text-align:center;border:5px double #8d6944;margin:2rem auto;padding:6% 4%;break-inside:avoid}
+.vm #certificate-name,.vm #transcript-name{font-size:1.75rem;font-style:italic;overflow-wrap:anywhere}
+@media print{
+ body.vm:is(.print-award,.print-ledger)>:not(main),
+ body.vm.print-award main>:not(#certificate-copy),
+ body.vm.print-ledger main>:not(#record-page),
+ body.vm.print-ledger #record-page>:not(#daily-record),
+ body.vm.print-ledger #daily-record>:not(#transcript),
+ body.vm.print-ledger #transcript>:not(#transcript-copy){display:none!important}
+ body.vm:is(.print-award,.print-ledger) main{margin:auto;width:100%;max-width:none;padding:0}
+ body.vm.print-ledger :is(#daily-record,#transcript,#transcript-copy){border:0;padding:0;margin:0}
+ body.vm.print-ledger #transcript-copy tr{break-inside:avoid}
+ body.vm.print-ledger #transcript-copy a{text-decoration:none;color:inherit}
+ body.vm.print-ledger #transcript-copy a::after{content:none}
+}
+.vm #review-verses{max-width:min(34rem,92vw);max-height:87dvh;overflow:auto;background:#fff8e8;color:#382b21;border:1px solid #967445;padding:clamp(1rem,5vw,2.4rem)}
+.vm #review-verses::backdrop{background:#1c100ab5}
+.vm #review-verses h2{margin-top:.4rem}
+.vm #recall-answer{margin:1.5rem auto;font-size:1.38rem;line-height:1.58;overflow-wrap:anywhere}
+.vm #recall-end{margin-top:1.3rem}
+@media print{.vm #review-verses,.vm #verse-practice{display:none!important}}
+
+.vm .stanza-index{border-block:1px solid #b9a078;margin:1rem auto;font-size:1rem;max-width:46rem}
+.vm .stanza-index summary{cursor:pointer;padding:.9rem 0;color:#733813;font-size:1.15rem}
+.vm .stanza-index nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));column-gap:1.25rem;padding-bottom:.8rem}
+.vm .stanza-index a{display:flex;align-items:center;gap:.8rem;min-height:3rem;line-height:1.4;padding:.5rem 0;border-top:1px dotted #b5a68d;text-decoration:none}
+.vm .stanza-index a:is(:hover,:focus-visible){text-decoration:underline}
+.vm .stanza-index b{font:1.6rem Georgia,serif;text-align:center;flex:0 0 1.6rem}
+.vm.night-view .stanza-index :is(a,p,summary){color:#f1e5ce}
+.vm.quiet-view .stanza-index{display:none}
+@media print{.vm .stanza-index{display:none}}
+.vm .workshop{margin:1.8rem auto;line-height:1.6}
+.vm .workshop>section{border-top:1px solid #b9a07877;padding:.55rem 0 1.2rem}
+.vm .workshop details{padding-left:1rem;border-left:2px solid #b9a07888}
+.vm .workshop summary{cursor:pointer;padding:.55rem 0}
+.vm .workshop h3{margin:1rem auto .4rem}
+.vm .workshop p{margin:.65rem auto}
+
+.vm .lament-index nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4rem),1fr));gap:.35rem}
+.vm .lament-index nav a{justify-content:center;gap:.45rem;border:1px solid #ad98756b}
+.vm .lament-index nav a:hover,.vm .lament-index nav a:focus-visible{border-color:currentColor}
+
+.vm .reader .reader-practice{margin:1rem 0 0;text-align:center}
+.vm .reader-practice summary{cursor:pointer;color:#77351f;padding:.45rem .2rem}
+.vm .reader-practice a{display:inline-block;padding:.35rem 0}
+.vm .reader-practice p{margin:.2rem 0;font-size:1rem}
+.vm .reader-practice ul{list-style:none;margin:.6rem 0 0;padding:0}
+.vm .reader-practice+.chapter-end{margin-top:1rem}
+@media screen{.vm.night-view .reader-practice summary{color:#e3be91}}
+@media print{.vm .reader-practice{display:none}}
+
+/* Subject index on the course catalogue. Each reading is a bookmarkable fragment. */
+.vm .subject-map{margin:3rem 0 2rem;overflow-wrap:anywhere}
+.vm .subject-map,.vm .subject-study{scroll-margin-top:1.5rem}
+.vm .subject-map>.part{margin-bottom:1rem}
+.vm .subject-map>p{max-width:44rem}
+.vm .subject-map ol{list-style:none;margin:0;padding:0}
+.vm .subject-map>nav ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));column-gap:1.75rem}
+.vm .subject-map>nav li{border-bottom:1px solid #cdbb9d}
+.vm .subject-map>nav a{display:flex;align-items:baseline;gap:.8em;padding:.65rem .25rem;color:#522d1b;text-decoration:none}
+.vm .subject-map>nav a:is(:hover,:focus-visible){background:#eee1c5;text-decoration:underline}
+.vm .subject-map>nav span,.vm .subject-readings span{font:italic 1rem Georgia,serif;color:#854328}
+.vm .subject-study{margin-top:2.4rem}
+.vm .subject-study>header{max-width:45rem;margin-bottom:1.5rem}
+.vm .subject-study .eyebrow{margin-bottom:.55rem}
+.vm .subject-study h3{font-size:clamp(2rem,4vw,2.65rem);margin-bottom:.5rem}
+.vm .subject-question{font-size:1.35rem;font-style:italic;line-height:1.4;color:#65371f;text-wrap:pretty}
+.vm .subject-readings li,.vm .subject-row{display:grid;grid-template-columns:24% 1fr;gap:1.8rem;align-items:baseline;border-top:1px solid #cdbb9d;padding:1.2rem 0}
+.vm .subject-map h4{margin:0;font:700 1.55rem/1.2 Veymont,Georgia,serif;letter-spacing:-.01em;color:#522d1b}
+.vm .subject-readings h4{display:flex;align-items:baseline;gap:.6rem;font:700 1.12rem/1.45 Georgia,serif;letter-spacing:normal}
+.vm .subject-row p,.vm .subject-readings p{line-height:1.65}
+.vm .subject-row p:last-child{margin-bottom:0}
+.vm .subject-readings+.subject-row{border-top:3px double #ab9b76;padding-top:1.5rem}
+.vm .subject-practice h4{color:#813e2a}
+.vm .subject-links{display:flex;gap:.8rem 1.25rem;flex-wrap:wrap;justify-content:space-between;padding:1rem 0;border-block:3px double #ab9b76}
+.vm .subject-study:not(:target){display:none}
+.vm .subject-map:target .subject-study:first-of-type{display:block}
+@media(max-width:720px){
+ .vm .subject-readings li,.vm .subject-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .vm .subject-question{font-size:1.2rem}
+ .vm .subject-map>nav ol{column-gap:1rem}
+}
+@media print{
+ .vm .subject-links{display:none}
+ .vm .subject-study h4,.vm .subject-study>header{break-after:avoid}
+ .vm .subject-study:target{margin:0}
+ .vm .course-index:has(.subject-study:target)>:not(.subject-map),
+ .vm .subject-map:has(.subject-study:target)>:not(:target){display:none}
+}
+.vm .chapter-listening{margin:1rem 0 1.35rem;border-block:1px solid #b59c71;padding:.5rem 0}
+.vm .chapter-listening summary{color:#74361f;cursor:pointer;font-size:1.08rem;font-weight:bold;padding:.5rem 0}
+.vm .chapter-listening .chapter-player{gap:.45rem 1.4rem;margin:0;padding:.75rem 0 0;border-bottom:none}
+.vm .chapter-listening .chapter-player+.chapter-player{border-top:1px solid #beab8c;margin-top:.65rem}
+.vm .chapter-player audio{flex:1 1 17rem;min-width:0;width:100%}
+.vm .chapter-player .listening-tools,.vm .chapter-player .audio-source{flex:1 0 100%;min-width:0}
+.vm .chapter-listening .small{font-size:1rem;line-height:1.45;margin:.25rem 0}
+.vm .chapter-listening .small:empty{display:none}
+.vm .chapter-listening .listen-actions{display:flex;gap:0 1.25rem;flex-wrap:wrap}
+.vm .chapter-listening .text-button{font-size:1.04rem;padding:9px 0;text-align:left;white-space:normal}
+.vm #audio-controls{border-top:1px solid #beab8c;margin-top:.6rem;padding-top:.6rem}
+.vm #audio-controls label{cursor:pointer}
+.vm #audio-controls input{accent-color:#812e22}
+.vm .chapter-listening #audio-help{font-size:.94rem}
+.vm.night-view .chapter-listening :is(summary,.text-button,.small,a){color:#e4c695}
+@media print{.vm .chapter-listening{display:none!important}}
+
+.vm .topic-practice{margin:2rem 0 1.6rem;padding-top:1.25rem;border-top:3px double #b0956d}
+.vm .topic-practice details{border-top:1px solid #c8b99a}
+.vm .topic-practice summary{cursor:pointer;padding:.7rem 0;color:#71361c;line-height:1.5;font-size:1.16rem}
+.vm .topic-practice details[open]>summary{font-weight:bold}
+.vm .topic-sources ul{padding-left:1.3rem}
+.vm .topic-sources li{padding:.3rem 0;overflow-wrap:anywhere;line-height:1.45}
+.vm .topic-sources li p{font-size:1.02rem;margin:.35rem 0 .6rem}
+.vm .topic-review{padding:1.15rem 0;border-block:3px double #b0956d}
+@media print{.vm .topic-practice .review-notes{display:none!important}}
+/* Local writing for a final paper. The print copy contains the paper alone. */
+.vm #paper-sources{margin:1rem 0;border-block:1px solid #bca780;padding:.7rem 0;overflow-wrap:anywhere}
+.vm #paper-sources summary{color:#74351f;font-weight:bold;cursor:pointer;font-size:1.12rem}
+.vm #paper-sources p,.vm #paper-sources label{display:block;margin:.7rem 0}
+.vm #paper-sources label{font-size:1.06rem}
+.vm #paper-sources :is(input,textarea,select){display:block;border:1px solid #b49c75;background:#fffdf5;color:#392217;font:1.05rem/1.5 Georgia,serif;border-radius:2px;min-width:0;width:100%;padding:.55rem .7rem}
+.vm #paper-excerpt{resize:vertical}
+.vm .paper-filters,.vm .paper-buttons{display:flex;gap:.35rem 1rem;align-items:center;flex-wrap:wrap}
+.vm .paper-filters input{flex:3 1 14rem}
+.vm .paper-filters select{flex:1 1 11rem}
+.vm #paper-sources .text-button{padding:.4rem 0;font-size:1.05rem;text-align:left;line-height:1.45}
+.vm #paper-results article{border-top:1px solid #cfbea0;padding:.4rem 0}
+.vm #paper-results article p{margin:0 0 .5rem}
+.vm #paper-attribution{display:block;border-left:2px solid #ae8750;padding-left:.75rem;font-size:1.08rem}
+.vm #paper-insert:disabled{cursor:default}
+@media print{.vm #paper-sources,.vm #prior-panel{display:none!important}}
+
+/* Gathering private writing in the pastor’s study */
+.vm .sermons .s-find{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:.7rem 1.1rem}
+.vm .sermons .s-find label{margin:0;min-width:0}
+.vm .sermons .s-find :is(input,select){margin-top:.35rem;min-height:3.1rem}
+.vm .sermons #s-found,.vm .sermons #s-hint,.vm .sermons #s-feedback{margin:.75rem 0 0}
+.vm .sermons #s-review{margin-top:1rem;padding-top:1rem;border-top:1px solid #c6ae82;overflow-wrap:anywhere}
+.vm .sermons #s-review h3{margin:.9rem 0 .4rem;line-height:1.3}
+.vm .sermons #s-review textarea{resize:vertical;background:#fffdf5;line-height:1.6;max-height:65vh;min-height:9rem}
+.vm .sermons #s-review .s-buttons{margin:.65rem 0 0}
+.vm .sermons #s-review button,.vm #s-sources button{min-height:44px}
+.vm .sermons #s-preview{max-height:19rem;overflow:auto;white-space:pre-wrap;background:#fffdf5;padding:1rem;border-left:3px solid #ae8750}
+.vm .sermons #s-review :is(button,textarea,#s-preview):focus-visible{outline:2px solid #77371f;outline-offset:3px}
+@media(max-width:560px){.vm .sermons .s-find{grid-template-columns:minmax(0,1fr)}}
+@media print{.vm .sermons #compose,.vm .sermons #sources,.vm .sermons #s-review{display:none!important}}
+.vm .sermons #s-reference-option{font-size:1rem;font-weight:normal;margin:1rem 0}
+.vm .sermons #s-share-ref{display:inline-block;width:auto;margin:0 .3rem 0 0;accent-color:#812e22}
+@media screen{.vm .sermon-paper:focus-visible{outline:3px solid #7b4528;outline-offset:3px}}
+
+/* Scripture, comparisons and the listener share the same page and type. */
+.vm #term-uses{margin:1.25rem 0 1.75rem;padding-block:1.1rem;border-block:1px solid #c8ad82}
+.vm #term-uses>label{font-weight:bold;font-size:1.14rem}
+.vm #term-uses :is(input,select),.vm .verse-sound select,.vm .clip-row select{
+ font:1.04rem Georgia,serif;max-width:100%;min-width:0;padding:.5rem .65rem;background:#fffdf6;color:#412617;
+ border:1px solid #b79a6c;border-radius:3px;min-height:42px
+}
+.vm #phrase-input{display:block;width:100%;margin:.6rem 0}
+.vm .phrase-actions,.vm .clip-row{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .65rem;margin:.35rem 0 .6rem}
+.vm #phrase-scope{flex:1 1 9rem;width:0}
+.vm .phrase-actions button,.vm .clip-row button{min-height:42px}
+.vm #term-uses #phrase-go,.vm .verse-sound .clip-row:first-of-type button:first-child{
+ background:#652b1c;color:#fff9ed;border-color:#652b1c;padding-inline:1rem
+}
+.vm #phrase-summary:not(:empty){font-weight:bold;margin-bottom:.65rem}
+.vm .match-entry{padding:.75rem 0;border-top:1px solid #cfbb97;font-size:1.08rem}
+.vm .match-entry mark{color:inherit;background:#f4d893}
+.vm .match-entry .phrase-actions{font-size:1rem;gap:.55rem .85rem}
+.vm .match-entry :is(p,details){margin:.2rem 0 .45rem}
+.vm .margin .source-button{display:block;margin:.3rem 0 .9rem;min-height:40px;font-size:1rem}
+.vm .margin #tray-verse button:focus-visible,.vm .margin .clip-row button:focus-visible,
+.vm .margin .phrase-actions :focus-visible{outline:3px solid #70401f;outline-offset:3px}
+.vm .verse-sound{margin:0 0 1rem;border-bottom:1px solid #beaa84;padding-bottom:.65rem}
+.vm .verse-sound p,.vm .verse-sound details,.vm .chapter-listening .local-recording{font:1rem/1.42 Georgia,serif;margin:.4rem 0}
+.vm .verse-sound .clip-row button,.vm .verse-picker button{
+ border:1px solid #bd9968;border-radius:3px;color:#632e1d;background:#fffaf0;padding:.35rem .6rem;min-height:42px
+}
+.vm .clip-row>span{font-variant-numeric:tabular-nums}
+.vm .chapter-listening .local-recording summary{font-size:1rem;font-weight:normal}
+.vm .chapter-listening .local-recording input{display:block;max-width:100%;margin:.6rem 0}
+.vm .chapter-listening .local-recording audio{display:block;width:100%;margin:.4rem 0}
+.vm .chapter-listening .local-recording p{font-size:1rem;line-height:1.4}
+@media(max-width:440px){
+ .vm .verse-sound .clip-row{gap:.4rem}
+ .vm .verse-sound .clip-row button{padding-inline:.52rem}
+ .vm .margin .tray-scroll{padding-inline:1rem}
+}
+@media print{.vm .verse-sound,.vm .clip-row,.vm .chapter-listening{display:none!important}}
+
+.vm .debate{border-block:3px double #b0956d;margin:2rem 0;padding:1.5rem 0;overflow-wrap:anywhere}
+.vm .debate :is(h2,h3){line-height:1.2}
+.vm .debate h2{margin-top:.6rem;font-size:clamp(1.65rem,4vw,2.25rem)}
+.vm .debate h3{margin-top:.3rem;font-size:1.75rem}
+.vm .debate :is(ol,.actions){font-size:1.07rem;line-height:1.65}
+.vm .debate ol{padding-left:1.3rem}
+.vm .debate article,.vm #judgement{margin-top:1.6rem;border-top:1px solid #b0956d;padding-top:1.35rem}
+.vm .debate .challenge{margin-block:1.1rem;padding:1rem 1.25rem;background:#e1cb9c38;border-inline-start:3px solid #aa834e}
+.vm .debate details{border-top:1px solid #c8b99a}
+.vm .debate summary{cursor:pointer;padding:.7rem 0;font-size:1.18rem;line-height:1.5;color:#70311f}
+.vm .debate details[open] summary{font-weight:bold}
+.vm .debate :is(article,#judgement),.vm #debate{scroll-margin-top:1.3rem}
+
+.vm .finder-intro{border-block:3px double #ad9468;padding:1rem 0;margin:2.5rem 0}
+.vm .finder-intro h2{font-size:2rem}
+.vm .bibliography :is(h2,h3,h4){line-height:1.25}
+.vm .bibliography :is(article,h3,h4,p,li){overflow-wrap:anywhere}
+.vm .bibliography #search,.vm .bibliography #reading-guides,.vm .reading-guide{margin-top:2.5rem;border-top:3px double #aa8f64;padding-top:1.4rem}
+.vm .bibliography :is(.book-filters,.book-fields){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1.25rem}
+.vm .bibliography label{display:block;font-size:1rem;line-height:1.5}
+.vm .bibliography :is(input:not([type=checkbox]),select,textarea){width:100%;min-width:0;border:1px solid #a69374;border-radius:2px;background:#fffaf1;color:#372516;padding:.65rem .7rem;font:1rem/1.4 Georgia,serif;min-height:46px}
+.vm .bibliography :is(form,#book-export){background:#d0b98023;padding:1.3rem 1.4rem;border-block:1px solid #bba87d;margin:1.15rem 0}
+.vm .bibliography #shelf-editor{scroll-margin-top:1rem}
+.vm .bibliography form .actions{margin:1.2rem 0 0}
+.vm .bibliography #shelf-editor [for=shelf-quote]{margin-top:1rem}
+.vm .bibliography input[type=checkbox]{accent-color:#7c3421}
+.vm .book-hit{padding:1rem 0;border-top:1px solid #bba87d}
+.vm .book-hit h4{font-size:1.55rem;font-weight:normal;margin:.25rem 0}
+.vm .book-hit h4 a{color:#58301d;text-decoration-color:#b7986b}
+.vm .book-hit :is(.actions,.book-credit){margin:.4rem 0}
+.vm .book-hit .eyebrow{font-size:.74rem;margin-bottom:.55rem}
+.vm .book-hit .book-quote{white-space:pre-wrap;font-size:1.09rem}
+.vm .bibliography #book-count{font-size:1.55rem;margin:1rem 0}
+.vm .bibliography :is(#book-status,#book-warning,#shelf-warning):empty{display:none}
+.vm .bibliography .text-button{min-height:42px}
+.vm .bibliography button:disabled{opacity:.55;cursor:default}
+.vm .bibliography #reading-guides ol{padding-left:1.35rem}
+.vm .bibliography #reading-guides li{padding:.25rem 0;line-height:1.5}
+.vm .reading-guide h3{font-size:1.32rem;margin:.7rem 0}
+.vm .reading-guide .actions{font-size:1rem}
+@media(max-width:660px){
+ .vm .bibliography :is(.book-filters,.book-fields){grid-template-columns:minmax(0,1fr);gap:.75rem}
+ .vm .bibliography :is(form,#book-export){padding:.95rem .75rem}
+}
+@media print{.vm .bibliography #search{display:none!important}}
+
+.vm .lecture :is(h1,h2,li,p){overflow-wrap:anywhere}
+.vm .lecture :is(#scenes,#lecture,#sources,.lecture-scene,#chart){scroll-margin-top:1rem}
+.vm .lecture figure{margin:1.6rem 0 1.25rem}
+.vm .lecture figure svg{display:block;width:100%;height:auto;border:4px double #977347}
+.vm .voyage figcaption{padding-top:.75rem}
+.vm .lecture .refrain{border-block:3px double #a37b48;padding:1.15rem 0}
+.vm .refrain-line{display:grid;grid-template-columns:1fr 4rem 45%;gap:.5rem;align-items:center;padding:.42rem 0}
+.vm .refrain-line>span{font-size:1rem}
+.vm .refrain-line>div{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.vm .refrain-line>div a{display:block;text-align:center;padding:.4rem 0;background:#98703a1e;color:#68371d;text-decoration:none}
+.vm .refrain-line>div a:last-child{background:#7e301f;color:#fff8e7}
+.vm .refrain-line>div a:hover{text-decoration:underline}
+.vm .lecture #scenes ol{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2.4rem;padding-left:1.3rem;font-size:1.12rem}
+.vm .lecture #scenes a[aria-current]{font-weight:bold}
+.vm #lecture-controls{background:#ad82491a;border-block:1px solid #b29665;padding:1.1rem 1.35rem;margin:1.7rem 0}
+.vm #lecture-controls :is(.actions,.small){margin:.35rem 0}
+.vm #lecture-controls .small:empty{display:none}
+.vm #lecture-controls label{font-size:1rem}
+.vm #lecture-controls select{max-width:100%;min-width:0;min-height:42px;padding:.4rem;border:1px solid #a69374;background:#fffaf1;color:#372516;font:1rem Georgia,serif}
+.vm #lecture-controls .text-button{min-height:42px}
+.vm #lecture-controls button:disabled{opacity:.56;cursor:default}
+.vm #lecture-controls input{accent-color:#762f1d}
+.vm #lecture-status{font-weight:bold}
+.vm .lecture-scene,.vm .lecture #sources{padding:1rem 0 1.8rem;border-bottom:3px double #a37b48}
+.vm .lecture-scene h2{margin-top:.4rem}
+.vm .lecture-scene .actions{font-size:1.03rem}
+.vm .lecture-question{border-left:3px solid #a9824a;padding:.4rem 1.1rem;color:#6c321b;font-style:italic}
+.vm .lecture #sources ol{padding-left:1.35rem}
+.vm .lecture #sources li p{font-size:1.04rem}
+@media(max-width:660px){
+ .vm .lecture #scenes ol{grid-template-columns:1fr}
+ .vm .refrain-line{grid-template-columns:3rem 1fr}
+ .vm .refrain-line>a{grid-column:1/-1}
+ .vm #lecture-controls{padding:.7rem}
+}
+@media print{
+ .vm #lecture-controls,.vm .lecture #scenes,.vm .lecture .actions{display:none!important}
+ .vm .lecture article.lecture-scene[hidden]{display:block!important}
+ .vm .lecture figure{break-inside:avoid}
+}
+/* KJV listening controls share the ink and gilded rule of the reader. */
+.vm .chapter-listening{border-top:3px double #b59c71;padding:.84rem 0;margin:1.1rem auto}
+.vm .reading-actions{display:flex;gap:.65rem;align-items:flex-start;flex-wrap:wrap}
+.vm .reading-actions>button,.vm .reading-dock button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.62rem;border:1px solid #98683e;border-radius:3px;
+ padding:.58rem 1rem;min-height:45px;font:1.08rem/1.25 Georgia,serif;background:none;color:#6e321d
+}
+.vm .reading-actions .hear-chapter,.vm .reading-actions>button:hover{background:#71301e;color:#fff4db;border-color:#662c1c;box-shadow:inset 0 0 0 3px #ffffff0e}
+.vm .reading-actions .hear-chapter:hover{background:#4c251b}
+.vm .reading-actions .hear-all span{font:1.74rem/.6 Georgia,serif}
+.vm .reading-actions details{margin-left:auto}
+.vm .reading-actions details[open]{flex:1 0 100%;min-width:0}
+.vm .reading-actions summary{font-weight:normal;font-size:1.03rem;padding:.5rem .15rem;line-height:1.6}
+.vm .chapter-listening .small{font:1rem/1.4 Georgia,serif}
+.vm .chapter-listening #endless-help{margin:.6rem 0 .18rem}
+.vm .chapter-listening .listen-credit{font-size:.94rem}
+.vm .local-recording{border-top:1px solid #b9a17d;padding-top:.74rem}
+.vm .hear-icon,.vm #scripture sup .verse-play:after{
+ content:"";display:inline-block;width:0;height:0;border-block:6px solid transparent;border-left:9px solid currentColor
+}
+.vm #scripture sup .verse-play{
+ display:inline-grid;vertical-align:middle;place-content:center;width:1.78rem;height:1.78rem;
+ margin:0 .1rem 0 .38rem;color:#813d27;background:#fbf2dd;border:1px solid #bda37b;border-radius:50%;line-height:1
+}
+.vm #scripture sup .verse-play:before{inset:-4px}
+.vm #scripture sup .verse-play:after{border-block-width:5px;border-left-width:8px;margin-left:2px}
+.vm #scripture sup .verse-play:hover,.vm #scripture sup .verse-play.sounding{background:#76331f;color:#fff4d9;border-color:#77331f}
+.vm #scripture sup .verse-play.sounding:after{
+ width:3px;height:11px;border:0;border-inline:3px solid currentColor;box-sizing:content-box;margin-left:0
+}
+.vm #scripture p.reading-aloud{background:#d7aa5040;outline:3px solid #d7aa5040}
+.vm.with-reading{padding-bottom:10rem}
+.vm .reading-dock{
+ position:fixed;z-index:30;bottom:max(.9rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(94%,43rem);background:#3e2319;color:#fff2d4;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;
+ padding:.72rem 1rem;border:1px solid #65412c;outline:1px solid #be9967;outline-offset:-5px;
+ border-radius:5px;box-shadow:0 6px 24px #25130552
+}
+.vm .reading-now{flex:1 1 9rem;line-height:1.32}
+.vm .reading-now span{display:block;color:#ebd2a7;font-size:.94rem}
+.vm .reading-dock button{min-height:42px;color:inherit;border-color:#c19d73;padding:.5rem .86rem}
+.vm .reading-dock button:hover{color:#3b2017;background:#f8e9cd}
+.vm .reading-dock #next-line{width:100%;margin:0;font:1.1rem/1.45 Georgia,serif;max-height:26vh;overflow:auto;color:inherit}
+.vm.night-view .chapter-listening .hear-all,.vm.night-view #scripture sup .verse-play{color:#f1d8ab;background:#342319;border-color:#b68b5c}
+.vm.night-view #scripture sup .verse-play.sounding,.vm.night-view .reading-actions>button:hover{background:#edd1a0;color:#4e291b}
+@media(pointer:coarse){.vm #scripture sup .verse-play{width:2.04rem;height:2.04rem}}
+@media(max-width:490px){
+ .vm .reading-actions{gap:.5rem}
+ .vm .reading-actions>button{padding:.5rem .74rem;gap:.44rem;font-size:1.01rem}
+ .vm .reading-actions details{margin:0}
+ .vm .reading-actions summary{font-size:.98rem}
+ .vm .reading-dock{padding:.78rem .85rem;gap:.4rem}
+ .vm .reading-dock button{padding:.45rem .6rem;font-size:1rem}
+ .vm .reading-now{font-size:1.01rem;flex-basis:6rem}
+ .vm .reading-now span{font-size:.88rem}
+ .vm #scripture sup{margin-right:.4em}
+}
+@media print{
+ .vm #scripture sup .verse-play,.vm .chapter-listening{display:none!important}
+ .vm #scripture p.reading-aloud{background:none;outline:0}
+ .vm.with-reading{padding-bottom:0}
+}
+
+/* My Notebook */
+.vm #find-writing{padding:20px 0 0;scroll-margin-top:1rem}
+.vm #finder-title{font-size:1.68rem;margin:0 0 .6em}
+.vm #find-writing .note-filters{margin:0;gap:9px}
+.vm #finder-scope{flex:1 1 11rem;min-width:0}
+.vm #finder-query{flex:2 1 19rem}
+.vm #finder-hint,.vm #finder-count{font-size:1rem;line-height:1.55;margin:.6rem 0}
+.vm #finder-count:empty{display:none}
+.vm #finder-results article{border-top:1px solid #cdb594;padding:1rem 0}
+.vm #finder-results small{display:block;color:#7d3d27;font-size:.88rem;letter-spacing:.04em}
+.vm #finder-results a{font-size:1.3rem;line-height:1.45}
+.vm #finder-results p{line-height:1.55;font-size:1.08rem;margin:.25rem 0 0}
+.vm #finder-results mark{background:#f3dda0;color:#452611}
+.vm #finder-more,.vm #finder-clear{min-height:44px}
+.vm #journal,.vm #open-question,.vm #study-text,.vm #reflection{scroll-margin-top:5rem}
+@media print{.vm #find-writing{display:none!important}}
+
+.vm #verse-practice-tools{margin:1.2rem auto 1.6rem;padding:clamp(.85rem,3vw,1.35rem);border:1px solid #cfb692;border-left:4px solid #8b442e;background:#fff9ed;color:#412d21}
+.vm #verse-practice-tools p{margin:0}
+.vm #verse-practice-tools .actions{margin:.65rem 0;gap:.35rem 1.25rem}
+.vm #verse-practice-tools #verse-practice-count{margin-top:.85rem;font-size:1.2rem}
+.vm #verse-practice-tools button{min-height:44px;max-width:100%;white-space:normal}
+.vm #verse-practice-tools button:disabled{opacity:.65;cursor:default}
+.vm #verse-practice-tools #verse-practice-status:not(:empty){border-top:1px solid #cfb692;padding-top:.6rem;margin-top:.7rem}
+.vm #verse-entries .verse-pick{display:flex;align-items:center;width:fit-content;min-height:44px;gap:.55em;cursor:pointer;font-size:1rem;color:#74351d}
+.vm #verse-entries .verse-pick input{width:1.15rem;height:1.15rem;margin:0;accent-color:#812e22}
+.vm #verse-entries .verse-pick:focus-within{outline:2px solid #74351d;outline-offset:3px}
+.vm #review-verses button{min-height:44px}
+@media print{.vm #verse-practice-tools,.vm #verse-entries .verse-pick{display:none!important}}
+
+/* Keep the recovery comparison compact on narrow displays. */
+.vm #restore-preview{padding:1.3rem clamp(1rem,4vw,2rem);background:#fbf5e7;border:1px solid #cdb58b;border-top:3px double #a77e48;overflow-wrap:anywhere}
+.vm #restore-preview h2{margin-top:0}
+.vm #restore-preview table{width:100%;border-collapse:collapse;line-height:1.35;font-size:1rem;font-variant-numeric:tabular-nums}
+.vm #restore-preview th,.vm #restore-preview td{padding:.45rem .2rem;border-bottom:1px solid #d9cab0;text-align:right}
+.vm #restore-preview th:first-child{text-align:left}
+.vm #restore-preview tbody th{font-weight:normal}
+.vm #restore-preview label{display:block;margin-bottom:.5rem}
+.vm #restore-mode{max-width:100%;font:inherit;font-size:1rem;padding:.6rem;color:inherit;background:#fffaf0;border:1px solid #937955}
+.vm #restore-preview button:disabled{opacity:.65;cursor:default}
+.vm #restore-reminder:empty{display:none}
+@media print{.vm #restore-preview{display:none}}
+
+/* Private progress and the independent public edition. */
+.vm #sync-panel{scroll-margin-top:2rem;margin:2rem 0;padding:1.35rem 0;border-block:3px double #b3996e;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center}
+.vm #sync-panel h2{font-size:1.48rem;margin:0 0 .35rem}
+.vm #sync-panel p{margin:0;max-width:43rem;overflow-wrap:anywhere}
+.vm #sync-panel .small{margin-top:.5rem;font-size:1rem}
+.vm .sync-actions{display:grid;text-align:center;gap:5px;min-width:11rem}
+.vm .sync-actions>*{display:flex;align-items:center;justify-content:center;min-height:44px;font:1rem/1.4 Georgia,serif;padding:.55rem .8rem;border:1px solid #ac9167;background:none;color:#6e321f;cursor:pointer;border-radius:2px}
+.vm .sync-actions :is(#sync-login,#sync-enable,#sync-now),.vm .edition-download{color:#fff6df;background:#632d22;border:1px solid #632d22;text-decoration:none}
+.vm .sync-actions button:disabled{opacity:.7;cursor:wait}
+.vm .edition-download{display:inline-block;padding:.75rem 1rem;margin-block:.2rem;border-radius:2px}
+.vm .preservation li{margin-bottom:.75rem}
+.vm .preservation code{font-size:.95em;overflow-wrap:anywhere}
+@media(max-width:760px){.vm #sync-panel{grid-template-columns:1fr;gap:1rem}.vm .sync-actions{min-width:0}}

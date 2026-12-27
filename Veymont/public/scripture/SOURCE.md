@@ -1,0 +1,1 @@
+Authorized King James Version. Source: https://github.com/aruljohn/Bible-kjv (MIT). Retrieved 2026-09-13. Wording retained; JSON reorganized by book and chapter. Source archive SHA-256: ad026ea5e421c809ed6ca5e6b7058ac4e880c3dfb30e06f76c2e979f2cc0be7b

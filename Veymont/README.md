@@ -1,0 +1,50 @@
+# Veymont
+
+This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
+
+## Start your own copy
+
+Install Node.js 22 or later. Extract the entire release to a writable folder. In that folder, run these commands in order. No package install, private key, domain, database, account or registration is required.
+
+Only use the full-text setup **outside the United Kingdom** where you have the right to use this KJV text. The flag confirms your location. UK Crown rights are separate from the transcription license. This edition supplies no UK full-text permission. See [rights notes](public/research/RIGHTS-AUDIT.md).
+
+```sh
+node setup.mjs --outside-uk
+node check.mjs
+node start.mjs
+```
+
+Open [Veymont on this computer](http://127.0.0.1:8080/) in your browser and choose Courses or Guided Study. Stop with Ctrl+C. On later visits, only run `node start.mjs`. Use the same browser, address and port to keep your place. Set the PORT environment variable to change the port.
+
+Setup downloads 66 JSON files from the [pinned KJV transcription](https://github.com/aruljohn/Bible-kjv/tree/a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9) on first use. It verifies every book against kjv-sha256.json after normalizing the chapters. The resulting KJV has 1,189 chapters and 31,102 verses. No other translations are accepted. Checks run locally without opening a network port. After setup the lessons, Bible and films work offline. Visiting external links needs a connection.
+
+## Preserve a working copy without depending on GitHub
+
+Keep multiple copies of this original release and the required notices. Where lawful, separately preserve the verified Bible-kjv source files with their [license](public/scripture/LICENSE.txt). Keep a copy of a compatible Node.js installer for the target operating system. Test a fresh installation offline at intervals.
+
+If GitHub disappears or you prefer local setup, use the folder containing the upstream book files such as Genesis.json and 1Samuel.json. A verified installation’s .local/scripture folder also works. Replace the example path with the actual path.
+
+```sh
+node setup.mjs --outside-uk --source "/path/to/Bible-kjv"
+node check.mjs
+```
+
+An integrity error stops setup. Restore an unchanged copy from your archive and run setup again with --source. Do not bypass the verse checks.
+
+## Keep student records private
+
+Your work stays in browser storage and cookies. Keep private notebook backups before clearing site data or changing devices. This edition omits automatic online synchronization and sign-in. It cannot recover a different operator’s private student records.
+
+The .local folder contains the verified KJV, generated lessons and fresh completion identifiers. Keep it private. Preserve the same .local/marks.json for continuity when upgrading a local installation. Do not distribute your working directory, personal notebook exports or browser profiles. Share a fresh source release without .local.
+
+## What is preserved
+
+The curriculum folder contains editable JSON for all 66 book courses, chapter essays, guided readings, seminars, reference links, topics, illustrated lectures and short studies. The school folder contains the page and progress logic. The public folder provides browser scripts, styles, artwork and six silent films. Four additional films appear as complete text studies. Run setup and checks after curriculum changes, then restart the server.
+
+This edition includes bibliographic records, with links to the original providers. It omits imported book texts, scans, OCR, specialist language datasets, third-party recordings and embeds, and music. Some links lead to external sources or explain unavailable tools. Artwork credits appear under About the school. The font licenses accompany the fonts. [Atlas](public/research/atlas/README.md) and [cross-reference](public/research/crossrefs-manifest.json) credits apply separately. The cross-reference selection is shortened and indexed by book, chapter and verse for the reader.
+
+## Independent public installations
+
+The included server binds only to 127.0.0.1. For public use, deploy the exported respond(Request) function in portable.mjs inside a maintained Node.js HTTPS application. Preserve the original request origin, cookies, response status, security headers and byte ranges. Serve only the response from that handler. Never expose the project folder as a static directory. Do not record private study data in logs or shared caches.
+
+Before serving publicly, enforce the territorial rights in the source notices, including withholding full KJV access from UK and unverified locations unless separately authorized. The local server does not perform geolocation. Identify your independent operation and changes, publish the complete editable source without student records or private configuration, and keep the license attached.

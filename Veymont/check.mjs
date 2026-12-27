@@ -1,0 +1,63 @@
+// In-process smoke tests. No listening port, remote request, or student data.
+import {readFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {respond} from './portable.mjs'
+import {books,courses,films,guides,passes,milestones} from './.local/data.mjs'
+
+const origin='http://127.0.0.1:8080'
+const request=(path,opts)=>respond(new Request(origin+path,opts))
+const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)))
+const sha=read('kjv-sha256.json')
+let chapters=0,verses=0
+assert.equal(books.length,66)
+for (const [i,b] of books.entries()) {
+  const text=read('.local/scripture/'+b.id+'.json')
+  assert.equal(createHash('sha256').update(JSON.stringify(text)).digest('hex'),sha[b.id])
+  chapters+=text.length
+  verses+=text.flat().length
+  assert.equal(guides[i].studies.length,b.chapters)
+  const essays=read('curriculum/companions/'+b.id+'.json')
+  assert.equal(essays.length,b.chapters)
+  for (const [n,entry] of essays.entries()) {
+    assert.equal(entry.chapter,n+1)
+    assert(entry.title&&entry.sessions.length)
+  }
+}
+assert.equal(chapters,1189)
+assert.equal(verses,31102)
+assert.equal(new Set([...passes,...milestones]).size,1291)
+const routes=['/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+  '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
+  '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters',
+  '/library','/bibliography','/topics','/sermons','/close-reading','/close-reading/genesis/1',
+  '/lesson/1','/lesson/36','/about','/help','/questions','/privacy','/preserve','/standards',
+  '/desk-tools',...films.map(f=>'/watch/'+f.slug)]
+for (const route of routes) {
+  const r=await request(route)
+  assert.equal(r.status,200,route)
+  const html=await r.text()
+  assert.match(html,/<h1[ >]/,route)
+  assert.doesNotMatch(html,/<iframe|sync\.js|sync-panel|href="\/music"|src="undefined"|Audio Bible|Watch JESUS|\/preserve\/Veymont|\/my-account/,route)
+  if (route==='/bible/genesis/1') assert.match(html,/In the beginning God created/)
+  if (route==='/my-stats') assert.match(html,/id="transcript"/)
+  if (route.startsWith('/watch/')) assert.equal(html.includes('<video '),!!films.find(f=>f.slug===route.slice(7))?.silent)
+}
+const files=read('static.json')
+assert.equal(files.filter(f=>f.endsWith('.mp4')).length,6)
+for (const f of files) assert.equal((await request('/'+f,{method:'HEAD'})).status,200,f)
+for (const path of ['/school/pages.mjs','/.local/marks.json','/.local/data.mjs','/start.mjs','/sync.js','/films/hands.mp4','/music']) {
+  assert.equal((await request(path)).status,404,path)
+}
+const clip=await request('/films/mary.mp4',{headers:{Range:'bytes=0-15'}})
+assert.equal(clip.status,206)
+assert.equal((await clip.arrayBuffer()).byteLength,16)
+const post={method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
+  body:JSON.stringify({lesson:1,choice:courses[0].lessons[0].correct})}
+const progress=await request('/school/check',post)
+assert.equal(progress.status,200)
+assert.equal((await progress.json()).done,1)
+const resumed=await request('/lesson/1',{headers:{Cookie:progress.headers.get('Set-Cookie').split(';')[0]}})
+assert.match(await resumed.text(),/data-done="1"/)
+assert.equal((await request('/school/check',{...post,headers:{...post.headers,Origin:'https://example.org'}})).status,403)
+console.log('Veymont checks passed. 66 KJV books, 1,189 chapters, 31,102 verses, '+routes.length+' pages, six silent films, seeking, local progress and private paths.')
