@@ -1,0 +1,13 @@
+/veymont/
+/restored*/
+/private/
+/*.gpg
+/*.tar
+/*.tar.gz
+/*Recovery-Key*
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key

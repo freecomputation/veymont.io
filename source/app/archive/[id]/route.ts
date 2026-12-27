@@ -1,0 +1,13 @@
+import {getCloudflareContext} from '@opennextjs/cloudflare';
+import {schoolDB} from '@/lib/school/database';
+import {getSchoolUser} from '@/lib/school/auth';
+import {staffStepUpValid} from '@/lib/school/staff-security';
+import {reviewerRole} from '@/lib/school/review-access';
+import type {Resource} from '@/lib/institution/types';
+export const dynamic='force-dynamic';
+type Bucket={get:(key:string,options?:unknown)=>Promise<{body:ReadableStream;size:number}|null>};
+export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){try{const {id}=await params;if(!/^[a-f0-9-]{36}$/.test(id))return new Response('Not found',{status:404});const db=await schoolDB(),a=await db.prepare('SELECT a.*,r.published FROM research_assets a JOIN research_records r ON r.id=a.record_id WHERE a.id=?').bind(id).first<{object_key:string;mime:string;name:string;size:number;published:string|null}>();if(!a)return new Response('Not found',{status:404});const r=a.published?JSON.parse(a.published) as Resource:null;
+ const publicAccess=!!r&&r.rights.status==='cleared'&&r.rights.territories.includes('WORLD')&&(r.assets.some(x=>x.id===id)||r.pages.some(p=>p.scanAsset===id));if(!publicAccess){const u=await getSchoolUser();if(!u||!await reviewerRole(db,u.userId)||!await staffStepUpValid(db,u.userId))return new Response('This archival item is not cleared for public distribution.',{status:451});}
+ const {env}=await getCloudflareContext({async:true}),bucket=(env as unknown as {RESEARCH_FILES:Bucket}).RESEARCH_FILES;let start=0,end=a.size-1;const range=req.headers.get('range');if(range){const match=range.match(/^bytes=(\d*)-(\d*)$/);if(!match||!match[1]&&!match[2])return new Response(null,{status:416,headers:{'Content-Range':`bytes */${a.size}`}});if(!match[1])start=Math.max(0,a.size-Number(match[2]));else {start=Number(match[1]);if(match[2])end=Math.min(end,Number(match[2]));}if(start>end||start>=a.size)return new Response(null,{status:416,headers:{'Content-Range':`bytes */${a.size}`}});}
+ const object=await bucket.get(a.object_key,range?{range:{offset:start,length:end-start+1}}:undefined);if(!object)return new Response('Archive file unavailable',{status:503});return new Response(object.body,{status:range?206:200,headers:{'Content-Type':a.mime,'Content-Length':String(end-start+1),'Content-Disposition':`${a.mime.startsWith('image/')||a.mime.startsWith('audio/')||a.mime.startsWith('video/')?'inline':'attachment'}; filename="${a.name.replace(/["\\]/g,'_')}"`,'Cache-Control':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff',...(range?{'Content-Range':`bytes ${start}-${end}/${a.size}`}:{})}});
+ }catch{ return new Response('The archive is temporarily unavailable.',{status:503});}}

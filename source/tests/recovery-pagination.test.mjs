@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createDraftStore} from '../lib/school/draft-store.ts';
+import {pageOffset,pageSize} from '../lib/institution/pagination.ts';
+const memory=()=>{const data=new Map();return {getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};};
+const entry={id:'note-1',kind:'note',title:'A note',body:'first',target:'',references:'',version:0,created_at:1,updated_at:1};
+test('recovery survives remount and reload, and is isolated between accounts',()=>{const storage=memory(),a=createDraftStore('A',()=>storage);a.edit(entry);assert.equal(createDraftStore('A',()=>storage).getSnapshot().entry.body,'first');assert.equal(createDraftStore('B',()=>storage).getSnapshot(),null);a.clear();assert.equal(createDraftStore('A',()=>storage).getSnapshot(),null);});
+test('saving an older snapshot preserves newer edits and advances the server version',()=>{const storage=memory(),a=createDraftStore('A',()=>storage);a.edit(entry);const sent=a.getSnapshot();assert.equal(a.beginSave(),true);assert.equal(a.beginSave(),false);a.edit({...entry,body:'typed during save'});a.acknowledge(sent,1);assert.equal(a.getSnapshot().entry.body,'typed during save');assert.equal(a.getSnapshot().entry.version,1);a.endSave();a.acknowledge(a.getSnapshot(),2);assert.equal(a.getSnapshot(),null);});
+test('failed saves and conflicts retain the recovery copy',()=>{const storage=memory(),a=createDraftStore('A',()=>storage);a.edit({...entry,version:2});a.beginSave();a.endSave();assert.equal(createDraftStore('A',()=>storage).getSnapshot().entry.version,2);});
+test('unavailable storage preserves the in-memory draft and reports its limitation',()=>{const a=createDraftStore('A',()=>{throw Error('blocked');});a.edit(entry);assert.equal(a.getSnapshot().entry.body,'first');assert.equal(a.storageFailed(),true);});
+test('pagination handles invalid positions, empty results and stale filtered offsets',()=>{for(const n of ['NaN','Infinity','1.4','1e3',-1,NaN,Infinity,{},['10']])assert.equal(pageOffset(n,216,36),0);assert.equal(pageOffset('200',3,36),0);assert.equal(pageOffset('200',100,36),72);assert.equal(pageOffset('200',0,36),0);assert.equal(pageSize('Infinity'),40);assert.equal(pageSize('1000'),100);});

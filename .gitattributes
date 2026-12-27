@@ -1,0 +1,3 @@
+* text=auto eol=lf
+/recovery/* binary -text
+/source/** -text

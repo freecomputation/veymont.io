@@ -1,0 +1,9 @@
+export type ChatProfile = { display_name: string; dm_enabled: boolean; muted: boolean; consent_version: string | null };
+export type ChatThread = { id: string; room_slug: string | null; peer_id: string | null; peer_name: string | null; last_activity_at?: string | null };
+export type ChatMessage = { id: string; author_id: string; display_name: string; body: string; created_at: string; removed_at: string | null };
+export type ChatPage = { messages: ChatMessage[]; next: { at: string; id: string } | null };
+export type ChatPerson = { user_id: string; display_name: string };
+export type ChatSettings = { profile: ChatProfile | null; blocks: ChatPerson[] };
+export type MentorProfile = { focus: string; headline: string; experience: string; helps_with: string; capacity: number; listed: boolean };
+export type MentorOffer = MentorProfile & { user_id: string; display_name: string; active_matches: number };
+export type MentorRequest = { id: string; mentor_id: string; mentee_id: string; peer_name: string; goal: string; context: string; status: string; next_step: string | null; thread_id: string | null };

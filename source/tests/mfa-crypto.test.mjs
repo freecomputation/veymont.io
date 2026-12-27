@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {encodeBase32,decodeBase32,totp,matchedStep,sealFactor,openFactor} from '../lib/school/mfa-crypto.ts';
+const secret=encodeBase32(Buffer.from('12345678901234567890'));
+test('RFC 6238 SHA-1 test vectors including dates after 2038',()=>{for(const [time,code] of [[59,'94287082'],[1111111109,'07081804'],[1111111111,'14050471'],[1234567890,'89005924'],[2000000000,'69279037'],[20000000000,'65353130']])assert.equal(totp(secret,Math.floor(time/30),8),code);assert.equal(decodeBase32(secret).toString(),'12345678901234567890');});
+test('TOTP allows only a bounded window and strictly newer counters',()=>{const now=1234567890000,step=Math.floor(now/30000),code=totp(secret,step);assert.equal(matchedStep(secret,code,now,step-1),step);assert.equal(matchedStep(secret,code,now,step),null);assert.equal(matchedStep(secret,totp(secret,step-2),now,-1),null);assert.equal(matchedStep(secret,'123',now,-1),null);});
+test('factor encryption authenticates account, revision and ciphertext',()=>{const key='11'.repeat(32),sealed=sealFactor(secret,key,'alice',1);assert.notEqual(sealed,sealFactor(secret,key,'alice',1));assert.equal(openFactor(sealed,key,'alice',1),secret);assert.throws(()=>openFactor(sealed,key,'bob',1));assert.throws(()=>openFactor(sealed,key,'alice',2));assert.throws(()=>openFactor(sealed,'22'.repeat(32),'alice',1));assert.throws(()=>openFactor(sealed.slice(0,-2)+'ff',key,'alice',1));});

@@ -1,0 +1,63 @@
+import {assets,guides,guided,closeReadings} from './data.mjs';
+import {dailyCard} from './guided.mjs';
+import {citationText,citationTray} from './margins.mjs';
+
+// The study page never needs to receive a reader's saved text or preferences.
+const canon=guides.map(g=>[g.id,g.name,g.studies.map(s=>s.length),closeReadings[g.id]?.rows.length||0]);
+const titles=guided.flatMap(unit=>unit.lessons.map(lesson=>lesson.title));
+const data=value=>JSON.stringify(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const pairs=[
+ ['A fire by the water','John 18:15–18','John 21:7–13','Peter stands beside two fires. Who is with him at each one, and what does Jesus have ready on the shore?'],
+ ['A road home','Ruth 1:15–18','Ruth 4:13–17','Listen to Ruth’s promise on the road and to the women speaking to Naomi in Bethlehem. What do the women see in Ruth?'],
+ ['What the shepherd does','Psalm 23:1–4','Luke 15:3–7','Follow each shepherd from one action to the next. Which picture would you share with someone who feels far from home?'],
+ ['Who gets to eat?','Leviticus 19:9–10','Ruth 2:14–16','Read the law about the edges of a field. What does Boaz ask his workers to do for Ruth beyond leaving those edges alone?'],
+ ['Hands at work','Exodus 17:10–13','Galatians 6:1–5','Which burden can Aaron and Hur share with Moses? Read Paul’s two sayings about burdens together. What can one person do for another?'],
+ ['The sound of a name','1 Samuel 3:7–10','John 20:14–18','Samuel thinks Eli has called him. Mary thinks she is speaking to the gardener. What helps each one recognise the speaker?'],
+ ['When the storm rises','Psalm 107:23–31','Mark 4:35–41','Listen to the sailors and the disciples when the waves rise. What question do the disciples still have when the wind falls?']
+];
+const readings=pairs.map(([title,a,b,prompt],i)=>`<article${i?' hidden':''}>
+ <h2>${title}</h2><p>${prompt}</p>
+ <div class="study-refs">${citationText(a)}<span aria-hidden="true"> &amp; </span>${citationText(b)}</div>
+ </article>`).join('');
+function line(key,area,path,initial,description){
+ return `<div class="study-line"><div><a href="${path}">${area}</a><small id="ms-${key}-info">${description}</small></div>
+ <a class="study-continue" id="ms-${key}" href="${initial}">Begin</a></div>`;
+}
+
+export function myStudy(gb=false){
+ const body=`<div id="my-study" data-canon="${data(canon)}" data-lessons="${data(titles)}">
+ <header class="frontis jerome"><div>
+ <p class="eyebrow" id="ms-welcome">Welcome to Veymont</p><h1>My Study</h1>
+ <p id="ms-intro">Take a little time with a passage. You can pick up here when you return.</p>
+ <a id="ms-bible" href="/bible">Open the Bible</a>
+ </div></header>
+ ${dailyCard()}
+ <nav class="study-shortcuts" aria-label="My study shortcuts">
+ <a href="/my-stats">Study record <small>Progress and time</small></a>
+ <a href="/notebook">My Notebook</a><a href="/sermons">Sermon preparation</a>
+ </nav>
+ <div class="study-spread">
+ <section aria-labelledby="ms-study-heading"><h2 id="ms-study-heading">My reading</h2>
+ ${line('guided','Guided Study','/guided','/guided/1','One short passage and three questions')}
+ ${line('course','Book courses','/courses','/courses/genesis/1','Follow a book chapter by chapter')}
+ ${line('close','Close readings','/close-reading','/close-reading/genesis/1/1','Read slowly beside a second passage')}
+ <p class="small" id="ms-local">Your place stays in this browser. <a href="/notebook">Back up your work</a></p>
+ </section>
+ <section aria-labelledby="ms-write"><h2 id="ms-write">My writing</h2>
+ <p>Keep a question in your <a href="/notebook#journal">commonplace book</a> or return to your <a href="/notebook#long-work">course notes</a>.</p>
+ <p>Gather your notes into <a href="/sermons">a sermon</a> or arrange a <a href="/notebook#collection">study collection</a> to print and share.</p>
+ <a id="ms-prepare" hidden></a>
+ </section></div>
+ <section class="study-pair" aria-label="A short study">
+ <div class="study-pair-head"><p class="eyebrow">Two passages to read together</p>
+ <div id="ms-picker" hidden>
+ <button type="button" aria-label="Previous pairing" aria-controls="ms-pairs">Previous</button>
+ <span id="ms-position"></span>
+ <button type="button" aria-label="Next pairing" aria-controls="ms-pairs">Next</button></div>
+ </div>
+ <div id="ms-pairs" aria-live="polite" aria-atomic="true">${readings}</div>
+ </section>
+ <nav class="study-explore" aria-label="Explore Veymont"><h2>Explore</h2><a href="/bible">Bible</a><a href="/atlas">Biblical atlas</a><a href="/library">Library</a><a href="/desk-tools">Study Desk</a><a href="/watch">Watch</a><a href="/music">Study music</a></nav>
+ </div>${gb?'':citationTray}<script src="${assets['study.js']}" defer></script>`;
+ return {title:'My Study',section:'Home',body,cls:'medium my-study'};
+}

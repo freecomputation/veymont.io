@@ -1,0 +1,21 @@
+.admission-form { display: grid; gap: 24px; margin-block: 32px; }
+.field { display: grid; gap: 8px; font-size: 14px; }
+.field input, .field textarea, .field select, .review-controls select { color: var(--color-paper); background: #fffdf7; border: 1px solid #cbbd9e; border-radius: 2px; padding: 12px; font: inherit; width: 100%; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field small { color: #495349; }
+.checkbox-field { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; }
+.checkbox-field input { margin-top: 7px; width: 18px; height: 18px; flex-shrink: 0; }
+button.button { border: 0; cursor: pointer; font-family: inherit; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.feedback { border: 1px solid #cbbd9e; background: #fffdf7; padding: 16px; overflow-wrap: anywhere; }
+.account-toolbar, .review-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-block: 24px; }
+.review-controls select { width: auto; }
+.review-card { margin-block: 24px; padding: 24px; border: 1px solid #cbbd9e; background: var(--color-surface); }
+.review-card dd { margin: 4px 0 20px; white-space: pre-wrap; overflow-wrap: anywhere; color: #495349; }
+.review-card dt { color: var(--color-gold); font-size: 13px; }
+.invitation-code { display: block; background: #fffdf7; padding: 18px; overflow-wrap: anywhere; user-select: all; font-size: 14px; }
+.auth-panel { padding-block: 28px; }
+
+.member-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-block: 24px; margin-bottom: 28px; border-bottom: 1px solid #cbbd9e; }
+.content-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+fieldset { min-width: 0; border: 1px solid #cbbd9e; }

@@ -1,0 +1,3 @@
+import { emailConfiguration } from "../../lib/email/config.ts";
+export const emailEnvironment = { AUTH_ENABLED: "true", EMAIL_ENABLED: "true", EMAIL_MODE: "staging", VEYMONT_ENV: "development", NEXT_PUBLIC_SITE_URL: "http://localhost:3000", PRIVACY_NOTICE_URL: "/privacy", PRIVACY_NOTICE_VERSION: "test-v1", NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: "pk_test_fixture", CLERK_SECRET_KEY: "sk_test_fixture", DATABASE_URL: "postgresql://app:fixture@localhost/veymont_test", EMAIL_DATABASE_URL: "postgresql://email:fixture@localhost/veymont_test", RESEND_API_KEY: "re_synthetic_fixture", EMAIL_FROM: "staging@example.invalid", EMAIL_TEST_RECIPIENTS: "delivered@resend.dev", EMAIL_PAYLOAD_KEY: "c".repeat(64) };
+export const emailFixtureConfiguration = emailConfiguration(emailEnvironment)!;

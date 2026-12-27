@@ -1,0 +1,282 @@
+/* Legacy browsers need a catch binding. */
+/* eslint @typescript-eslint/no-unused-vars: ["error", {"caughtErrors": "none"}] */
+(function(){
+ 'use strict';
+ function by(id){return document.getElementById(id)}
+ function get(key){try{return localStorage.getItem('vm-'+key)}catch(e){return null}}
+ function save(key,value){try{localStorage.setItem('vm-'+key,value)}catch(e){/* preferences are optional */}}
+ var prefs=by('reader-prefs'),size=Number(get('type'))||21,red=get('red')!=='no';
+ function appearance(){
+  document.body.classList.toggle('black-ink',!red);
+  if(!prefs)return;
+  by('red-type').checked=red;
+  size=Math.min(32,Math.max(16,size));
+  by('smaller').disabled=size<=16;
+  by('larger').disabled=size>=32;
+  by('scripture').style.fontSize=size+'px';
+ }
+ appearance();
+ if(prefs){
+  prefs.hidden=false;
+  var pageStyle=by('page-style'),options=by('style-options'),views=['quiet','night','wide','simple'];
+  function toggle(show){
+   pageStyle.setAttribute('aria-expanded',String(show));options.hidden=!show;
+   if(!show)pageStyle.focus()
+  }
+  pageStyle.onclick=function(){toggle(options.hidden)};
+  by('done-view').onclick=function(){toggle(false)};
+  options.onkeydown=function(e){if(e.key==='Escape')toggle(false)};
+  views.forEach(function(name){
+   var input=by(name+'-view');
+   input.checked=get(name)==='yes';
+   document.body.classList.toggle(name+'-view',input.checked);
+   input.onchange=function(){
+    document.body.classList.toggle(name+'-view',input.checked);
+    save(name,input.checked?'yes':'no')
+   }
+  });
+  by('reset-view').onclick=function(){
+   views.forEach(function(name){
+    var box=by(name+'-view');box.checked=false;box.onchange()
+   });
+   size=21;red=true;appearance();save('type',size);save('red','yes')
+  };
+
+  by('red-type').onchange=function(){red=this.checked;appearance();save('red',red?'yes':'no')};
+  by('smaller').onclick=function(){size-=2;appearance();save('type',size)};
+  by('larger').onclick=function(){size+=2;appearance();save('type',size)};
+ }
+ var form=by('passage');
+ if(form){
+  form.hidden=false;
+  form.onsubmit=function(e){
+   e.preventDefault();
+   var m=by('reference').value.toLowerCase().trim().match(/^([1-3]?\s*[a-z. ]+?)(?:\s*(\d{1,3})(?:\s*:\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?)?)?$/);
+   var names=document.querySelectorAll('[data-chapters]'),match=[];
+   if(m){
+    var name=m[1].replace(/[. ]/g,'');
+    if(name==='psalm')name='psalms';
+    if(name==='song')name='songofsolomon';
+    for(var i=0;i<names.length;i++){
+     var label=names[i].firstChild.textContent.toLowerCase().replace(/ /g,'');
+     if(label===name){match=[names[i]];break}
+     if(label.indexOf(name)===0)match.push(names[i]);
+    }
+   }
+   if(match.length!==1){by('ref-error').textContent='Try the full name of a book, as in 1 John 4:8.';return}
+   var link=match[0],max=+link.getAttribute('data-chapters');
+   if((m[2]&&(+m[2]<1||+m[2]>max))||(m[3]&&(+m[3]<1||+m[3]>176))){by('ref-error').textContent='Check your reference. This book has '+max+' chapter'+(max===1?'':'s')+'.';return}
+   if(m[4]&&(+m[4]<+m[3]||+m[4]>176)){by('ref-error').textContent='Check the verse range. Put the earlier verse first.';return}
+   location.href=link.href+(m[2]?'/'+Number(m[2]):'')+(m[3]?'#v'+Number(m[3]):'')+(+m[4]>+m[3]?'-'+Number(m[4]):'');
+  };
+ }
+ if(by('missing-verse')&&/^#v\d+$/.test(location.hash)&&!by(location.hash.slice(1))){
+  by('missing-verse').hidden=false;
+ }
+ if(by('filters')){
+  by('filters').hidden=false;
+  function filter(){
+   var q=by('search-books').value.toLowerCase().trim().split(/\s+/),s=by('choose-shelf').value,all=document.querySelectorAll('[data-shelf]'),count=0;
+   for(var i=0;i<all.length;i++){
+    var rows=all[i].querySelectorAll('a'),subtotal=0;
+    for(var j=0;j<rows.length;j++){
+     var hay=(rows[j].textContent+' '+all[i].firstChild.textContent).toLowerCase();
+     var show=(!s||s===String(i))&&q.every(function(w){return hay.indexOf(w)!==-1});
+     rows[j].hidden=!show;
+     if(show)subtotal++;
+    }
+    count+=subtotal;all[i].hidden=!subtotal;
+   }
+   by('found').textContent=count?count+(count===1?' work':' works'):'No matches. Try a surname or another subject.';
+  }
+  by('choose-shelf').onchange=by('search-books').oninput=filter;
+  filter();
+ }
+ var music=by('music');
+ if(music){
+  var list=document.querySelectorAll('[data-track]'),current=0;
+  music.volume=0.33;
+  function play(i){
+   list[current].removeAttribute('aria-current');
+   current=i;
+   list[i].setAttribute('aria-current','true');
+   by('piece').textContent=list[i].getAttribute('data-track');
+   music.src=list[i].href;
+   var p=music.play();if(p&&p.catch)p.catch(function(){by('piece').textContent=list[current].getAttribute('data-track')+' · Press play'});
+  }
+  Array.prototype.forEach.call(list,function(a,i){a.onclick=function(e){e.preventDefault();play(i)}});
+  music.onended=function(){if(current+1<list.length||by('cycle').checked)play((current+1)%list.length)};
+ }
+})();
+
+(function(){
+ 'use strict';
+ var key='veymont-study-location',valid=/^\/courses\/([a-z0-9-]+)\/([1-9]\d{0,2}|paper)$/;
+ function get(id){return document.getElementById(id)}
+ var step=get('progression'),home=get('home-study'),resume=get('last-study'),
+     picker=get('course-picker'),book=get('course-book'),chapter=get('course-chapter');
+ var section=get('course-part'),closeLink=get('last-close'),closeKey='veymont-close-location',
+     closeURL=/^\/close-reading\/([a-z0-9-]+)\/([1-9]\d{0,2})(?:\/([1-4]))?$/;
+ if(closeURL.test(location.pathname)){
+  try{localStorage.setItem(closeKey,JSON.stringify(location.pathname))}catch(e){/* optional */}
+ }
+ if(!step&&!picker&&!resume&&!home)return;
+ function remember(next){
+  if(!step)return;
+  var url=location.pathname.replace(/\/$/,''),name=step.getAttribute('data-resume-title');
+  if(next&&valid.test(step.getAttribute('data-follow-url'))){
+   url=step.getAttribute('data-follow-url');name=step.getAttribute('data-follow-title')
+  }
+  if(!valid.test(url)||!name)return;
+  try{localStorage.setItem(key,JSON.stringify({name:name,url:url}))}catch(e){/* reading works without storage */}
+ }
+ function last(){
+  try{
+   var s=JSON.parse(localStorage.getItem(key));
+   if(s&&typeof s.url==='string'&&valid.test(s.url)&&typeof s.name==='string'&&s.name.length<=120)return s
+  }catch(e){/* no saved place */}
+ }
+ function chapters(){
+  chapter.textContent='';
+  var count=Number(book.options[book.selectedIndex].getAttribute('data-count'));
+  for(var i=1;i<=count;i++)chapter.add(new Option(String(i),String(i)));
+  if(!section)chapter.add(new Option('Final paper','paper'))
+ }
+ if(picker){
+  book.onchange=chapters;
+  picker.onsubmit=function(e){
+   var path=(section?'/close-reading/':'/courses/')+book.value+'/'+chapter.value;
+   if(section&&section.value)path+='/'+section.value;
+   e.preventDefault();
+   if((section?closeURL:valid).test(path))location.href=new URL(path,location.origin).href
+  };
+  var previous=last(),m=previous&&previous.url.match(valid),recent;
+  if(section){
+   try{recent=JSON.parse(localStorage.getItem(closeKey))}catch(e){/* optional */}
+   m=typeof recent==='string'&&recent.match(closeURL)
+  }
+  if(m){book.value=m[1];if(book.selectedIndex<0)book.selectedIndex=0}
+  chapters();
+  if(m&&book.value===m[1]){chapter.value=m[2];if(chapter.selectedIndex<0)chapter.selectedIndex=0}
+  if(section&&m&&book.value===m[1]&&chapter.value===m[2]){
+   section.value=m[3]||'';
+   closeLink.href=recent;closeLink.hidden=false;
+   closeLink.textContent='Resume · '+book.options[book.selectedIndex].text+' '+chapter.value+' · '+section.options[section.selectedIndex].text
+  }
+  picker.hidden=false
+ }
+ function refresh(){
+  var s=last();
+  if(!s)return;
+  if(resume){resume.href=s.url;resume.textContent='Resume · '+s.name;resume.hidden=false}
+  if(home){
+   home.href=s.url;home.lastChild.nodeValue='Resume study';
+   home.setAttribute('aria-label','Resume study · '+s.name);home.title=s.name
+  }
+ }
+ if(step){window.rememberStudy=remember;remember(false)}
+ else{refresh();window.addEventListener('pageshow',refresh)}
+})();
+
+// Keep the normal verse anchor for browsers without scripting. A linked
+// range can be highlighted as a unit in the full chapter.
+(function(){
+ 'use strict';
+ function enhance(root){
+  Array.prototype.forEach.call(root.querySelectorAll('a[href^="/bible/"]'),function(a){
+   var range=a.textContent.trim().match(/:(\d+)[–-](\d+)$/);
+   if(range&&a.hash==='#v'+range[1]&&+range[2]>+range[1])a.hash+='-'+range[2]
+  })
+ }
+ enhance(document);
+ var chapter=document.getElementById('chapter');
+ if(!chapter)return;
+ var prepare=document.querySelector('.annotations a[href^="/sermons#text-"]'),base=prepare&&prepare.getAttribute('href');
+ var links=document.getElementById('margin-passages');
+ if(links&&window.MutationObserver)new MutationObserver(function(){enhance(links)}).observe(links,{childList:true});
+ function visit(){
+  var hit=location.hash.match(/^#v([1-9]\d{0,2})(?:-([1-9]\d{0,2}))?$/);
+  var lines=document.querySelectorAll('#scripture>p[id]');
+  Array.prototype.forEach.call(lines,function(line){line.classList.remove('passage-mark')});
+  var missing=document.getElementById('missing-verse');
+  if(missing)missing.hidden=true;
+  if(prepare)prepare.href=base;
+  if(!hit)return;
+  var a=+hit[1],z=+(hit[2]||a);
+  if(z<a||z>lines.length){if(missing)missing.hidden=false;return}
+  if(prepare)prepare.href=base+'-v'+a+(z>a?'-'+z:'');
+  if(z>a){
+   for(var i=a;i<=z;i++)document.getElementById('v'+i).classList.add('passage-mark');
+   document.getElementById('v'+a).scrollIntoView({block:'start'})
+  }
+  try{
+   localStorage.setItem('veymont-chapter',JSON.stringify({url:location.pathname,name:chapter.textContent,verse:a,last:z}))
+  }catch(e){}
+ }
+ window.addEventListener('DOMContentLoaded',visit);window.addEventListener('hashchange',visit)
+})();
+
+// Keep a reader's place while checking the text behind a teaching point.
+// The underlying links still open the Bible without JavaScript.
+(function(){
+ 'use strict';
+ function by(id){return document.getElementById(id)}
+ var dialog=by('citation');
+ if(!dialog||!dialog.showModal||!window.fetch)return;
+ var lines=by('citation-lines'),status=by('citation-status'),ticket=0;
+ by('citation-close').onclick=function(){dialog.close()};
+ dialog.onclose=function(){
+  ticket++;document.documentElement.classList.remove('tray-open');
+  lines.textContent='';status.textContent=''
+ };
+ dialog.onclick=function(e){
+  if(e.target!==dialog)return;
+  var b=dialog.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientY<b.top||e.clientX>b.right||e.clientY>b.bottom)dialog.close()
+ };
+ function writeVerse(row,n){
+  var p=document.createElement('p'),number=document.createElement('sup'),pos=0;
+  number.textContent=n+' ';p.appendChild(number);
+  row[1].forEach(function(span){
+   p.appendChild(document.createTextNode(row[0].slice(pos,span[0])));
+   var red=document.createElement('b');red.className='christ';
+   red.textContent=row[0].slice(span[0],span[1]);p.appendChild(red);pos=span[1]
+  });
+  p.appendChild(document.createTextNode(row[0].slice(pos)));lines.appendChild(p)
+ }
+ var selector='a.citation,.further-refs a,.pastoral a,.comparison a';
+ Array.prototype.forEach.call(document.querySelectorAll(selector),function(a){
+  // Setting the hash of a range above can make a relative href absolute.
+  if(a.origin!==location.origin)return;
+  var m=(a.pathname+a.hash).match(/^\/bible\/([a-z0-9-]+)\/(\d+)(?:#v(\d+)(?:-(\d+))?)?$/);
+  if(!m)return;
+  a.setAttribute('aria-haspopup','dialog');
+  a.addEventListener('click',function(e){
+   if(e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   e.preventDefault();
+   var request=++ticket,first=+m[3]||1;
+   by('citation-name').textContent=a.textContent.trim();
+   by('citation-reader').href=a.href;
+   by('citation-sermon').href='/sermons#text-'+m[1]+'-'+m[2]+(m[3]?'-v'+m[3]+(m[4]?'-'+m[4]:''):'');
+   lines.textContent='';status.textContent='Opening the passage…';
+   dialog.hidden=false;dialog.showModal();document.documentElement.classList.add('tray-open');
+   by('citation-page').scrollTop=0;
+   fetch('/sermons/text/'+m[1]+'/'+m[2]).then(function(response){
+    if(!response.ok)throw Error();
+    return response.json()
+   }).then(function(data){
+    if(ticket!==request||!dialog.open)return;
+    var last=+m[4]||+m[3]||data.chapter.length;
+    if(first>last||last>data.chapter.length){status.textContent='Check the reference. This chapter has '+data.chapter.length+' verses.';return}
+    if(data.heading){
+     var heading=document.createElement('p');heading.className='psalm-heading';heading.textContent=data.heading;
+     lines.appendChild(heading)
+    }
+    for(var n=first;n<=last;n++)writeVerse(data.chapter[n-1],n);
+    status.textContent=''
+   }).catch(function(){
+    if(ticket===request&&dialog.open)status.textContent='Could not open this passage here. Try the link to the Bible above.'
+   })
+  })
+ })
+})();

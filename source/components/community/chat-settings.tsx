@@ -1,0 +1,25 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { CHAT_CONSENT_VERSION } from "@/lib/chat/validation";
+import type { ChatSettings } from "@/lib/chat/types";
+import { communityApi, errorMessage, request, type CommunityApi } from "./api";
+export function ChatSettingsPanel({ api = communityApi, onSaved }: { api?: CommunityApi; onSaved?: () => void }) {
+  const [settings,setSettings]=useState<ChatSettings>(), [name,setName]=useState(""), [dm,setDm]=useState(false), [consent,setConsent]=useState(false), [erase,setErase]=useState(false), [busy,setBusy]=useState(false), [message,setMessage]=useState("");
+  const pending=useRef(false);
+  useEffect(() => { const c=new AbortController(); void request<ChatSettings>(api,"/api/chat/settings",undefined,undefined,c.signal).then((data)=>{ if(c.signal.aborted)return; setSettings(data);setName(data.profile?.display_name||"");setDm(data.profile?.dm_enabled||false); }).catch((e)=>{if(!c.signal.aborted)setMessage(errorMessage(e));}); return ()=>c.abort(); },[api]);
+  async function action(work:()=>Promise<unknown>, success:string) { if(pending.current)return;pending.current=true;setBusy(true);setMessage("");try{await work();const data=await request<ChatSettings>(api,"/api/chat/settings");setSettings(data);setName(data.profile?.display_name||"");setDm(data.profile?.dm_enabled||false);setConsent(false);setErase(false);setMessage(success);onSaved?.();}catch(e){setMessage(errorMessage(e));}finally{pending.current=false;setBusy(false);} }
+  return <div className="settings-panel"><h3>Your participation</h3><p className="small-copy">Choose the name other members see. Private messages are optional. You can read the rooms before joining a conversation.</p>
+    {settings?.profile?.muted && <p className="feedback">Posting is paused by a moderator. Your privacy controls remain available.</p>}
+    {message && <p role="status" className="feedback">{message}</p>}
+    <form className="admission-form" onSubmit={(e)=>{e.preventDefault();void action(()=>api("/api/chat/settings","POST",{displayName:name,dmEnabled:dm,consentAccepted:consent,consentVersion:CHAT_CONSENT_VERSION}),"Participation preferences saved.");}}>
+      <label className="field">Display name<input required minLength={2} maxLength={80} value={name} onChange={(e)=>setName(e.target.value)} autoComplete="nickname" /></label>
+      <label className="checkbox-field"><input type="checkbox" checked={dm} onChange={(e)=>setDm(e.target.checked)} />Allow other members to find me for private messages and mentorship.</label>
+      <details><summary>How conversations are handled</summary><p className="small-copy">Rooms are visible to members. Direct messages are visible to the two participants. A reported message and your report are shown to administrators. Messages are stored by Veymont and are not end-to-end encrypted. The conversation view includes the last 90 days; this is not an automatic deletion deadline.</p><p className="small-copy">You can erase your messages and chat name here. Reports, audit records, mentoring requests and backups have separate retention and may remain. Do not share passwords, wallet recovery phrases or confidential client information.</p></details>
+      <label className="checkbox-field"><input type="checkbox" required checked={consent} onChange={(e)=>setConsent(e.target.checked)} />I understand who can see my contributions and agree to participate respectfully, without unsolicited promotions or harassment.</label>
+      <button className="button" disabled={busy||!consent}>Save participation preferences</button>
+    </form>
+    <div className="actions"><button className="quiet-button" disabled={busy} onClick={()=>void action(()=>api("/api/chat/settings","POST",{dmEnabled:false}),"Private messages disabled.")}>Turn off private messages</button><button className="quiet-button" disabled={busy} onClick={()=>void action(()=>api("/api/mentors/profile","DELETE",{}),"Mentor listing hidden.")}>Hide my mentor listing</button></div>
+    <h3>Blocked members</h3>{!settings?.blocks.length && <p className="small-copy">No blocked members.</p>}{settings?.blocks.map((person)=><div className="compact-row" key={person.user_id}><span>{person.display_name}</span><button className="quiet-button" disabled={busy} onClick={()=>void action(()=>api("/api/chat/blocks","POST",{userId:person.user_id,active:false}),"Member unblocked.")}>Unblock</button></div>)}
+    <details className="privacy-actions"><summary>Erase my chat contributions</summary><p className="small-copy">This clears your chat name, erases your message text, disables private messages and hides your mentor listing. It cannot be undone.</p><label className="checkbox-field"><input type="checkbox" checked={erase} onChange={(e)=>setErase(e.target.checked)} />Erase my chat contributions.</label><button className="quiet-button" disabled={busy||!erase} onClick={()=>void action(()=>api("/api/chat/settings","DELETE",{confirm:"erase-chat"}),"Your chat contributions were erased.")}>Confirm erasure</button></details>
+  </div>;
+}
