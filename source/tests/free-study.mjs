@@ -267,7 +267,7 @@ for(const id of Object.keys(closeReadings).slice(2)){
  test(id+' covers every verse and gives every chapter a distinct pastoral self-check', async () => {
  const passages = asset('/scripture/'+id+'.json');
  const previous=books[books.findIndex(b=>b.id===id)-1];
- const known={leviticus:859,numbers:1288,deuteronomy:959,joshua:658,judges:618,ruth:85,isaiah:1292};
+ const known={leviticus:859,numbers:1288,deuteronomy:959,joshua:658,judges:618,ruth:85,jeremiah:1364,isaiah:1292};
  if(known[id])assert.equal(passages.flat().length,known[id]);
  assert.equal(closeReadings[id].rows.length,passages.length);
  assert.ok((await get('/close-reading/'+previous.id+'/'+previous.chapters+'/4')).includes('href="/close-reading/'+id+'/1"'));
@@ -582,4 +582,17 @@ test('group sheets and leader guides use published materials, preserve every cha
  assert.match(await get('/margin/ecclesiastes/1/2'),/What happens to a breath/);
  assert.match(await get('/margin/song-of-solomon/5/7'),/For discussion/);
  assert.match(await get('/margin/song-of-solomon/5/7'),/song-of-solomon\/5#teaching/);
+});
+
+test('the order of Jeremiah’s reigns links to the right years and readings',async()=>{
+ const index=await get('/close-reading/jeremiah');
+ const guide=index.split('Which king is on the throne?</summary>')[1].split('</details>')[0];
+ assert.ok(guide.indexOf('51#v59')<guide.indexOf('32#v1'));
+ assert.ok(guide.indexOf('36#v1')<guide.indexOf('24#v1'));
+ const links=[...guide.matchAll(/href="\/bible\/([a-z0-9-]+)\/(\d+)#v(\d+)-(\d+)"/g)];
+ assert.equal(links.length,12);
+ for(const [,book,c,a,z] of links){
+   const html=await get('/bible/'+book+'/'+c);
+   assert.ok(+z>=+a&&html.includes('id="v'+a+'"')&&html.includes('id="v'+z+'"'));
+ }
 });

@@ -27,6 +27,7 @@ const volumes=[
  ["ecclesiastes","What remains of a man’s labour?","Follow a man through his gardens and into the night when he lies awake thinking about who will inherit them. How does a teacher who sees so much vanity come to recommend a day’s work, a meal and a life shared with someone you love?"],
  ["song-of-solomon","The voice of my beloved","Listen at the window, at a door in the night and in a garden. Who is speaking, who is listening and who is still out of reach? Follow the two lovers and the daughters of Jerusalem to a question about what all the wealth of a household could buy."],
  ["isaiah","Whose voice will Jerusalem hear?","Two kings stand in need of counsel beside the same pool. One hears a prophet and the other sends officers to meet an invading army. Listen to the songs, taunts, questions and promises that reach this city, until a voice goes out from Jerusalem to the nations."],
+ ["jeremiah","A word carried through the gates","A young man worries that he cannot speak. Later a king cuts his words into pieces and burns them. Follow the word of the LORD from a temple gate into a prison yard, a letter to families in Babylon and a gathering of refugees on the road to Egypt."],
 ];
 const range=/^([1-9]\d{0,2})(?:-([1-9]\d{0,2}))?$/;
 function limits(s,where){

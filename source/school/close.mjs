@@ -69,6 +69,15 @@ function index(g){
  ${g.id==='song-of-solomon'?`<details class="voice-note"><summary>Where does the voice change?</summary>
  <p>Give one reader <a href="/bible/song-of-solomon/2#note-v8">the words at the window</a>. Let another begin when the beloved speaks. Then listen to <a href="/bible/song-of-solomon/7#note-v11">the invitation to the fields</a>. Which reader will you ask to take that part?</p>
  <p>Open <i>In context</i> beside a verse for a second scene to compare. Try the different voices without giving every line a settled speaker.</p></details>`:''}
+ ${g.id==='jeremiah'?`<details class="voice-note"><summary>Which king is on the throne?</summary>
+ <p>The order of the chapters can take you back to an earlier reign. Begin with the names in <a href="/bible/jeremiah/1#v1-3">Jeremiah 1:1–3</a>. Then put these scenes in the order the people lived through them.</p>
+ <ol>
+ <li><strong>Josiah’s thirteenth year.</strong> The word comes to the young prophet. Listen for the first objection in <a href="/bible/jeremiah/1#v4-10">1:4–10</a>.</li>
+ <li><strong>Jehoiakim’s fourth year.</strong> Follow a roll from <a href="/bible/jeremiah/36#v1-4">36:1–4</a> to the man who wrote it. Turn forward to <a href="/bible/jeremiah/45#v1-5">45:1–5</a> to hear what troubled Baruch that same year.</li>
+ <li><strong>After Jeconiah is taken.</strong> The baskets in <a href="/bible/jeremiah/24#v1-8">24:1–8</a> separate people in Babylon from those left with Zedekiah. To whom is the <a href="/bible/jeremiah/29#v1-7">letter about planting gardens</a> sent?</li>
+ <li><strong>Zedekiah’s reign.</strong> Start with <a href="/bible/jeremiah/51#v59-64">a journey in year four</a>. Return to <a href="/bible/jeremiah/32#v1-9">a purchase in year ten</a>. Read <a href="/bible/jeremiah/39#v1-7">the breach in year eleven</a> last.</li>
+ <li><strong>After the fall.</strong> From <a href="/bible/jeremiah/41#v16-18">the road by Bethlehem</a> listen to the remnant’s fears about staying. The book ends far away, in <a href="/bible/jeremiah/52#v31-34">the thirty-seventh year of Jehoiachin’s captivity</a>. Whose years are being counted now?</li>
+ </ol><p>Compare <a href="/bible/2-kings/24#v8-17">2 Kings 24:8–17</a> with the deportation in chapter 24. Jehoiachin and Jeconiah are names for the same king. Keep him distinct from his father Jehoiakim.</p></details>`:''}
  <section id="contents" class="close-contents" data-volume="${g.id}" data-name="${g.name}" data-count="${g.chapters}"><h2>Contents</h2>
  <p class="small">Choose any chapter. Three readings and a written exercise cover the entire chapter. Your answers stay in <a href="/notebook#long-work">My Notebook</a>.</p>
  <nav aria-label="Sections of ${g.name}">${units.map(u=>`<a href="#group-${u.a}"><span>${span(u)}</span>${text(u.title)}</a>`).join('')}</nav></section>
