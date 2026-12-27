@@ -120,6 +120,18 @@ try{
   assert.match(resp.headers.get('X-Robots-Tag')||'', /noindex/,path);
   await resp.arrayBuffer();
  }
+ for(const country of ['US','GB']){
+  for(const role of ['group','leader']){
+   const hand=await countryFetch('/teaching/isaiah/5/'+role,country);
+   assert.equal(hand.status,200);
+   assert.match(hand.headers.get('x-robots-tag'),/noindex/);
+   assert.equal(hand.headers.get('content-disposition'),'attachment; filename="Veymont-isaiah-5-'+role+'.html"');
+   const html=await hand.text();
+   assert.equal(html.includes('<sup>'),country==='US');
+   assert.equal(html.includes('One possible reply'),role==='leader');
+   assert.doesNotMatch(html,/<script|localStorage|vm_books/);
+  }
+ }
  const sermonText=await mf.dispatchFetch(origin+'/sermons/text/john/3',{cf:{country:'US'}});
  assert.equal(sermonText.status,200);
  assert.match((await sermonText.json()).chapter[15][0],/^For God so loved/);

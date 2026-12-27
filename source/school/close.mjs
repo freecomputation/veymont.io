@@ -1,6 +1,6 @@
 import {inReader,citationText} from './margins.mjs';
 import {books,guides,closeReadings,guided,psalter} from './data.mjs';
-import {words,musicLink,psalmHeading} from './reading.mjs';
+import {words,musicLink,psalmHeading,stanza} from './reading.mjs';
 import {watchBeside} from './media.mjs';
 
 const text=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -61,6 +61,9 @@ function index(g){
  ${g.id==='proverbs'?`<details class="voice-note"><summary>Which saying fits this moment?</summary>
  <p>Start with <a href="/bible/proverbs/10#note-v4">a worker’s hand</a>, <a href="/bible/proverbs/17#note-v28">the wisdom of silence</a> or <a href="/bible/proverbs/26#note-v17">a dispute on the road</a>. Open <i>Read together</i> in the study tray. A second saying may change the advice you would give.</p>
  <p>Try the same passages in <a href="/sermons#text-proverbs-26-v17">sermon preparation</a>. Ask what you would need to know about the people involved before applying either saying.</p></details>`:''}
+ ${g.id==='isaiah'?`<details class="voice-note"><summary>How to follow Jerusalem through Isaiah</summary>
+ <p>Listen at <a href="/close-reading/isaiah/5/1">the vineyard</a>. Then stand with <a href="/close-reading/isaiah/7/1">Ahaz</a> and <a href="/close-reading/isaiah/36/1">Hezekiah’s officers</a> at the same water supply. Whose words could a person on the wall hear?</p>
+ <p>Read <a href="/close-reading/isaiah/56/2">the promise about the house of prayer</a> alongside <a href="/close-reading/isaiah/66/3">the last gathering</a>. For a class, open any chapter and choose <i>Teach this chapter</i> for two printable copies.</p></details>`:''}
  ${g.id==='ecclesiastes'?`<details class="voice-note"><summary>Follow one question through the book</summary>
  <p>What does a person keep after a lifetime of work? Begin with <a href="/bible/ecclesiastes/1#note-v3">the question of profit</a>. Then sit down to <a href="/bible/ecclesiastes/5#note-v19">a meal the owner enjoys</a> and <a href="/bible/ecclesiastes/6#note-v2">one a stranger eats</a>. Open <i>In context</i> in each tray to follow the argument.</p></details>`:''}
  ${g.id==='song-of-solomon'?`<details class="voice-note"><summary>Where does the voice change?</summary>
@@ -105,6 +108,10 @@ function outline(g,row,gb){
  ${row.sessions.concat({title:'Bring the readings together'}).map((s,i)=>`<a class="screen-row" href="${chapter}/${i+1}"><span>${i+1}. ${text(s.title)}<small>${i===3?'Chapter exercise':chapterName(g)+' '+c+':'+s.range.replace('-','–')+' &nbsp; · &nbsp; '+reference(s.paired).label}</small></span><span id="topic-mark-${i+1}"></span></a>`).join('')}</div>
  <div class="actions"><a class="primary" id="topic-next" href="${chapter}/1">Begin the first reading</a><a href="${bible(g,c)}">Read the whole chapter</a><a href="${regular(g,c)}">Chapter assignment</a></div>
  ${discussion(row,g.id)}
+ <details class="voice-note teaching-copies" id="teaching"><summary>Teach this chapter</summary>
+ <p>Download ${row.discussion?'the group discussion':'the three readings and their questions'} for a class. The handout leaves room to write. The leader’s guide includes the teaching notes. Your own writing stays private.</p>
+ <nav class="actions" aria-label="Teaching copies"><a href="/teaching/${g.id}/${c}/group" download>Group handout</a><a href="/teaching/${g.id}/${c}/leader" download>Leader’s guide</a><a href="/sermons#text-${g.id}-${c}">Prepare a sermon</a></nav>
+ <p class="small">Both HTML files work offline. Open either one in a browser to print it or save a PDF.${gb?' Read the references in your own Bible.':' Expand the readings at the end for the KJV passages.'}</p></details>
  <nav class="actions close-neighbours" aria-label="Other chapters">${c>1?`<a href="${chapterPath(g,c-1)}">${chapterName(g)} ${c-1}</a>`:''}<a href="${outlinePath(g)}#contents">All chapters</a>${onward(g,c)}</nav>`);
 }
 function reference(key){
@@ -172,4 +179,77 @@ export async function closeCourse(path,writing,asset,gb){
  <div class="actions"><a class="primary" href="${end?regular(g,c):chapter+'/'+(part+1)}">${end?'Return to the chapter assignment':part===3?'Chapter exercise':'Next reading'}</a>${part===1?'':`<a href="${chapter}/${part-1}">Previous reading</a>`}<a href="${chapter}">Chapter outline</a></div>${end?'<nav class="actions close-neighbours" aria-label="Further study">'+onward(g,c)+'</nav>':''}</section></div>`);
  rendered.description=end?row.synthesis:session.paragraphs[0];
  return rendered;
+}
+
+// Printed materials are assembled only from published readings. The member
+// sheet never contains answers, even in collapsed elements or hidden markup.
+export async function teachingCopy(path,asset,gb,method){
+ const match=/^\/teaching\/([a-z0-9-]+)\/([1-9]\d{0,2})\/(group|leader)$/.exec(path);
+ const guide=match&&volumes.find(x=>x.id===match[1]&&+match[2]<=x.chapters);
+ const headers={'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff',
+  'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, noarchive',
+  'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"};
+ if(!guide)return new Response('No chapter sheet found.',{status:404,headers});
+ const [,id,c,role]=match,leader=role==='leader';
+ headers['Content-Disposition']='attachment; filename="Veymont-'+id+'-'+c+'-'+role+'.html"';
+ if(method==='HEAD')return new Response(null,{headers});
+ const chapter=await asset('/companions/'+id+'-'+c+'.json');
+ const d=chapter.discussion||chapter;
+ const title=chapterName(guide)+' '+c,edition=leader?'Leader’s guide':'Group handout';
+ const at='https://veymont.io',back=at+chapterPath(guide,c)+(chapter.discussion?'#discussion':'');
+ const linked=key=>{
+  const {label,path,a,b}=reference(key);
+  return '<a rel="noreferrer" href="'+at+path+(b>a?'-'+b:'')+'">'+text(label)+'</a>';
+ };
+ const follow=new Set(),notes='<div class="notes" aria-hidden="true"><hr><hr></div>';
+ const sections=d.sessions.map((s,i)=>{
+  const refs=[s.paired,s.further].filter(Boolean);
+  for(const ref of refs)follow.add(ref);
+  const reading=linked(id+'/'+c+'/'+s.range);
+  return '<section><h2>'+(i+1)+' · '+text(s.title)+'</h2><p class="refs">'+[reading,...refs.map(linked)].join(' &nbsp; · &nbsp; ')+'</p>'+
+   '<p>'+text(s.prompt)+'</p>'+(leader?'<aside>'+s.paragraphs.map(t=>'<p>'+text(t)+'</p>').join('')+'</aside>':notes)+'</section>';
+ }).join('');
+ const pastoral=chapter.pastoral;
+ const situation=d.case||(pastoral&&[pastoral.verse,pastoral.question,pastoral.example,pastoral.revision]);
+ let application='';
+ if(situation){
+  const [v,ask,reply,revise]=situation;
+  application='<section><h2>A question from the congregation</h2><p>'+linked(id+'/'+c+'/'+v)+' · '+text(ask)+'</p>'+
+   (leader?'<aside><h3>One possible reply</h3><p>'+text(reply)+'</p><p><i>'+text(revise)+'</i></p></aside>':notes)+'</section>';
+ }
+ const contexts=leader?chapter.sessions.filter(s=>s.context).map(s=>{
+  const note=s.context;
+  return '<section><h2>'+text(note.title)+'</h2><p class="refs">'+linked(id+'/'+c+'/'+s.range)+'</p>'+
+   note.paragraphs.map(p=>'<p>'+text(p)+'</p>').join('')+
+   '<p class="refs"><a rel="noreferrer" href="'+text(note.url)+'">'+text(note.source)+'</a></p></section>';
+ }).join(''):'';
+ const sources=new Map();
+ async function reading(key,main=false){
+  const {id,c,a,b}=reference(key);
+  const file='/scripture/'+id+'.json';
+  if(!sources.has(file))sources.set(file,asset(file));
+  const lines=(await sources.get(file))[c-1];
+  const heading=main?psalmHeading(id,c):'';
+  return '<article><h3>'+linked(key)+'</h3>'+heading+lines.slice(a-1,b).map((t,i)=>stanza(id,c,a+i)+'<p><sup>'+(a+i)+'</sup> '+words(id,c,a+i,t)+'</p>').join('')+'</article>';
+ }
+ const appendix=gb?'<p>Read the chapter and the linked passages in your own King James Bible.</p>':
+  '<details class="readings"><summary>King James Bible · Read offline</summary>'+
+  await reading(id+'/'+c+'/1-'+guide.studies[c-1].length,true)+(await Promise.all([...follow].map(key=>reading(key)))).join('')+'</details>';
+ return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+ <title>${title} · ${edition} | Veymont</title>
+ <style>
+ body{margin:auto;max-width:40rem;padding:2rem 6% 4rem;color:#39261e;background:#fcf7ea;font:1.14rem/1.55 Georgia,serif;overflow-wrap:anywhere}
+ header{border-top:4px double #97703e;border-bottom:1px solid #ae926a}header small{display:block;padding-top:1rem;text-transform:uppercase;letter-spacing:.1em;font-size:.74em;color:#763720}
+ h1,h2,h3{font-weight:400;line-height:1.16;margin:1.25em 0 .35em}h1{font-size:2em;margin-top:.5em}h2{font-size:1.4em;color:#732e20}p{margin:.5em 0 1em}
+ aside{border-left:2px solid #c5a878;padding-left:1em}a,summary{color:#73361e;text-underline-offset:.2em}summary{cursor:pointer;padding:1em 0}
+ .refs,.directions,footer{font-size:.9em}.notes hr{border:0;border-top:1px solid #bca787;margin:1.7em 0}
+ .readings,footer{margin-top:2em;border-top:3px double #a8865b}article p{margin:.35em 0}.psalm-heading{font-style:italic}.psalm-letter{text-align:center}sup{color:#7f5632;font-size:.7em}.christ{color:#8f211d;font-weight:400}
+ @media print{@page{margin:17mm}body{max-width:none;padding:0;background:white;color:black;font-size:11pt;line-height:1.32}h1{font-size:19pt}h2{font-size:14pt;margin-top:.9em}a,h2{color:inherit;text-decoration:none}header,h1,h2,h3,.refs{break-after:avoid}p{orphans:3;widows:3;margin:.3em 0 .5em}.notes{break-inside:avoid}.notes hr{margin:1.5em 0}section:has(.notes){break-inside:avoid}.directions,.readings:not([open]),summary{display:none}.readings[open]{break-before:page}aside{border:0;padding:0}}
+ </style></head><body>
+ <header><small>Veymont · ${edition} · ${title}</small><h1>${text(d.title)}</h1><p>${text(d.intro)}</p></header>
+ <p class="directions">${leader?'Let the group answer first. Keep the indented notes for your preparation.':'Read each passage together. Use the lines for a question or a detail you want to remember.'}${gb?'':' Open the readings at the end to include the Bible text when you print.'}</p>
+ <main>${sections}<section><h2>Bring the readings together</h2><p>${text(d.synthesis)}</p>${leader?'':notes}</section>${application}${contexts}</main>
+ ${appendix}<footer><p>Veymont · School of Scripture &nbsp; · &nbsp; <a rel="noreferrer" href="${back}">${title} online</a></p></footer></body></html>`,{headers});
 }

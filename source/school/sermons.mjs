@@ -1,5 +1,5 @@
 import {alphabet} from './margins.mjs';
-import {assets,books,red,psalter,voices,proverbPairs} from './data.mjs';
+import {assets,books,red,psalter,voices,proverbPairs,closeReadings} from './data.mjs';
 
 // Send only a canonical book id and chapter to this route. Draft text and
 // the verses a preacher selects within the chapter stay on the device.
@@ -11,7 +11,7 @@ export async function sermonChapter(path,gb,asset){
  if(!book)return reply({error:'Check the book and chapter.'},404);
  const lines=(await asset('/scripture/'+book.id+'.json'))[m[2]-1];
  const chapter=lines.map((s,i)=>[s,red[book.id]?.[m[2]+':'+(i+1)]||[]]);
- return reply({chapter,bookName:book.name,heading:book.id==='psalms'?psalter.headings[m[2]]:undefined,pairs:book.id==='proverbs'?proverbPairs[m[2]]:undefined,voices:voices[book.id]?.[m[2]-1],stanzas:book.id==='psalms'&&m[2]==='119'?alphabet:undefined})
+ return reply({chapter,bookName:book.name,teaching:closeReadings[book.id]?'/teaching/'+book.id+'/'+m[2]+'/':undefined,heading:book.id==='psalms'?psalter.headings[m[2]]:undefined,pairs:book.id==='proverbs'?proverbPairs[m[2]]:undefined,voices:voices[book.id]?.[m[2]-1],stanzas:book.id==='psalms'&&m[2]==='119'?alphabet:undefined})
 }
 
 export function sermons(gb=false){

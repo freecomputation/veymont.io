@@ -103,7 +103,7 @@ test('Psalm 119 links its 22 Hebrew stanzas to available verses in each view',as
 });
 
 test('Each group discussion is optional and separate from the four saved responses',async()=>{
- for(const id of ['psalms','proverbs','ecclesiastes','song-of-solomon'])for(let c=1;c<=closeReadings[id].rows.length;c++){
+ for(const id of ['psalms','proverbs','ecclesiastes','song-of-solomon','isaiah'])for(let c=1;c<=closeReadings[id].rows.length;c++){
   const row=data('/companions/'+id+'-'+c+'.json'),d=row.discussion;
   assert.equal(d.chapter,c);
   const html=await page('/close-reading/'+id+'/'+c);

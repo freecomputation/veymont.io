@@ -79,6 +79,15 @@
      words.push(n+' '+row[0])
     });
     result.appendChild(lines);
+    if(data.teaching&&!point){
+     var guides=el('p','For the whole chapter · ','small');
+     [['group','Group handout'],['leader','Leader’s guide']].forEach(function(entry,i){
+      var button=el('a',entry[1]);button.href=data.teaching+entry[0];button.download='';
+      if(i)guides.appendChild(document.createTextNode(' · '));
+      guides.appendChild(button)
+     });
+     result.appendChild(guides)
+    }
     var copy=action(point?'Append to preaching notes':'Add passage to outline',function(){
      var quote=selection.ref+' · KJV\n'+words.join('\n');
      if(!point){

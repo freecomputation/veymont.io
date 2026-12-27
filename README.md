@@ -6,12 +6,14 @@ This repository preserves **Veymont, An Open School of Scripture**, as published
 
 | Snapshot | Value |
 | --- | --- |
-| Sites release | 43 |
-| Original commit | `95f077431fc524a03963204523d927a4f929b613` |
-| Git tree of the restored source | `60ead0952a9e7890ceeeac5c1024e77cce8fc89b` |
-| Complete snapshot | 1,740 files, including all 66 courses, 1,189 chapter studies, research inputs, media, migrations, dependency lockfile and tests |
-| Encrypted archive | 53 parts, 188,879,224 bytes |
-| SHA-256 of joined archive | `79611a8ab97cde60c53fcd220431302ccb6dd99211ddac74d7335fe8be94627f` |
+| Sites release | 44 |
+| Original commit | `d5e99a36bc67d1478d14393f48f220d9c9225296` |
+| Git tree of the restored source | `019abdade10265ea22d727cee17be2dde57b9b39` |
+| Complete snapshot | 1,741 files, including all 66 courses, 1,189 chapter studies, research inputs, media, migrations, dependency lockfile and tests |
+| Encrypted base | 53 parts, 188,879,224 bytes |
+| SHA-256 of joined base | `79611a8ab97cde60c53fcd220431302ccb6dd99211ddac74d7335fe8be94627f` |
+| Encrypted update | `recovery/update.gpg`, 331,383 bytes |
+| SHA-256 of update | `5c64feb15fc6e01cce79294157a81d525b9bfbab9a1d05083e0ac07ff2d5cb1d` |
 
 ## If you are taking over
 
@@ -25,22 +27,25 @@ cd veymont-backup
 python3 assemble.py ../veymont.tar.gz.gpg
 ```
 
-Compare the printed SHA-256 with the digest on the private key sheet. **Stop if they differ.** The assembly program does not need the key. Enter the key only at the GnuPG prompt. Never paste it into an issue or commit.
+Compare both SHA-256 values with the private key sheet. The base holds release 43. The update brings it directly to release 44. Both files use the same key. **Stop if they differ.** The assembly program does not need the key. Enter the key only at the GnuPG prompt. Never paste it into an issue or commit.
 
 ```sh
 cd ..
+set -e
 mkdir -m 700 restored
-gpg --output restored/veymont.tar.gz --decrypt veymont.tar.gz.gpg &&
-  tar -xzf restored/veymont.tar.gz -C restored
+gpg --output restored/veymont.tar.gz --decrypt veymont.tar.gz.gpg
+gpg --output restored/update.tar.gz --decrypt veymont-backup/recovery/update.gpg
+tar -xzf restored/veymont.tar.gz -C restored
+tar -xzf restored/update.tar.gz -C restored
 ```
 
-Continue with the [restoration guide](RESTORE.md) in `restored/veymont/`. If Python is unavailable, join the files in numerical order with `cat recovery/veymont.part-* > ../veymont.tar.gz.gpg` from the repository root and check the SHA-256 separately. The payload uses standard GnuPG symmetric encryption and a gzip-compressed tar archive.
+Continue with the [restoration guide](RESTORE.md) in `restored/veymont/`. If Python is unavailable, join the files in numerical order with `cat recovery/veymont.part-* > ../veymont.tar.gz.gpg` from the repository root and check both SHA-256 values separately. Each payload uses standard GnuPG symmetric encryption and a gzip-compressed tar archive.
 
 ## What this preserves
 
 The archive contains a complete copy of the tracked files for this release. It excludes repository history, runtime secrets, live account records, R2 uploads, browser notebooks, external media services, DNS and hosting access. An empty installation can run the public school. Restoring existing accounts and uploads requires separate private backups. See [the handoff checklist](RESTORE.md#4-restore-data-and-access-privately).
 
-**Recovery rehearsal.** All files matched the original source byte for byte. Six research collections were unpacked with checksum verification. The restored school generated 11,441 reference assets and passed 87 offline tests. Nine local routes returned HTTP 200. Testing covered the public school without a production database, external services or a full production deployment.
+**Recovery rehearsal.** All files matched the original source byte for byte. Six research collections were unpacked with checksum verification. The restored school generated 11,441 reference assets and passed 88 offline tests. Nine local routes returned HTTP 200. Testing covered the public school without a production database, external services or a full production deployment.
 
 **Maintenance.** This is a dated snapshot. After each release, record the deployed commit, review public files for sensitive data, refresh the encrypted copy and repeat the recovery checks. Preserve working revisions and the matching keys. Keep an offline copy of the repository and store the key separately.
 

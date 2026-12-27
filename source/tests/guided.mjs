@@ -13,7 +13,7 @@ const page=async(path,country='US',cookie='')=>{
 };
 test('reading paths remain independent, with a direct link to each guided lesson',async()=>{
  const shelf=await (await page('/guided')).text();
- assert.ok(lessons.length>=45);
+ assert.ok(lessons.length>=65);
  for(const [i,l] of lessons.entries()){
   assert.ok(shelf.includes('data-lesson="'+(i+1)+'"'),l.title);
   const res=await page('/guided/'+(i+1));

@@ -377,7 +377,7 @@ test('Each word help points to an example of that word or phrase in the local KJ
   const text=asset('/scripture/'+id+'.json')[c-1][v-1];
   assert.ok((' '+text.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+term+' '),label+' · '+term)
  }
- assert.ok(terms.size>=392);
+ assert.ok(terms.size>=428);
 });
 
 test('Historical word lookup preserves separate entries and restricts inline scan access',async()=>{
@@ -528,4 +528,58 @@ test('The five books of Psalms, two verses of Psalm 117 and 22 stanzas of Psalm 
    }
  }
  assert.deepEqual(links,Array.from({length:22},(_,i)=>'v'+(8*i+1)));
+});
+
+test('group sheets and leader guides use published materials, preserve every chapter and omit personal work',async()=>{
+ let count=0;
+ const read=async(path,country='US',method='GET')=>{
+  const r=new Request(origin+path,{method,headers:{cookie:'vm_books='+milestones[1]}});
+  r.cf={country};
+  const res=await school(r,p=>{
+   if(country==='GB')assert.ok(p.startsWith('/companions/'),p);
+   return asset(p);
+  });
+  assert.match(res.headers.get('x-robots-tag'),/noindex/);
+  assert.equal(res.headers.get('set-cookie'),null);
+  assert.match(res.headers.get('cache-control'),/private, no-store/);
+  if(res.status===200)assert.match(res.headers.get('content-disposition'),/^attachment; filename="Veymont-.+\.html"$/);
+  return res;
+ };
+ for(const [id,volume] of Object.entries(closeReadings)){
+  for(const {chapter:c} of volume.rows){
+   const root='/teaching/'+id+'/'+c+'/',row=asset('/companions/'+id+'-'+c+'.json');
+   const study=row.discussion||row;
+   const group=await (await read(root+'group')).text(),lead=await (await read(root+'leader')).text();
+   for(const html of [group,lead]){
+    assert.ok(html.includes(escape(study.title)),root);
+    assert.ok(html.includes(escape(study.synthesis)));
+    assert.doesNotMatch(html,/<script|localStorage|vm_books|<textarea|data-writing=|src="https?:/);
+    assert.match(html,/Read offline/);
+    for(const verse of asset('/scripture/'+id+'.json')[c-1])assert.ok(plain(html).includes(escape(verse)),root);
+   }
+   for(const s of study.sessions){
+    assert.ok(group.includes(escape(s.prompt))&&lead.includes(escape(s.prompt)),root);
+    for(const p of s.paragraphs)assert.ok(lead.includes(escape(p))&&!group.includes(escape(p)),root);
+   }
+   const answer=study.case?.[2]||study.pastoral?.example;
+   if(answer)assert.ok(lead.includes(escape(answer))&&!group.includes(escape(answer)),root);
+   count++;
+  }
+ }
+ assert.ok(count>=745);
+ const base='/teaching/isaiah/5/';
+ for(const role of ['group','leader']){
+  const response=await read(base+role,'GB');
+  const html=await response.text();
+  assert.match(html,/own King James Bible/);assert.doesNotMatch(html,/<sup>|<script|Read offline/);
+  assert.equal((await read(base+role,'US','HEAD')).body,null);
+ }
+ for(const bad of ['genesis/01/group','psalms/151/group','isaiah/66/leader2','other/1/group','isaiah/0/group']){
+  assert.equal((await read('/teaching/'+bad)).status,404);
+ }
+ const links=await get('/close-reading/isaiah/5');
+ assert.ok(links.includes(base+'group')&&links.includes(base+'leader'));
+ assert.match(await get('/margin/ecclesiastes/1/2'),/What happens to a breath/);
+ assert.match(await get('/margin/song-of-solomon/5/7'),/For discussion/);
+ assert.match(await get('/margin/song-of-solomon/5/7'),/song-of-solomon\/5#teaching/);
 });

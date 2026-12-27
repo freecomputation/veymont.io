@@ -2,7 +2,7 @@ import {readingWeek} from './guided.mjs';
 import {crawl} from './crawl.mjs';
 import {metadata,privateStudy} from './discovery.mjs';
 import {sermonChapter} from './sermons.mjs';
-import {closeLink,volumeSizes} from './close.mjs';
+import {closeLink,volumeSizes,teachingCopy} from './close.mjs';
 import {margin,inReader,verseIndex,citationTray,citationText} from './margins.mjs';
 import {settings,words,stacks,bookList,psalmHeading,stanza} from './reading.mjs';
 import {theatre,watchBeside} from './media.mjs';
@@ -135,6 +135,7 @@ function about(done,help){
  <h2>Can I print my study record?</h2><p>In your <a href="/my-stats#transcript">study transcript</a>, print your progress by book. Finish any book in the daily plan for a personal certificate, or all 66 for a whole-Bible certificate. The name you type for printing stays on this page. These are records of independent study and carry no academic credit.</p>
  <h2>Can I start with something shorter?</h2><p>Try <a href="/guided">Guided Study</a>. Read a short passage and choose an answer to each of three questions. Ask for a hint or a walkthrough at any point. You can come back through <a href="/my-study">My Study</a>. Your writing courses keep their own place.</p>
  <h2>Where can I see my progress?</h2><p>Your <a href="/my-stats">study record</a> shows completed work, active time and how your answers change with practice. Practice counts and time are stored in this browser and included in your notebook download. You can pause recording at any time.</p>
+ <h2>Can I bring a chapter to my class?</h2><p>Open the chapter in <a href="/close-reading">Close readings</a> and choose <i>Teach this chapter</i>. Download the group handout and a separate leader’s guide. Both print from a browser. These copies use published material only. To include your own writing, start with <a href="/sermons">Sermon preparation</a> and choose Handout.</p>
  <h2>How do the close readings work?</h2><p>Choose a chapter in <a href="/close-reading">Close readings</a>. Work through the three passages at your own pace. The chapter exercise brings your earlier answers together. Your notes are also available when you write the final paper. You can move freely between readings without changing your place in the main course.</p>
  <h2>Can I check a reference without leaving my lesson?</h2><p>Choose a linked reference in a commentary, written exercise or sample paper to read the passage beside your work. Close it to return to your place. Choose “Open in Bible” to study a word, or “Prepare a sermon” to carry the passage into a draft. Where the text is unavailable, use your own King James Bible.</p>
  <h2>Can I use my notes to teach?</h2><p>Choose “Use in a sermon” under a written study. In <a href="/sermons">Sermon preparation</a>, select the notes to copy. Edit these copies freely. The pulpit copy includes your explanations and appeal. The handout keeps the title, passage, main thought, headings, references and discussion questions. Review it before printing. Back up your manuscripts in My Notebook.</p>
@@ -192,6 +193,7 @@ export async function school(request,asset){
   return reply({ok:true,why:l.why,pass:updated.pass,done:updated.done},200,updated.pass);
  }
  if(!['GET','HEAD'].includes(request.method))return null;
+ if(path.startsWith('/teaching/'))return teachingCopy(path,asset,gb,request.method);
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);
  if(path.startsWith('/sermons/text/'))return sermonChapter(path,gb,asset);
  if(path.startsWith('/margin/'))return margin(path,gb,asset,request.cf?.country==='US');

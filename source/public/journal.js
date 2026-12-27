@@ -265,6 +265,14 @@ if(contents&&get('return-reading')){
  return
 }
 if(outline){
+ function openTeaching(){
+  if(location.hash!=='#discussion'&&location.hash!=='#teaching')return;
+  var target=get(location.hash.slice(1));
+  if(target&&target.tagName==='DETAILS'){
+   target.open=true;target.scrollIntoView({block:'start'})
+  }
+ }
+ window.addEventListener('hashchange',openTeaching);openTeaching();
  var slug=outline.getAttribute('data-topic'),jump=get('topic-next'),chapter=outline.getAttribute('data-close');
  var recordKey=(chapter?'close-':'topic-')+slug+'-';
  function refreshOutline(){

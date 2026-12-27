@@ -103,8 +103,21 @@ export async function margin(path,gb,asset,archiveAllowed=false){
    const [a,z=a]=session.range.split('-').map(Number);
    if(+v<a||+v>z)continue;
    beside+='<details class="tray-lesson"><summary>'+safe(session.title)+' · '+label(book,c,session.range.replace('-','–'))+'</summary>'+
-    session.paragraphs.map(p=>'<p>'+safe(p)+'</p>').join('')+'<p><a href="/close-reading/'+id+'/'+c+'/'+(ix+1)+'">Open this reading and exercise</a></p></details>'
+    session.paragraphs.map(p=>'<p>'+safe(p)+'</p>').join('')+
+    (session.context?'<details><summary>Historical evidence · '+safe(session.context.title)+'</summary>'+
+     session.context.paragraphs.map(p=>'<p>'+safe(p)+'</p>').join('')+'<p><a rel="noreferrer" href="'+safe(session.context.url)+'">'+safe(session.context.source)+'</a></p></details>':'')+
+    '<p><a href="/close-reading/'+id+'/'+c+'/'+(ix+1)+'">Open this reading and exercise</a></p></details>'
   }
+  if(ch.discussion){
+   const prompts=ch.discussion.sessions.filter(s=>{
+    const [a,z=a]=s.range.split('-').map(Number);
+    return +v>=a&&+v<=z;
+   });
+   beside+='<details class="tray-lesson"><summary>For discussion</summary>'+
+    prompts.map(s=>'<p><i>'+safe(s.title)+'</i></p><p>'+safe(s.prompt)+'</p>').join('')+
+    '<a href="/close-reading/'+id+'/'+c+'#discussion">Open the group study</a></details>'
+  }
+  beside+='<p class="small"><a href="/close-reading/'+id+'/'+c+'#teaching">Handout and leader’s guide</a></p>'
  }
  const folio=[label(book,c,v),...compare.slice(0,3).map(([i,ch,a,z])=>label(books[i],ch,a)+(z>a?'-'+Math.min(z,a+39):''))].join('; ');
  const cache=new Map();

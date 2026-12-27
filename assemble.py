@@ -7,12 +7,16 @@ ROOT = Path(__file__).resolve().parent
 DIGEST = "79611a8ab97cde60c53fcd220431302ccb6dd99211ddac74d7335fe8be94627f"
 TOTAL = 188879224
 COUNT = 53
+UPDATE = "5c64feb15fc6e01cce79294157a81d525b9bfbab9a1d05083e0ac07ff2d5cb1d"
 
 
 def inspect_parts(output=None):
     rows = (ROOT / "SHA256SUMS").read_text("ascii").splitlines()
     if len(rows) != COUNT:
         raise ValueError("Incomplete list of parts. Obtain a clean copy of this release.")
+    update = ROOT / "recovery" / "update.gpg"
+    if update.is_symlink() or not update.is_file() or hashlib.sha256(update.read_bytes()).hexdigest() != UPDATE:
+        raise ValueError("Missing or damaged update. Download a clean copy of this revision.")
     combined = hashlib.sha256()
     size = 0
     for n, row in enumerate(rows):
@@ -31,7 +35,7 @@ def inspect_parts(output=None):
             output.write(piece)
     if size != TOTAL or combined.hexdigest() != DIGEST:
         raise ValueError("Combined archive check failed.")
-    print(f"Verified {COUNT} parts, {size:,} bytes.\nSHA-256  {DIGEST}")
+    print(f"Verified {COUNT} parts, {size:,} bytes.\nBase SHA-256    {DIGEST}\nUpdate SHA-256  {UPDATE}")
 
 
 def main():
