@@ -2,6 +2,51 @@
 (function(){
  'use strict';
  function by(id){return document.getElementById(id)}
+
+ function reader(root){
+  var form=by('reader-save'),quote=by('reader-quote'),shelf=by('reader-shelf'),info=by('reader-status'),alert=by('reader-warning');
+  var key='veymont-shelves',current,baseline,rows,p,trigger;
+  function close(){form.hidden=true;quote.value='';current=null;if(trigger)trigger.focus()}
+  function edit(){
+   var id=this.dataset.quote,article=by(id),para=article.querySelector('.ed-prose');
+   if(!form.hidden&&p!==id){alert.textContent='Save or cancel the current quotation first.';form.scrollIntoView({block:'center'});return}
+   if(!form.hidden)return;
+   var selection=window.getSelection(),raw=para.textContent,words='';
+   if(selection&&selection.rangeCount&&para.contains(selection.anchorNode)&&para.contains(selection.focusNode))words=selection.getRangeAt(0).toString().trim();
+   try{
+    baseline=localStorage.getItem(key);rows=baseline===null?[]:JSON.parse(baseline);
+    if(!window.validShelves(rows))throw Error();
+   }catch(e){info.textContent='Shelves unavailable. You can still read the text and copy words manually.';article.after(info);return}
+   trigger=this;p=id;current=raw;
+   var names=by('reader-shelves');names.textContent='';
+   new Set(rows.map(function(r){return r.shelf})).forEach(function(v){option(names,v,v)});
+   by('reader-label').textContent='Save paragraph '+p;
+   info.textContent='';alert.textContent='';
+   if(words&&raw.indexOf(words)>=0&&words.length<=1000)quote.value=words;
+   else if(raw.length<=1000)quote.value=raw;
+   else {quote.value='';alert.textContent='Copy up to 1,000 characters from this paragraph and paste them here.'}
+   article.after(form);form.hidden=false;shelf.focus()
+  }
+  form.onsubmit=function(e){
+   e.preventDefault();
+   var name=shelf.value.trim(),text=quote.value.trim();
+   if(!current||!text||text.length>1000||current.indexOf(text)<0){alert.textContent='Use the exact words in this paragraph, up to 1,000 characters.';return}
+   if(!name||name.length>80){alert.textContent='Enter a shelf name of 1 to 80 characters.';return}
+   var next=rows.concat({id:root.dataset.book+'-'+p,shelf:name,quote:text,locator:p});
+   if(!window.validShelves(next)){alert.textContent='This paragraph may already be on that shelf. Try another shelf or check your saved items.';return}
+   try{
+    if(localStorage.getItem(key)!==baseline){alert.textContent='Shelves changed. Copy the quotation and reopen this form.';return}
+    localStorage.setItem(key,JSON.stringify(next))
+   }catch(err){alert.textContent='Storage unavailable. Copy this quotation before leaving.';return}
+   close();by(p).after(info);info.textContent='Saved '+p+' to '+name+'. ';
+   var link=node('a','Open my shelves');link.href='/bibliography#saved';info.appendChild(link);
+   info.scrollIntoView({block:'nearest'})
+  };
+  by('reader-cancel').onclick=close;
+  root.querySelectorAll('[data-quote]').forEach(function(b){b.hidden=false;b.onclick=edit})
+ }
+ if(by('library-reader')){reader(by('library-reader'));return}
+
  var root=by('book-finder'),source=by('book-data');
  if(!root||!source)return;
  var data;
@@ -28,18 +73,26 @@
  }
  function message(target,text){target.textContent=text;target.hidden=!text}
  function words(s){
-  return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g,'').replace(/[\s.,!?;:"“”()[\]{}\/\\_–—-]+/g,' ').trim()
+  return s.toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').normalize('NFKD').replace(/[\u0300-\u036f'’]/g,'').replace(/[\s.,!?;:"“”()[\]{}\/\\_–—-]+/g,' ').trim()
  }
  function register(id,title,author,kind,subjects,host,start,end){
   if(index[id]||typeof title!=='string'||!title.trim())return;
   var book={id:id,title:title,author:author||'',kind:kind,host:host||'',start:start,end:end};
-  book.search=words([title,author,subjects,host].join(' '));
+  book.search=words([id,title,author,subjects,host].join(' '));
   index[id]=book;catalog.push(book);
   if(collections.indexOf(kind)<0)collections.push(kind)
  }
  data.books.forEach(function(b){
-  if(!Array.isArray(b)||typeof b[0]!=='string'||!/^(pg|ext)-[1-9]\d{0,6}$/.test(b[0]))return;
-  register(b[0],b[1],b[2],b[0].slice(0,3)==='pg-'?editions:b[3]||'Project Gutenberg',b[4])
+  if(!Array.isArray(b)||typeof b[0]!=='string'||!/^pg-[1-9]\d{0,6}$/.test(b[0]))return;
+  register(b[0],b[1],b[2],editions,b[4])
+ });
+ var requestKind='Books to request';
+ var held=new Set(data.held||[]);
+ (data.requests||[]).forEach(function(row){
+  var id='pg-'+row[0],owned=held.has(id);
+  if(owned)data.editions[id]={issued:row[5]};
+  register(id,row[1],row[2],owned?editions:requestKind,row[3]+' '+row[4]);
+  index[id].pending=!owned
  });
  data.items.forEach(function(group){
   if(!Array.isArray(group)||!/^pg-[1-9]\d{0,6}$/.test(group[0])||!Array.isArray(group[1]))return;
@@ -47,19 +100,19 @@
   if(!host)return;
   group[1].forEach(function(item){
    if(!Array.isArray(item)||!/^p-\d{5,6}$/.test(item[1])||!/^p-\d{5,6}$/.test(item[2])||+item[2].slice(2)<+item[1].slice(2))return;
-   register(host.id+'-'+item[1],item[0],host.author,addresses,host.search,host.title,item[1],item[2])
+   register(host.id+'-'+item[1],item[0],host.author,({'pg-53884':'Bible dictionary','pg-70210':'Historical glossary','pg-42657':'Devotional selections','pg-19830':'Stories and illustrations','pg-33024':'Stories and illustrations'})[host.id]||addresses,host.search,host.title,item[1],item[2])
   })
  });
  [editions,addresses].concat(collections.sort(alphabet.compare).filter(function(k){return k!==editions&&k!==addresses})).forEach(function(k){
   if(collections.indexOf(k)>=0)option(category,k,k)
  });
- function url(id){
-  if(id.slice(0,4)==='ext-')return 'https://www.gutenberg.org/ebooks/'+id.slice(4);
-  var parts=id.split('-p-');
-  return '/library/'+parts[0]+(parts[1]?'?paragraph=p-'+parts[1]+'#p-'+parts[1]:'')
+ function url(id,entry){
+  var parts=id.split('-p-'),p=entry&&/^p-\d{5,6}$/.test(entry.locator)?entry.locator:parts[1]?'p-'+parts[1]:'';
+  return '/bibliography/read/'+parts[0]+(p?'?paragraph='+p+'#'+p:'')
  }
  function credit(book){
-  return [book.author,book.host?'In '+book.host:'',book.start?'Paragraphs '+book.start+'–'+book.end:''].filter(Boolean).join(' · ')
+  var id=book.id.split('-p-')[0],ed=data.editions&&data.editions[id];
+  return [book.author,book.host?'In '+book.host:'',ed?'Project Gutenberg #'+id.slice(3)+' · '+ed.issued:'',book.start&&book.start!==book.end?'Paragraphs '+book.start+'–'+book.end:''].filter(Boolean).join(' · ')
  }
  function sorted(a,b){
   var x=a.book,y=b.book;
@@ -125,7 +178,7 @@
   by('shelf-source').textContent=book.title+(book.author?' · '+book.author:'');
   by('shelf-save').textContent=entry?'Save changes':'Save to shelf';
   name.value=entry?entry.shelf:'';
-  locator.value=entry?entry.locator:'';
+  locator.value=entry?entry.locator:book.start||'';
   quote.value=entry?entry.quote:'';
   editor.hidden=false;name.focus()
  }
@@ -169,13 +222,12 @@
  }
  function row(book,entry,saved){
   var card=node('article',undefined,'book-hit'),title=node('h4'),actions=node('div',undefined,'actions');
-  var external=book.id.slice(0,4)==='ext-';
-  var kind=book.kind+(external?' · Project Gutenberg':'');
+  var kind=book.kind;
   card.appendChild(node('p',kind+(entry?' · '+entry.shelf:''),'eyebrow'));
   if(book.missing)title.textContent=book.title;
   else {
-   var link=node('a',book.title);link.href=url(book.id);
-   if(external)link.rel='noreferrer';
+   var link=node('a',book.title);link.href=url(book.id,entry);
+   var record=node('a',book.pending?'Request this book':'Edition and contents');record.href='/bibliography/edition/'+book.id.split('-p-')[0];actions.appendChild(record);
    title.appendChild(link)
   }
   card.appendChild(title);
@@ -186,7 +238,7 @@
    if(entry.quote)card.appendChild(node('blockquote',entry.quote,'book-quote'));
    button(actions,'Edit',book,function(){begin(book,entry,this)});
    button(actions,'Remove',book,function(){remove(entry)})
-  }else if(available){
+  }else if(available&&!book.pending){
    if(saved)button(actions,'View saved',book,function(){
     query.value=category.value='';scope.value='s-'+saved.shelf;include.checked=false;
     var at=shelfRows().sort(sorted).findIndex(function(r){return r.entry===saved});
@@ -199,7 +251,11 @@
  }
  function shelfRows(){
   return current().map(function(e){
-   return {entry:e,book:index[e.id]||{id:e.id,kind:'Unavailable',title:'Source unavailable · '+e.id,
+   var id=e.id.replace(/^ext-/,'pg-'),book=index[id],parts=id.split('-p-');
+   if(!book&&parts[1]&&index[parts[0]])book=Object.assign({},index[parts[0]],{id:id,start:'p-'+parts[1],end:'p-'+parts[1]});
+   var earlier=data.legacy&&data.legacy[e.id];
+   if(!book&&earlier)book={id:e.id,kind:'Earlier reference · no local edition',title:earlier[0],author:earlier[1],search:words(earlier.join(' ')),missing:true};
+   return {entry:e,book:book||{id:e.id,kind:'Unavailable',title:'Source unavailable · '+e.id,
     author:'',search:e.id,missing:true}}
   })
  }
@@ -209,7 +265,8 @@
   entries.forEach(function(e){if(!saved[e.id])saved[e.id]=e});
   var rows=onShelf?shelf:catalog.map(function(book){return {book:book}});
   rows=rows.filter(function(r){
-   return (!category.value||r.book.kind===category.value)&&terms.every(function(t){return r.book.search.indexOf(t)>=0})
+   if(!onShelf&&r.book.pending&&category.value!==requestKind)return false;
+   return (!/^pg-\d+(?:-p-\d+)?$/.test(query.value.trim())||r.book.id===query.value.trim())&&(!category.value||r.book.kind===category.value)&&terms.every(function(t){return r.book.search.indexOf(t)>=0})
   }).sort(sorted);
   var total=rows.length,pages=Math.ceil(total/size);
   page=Math.max(0,Math.min(page,pages-1));
@@ -237,12 +294,12 @@
  by('book-next').onclick=function(){page++;render();count.focus()};
 
  function citation(row){
-  var book=row.book,e=row.entry,href=url(book.id),parts=[];
+  var book=row.book,e=row.entry,href=book.missing?'':url(book.id,e),parts=[];
   if(scope.value==='saved')parts.push('Shelf · '+e.shelf);
   parts.push(book.title);
   if(credit(book))parts.push(credit(book));
   if(e.locator)parts.push(e.locator);
-  parts.push(href.charAt(0)==='/'?location.origin+href:href);
+  if(href)parts.push(href.charAt(0)==='/'?location.origin+href:href);
   if(include.checked&&e.quote)parts.push('Private quotation\n'+e.quote);
   return parts.join('\n')
  }
@@ -277,5 +334,12 @@
  }
  window.addEventListener('storage',function(ev){if(ev.key===key||ev.key===null)checkStorage()});
  window.addEventListener('pageshow',function(ev){if(ev.persisted){include.checked=false;checkStorage()}});
- refresh();render();root.hidden=false
+ function deepLink(){
+  var hash=window.location&&window.location.hash||'';
+  if(hash==='#saved'||hash==='#requests'||/^#find-pg-\d+$/.test(hash)){
+   scope.value=hash==='#saved'?'saved':'';query.value=hash.startsWith('#find-')?hash.slice(6):'';
+   category.value=hash==='#requests'?requestKind:'';include.checked=false;search();if(hash==='#requests')query.focus();else count.focus()
+  }
+ }
+ refresh();render();root.hidden=false;deepLink();window.addEventListener('hashchange',deepLink)
 })();

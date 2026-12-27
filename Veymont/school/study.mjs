@@ -34,7 +34,7 @@ export function myStudy(gb=false){
  ${dailyCard()}
  <nav class="study-shortcuts" aria-label="My study shortcuts">
  <a href="/my-stats">Study record <small>Progress and time</small></a>
- <a href="/notebook">My Notebook</a><a href="/sermons">Sermon preparation</a>
+ <a href="/notebook">My Notebook</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a>
  </nav>
  <div class="study-spread">
  <section aria-labelledby="ms-study-heading"><h2 id="ms-study-heading">My reading</h2>

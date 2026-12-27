@@ -30,6 +30,7 @@ const indexes={
  '/help':['Help with Bible study and the notebook','Learn how to follow a Bible course, compare Scripture, prepare a sermon, print a study collection and keep a backup of your notebook.'],
  '/guided':['Guided Study | Daily KJV Bible lessons','Follow a whole-Bible reading plan or try a short multiple-choice study. Get hints and explanations, with no required writing.'],
  '/guided/plan':['Read the whole KJV Bible in one year or at your own pace','Read Genesis through Revelation in 365 or 730 studies, or take one chapter a day. Each chapter includes a question, a hint and a study note.'],
+ '/writing':['Pastoral writing desk','Write a sermon, lesson, devotion or pastoral letter with KJV passages and saved readings.'],
  '/my-study':['My Study','Return to your reading, lessons and writing in this browser.'],
  '/my-stats':['Study record','Review your progress and active study time in this browser.'],
  '/notebook':['My Notebook','Your personal study record in this browser.'],
@@ -41,7 +42,7 @@ const art={
  scripture:['folio.jpg','Still Life with Bible by Vincent van Gogh',740,626],
  books:['books.jpg','Books and Pamphlets by Jan Davidsz. de Heem',740,576]
 };
-export const privateStudy=path=>path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
+export const privateStudy=path=>path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
 export function metadata(path,publicTitle='',summary='',hide=false){
  const [,section,id,n,k]=path.split('/'),book=guides.find(x=>x.id===id);
  let [title,description]=indexes[path]||[publicTitle,summary];

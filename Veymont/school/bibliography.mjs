@@ -2,9 +2,16 @@ import {books,directory} from '../.local/data.mjs';
 import {citationText} from './margins.mjs';
 
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const {data,guides}=directory;
+const {data,guides,requests=[],legacy={}}=directory;
+const pending=new Map(requests.map(r=>['pg-'+r[0],r]));
+export function requestEdition(path,request,store){
+ const row=pending.get(path.split('/').at(-1));
+ if(!row||path!=='/bibliography/request/pg-'+row[0])return new Response('Unknown edition',{status:404});
+ if(!store)return new Response('Acquisitions are unavailable on this copy.',{status:503});
+ return store.request(request,row)
+}
 const local=new Map(data.books.filter(([id])=>id.startsWith('pg-')).map(b=>[b[0],b]));
-const external=data.books.length-local.size;
+
 const passages=data.items.reduce((sum,[,items])=>sum+items.length,0);
 const grouped=n=>n.toLocaleString('en-US');
 function passage(key){
@@ -16,7 +23,7 @@ function guide(g){
  <h2>${safe(g.title)}</h2><p>${citationText(g.lead)}</p>
  <ol>${g.books.map(([id,p,annotation])=>{
   const [,title,author]=local.get(id);
-  return `<li><h3><a href="/library/${id}?paragraph=${p}#${p}">${safe(title)}</a></h3>
+  return `<li><h3><a href="/bibliography/read/${id}?paragraph=${p}#${p}">${safe(title)}</a></h3>
   <p class="small">${safe(author)} · ${p}</p>
   <p>${citationText(annotation)}</p></li>`;
  }).join('')}</ol>
@@ -24,17 +31,19 @@ function guide(g){
  <nav class="actions"><a href="/sermons#text-${g.ref.replaceAll('/','-').replace(/-(\d+)-(\d+)-(\d+)$/,'-$1-v$2-$3')}">Prepare a sermon</a>
  <a href="#reading-guides">Other guides</a><a href="#search">Search the library</a></nav></article>`;
 }
-export function bibliography(){
+export function bibliography(available=new Set()){
  // Inert JSON. User entries never enter the server response.
- const json=JSON.stringify(data).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const held=[...available].filter(id=>pending.has(id));
+ const json=JSON.stringify({...data,requests,legacy,held}).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
  return `<p class="crumb"><a href="/library">Library</a></p>
  <p class="eyebrow">Books and preaching</p><h1>Find a reading</h1>
- <p class="lead">Search ${grouped(local.size)} Veymont editions, ${grouped(passages)} sermons, homilies and addresses within those volumes, and ${grouped(external)} further records at Project Gutenberg.</p>
- <nav class="actions"><a href="#search">Find a title</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
+ <p class="lead">Browse records for ${grouped(local.size)} complete editions. Search ${grouped(passages)} individual sermons, stories, devotions and reference entries within the collection.</p>
+ <nav class="actions"><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
  <section id="search"><h2>Library search</h2>
  <p class="small">Search here in your browser. Save a reading with a short quotation and a page or paragraph. Choose a shelf to download its bibliography. Your shelves and private quotations travel with your <a href="/notebook">notebook backup</a>.</p>
- <p class="small">Veymont hosts complete texts for eligible US readers. External titles open the source catalogue, where you can check the edition and access terms.</p>
- <noscript><p>Use the <a href="/library?catalogue=1">historical catalogue</a> or the reading guides below. Enable JavaScript for the combined search and personal shelves.</p></noscript>
+ <p class="small">Full texts require a separately installed, verified local copy in the United States. Select an edition to see its source and terms.</p>
+ ${requests.length?`<p class="small">Looking for another title? <a href="#requests" id="requests">Search ${grouped(requests.length-held.length)} books available to request</a>. If the source and rights checks pass, Veymont saves its own copy for readers here.</p>`:''}
+ <noscript><p>Use the <a href="/bibliography/authors">author index</a> or the reading guides below. Enable JavaScript for the combined search and personal shelves.</p></noscript>
  <script type="application/json" id="book-data">${json}</script>
  <section id="book-finder" hidden aria-label="Library search and shelves">
   <form id="book-search" role="search" autocomplete="off">
@@ -106,7 +115,154 @@ export function bibliography(){
  <ol>${guides.map(g=>`<li><a href="#${g.slug}">${safe(g.title)}</a></li>`).join('')}</ol>
  ${guides.map(guide).join('')}</section>
  <section id="editions"><h2>About the editions</h2>
- <p>The <a href="/library?catalogue=1">Veymont collection</a> retains the source transcription and its licence. The numbered locations refer to paragraphs in that edition. The preaching index includes published sermons, revised addresses and written homilies. A heading can recur when a preacher treats different texts.</p>
- <p>The supplementary bibliography draws on the school’s September 2026 snapshot of the Project Gutenberg catalogue. We selected English texts by library classification and subject, with exclusions for unsuitable matches and duplicates. Volumes of a series can appear separately. An external entry links to the provider’s catalogue record. Its inclusion makes no claim about local rights or endorsement of its teaching.</p>
+ <p>The Veymont collection retains the source transcription and its licence. The numbered locations refer to paragraphs in that edition. The preaching index includes published sermons, revised addresses and written homilies. A heading can recur when a preacher treats different texts.</p>
+ <p>Each edition identifies the Project Gutenberg transcription, its issue date and the source files checked by Veymont. The reference indexes include Watson’s dictionary, Trench’s glossary, Moody stories and selections from Spurgeon. Historical writers disagree with one another. Test their arguments against the KJV.</p>
  <p><a href="/standards#rights">Rights and sources</a> &nbsp; · &nbsp; <a href="#search">Return to search</a></p></section>`;
+}
+
+const authors=new Map(),toc=new Map(data.items);
+const lead=credit=>credit.split(';')[0].trim();
+for(const b of local.values()){
+ const key=lead(b[2]);
+ if(!authors.has(key))authors.set(key,[]);
+ authors.get(key).push(b)
+}
+const alpha=(a,b)=>a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
+const readAt=(id,p)=>'/bibliography/read/'+id+(p?'?paragraph='+p+'#'+p:'');
+const record=id=>'/bibliography/edition/'+id;
+const top=`<nav class="crumb"><a href="/library">Library</a> · <a href="/bibliography">Find a reading</a> · <a href="/bibliography/authors">Authors</a> · <a href="/bibliography/subjects">Subjects</a> · <a href="/writing">Writing desk</a></nav>`;
+function list(entries,credits=true){
+ return '<ol class="ed-list">'+entries.map(([id,title,author])=>`<li><a href="${readAt(id)}">${safe(title)}</a>${credits?' · '+safe(lead(author)):''} <a class="small" href="${record(id)}">Edition ${id.slice(3)}</a></li>`).join('')+'</ol>'
+}
+function authorPage(added){
+ const writers=new Map([...authors].map(([key,rows])=>[key,rows.slice()]));
+ for(const id of added){
+  const row=pending.get(id);
+  if(!row)continue;
+  const key=lead(row[2]);
+  if(!writers.has(key))writers.set(key,[]);
+  writers.get(key).push([id,row[1],row[2]])
+ }
+ const keys=[...writers.keys()].sort(alpha);
+ const letters=[...new Set(keys.map(k=>k[0].toUpperCase()))];
+ return `<h1>Authors and editors</h1><p>Choose a name to see the books credited to it. Each edition lists the other contributors in the catalogue. Full texts require separate installation on a US computer.</p>
+ <nav class="ed-letters" aria-label="Author initials">${letters.map(c=>`<a href="#letter-${safe(c)}">${safe(c)}</a>`).join('')}</nav>`+letters.map(c=>`<section id="letter-${safe(c)}"><h2>${safe(c)}</h2>${keys.filter(k=>k[0].toUpperCase()===c).map(k=>{
+  const entries=writers.get(k);
+  return `<h3 id="author-${entries[0][0]}">${safe(k)}</h3>${list(entries.slice().sort((a,b)=>alpha(a[1],b[1])),false)}`
+ }).join('')}<a class="small" href="#main">Back to initials</a></section>`).join('')
+}
+const shelves=[
+ ['biblical-studies','Biblical studies','luke/1/1-4','Where does the writer place an event in time? Mark the order Luke gives and compare it with a proposed harmony.',[15771,36264,42891,42027]],
+ ['biblical-languages','Biblical languages','nehemiah/8/8','Choose a word whose English sense has shifted. Use the glossary to describe the shift, then test the sense in two KJV passages.',[70210,6480,20900,62598]],
+ ['bibliology','Bibliology','2-timothy/3/14-17','Compare two accounts of the last verses of Mark. Record what each author reports about a manuscript separately from the conclusion he draws.',[36548,36549,26134,21112,36722,38960]],
+ ['eschatology','Eschatology','daniel/7/15-18','Make two columns for the vision and its interpretation. Note which details the interpreter explains and which the commentators supply.',[44103,15836,52648]],
+ ['systematic-theology','Systematic theology','john/14/16-18','List the names and actions Christ gives the Comforter. Which of them does each account of the Holy Spirit emphasize?',[30241,53884,52648]],
+ ['historical-theology','Historical theology','hebrews/13/7','Choose one life and locate the oldest witness cited. How much of the story comes from that witness?',[32451,22400,10846]],
+ ['apologetics','Apologetics','1-peter/3/15-16','Write the strongest form of the objection before setting down an answer. Which part of the answer needs evidence?',[130,65688,30499,41280]],
+ ['christian-philosophy','Christian philosophy','acts/17/22-28','State Paul’s premises and conclusion. Use one exercise in logic to check whether your summary has left out a premise.',[4763,28696,22105,65097]],
+ ['practical-theology','Practical theology','1-timothy/2/1-4','Prepare a prayer for a congregation. Compare the people named in the passage with those you remembered in the first draft.',[26709,29296,57121,51931,61883]],
+ ['homiletics','Homiletics','2-timothy/4/1-5','Take one illustration out of a sermon. What remains of the exposition? Write an opening that brings the hearer directly to the passage.',[42518,42558,24311,58767,62148]],
+ ['biblical-archaeology','Biblical archaeology','acts/17/16-21','Read about the setting of Paul’s journey. Distinguish what Acts says about Athens from a comparison drawn from the wider Roman world.',[21828,22259,76392,12910]]
+];
+function subjectPage(){
+ return `<h1>Subject shelves</h1><p>Eleven short bibliographies for the courses. Begin with the King James Bible, then test the historical readings against the passage. Books require separate installation on a US computer.</p>
+ <ol>${shelves.map(([slug,title])=>`<li><a href="#${slug}">${title}</a></li>`).join('')}</ol>
+ ${shelves.map(([slug,title,ref,exercise,ids])=>`<section class="reading-guide" id="${slug}"><p class="eyebrow">${passage(ref)}</p><h2>${title}</h2>
+ <p>${exercise}</p>${list(ids.map(id=>local.get('pg-'+id)))}<nav class="actions"><a href="/topics/${slug}">Study this subject</a><a href="/writing">Write a response</a><a href="#main">All shelves</a></nav></section>`).join('')}`
+}
+function contents(id){
+ const rows=toc.get(id);
+ if(!rows)return '';
+ let result=`<h2>Indexed readings</h2><p>Choose one of ${grouped(rows.length)} headings. Each opens at its first paragraph.</p>`;
+ for(let i=0;i<rows.length;i+=36){
+  const part=rows.slice(i,i+36);
+  result+=`<details class="ed-contents"><summary>${i+1}–${i+part.length} · ${safe(part[0][0])} … ${safe(part.at(-1)[0])}</summary><ol start="${i+1}">${part.map(([title,a,z])=>`<li><a href="${readAt(id,a)}">${safe(title)}</a> <small>${a}–${z}</small></li>`).join('')}</ol></details>`
+ }
+ return result
+}
+function editionPage([id,title,credit,,subjects],ed){
+ const key=lead(credit),number=id.slice(3),related=shelves.filter(s=>s[4].includes(+number));
+ return `<p class="eyebrow">Project Gutenberg · No. ${number}</p><h1>${safe(title)}</h1><p>${safe(credit)}</p>
+ <nav class="actions"><a href="${readAt(id)}">Read on Veymont</a>${authors.has(key)?`<a href="/bibliography/authors#author-${authors.get(key)[0][0]}">More by this author</a>`:''}<a href="/bibliography#find-${id}">Save to a shelf</a></nav>
+ <p class="small">${safe(subjects)}</p>${related.length?'<p>On the '+related.map(([slug,name])=>`<a href="/bibliography/subjects#${slug}">${name}</a>`).join(' and ')+' shelf.</p>':''}
+ <h2>Edition and use</h2>
+ <p>The original edition uses the complete English transcription, issued ${ed.issued}. The source record identifies it as public domain in the USA. See the installation guide for US access on this computer. Read the <a href="${readAt(id,ed.last)}">licence at the end</a> before redistributing a copy.</p>
+ <p>For a citation, give the author, title, Project Gutenberg number ${number}, and the paragraph identifier from this copy. There are ${grouped(ed.total)} paragraphs in the transcription, including the front matter and licence.</p>
+ <details class="ed-contents"><summary>Source files and verification</summary><p>Veymont archived the text and catalogue evidence on ${safe(ed.checked)}. These SHA-256 checksums identify the original files.</p>
+ <p>Text<br><code>${ed.hash}</code></p><p>Rights record (RDF)<br><code>${ed.evidence}</code></p><p class="small">Source catalogue identifier · www.gutenberg.org/ebooks/${number}</p></details>${contents(id)}`
+}
+export function writingSources(){
+ const entries={};
+ for(const [id,[title,author]] of Object.entries(legacy))entries[id]=[title,author,'','Earlier reference · no local edition'];
+ for(const [id,[n,title,author,,,issued]] of pending){
+  entries[id]=[title,author,readAt(id),'Project Gutenberg #'+n+' · '+issued];
+  entries['ext-'+n]=entries[id]
+ }
+ for(const [id,title,author] of local.values()){
+  const ed=data.editions[id],label='Project Gutenberg #'+id.slice(3)+' · '+ed.issued;
+  entries[id]=[title,author,readAt(id),label];
+  for(const [piece,start] of toc.get(id)||[])entries[id+'-'+start]=[piece+' · '+title,author,readAt(id,start),label];
+ }
+ return '<script type="application/json" id="writing-sources">'+JSON.stringify(entries).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026')+'</script>'
+}
+
+
+async function readPage([id,title,credit],ed,url,asset,us){
+ const start=`<p class="eyebrow"><a href="${record(id)}">Edition ${id.slice(3)} and contents</a></p><h1>${safe(title)}</h1><p class="small">${safe(credit)}</p>`;
+ if(!us)return start+`<p class="lead">This book requires a verified local copy installed on this computer in the United States. See the instructions in README.md.</p><p>You can still use the <a href="${record(id)}">edition record</a>, <a href="/bibliography#reading-guides">reading guides</a> and <a href="/writing">writing desk</a>.</p>`;
+ const bad=start+`<p>This location does not occur in the edition. <a href="${readAt(id)}">Return to the first page</a>.</p>`;
+ let p=url.searchParams.get('paragraph');
+ const offset=url.searchParams.get('offset')??'0';
+ if(p!==null){
+  if(/^\d{1,6}$/.test(p))p='p-'+p.padStart(5,'0');
+  if(!/^p-\d{5,6}$/.test(p))return bad;
+ }else if(!/^\d{1,6}$/.test(offset))return bad;
+ const folder='/research/library/';
+ const idx=ed.extra?null:await asset(folder+'chunks/'+id+'/index.json');
+ const position=p?(ed.extra?Number(p.slice(2))-1:idx.anchors[p]):Number(offset);
+ if(!Number.isInteger(position)||position<0||position>=ed.total)return bad;
+ const from=position-position%40;
+ let part;
+ if(ed.extra){
+  const rows=await asset(folder+'editions/'+id+'/'+Math.floor(from/320)+'.json');
+  part=rows.slice(from%320,from%320+40).map((text,i)=>({id:'p-'+String(from+i+1).padStart(5,'0'),text}))
+ }else part=await asset('/research/'+idx.chunks[from/40]);
+ if(p&&!part.some(r=>r.id===p))return bad;
+ const moves=`<nav class="actions">${from?`<a rel="prev" href="?offset=${from-40}">Previous page</a>`:''}<span>Page ${grouped(from/40+1)} of ${grouped(Math.ceil(ed.total/40))}</span>${from+40<ed.total?`<a rel="next" href="?offset=${from+40}">Next page</a>`:''}</nav>`;
+ return start+`<section id="library-reader" data-book="${id}">
+ <form method="get" class="actions"><label for="go-line">Paragraph</label><input id="go-line" name="paragraph" inputmode="numeric" maxlength="8" placeholder="${part[0].id.slice(2)}" required><button class="text-button">Go</button><a href="/bibliography#saved">My shelves</a></form>
+ <p class="small">Select a phrase or save the whole paragraph. Its edition and location go with it to your <a href="/writing">writing desk</a>.</p>
+ <form id="reader-save" hidden autocomplete="off"><h3 id="reader-label">Save quotation</h3>
+ <label for="reader-quote">Exact words from this paragraph · up to 1,000 characters</label>
+ <textarea id="reader-quote" rows="5" maxlength="1000" required></textarea>
+ <label for="reader-shelf">Reading shelf</label><input id="reader-shelf" list="reader-shelves" maxlength="80" value="Reading" required><datalist id="reader-shelves"></datalist>
+ <div class="actions"><button class="primary">Save to shelf</button><button class="text-button" type="button" id="reader-cancel">Cancel</button></div>
+ <p id="reader-warning" role="alert"></p></form>
+ <p id="reader-status" role="status"></p>${moves}
+ ${part.map(row=>`<article class="ed-paragraph${row.id===p?' ed-current':''}" id="${row.id}"><div class="ed-tools"><a href="${readAt(id,row.id)}">${row.id}</a><button class="text-button" data-quote="${row.id}" hidden>Save quotation</button></div><p class="ed-prose">${safe(row.text)}</p></article>`).join('')}
+ ${moves}<nav class="actions"><a href="${record(id)}">Edition and contents</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav></section>`
+}
+export async function libraryView(path,url,asset,us,store){
+ const show=(title,description,html)=>({section:'Library',title,description,body:top+html,cls:'narrow bibliography'});
+ if(path==='/bibliography/authors')return show('Authors and editors','Browse the historical library by author or editor and open a complete edition on Veymont.',authorPage(store?await store.list():[]));
+ if(path==='/bibliography/subjects')return show('Subject shelves for Bible study','Consult eleven subject bibliographies, each with a King James passage and a question to guide your reading.',subjectPage());
+ const match=/^\/bibliography\/(edition|read)\/(pg-\d+)$/.exec(path);
+ let book=match&&local.get(match[2]),stored;
+ if(match&&pending.has(match[2])){
+  const id=match[2],[n,title,credit,kind,subjects,issued]=pending.get(id);
+  try{if(store)stored=await store.open(id,us&&match[1]==='read')}catch{
+   return show(title,'A book from the research collection.','<h1>'+safe(title)+'</h1><p>The library store is temporarily unavailable. Please try again later.</p>')
+  }
+  if(!stored){
+   const state=url.searchParams.get('request');
+   const feedback=state==='busy'?'Another book is being checked. Please try again in one minute.':state==='retry'?'We could not verify or store a complete edition. No unverified text has been added. Please try again later.':'';
+   const form=us&&store?`<form method="post" action="/bibliography/request/${id}"><button class="primary">Add to Veymont and read</button></form><p class="small">Allow a moment for verification. One book can be checked per minute across the school. Veymont sends only the book number to the source. The resulting edition joins the public US collection.</p>`:'<p>Only readers on the US site can request an edition.</p>';
+   return show(title,'A title available for consideration in the Veymont library.',`<p class="eyebrow">Request a book · ${safe(kind)}</p><h1>${safe(title)}</h1><p>${safe(credit)}</p><p class="small">Project Gutenberg #${n} · ${issued}</p><p>Veymont doesn’t yet hold this title. We check its identity, US rights and complete text before adding a copy.</p>${feedback?'<p role="alert">'+feedback+'</p>':''}${form}<p><a href="/bibliography#requests">Other titles to request</a></p>`)
+  }
+  book=[id,title,credit,kind,subjects];if(stored.asset)asset=stored.asset
+ }
+ if(!book)return null;
+ const [id,title,credit]=book,ed=stored?.meta||data.editions[id];
+ if(match[1]==='edition')return show(title+' · Edition '+id.slice(3),'Project Gutenberg edition '+id.slice(3)+' on Veymont. '+title+' by '+credit+'. Check the source files, rights and location before citing.',editionPage(book,ed));
+ return show(title,'Read the complete historical edition with paragraph references on Veymont.',await readPage(book,ed,url,asset,us))
 }

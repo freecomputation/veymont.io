@@ -41,6 +41,21 @@ node check.mjs
 
 An integrity error stops setup. Restore an unchanged copy from your archive and run setup again with --source. Do not bypass the verse checks.
 
+## Optional local library for US readers
+
+The release includes a searchable catalogue, edition dates, source checksums, a reading index and subject guides. It contains no book files. You can use the catalogue, write and print manuscripts at /writing, and save your own quotations without installing any volumes.
+
+Only use this option while in the United States and where authorized to keep and read these texts. The flag confirms that you meet both conditions. The local program cannot check your location. It never downloads a book. Run setup first, then place the permitted original Project Gutenberg plain-text files in a separate folder. Name each file by number, for example `130.txt` or `11935.txt`. Do not change line endings, encoding, headers or licence notices. The text checksum under **Source files and verification** on each edition page identifies the exact copy this release accepts.
+
+```sh
+node install-library.mjs --us --source "/path/to/texts"
+node start.mjs
+```
+
+Open /bibliography in the local browser and choose the installed title. Each import verifies all numbered text files in the folder before installing them in `.local/library`. A newer transcription with different bytes will fail the check. Leave that title in the catalogue until the matching copy is available. Each time the reader opens an edition it checks the original again and preserves the source paragraph numbering and notices. The catalogue stays available if the file changes or is missing.
+
+Keep installed texts private. Use the bundled server directly at 127.0.0.1. Never forward, proxy or tunnel that server. Before taking the installation outside the United States or using it for public hosting, stop the server and remove `.local/library`. Keep a separate private copy only where permitted.
+
 ## Keep student records private
 
 Your work stays in browser storage and cookies. Keep private notebook backups before clearing site data or changing devices. This edition omits automatic online synchronization and sign-in. It cannot recover a different operator’s private student records.
@@ -51,10 +66,10 @@ The .local folder contains the verified KJV, generated lessons and fresh complet
 
 The curriculum folder contains editable JSON for all 66 book courses, chapter essays, guided readings, seminars, reference links, topics, illustrated lectures and short studies. The school folder contains the page and progress logic. The public folder provides browser scripts, styles, artwork and six silent films. Four additional films appear as complete text studies. Run setup and checks after curriculum changes, then restart the server.
 
-This edition includes bibliographic records, with links to the original providers. It omits imported book texts, scans, OCR, specialist language datasets, third-party recordings and embeds, and music. Some links lead to external sources or explain unavailable tools. Artwork credits appear under About the school. The font licenses accompany the fonts. [Atlas](public/research/atlas/README.md) and [cross-reference](public/research/crossrefs-manifest.json) credits apply separately. The cross-reference selection is shortened and indexed by book, chapter and verse for the reader.
+This edition includes local bibliographic records and the source catalogue numbers. It omits imported book texts, scans, OCR, specialist language datasets, third-party recordings and embeds, and music. Some links lead to external sources or explain unavailable tools. Artwork credits appear under About the school. The font licenses accompany the fonts. [Atlas](public/research/atlas/README.md) and [cross-reference](public/research/crossrefs-manifest.json) credits apply separately. The cross-reference selection is shortened and indexed by book, chapter and verse for the reader.
 
 ## Independent public installations
 
-The included server binds only to 127.0.0.1. For public use, deploy the exported respond(Request) function in portable.mjs inside a maintained Node.js HTTPS application. Preserve the original request origin, cookies, response status, security headers and byte ranges. Serve only the response from that handler. Never expose the project folder as a static directory. Do not record private study data in logs or shared caches.
+The included server binds only to 127.0.0.1. For public use, deploy the exported respond(Request) function in portable.mjs inside a maintained Node.js HTTPS application. Call it with the request alone. The second argument is reserved for the bundled private server. Preserve the original request origin, cookies, response status, security headers and byte ranges. Serve only the response from that handler. Never expose the project folder as a static directory. Do not record private study data in logs or shared caches.
 
 Before serving publicly, enforce the territorial rights in the source notices, including withholding full KJV access from UK and unverified locations unless separately authorized. The local server does not perform geolocation. Identify your independent operation and changes, publish the complete editable source without student records or private configuration, and keep the license attached.

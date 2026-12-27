@@ -1498,3 +1498,96 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  .vm .group-guide a::after{content:none!important}
  .vm .guide-part{break-before:page;page-break-before:always;border:0;margin:0}
 }
+
+/* The pastor’s writing desk */
+.vm #writing-desk{--wd-border:#c9b58e;--wd-ink:#492c1c;overflow-wrap:anywhere}
+.vm .wd-header,.vm .wd-line{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.vm .wd-header{justify-content:space-between;gap:1rem;border-bottom:3px double #ac936a;padding-bottom:1.2rem;margin-bottom:1.2rem}
+.vm .wd-header h1{margin:0;font-size:clamp(2.5rem,6vw,3.8rem)}
+.vm .wd-header p{margin-bottom:.3rem}
+.vm .wd-header nav{align-self:flex-end;font-size:1rem}
+.vm #writing-desk button,.vm #writing-desk :is(input,select,textarea){color:var(--wd-ink);font:1.05rem/1.45 Georgia,serif;background:#fffaf0;border:1px solid var(--wd-border);padding:.5rem .72rem;min-height:44px;border-radius:3px;max-width:100%}
+.vm #writing-desk button{touch-action:manipulation}
+.vm #writing-desk button:not(:disabled):hover{background:#e9d7b6;color:#422111}
+.vm #writing-desk button:is([aria-pressed=true],[aria-expanded=true],#wd-new,#wd-add,#wd-cite){background:#4b2b1c;color:#fff7e3;border-color:#4b2b1c}
+.vm #writing-desk button:disabled{color:#817869;background:transparent;cursor:default}
+.vm #writing-desk #wd-delete{color:#8e2815}
+.vm #writing-desk label{display:block;min-width:0;font-size:.94rem;color:#714b31}
+.vm #writing-desk label :is(select,input){display:block;width:100%;margin-top:.26rem}
+.vm #writing-desk select{appearance:none;padding-right:2.1rem;white-space:nowrap;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,#664b31 50%) right 16px center/6px 6px no-repeat,linear-gradient(135deg,#664b31 50%,transparent 50%) right 10px center/6px 6px no-repeat,#fffaf0}
+.vm .wd-line label{flex:1 1 16rem}
+.vm .wd-files,.vm #wd-verses .wd-line{align-items:flex-end}
+.vm #wd-savebar{justify-content:space-between;color:#68533e;font-size:1rem;margin:.42rem 0}
+.vm #wd-status{flex:1 1 10rem}
+.vm #writing-desk :is(#wd-save,.wd-insert button){color:#803f2c;background:none;border:0;text-decoration:underline;text-underline-offset:.25rem;font-size:1rem}
+.vm #writing-desk .wd-insert button[aria-expanded=true]{text-decoration-thickness:2px;color:#602515}
+.vm #wd-warning{margin:.8rem 0;border-left:4px solid #943516;padding:.6rem .9rem;background:#fff3db;color:#6c220f}
+.vm .wd-panel{margin:.85rem 0;padding:1rem;background:#f5e8ce;border:1px solid var(--wd-border)}
+.vm .wd-panel p{margin:.55rem 0;font-size:1rem}
+.vm #wd-reading,.vm #wd-citation{white-space:pre-wrap;max-height:17rem;overflow:auto;line-height:1.65;margin:.6rem 0}
+.vm .wd-views{padding-top:.95rem;border-top:1px solid var(--wd-border);margin:1rem 0}
+.vm #wd-print{margin-left:auto}
+.vm #wd-paper,.vm #wd-page{background:#fffbf0;border:1px solid var(--wd-border);box-shadow:0 3px 16px #5133110d;padding:clamp(.9rem,3vw,2rem)}
+.vm #writing-desk #wd-title{font:700 clamp(1.75rem,4vw,2.45rem)/1.2 Veymont,Georgia,serif;padding:.3rem 0 .6rem;background:transparent;border:0;border-bottom:1px solid var(--wd-border)}
+.vm .wd-byline{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.25rem;margin:1rem 0}
+.vm #writing-desk .wd-tools{padding:.45rem 0;border-block:1px solid #ddc9a8;gap:.2rem}
+.vm #writing-desk .wd-tools button{padding:.28rem .55rem;border:1px solid transparent;background:none;min-width:42px}
+.vm #writing-desk #wd-undo{margin-left:auto}
+.vm #writing-desk .wd-insert{gap:.3rem 1.1rem}
+.vm #writing-desk .wd-insert button{padding:.4rem .1rem}
+.vm #writing-desk textarea{width:100%;display:block;resize:vertical;line-height:1.75;padding:.8rem;background:#fffdf7}
+.vm #writing-desk #wd-body{font-size:1.17rem;min-height:18rem;padding:1rem .65rem;scroll-margin-top:1rem}
+.vm #wd-count{margin:.55rem 0}
+.vm #wd-private{border-top:1px solid #dccbac;padding-top:.8rem}
+.vm #wd-private summary{cursor:pointer;color:#753a23}
+.vm #wd-private p{margin:.6rem 0}
+.vm .wd-privacy{margin:1.2rem 0}
+.vm #wd-paper{font:1.17rem/1.65 Georgia,serif;padding:clamp(1rem,6vw,4rem)}
+.vm #wd-paper.wd-large{font-size:1.44rem;line-height:1.75}
+.vm #wd-paper :is(p,blockquote,li){font:inherit;white-space:pre-wrap;color:inherit}
+.vm #wd-paper blockquote{border-left:3px solid #a9824d;padding-left:1.15em;margin:1em 0}
+.vm #wd-paper h2{font-size:1.8em}
+.vm #wd-paper h3{font-size:1.24em;margin-top:1.35em}
+.vm #wd-paper .wd-sign{border-bottom:1px solid #ac9167;font-size:.95em;margin-bottom:1.3em;padding-bottom:.7em;font-style:italic}
+@media(max-width:640px){
+ .vm .wd-byline{grid-template-columns:1fr}
+ .vm #wd-page{margin-inline:-.45rem}
+ .vm #writing-desk .wd-files label{flex-basis:100%}
+ .vm #wd-print,.vm #writing-desk #wd-undo{margin-left:0}
+ .vm #writing-desk .wd-tools button,.vm #writing-desk .wd-views button{font-size:1rem;padding:.35rem .43rem}
+ .vm #writing-desk .wd-views{gap:.4rem}
+ .vm #writing-desk .wd-insert{gap:0 .9rem}
+}
+@media print{
+ .vm:has(#writing-desk) main{padding:0!important;width:100%;max-width:none}
+ .vm #writing-desk>:not(#wd-paper){display:none!important}
+ .vm #writing-desk #wd-paper{display:block!important;background:white;border:0;padding:0;box-shadow:none;color:black;font:12pt/1.5 Georgia,serif}
+ .vm #writing-desk #wd-paper.wd-large{font-size:16pt;line-height:1.65}
+ .vm #wd-paper :is(h2,h3){color:black;break-after:avoid}
+ .vm #wd-paper :is(li,blockquote,p){break-inside:auto;orphans:3;widows:3}
+}
+
+/* Study copies retain their paragraph identifiers on screen and on paper. */
+.vm .bibliography {overflow-wrap:anywhere}
+.vm .ed-list li,.vm .ed-contents li{margin:.65em 0}
+.vm .ed-list .small{margin-left:.45em;white-space:nowrap}
+.vm .ed-letters,.vm .ed-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.vm .ed-letters a{min-width:2.75rem;line-height:2.75rem;text-align:center;border-bottom:1px solid #baa381}
+.vm .ed-contents{padding:1em 0;border-bottom:1px solid #cdbb9a}
+.vm .ed-contents summary{cursor:pointer;color:#6c3422}
+.vm .ed-paragraph{scroll-margin-top:2rem;padding:.75em 0}
+.vm .ed-paragraph:is(:target,.ed-current){background:#f9edcc;box-shadow:0 0 0 .6em #f9edcc}
+.vm .ed-tools{justify-content:space-between;font-size:.93rem;border-bottom:1px solid #ccb898}
+.vm .ed-prose{white-space:pre-line;font:1.22rem/1.76 Georgia,serif;margin:.6em 0 0}
+.vm #reader-save{background:#f9f0db;border:1px solid #b89f74;padding:1.1em}
+.vm #reader-save :is(textarea,input),.vm #go-line{display:block;width:100%;box-sizing:border-box;background:#fffcf4;color:#432b1c;font:1.1rem/1.6 Georgia,serif;padding:.5em;border:1px solid #ab916b;border-radius:3px}
+.vm #go-line{max-width:7em}
+.vm #reader-save label{display:block;margin:.8em 0 .3em}
+.vm #reader-warning{color:#811f12}
+.vm .bibliography .actions a{line-height:1.35}
+@media print{
+ .vm #library-reader :is(button,form,nav,#reader-status){display:none!important}
+ .vm .ed-tools{break-after:avoid}
+ .vm .ed-paragraph{padding:.2em 0;box-shadow:none!important}
+ .vm .ed-prose{font-size:12pt}
+}

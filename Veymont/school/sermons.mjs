@@ -21,7 +21,7 @@ export function sermons(gb=false){
  <header class="sermon-header">
  <p class="eyebrow">The pastor’s study</p><h1>Sermon preparation</h1>
  <p class="lead">Set out the passage, gather your notes and shape one thought at a time. Keep the manuscript for the pulpit or print an outline for the congregation.</p>
- </header>
+ <a href="/writing">Open the full writing desk</a>\n </header>
  <noscript><p>Enable JavaScript to save drafts. On paper, begin with the passage and its main claim. Give each point a verse, an explanation and a question your hearers can take home.</p></noscript>
  <div id="sermon-desk" data-lessons='${lessons}' data-canon='${JSON.stringify(canon)}' hidden>
  <div class="draft-bar">
