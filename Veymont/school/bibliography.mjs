@@ -186,7 +186,7 @@ function editionPage([id,title,credit,,subjects],ed){
  <nav class="actions"><a href="${readAt(id)}">Read on Veymont</a>${authors.has(key)?`<a href="/bibliography/authors#author-${authors.get(key)[0][0]}">More by this author</a>`:''}<a href="/bibliography#find-${id}">Save to a shelf</a></nav>
  <p class="small">${safe(subjects)}</p>${related.length?'<p>On the '+related.map(([slug,name])=>`<a href="/bibliography/subjects#${slug}">${name}</a>`).join(' and ')+' shelf.</p>':''}
  <h2>Edition and use</h2>
- <p>The original edition uses the complete English transcription, issued ${ed.issued}. The source record identifies it as public domain in the USA. See the installation guide for US access on this computer. Read the <a href="${readAt(id,ed.last)}">licence at the end</a> before redistributing a copy.</p>
+ <p>The original edition uses the complete English transcription, issued ${ed.issued}. The source record identifies it as public domain in the USA. Outside the United States, check local copyright law before use. Read the <a href="${readAt(id,ed.last)}">licence at the end</a> before redistributing a copy.</p>
  <p>For a citation, give the author, title, Project Gutenberg number ${number}, and the paragraph identifier from this copy. There are ${grouped(ed.total)} paragraphs in the transcription, including the front matter and licence.</p>
  <details class="ed-contents"><summary>Source files and verification</summary><p>Veymont archived the text and catalogue evidence on ${safe(ed.checked)}. These SHA-256 checksums identify the original files.</p>
  <p>Text<br><code>${ed.hash}</code></p><p>Rights record (RDF)<br><code>${ed.evidence}</code></p><p class="small">Source catalogue identifier · www.gutenberg.org/ebooks/${number}</p></details>${contents(id)}`
@@ -207,9 +207,9 @@ export function writingSources(){
 }
 
 
-async function readPage([id,title,credit],ed,url,asset,us){
+async function readPage([id,title,credit],ed,url,asset){
  const start=`<p class="eyebrow"><a href="${record(id)}">Edition ${id.slice(3)} and contents</a></p><h1>${safe(title)}</h1><p class="small">${safe(credit)}</p>`;
- if(!us)return start+`<p class="lead">This book requires a verified local copy installed on this computer in the United States. See the instructions in README.md.</p><p>You can still use the <a href="${record(id)}">edition record</a>, <a href="/bibliography#reading-guides">reading guides</a> and <a href="/writing">writing desk</a>.</p>`;
+ if(!asset)return start+`<p>This book needs a verified local copy. See the installation instructions in README.md.</p><p><a href="${record(id)}">Edition and contents</a> · <a href="/bibliography#reading-guides">Reading guides</a></p>`;
  const bad=start+`<p>This location does not occur in the edition. <a href="${readAt(id)}">Return to the first page</a>.</p>`;
  let p=url.searchParams.get('paragraph');
  const offset=url.searchParams.get('offset')??'0';
@@ -230,6 +230,7 @@ async function readPage([id,title,credit],ed,url,asset,us){
  if(p&&!part.some(r=>r.id===p))return bad;
  const moves=`<nav class="actions">${from?`<a rel="prev" href="?offset=${from-40}">Previous page</a>`:''}<span>Page ${grouped(from/40+1)} of ${grouped(Math.ceil(ed.total/40))}</span>${from+40<ed.total?`<a rel="next" href="?offset=${from+40}">Next page</a>`:''}</nav>`;
  return start+`<section id="library-reader" data-book="${id}">
+ <p class="small">Project Gutenberg · <a href="${readAt(id,ed.last)}">Licence</a>. Outside the US, check local law before use.</p>
  <form method="get" class="actions"><label for="go-line">Paragraph</label><input id="go-line" name="paragraph" inputmode="numeric" maxlength="8" placeholder="${part[0].id.slice(2)}" required><button class="text-button">Go</button><a href="/bibliography#saved">My shelves</a></form>
  <p class="small">Select a phrase or save the whole paragraph. Its edition and location go with it to your <a href="/writing">writing desk</a>.</p>
  <form id="reader-save" hidden autocomplete="off"><h3 id="reader-label">Save quotation</h3>
@@ -242,7 +243,7 @@ async function readPage([id,title,credit],ed,url,asset,us){
  ${part.map(row=>`<article class="ed-paragraph${row.id===p?' ed-current':''}" id="${row.id}"><div class="ed-tools"><a href="${readAt(id,row.id)}">${row.id}</a><button class="text-button" data-quote="${row.id}" hidden>Save quotation</button></div><p class="ed-prose">${safe(row.text)}</p></article>`).join('')}
  ${moves}<nav class="actions"><a href="${record(id)}">Edition and contents</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav></section>`
 }
-export async function libraryView(path,url,asset,us,store){
+export async function libraryView(path,url,asset,store){
  const show=(title,description,html)=>({section:'Library',title,description,body:top+html,cls:'narrow bibliography'});
  if(path==='/bibliography/authors')return show('Authors and editors','Browse the historical library by author or editor and open a complete edition on Veymont.',authorPage(store?await store.list():[]));
  if(path==='/bibliography/subjects')return show('Subject shelves for Bible study','Consult eleven subject bibliographies, each with a King James passage and a question to guide your reading.',subjectPage());
@@ -250,19 +251,19 @@ export async function libraryView(path,url,asset,us,store){
  let book=match&&local.get(match[2]),stored;
  if(match&&pending.has(match[2])){
   const id=match[2],[n,title,credit,kind,subjects,issued]=pending.get(id);
-  try{if(store)stored=await store.open(id,us&&match[1]==='read')}catch{
+  try{if(store)stored=await store.open(id,match[1]==='read')}catch{
    return show(title,'A book from the research collection.','<h1>'+safe(title)+'</h1><p>The library store is temporarily unavailable. Please try again later.</p>')
   }
   if(!stored){
    const state=url.searchParams.get('request');
    const feedback=state==='busy'?'Another book is being checked. Please try again in one minute.':state==='retry'?'We could not verify or store a complete edition. No unverified text has been added. Please try again later.':'';
-   const form=us&&store?`<form method="post" action="/bibliography/request/${id}"><button class="primary">Add to Veymont and read</button></form><p class="small">Allow a moment for verification. One book can be checked per minute across the school. Veymont sends only the book number to the source. The resulting edition joins the public US collection.</p>`:'<p>Only readers on the US site can request an edition.</p>';
+   const form=store?`<form method="post" action="/bibliography/request/${id}"><button class="primary">Add to Veymont and read</button></form><p class="small">Allow a moment for verification. One book can be checked per minute across the school. Veymont sends only the book number to the source. The verified edition joins the library.</p>`:'<p>Book requests are unavailable on this copy.</p>';
    return show(title,'A title available for consideration in the Veymont library.',`<p class="eyebrow">Request a book · ${safe(kind)}</p><h1>${safe(title)}</h1><p>${safe(credit)}</p><p class="small">Project Gutenberg #${n} · ${issued}</p><p>Veymont doesn’t yet hold this title. We check its identity, US rights and complete text before adding a copy.</p>${feedback?'<p role="alert">'+feedback+'</p>':''}${form}<p><a href="/bibliography#requests">Other titles to request</a></p>`)
   }
   book=[id,title,credit,kind,subjects];if(stored.asset)asset=stored.asset
  }
  if(!book)return null;
  const [id,title,credit]=book,ed=stored?.meta||data.editions[id];
- if(match[1]==='edition')return show(title+' · Edition '+id.slice(3),'Project Gutenberg edition '+id.slice(3)+' on Veymont. '+title+' by '+credit+'. Check the source files, rights and location before citing.',editionPage(book,ed));
- return show(title,'Read the complete historical edition with paragraph references on Veymont.',await readPage(book,ed,url,asset,us))
+ if(match[1]==='edition')return show(title+' · Edition '+id.slice(3),'Project Gutenberg edition '+id.slice(3)+' on Veymont. '+title+' by '+credit+'. Check the source files, licence and paragraph numbers before citing.',editionPage(book,ed));
+ return show(title,'Read the complete historical edition with paragraph references on Veymont.',await readPage(book,ed,url,asset))
 }

@@ -240,7 +240,7 @@ function about(done,help){
  <section class="unit"><h2>Red letters</h2><p>The red type marks words attributed to Christ. The boundaries of some speeches, especially in John 3 and Revelation, are an editorial judgment. Read the passage in black by clearing “Red letters” above a chapter. The words stay the same.</p><p>Markings adapted to the <a href="/scripture/SOURCE.md">school’s KJV text</a> from the <a href="https://github.com/nolanbaxter/kjv-bible">public domain KJV red-letter data</a>.</p></section>`,done,'narrow prose')
 }
 
-export async function school(request,asset,store){
+export async function school(request,asset,store,bookAsset=asset){
  const url=new URL(request.url),path=url.pathname.replace(/\/+$/,'')||'/';
  if(request.method==='POST'&&path.startsWith('/bibliography/request/'))return requestEdition(path,request,store);
  
@@ -276,11 +276,11 @@ export async function school(request,asset,store){
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);
  if(path.startsWith('/sermons/text/'))return sermonChapter(path,gb,asset);
  if(path.startsWith('/margin-text/'))return marginText(path,gb,asset,request.method);
- if(path.startsWith('/margin/'))return margin(path,gb,asset,request.cf?.country==='US');
+ if(path.startsWith('/margin/'))return margin(path,gb,asset,!!bookAsset);
  let html;
  if(path==='/study'&&!url.searchParams.has('archive'))return Response.redirect(new URL('/courses',url),308);
  if(path==='/support'||path==='/membership')return Response.redirect(new URL('/',url),302);
- const v=path.startsWith('/bibliography/')?await libraryView(path,url,asset,request.cf?.country==='US',store):path==='/music'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
+ const v=path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   const refs=!gb&&(v.guest||v.section==='Courses'&&v.body.includes('data-writing="'));
   html=page(v.section,v.title,v.body+(refs?citationTray:''),done,v.cls);

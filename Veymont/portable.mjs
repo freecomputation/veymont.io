@@ -68,7 +68,6 @@ function localPage(url) {
 // use respond(request), even when their upstream connection is local.
 function directReader(request,url,peer) {
   if (peer!=='127.0.0.1' || url.protocol!=='http:' || url.hostname!=='127.0.0.1') return false
-  if (request.cf?.country && request.cf.country!=='US') return false
   const headers=request.headers
   if (headers.has('host') && headers.get('host')!==url.host) return false
   if (headers.has('origin') && headers.get('origin')!==url.origin) return false
@@ -88,18 +87,11 @@ export async function respond(request,peer) {
   }
   if(get && p==='/LICENSE') return new Response(head?null:read('LICENSE'),{headers:{'Content-Type':'text/plain; charset=utf-8'}})
   if(get && p.startsWith('/scripture/') && assets.has(p))return new Response(head?null:JSON.stringify(assets.get(p)),{headers:{'Content-Type':'application/json'}})
-  let lookup=asset
-  if(get && p.startsWith('/bibliography/read/')) {
-    const id=/^\/bibliography\/read\/(pg-[1-9]\d{0,6})\/?$/.exec(p)?.[1]
-    const reader=id && directReader(request,url,peer) && installedEdition(id)
-    // Never trust a region from a public adapter or change the caller's request.
-    request = new Request(url,{headers:request.headers,method:request.method})
-    if(reader) {
-      request.cf={country:'US'}
-      lookup=reader
-    }
-  }
-  let response = await school(request, lookup)
+  // Only a directly connected local reader may open an installed edition.
+  // Public adapters receive no private book loader, regardless of request metadata.
+  const id=get && /^\/bibliography\/read\/(pg-[1-9]\d{0,6})\/?$/.exec(p)?.[1]
+  const bookAsset=id && directReader(request,url,peer) ? installedEdition(id) : null
+  let response = await school(request,asset,null,bookAsset || null)
   if(!response && get) {
     const body=localPage(url)
     if(body) response=new Response(head?null:`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Veymont</title><link rel="stylesheet" href="/school.css"><body class="vm">${header('')}<main id="main" class="vm-wrap narrow">${body}</main>${footer}</body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'"}})

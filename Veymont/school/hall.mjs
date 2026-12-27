@@ -110,7 +110,7 @@ function pulpit(talks){
  ${talks.map(([slug,title,ref,name,length,,key,topic])=>row('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,key.split('/')[0])).join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">Original short messages for reading, printing and sharing. Each ends with a question and a prayer.</p>
  ${sermons.map(s=>row(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,s.id,[...s.tags,...s.paragraphs,s.question].join(' '))).join('')}</section>
- <section data-group id="historical"><h2>From the historical shelves</h2><p class="small">${older.length} sermons, addresses and expositions indexed by author and title. ${localAudio?'Complete texts open in the US.':'US readers need a locally installed edition.'} Use the search field to find these readings.</p>
+ <section data-group id="historical"><h2>From the historical shelves</h2><p class="small">${older.length} sermons, addresses and expositions indexed by author and title. ${localAudio?'Choose a reading to open the full text here.':'Reading requires a locally installed edition.'} Use the search field to find these readings.</p>
  ${older.map(s=>row('/bibliography/read/'+s.id+'?paragraph='+s.start+'#'+s.start,s.title,s.author,'Read','history','','',s.book)).join('')}</section><nav class="hall-links"><a href="/sermons">Prepare a sermon</a><a href="/writing">Writing desk</a></nav>`;
 }
 function manuscript(s,gb,talks){

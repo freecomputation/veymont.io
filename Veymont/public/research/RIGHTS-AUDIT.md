@@ -1,11 +1,11 @@
 # Veymont archival distribution audit
 
-Decision record: 2026-09-14. This records the evidence inspected and the distribution controls applied; it is not a claim that every jurisdiction has issued permission.
+Decision record updated 2026-12-27. This records the evidence inspected and the distribution controls applied; it is not a claim that every jurisdiction has issued permission.
 
 | Material | Evidence | Distribution decision |
 | --- | --- | --- |
 | KJV reference transcription | Retained source and fingerprint in /scripture/SOURCE.md; U.K. Crown rights are a separate underlying-text issue | Full text archive and text-search/graph endpoints withheld for platform-identified U.K. requests pending permission. No U.K. full-text permission is recorded. |
-| 216 Gutenberg works | Every official RDF record declares public domain in the USA; complete original text and its licence retained | Hosted text only for platform-identified U.S. requests. Metadata, detected citation locators and source links are public. Unknown territory fails closed for imported text. |
+| 327 Gutenberg works and verified additions | Every official RDF record declares public domain in the USA; complete original text and its licence retained | Readers can open books and request new titles without a location check. Each source must pass the edition checks and retain the original licence. Readers outside the United States must check local law before use. See the [Project Gutenberg licence](https://www.gutenberg.org/policy/license.html). |
 | Three historical scan/OCR collections | Identified 1611, 1769 and 1884 publications; source catalogue and OCR hashes retained | Imported OCR and embedded scan pairs only for U.S. requests. Original-provider catalogue links remain public. Modern added editions are not inferred to be cleared. |
 | LibriVox KJV recording | Source catalogue and Internet Archive metadata; 127 original audio tracks, Michael Armenta, 2020 | U.S. embedded playback from original provider; no duplicate audio files rehosted. No word-timed transcript asserted. |
 | External church talks and directory | Official church pages inspected on the recorded date | Metadata and direct source links only; no right to copy recordings or modern website text asserted. |
@@ -19,6 +19,6 @@ The [U.S. Copyright Office, Circular 15A](https://www.copyright.gov/circs/circ15
 
 [Cambridge's published specimen rights notice](https://www.cambridge.org/sites/default/files/media/documents/Sample%20Text%20Pages.pdf), PDF page 2, identifies Crown administration in the United Kingdom and distinguishes limited educational quotation from uses requiring written permission. Veymont has not requested or received full-archive permission. The distribution decision is to withhold the affected archive there while preserving the institution's other services.
 
-Country decisions use the hosting platform's request metadata, not a caller-supplied header or form field. Restricted responses and server-rendered pages are not shared-cacheable. Static archive routes apply the same restriction, including normalized encoded paths. Location-based controls are distribution controls, not a promise to defeat every network-location evasion.
+Where a separate collection still has a regional restriction, the service uses the hosting platform's request metadata, not a caller-supplied header or form field. Restricted responses and server-rendered pages are not shared-cacheable. Static archive routes apply the same restriction, including normalized encoded paths. Location-based controls are distribution controls, not a promise to defeat every network-location evasion.
 
 Before expanding a restricted territory: record the actual licence or written grant, underlying work and edition, intended uses, permitted territory, attribution, duration and evidence. A software licence for a transcription does not alone settle every underlying-text right.
