@@ -154,12 +154,26 @@ async function homileticPage(b,n,asset){
  `<nav class="actions">${rows.map((r,i)=>`<a href="#entry-${i+1}">${label(r)}</a>`).join('')}</nav><article class="study-text">${rows.map((r,i)=>`<h2 id="entry-${i+1}"><a href="/bible/${id}/${n}${r[0]?'#v'+r[0]:''}">${label(r)}</a></h2>${r[2].split(/\n+/).filter(Boolean).map(p=>'<p>'+safe(p)+'</p>').join('')}`).join('')}</article>`)+moves
 }
 
+const volumes=directory.transcriptions||{};
+const archiveURL=id=>'/bibliography/volume/'+id;
+async function volumeReader(id,asset){
+ const {author,title,source,note}=volumes[id];
+ const opening=`<p class="eyebrow">${safe(author)}</p><h1>${safe(title)}</h1>${inSeries(id)}`;
+ if(!asset)return opening+`<p><a href="https://veymont.io${archiveURL(id)}">Read this volume on Veymont</a></p>`;
+ const {paragraphs,headings}=await asset('/research/volumes/'+id+'.json');
+ const marked=new Set(headings);
+ return opening+`<p class="small">${safe(note)} Transcription errors may remain. <a href="${safe(source)}" rel="noreferrer">Check the scanned edition</a> before quoting.</p>
+ <details class="ed-contents" id="sections"><summary>Contents · ${headings.length} sections</summary><ol>${headings.map(i=>`<li><a href="#p-${i+1}">${safe(paragraphs[i].slice(0,170))}</a></li>`).join('')}</ol></details>
+ <article class="study-text">${paragraphs.map((p,i)=>marked.has(i)?`<h2 id="p-${i+1}"><a href="#p-${i+1}">${safe(p)}</a></h2>`:`<p id="p-${i+1}">${safe(p)}</p>`).join('')}</article>
+ <a class="small" href="#sections">Back to contents</a>${inSeries(id)}`
+}
+
 const collections=directory.sets||[];
 const members=new Map();
 for(const group of collections)for(const [number,id] of group.volumes)members.set(id,{group,number});
 const setURL='/bibliography/sets',treasuryURL='/bibliography/treasury';
-const partURL=id=>id==='luther'?'/bibliography/luther':readAt(id);
-const partName=id=>id==='luther'?'Epistle Sermons, Vol. 1 · Advent and Christmas':local.get(id)[1];
+const partURL=id=>volumes[id]?archiveURL(id):id==='luther'?'/bibliography/luther':readAt(id);
+const partName=id=>volumes[id]?volumes[id].title:id==='luther'?'Epistle Sermons, Vol. 1 · Advent and Christmas':local.get(id)[1];
 function inSeries(id){
  if(id==='pg-131')return '<nav class="ed-series" aria-label="The Pilgrim’s Progress"><a href="/bibliography/read/pg-6048?paragraph=p-00020#p-00020">Part I in Bunyan’s collected works</a><a href="/bibliography/read/pg-6048?paragraph=p-01265#p-01265">Read Part II · Christiana’s journey</a></nav>';
  const entry=members.get(id);
@@ -250,6 +264,8 @@ function subjectPage(){
  <p>${exercise}</p>${list(ids.map(id=>local.get('pg-'+id)))}<nav class="actions"><a href="/topics/${slug}">Study this subject</a><a href="/writing">Write a response</a><a href="#main">All shelves</a></nav></section>`).join('')}`
 }
 function contents(id){
+ const titles=(directory.collectionSermons||[]).filter(entry=>entry[1]===id);
+ if(titles.length)return '<h2>Indexed sermons and discourses</h2><ol class="ed-list">'+titles.map(([,,,,name,p])=>`<li><a href="${readAt(id,p)}">${safe(name)}</a></li>`).join('')+'</ol>';
  const rows=toc.get(id);
  if(!rows)return '';
  let result=`<h2>Indexed readings</h2><p>Choose one of ${grouped(rows.length)} headings. Each opens at its first paragraph.</p>`;
@@ -331,6 +347,11 @@ export async function libraryView(path,url,asset,store){
   if(b<0||n>books[b].chapters)return null;
   const ref=books[b].name+' '+n;
   return show('Homiletical commentary · '+ref,'Find historical preaching notes and the King James reading for '+ref+'.',await homileticPage(b,n,asset));
+ }
+ const historical=/^\/bibliography\/volume\/([a-z]+[1-9])$/.exec(path);
+ if(historical&&Object.hasOwn(volumes,historical[1])){
+  const id=historical[1],record=volumes[id];
+  return show(record.title,'Read '+record.title+' by '+record.author+' in the historical library, with a table of contents and source information.',await volumeReader(id,asset))
  }
  if(path===setURL)return show('Books in series','Find multipart editions in reading order, check for missing volumes and go straight to the books.',setPage());
  if(path===treasuryURL)return show('The Treasury of David','Charles Spurgeon’s exposition and notes for Psalms 1–150. Choose a psalm to begin.',treasuryIndex());

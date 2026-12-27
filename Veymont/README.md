@@ -10,7 +10,7 @@ The editable lessons, maps, checks and sermons are in curriculum/lectures.json. 
 
 ## Books in series
 
-Open /bibliography/sets for the ordered catalogue. Each volume retains its edition identifier and previously saved paragraph links. Complete sequences, incomplete sets and related works have separate lists. The independent edition includes the catalogue, index and navigation. Install matching Gutenberg source files to read them locally. The additional historical transcriptions for Luther, Spurgeon and the homiletical commentary open on Veymont and require a connection.
+Open /bibliography/sets for the ordered catalogue. Each volume retains its edition identifier and previously saved paragraph links. Complete sequences, incomplete sets and related works have separate lists. The independent edition includes the catalogue, index and navigation. Install matching Gutenberg source files to read them locally. The additional historical reading transcriptions, including Luther, Newman, Spurgeon and the homiletical commentary, open on Veymont and require a connection.
 
 ## Academic subjects
 
