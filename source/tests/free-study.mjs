@@ -267,7 +267,7 @@ for(const id of Object.keys(closeReadings).slice(2)){
  test(id+' covers every verse and gives every chapter a distinct pastoral self-check', async () => {
  const passages = asset('/scripture/'+id+'.json');
  const previous=books[books.findIndex(b=>b.id===id)-1];
- const known={leviticus:859,numbers:1288,deuteronomy:959,joshua:658,judges:618,ruth:85,jeremiah:1364,isaiah:1292};
+ const known={leviticus:859,numbers:1288,deuteronomy:959,joshua:658,judges:618,ruth:85,lamentations:154,jeremiah:1364,isaiah:1292};
  if(known[id])assert.equal(passages.flat().length,known[id]);
  assert.equal(closeReadings[id].rows.length,passages.length);
  assert.ok((await get('/close-reading/'+previous.id+'/'+previous.chapters+'/4')).includes('href="/close-reading/'+id+'/1"'));
@@ -595,4 +595,36 @@ test('the order of Jeremiah’s reigns links to the right years and readings',as
    const html=await get('/bible/'+book+'/'+c);
    assert.ok(+z>=+a&&html.includes('id="v'+a+'"')&&html.includes('id="v'+z+'"'));
  }
+});
+
+test('Lamentations shows only the Hebrew initials in the visible verses, with a distinct final poem',async()=>{
+ let total=0;
+ for(let c=1;c<=5;c++){
+  const path='/bible/lamentations/'+c;
+  const main=await get(path);
+  const data=JSON.parse(readFileSync('public/research/morphology/chapters/lamentations/'+c+'.json','utf8'));
+  const annotations=JSON.parse(await get('/sermons/text/lamentations/'+c));
+  const n=annotations.chapter.length;
+  assert.equal(annotations.voices.at(-1)[0],n);
+  total+=n;
+  const jump=(html)=>[...html.matchAll(/<a href="#v(\d+)(?:-(\d+))?" aria-label="[^"]+"><b lang="he" dir="rtl">([^<]+)<\/b>/g)];
+  const letters=jump(main);
+  assert.equal(letters.length,22);
+  for(const [,a,z=a,l] of letters){
+   for(let j=+a;j<=+z;j++)assert.equal(data['Lam.'+c+'.'+j].tokens[0].text[0],l);
+  }
+  assert.equal(new Set(letters.map(x=>x[3])).size===22,c!==5);
+  if(c<5)assert.equal(letters[15][3],c===1?'ע':'פ');
+  for(let i=1;i<=3;i++){
+   const html=await get('/close-reading/lamentations/'+c+'/'+i);
+   const group=jump(html);
+   assert.ok(group.length>0);
+   for(const [,a,,l] of group){
+    assert.ok(html.includes('id="v'+a+'"'));
+    assert.equal(l,data['Lam.'+c+'.'+a].tokens[0].text[0]);
+   }
+  }
+  assert.doesNotMatch(await get(path,{country:'GB'}),/Initials in this reading|data-voices/);
+ }
+ assert.equal(total,154);
 });

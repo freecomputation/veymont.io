@@ -28,6 +28,7 @@ const volumes=[
  ["song-of-solomon","The voice of my beloved","Listen at the window, at a door in the night and in a garden. Who is speaking, who is listening and who is still out of reach? Follow the two lovers and the daughters of Jerusalem to a question about what all the wealth of a household could buy."],
  ["isaiah","Whose voice will Jerusalem hear?","Two kings stand in need of counsel beside the same pool. One hears a prophet and the other sends officers to meet an invading army. Listen to the songs, taunts, questions and promises that reach this city, until a voice goes out from Jerusalem to the nations."],
  ["jeremiah","A word carried through the gates","A young man worries that he cannot speak. Later a king cuts his words into pieces and burns them. Follow the word of the LORD from a temple gate into a prison yard, a letter to families in Babylon and a gathering of refugees on the road to Egypt."],
+ ["lamentations","Who will sit with the city?","A city once full of people sits alone. Someone describes her, then she speaks. Follow the change from watching a neighbour grieve to asking God together for a way home. Who is still speaking when the book ends?"],
 ];
 const range=/^([1-9]\d{0,2})(?:-([1-9]\d{0,2}))?$/;
 function limits(s,where){

@@ -1,4 +1,4 @@
-import {books,shelves,guides,closeReadings,aramaic,voices,stanzas,proverbPairs} from './data.mjs';
+import {books,shelves,guides,closeReadings,aramaic,lamInitials,voices,stanzas,proverbPairs} from './data.mjs';
 import {words} from './reading.mjs';
 const volumes=new Map(shelves.flatMap(s=>s[2]).map(([id,title,author])=>[id,{title,author}]));
 const safe=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -33,13 +33,32 @@ function stanzaIndex(first,last,reader){
   return '<a href="#v'+a+(reader?'-'+z:'')+'"><b lang="he" dir="rtl">'+letter+'</b><span>'+safe(name)+'</span></a>';
  }).join('')}</nav></details>`
 }
+function lament(ch,first,last,reader){
+ const line=lamInitials[ch-1],size=ch===3?3:1;
+ const description=ch===5?'These twenty-two verses have the length of an alphabet. Look at the repeated initials. What has changed since the first four poems?':
+ ch===3?'Each letter begins three successive verses. Compare the three lines about remembering in verses 19–21 with the next three about hope.':
+ ch===1?'Each verse begins with the next Hebrew letter. Compare the sixteenth and seventeenth letters with their order in the next poem.':
+ 'One letter begins each verse. Notice how Pe comes before Ayin, reversing the order in the first poem.';
+ const items=[];
+ for(let i=0;i<line.length;i+=size){
+  const a=Math.max(first,i+1),z=Math.min(last,i+size);
+  if(z<a)continue;
+  const name=stanzas.find(([l])=>l===line[i])?.[1];
+  const range=a===z?String(a):a+'–'+z;
+  items.push('<a href="#v'+a+(reader&&a<z?'-'+z:'')+'" aria-label="'+name+' · '+range+'"><b lang="he" dir="rtl">'+line[i]+'</b><span>'+range+'</span></a>');
+ }
+ if(items.length<2)return '';
+ return `<details class="stanza-index lament-index" id="alphabet"><summary>${ch===5?'The last twenty-two lines':'The Hebrew initials of this poem'}</summary>
+ <p class="small">${description} Select a number to go to the passage. Open the verse tools and choose Hebrew to check the first word.</p>
+ <nav aria-label="Initials in this reading">${items.join('')}</nav></details>`;
+}
 export function inReader(index,chapter,first=1,last=176,reader=false){
  const {id,name}=books[index],study=guides[index].studies[chapter-1];
  const isAlphabet=id==='psalms'&&+chapter===119;
  const spans=isAlphabet?alphabet:id==='proverbs'?proverbPairs[chapter]:voices[id]?.[chapter-1];
  const languages=aramaic[id+'/'+chapter];
  const lang=languages?' data-language-map="'+safe(JSON.stringify(languages))+'"':'';
- return `${isAlphabet?stanzaIndex(first,last,reader):''}<p class="reader-help" hidden id="margin-help">Tap a word to study it. Choose a verse number for notes and references.</p>
+ return `${isAlphabet?stanzaIndex(first,last,reader):id==='lamentations'?lament(+chapter,first,last,reader):''}<p class="reader-help" hidden id="margin-help">Tap a word to study it. Choose a verse number for notes and references.</p>
  <dialog hidden id="margin" class="margin" data-book="${index}" data-chapter="${chapter}" data-name="${name}" data-id="${id}" aria-labelledby="verse-name">
  <div class="tray-head"><div class="margin-bar"><h2 id="verse-name"></h2><button id="mark-verse" type="button" aria-pressed="false">Bookmark</button><button id="close-margin" type="button" autofocus>Close</button></div>
  <nav aria-label="Study tools" class="tray-nav">

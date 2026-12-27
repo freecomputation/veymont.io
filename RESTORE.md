@@ -1,6 +1,6 @@
 # Restoring Veymont
 
-Start in a clean, extracted source directory containing `package.json`, `school/` and `public/`. Extract the base first and then apply the update from the same GitHub revision as described in [README.md](README.md). Keep the original backup unchanged. Work on a private test host until you have checked the site. **You can bring back the public lessons without recovering accounts.** A clean installation starts with no prior students, private writing or uploaded files.
+Start in a clean, extracted source directory containing `package.json`, `school/` and `public/`. Extract the base first and then apply the update from the same GitHub revision as described in [README.md](README.md). Keep the original backup unchanged. Run `python3 veymont-backup/verify_restore.py restored/veymont` from the parent directory before installing or building. An unexpected, missing or changed file fails the check. Work on a private test host until you have checked the site. **You can bring back the public lessons without recovering accounts.** A clean installation starts with no prior students, private writing or uploaded files.
 
 ## 1. Verify the school offline
 

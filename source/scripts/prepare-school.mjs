@@ -12,7 +12,7 @@ for(const [n,s] of Object.entries(psalter.headings)){
 }
 assert.equal(new Set(psalter.letters).size,22);
 assert.deepEqual(psalter.books.map(([a,z])=>[a,z]),[[1,41],[42,72],[73,89],[90,106],[107,150]]);
-const voices=Object.fromEntries(['job','ecclesiastes','song-of-solomon'].map(id=>[id,read('school/'+id+'-voices.json')]));
+const voices=Object.fromEntries(['job','ecclesiastes','song-of-solomon','lamentations'].map(id=>[id,read('school/'+id+'-voices.json')]));
 for(const [id,chapters] of Object.entries(voices)){
  const book=canon[books.findIndex(b=>b.id===id)];
  assert.equal(chapters.length,book.length,id);
@@ -28,6 +28,18 @@ for(const [id,chapters] of Object.entries(voices)){
  })
 }
 const stanzas=read('school/psalm119.json');
+// These are the actual initial letters of the Masoretic text, in verse order.
+// The fifth poem has 22 verses but no alphabetical sequence.
+const lamInitials=Array.from({length:5},(_,i)=>{
+ const c=i+1;
+ const data=read('public/research/morphology/chapters/lamentations/'+c+'.json');
+ const first=canon[books.findIndex(b=>b.id==='lamentations')][i].map((_,j)=>data['Lam.'+c+'.'+(j+1)].tokens[0].text[0]).join('');
+ const size=c===3?3:1;
+ const order=c===1?'אבגדהוזחטיכלמנסעפצקרשת':'אבגדהוזחטיכלמנספעצקרשת';
+ if(c<5)assert.equal(first,[...order].map(s=>s.repeat(size)).join(''),'Lamentations '+c);
+ else assert(first.length===22&&new Set(first).size<22);
+ return first;
+});
 const hebrew119=read('public/research/morphology/chapters/psalms/119.json');
 const psalms=canon[books.findIndex(b=>b.id==='psalms')];
 assert.equal(stanzas.map(s=>s[0]).join(''),'אבגדהוזחטיכלמנסעפצקרשת');
@@ -172,7 +184,7 @@ const dir='.sites-runtime/school/';
 fs.mkdirSync(dir,{recursive:true});
 for(const f of ['path','guided','study','record','crawl','discovery','sermons','media','reading','topics','stream','close','margins','progress'])fs.copyFileSync('school/'+f+'.mjs',dir+f+'.mjs');
 fs.copyFileSync('school/pages.mjs',dir+'pages.mjs');
-fs.writeFileSync(dir+'data.mjs','export const {assets,aramaic,psalter,voices,stanzas,proverbPairs,guided,courses,books,passes,tracks,red,films,shelves,themes,closeReadings,guides,tutorials,milestones}='+JSON.stringify({assets,aramaic,psalter,voices,stanzas,proverbPairs,guided,courses,books,passes,tracks,red,films,shelves,themes,closeReadings,...more})+';\n');
+fs.writeFileSync(dir+'data.mjs','export const {assets,aramaic,psalter,lamInitials,voices,stanzas,proverbPairs,guided,courses,books,passes,tracks,red,films,shelves,themes,closeReadings,guides,tutorials,milestones}='+JSON.stringify({assets,aramaic,psalter,lamInitials,voices,stanzas,proverbPairs,guided,courses,books,passes,tracks,red,films,shelves,themes,closeReadings,...more})+';\n');
 const {metadata}=await import('../'+dir+'discovery.mjs');
 const {header,footer}=await import('../'+dir+'pages.mjs');
 const {buildDesk}=await import('../school/desk.mjs');

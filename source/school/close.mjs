@@ -78,6 +78,9 @@ function index(g){
  <li><strong>Zedekiah’s reign.</strong> Start with <a href="/bible/jeremiah/51#v59-64">a journey in year four</a>. Return to <a href="/bible/jeremiah/32#v1-9">a purchase in year ten</a>. Read <a href="/bible/jeremiah/39#v1-7">the breach in year eleven</a> last.</li>
  <li><strong>After the fall.</strong> From <a href="/bible/jeremiah/41#v16-18">the road by Bethlehem</a> listen to the remnant’s fears about staying. The book ends far away, in <a href="/bible/jeremiah/52#v31-34">the thirty-seventh year of Jehoiachin’s captivity</a>. Whose years are being counted now?</li>
  </ol><p>Compare <a href="/bible/2-kings/24#v8-17">2 Kings 24:8–17</a> with the deportation in chapter 24. Jehoiachin and Jeconiah are names for the same king. Keep him distinct from his father Jehoiakim.</p></details>`:''}
+ ${g.id==='lamentations'?`<details class="voice-note"><summary>Listen for the change of voice</summary>
+ <p>Try reading <a href="/bible/lamentations/1#note-v9">verse 9 of the first poem</a> with two people. Where does the city interrupt the description of her grief? Turn to <a href="/bible/lamentations/3#note-v22">the word we in chapter 3</a> and ask whether a second voice has joined in.</p>
+ <p>Compare the <a href="/bible/lamentations/3#alphabet">groups of three</a> in the middle poem with the <a href="/bible/lamentations/5#alphabet">last twenty-two lines</a>. The letters are taken from the Hebrew text. The English verse numbers remain unchanged.</p></details>`:''}
  <section id="contents" class="close-contents" data-volume="${g.id}" data-name="${g.name}" data-count="${g.chapters}"><h2>Contents</h2>
  <p class="small">Choose any chapter. Three readings and a written exercise cover the entire chapter. Your answers stay in <a href="/notebook#long-work">My Notebook</a>.</p>
  <nav aria-label="Sections of ${g.name}">${units.map(u=>`<a href="#group-${u.a}"><span>${span(u)}</span>${text(u.title)}</a>`).join('')}</nav></section>

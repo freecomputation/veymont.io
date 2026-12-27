@@ -920,3 +920,7 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .workshop summary{cursor:pointer;padding:.55rem 0}
 .vm .workshop h3{margin:1rem auto .4rem}
 .vm .workshop p{margin:.65rem auto}
+
+.vm .lament-index nav{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4rem),1fr));gap:.35rem}
+.vm .lament-index nav a{justify-content:center;gap:.45rem;border:1px solid #ad98756b}
+.vm .lament-index nav a:hover,.vm .lament-index nav a:focus-visible{border-color:currentColor}

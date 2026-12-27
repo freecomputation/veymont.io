@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 DIGEST = "79611a8ab97cde60c53fcd220431302ccb6dd99211ddac74d7335fe8be94627f"
 TOTAL = 188879224
 COUNT = 53
-UPDATE = "e657045d30aefff2fe4dfa5423a42f2898521b888f271feccbcb72faa3c04980"
+UPDATE = "d9e3b182fc42bd4d15d290b7b7ceb6adee3c26757d8fe93e1534444a6439e51e"
 
 
 def inspect_parts(output=None):
