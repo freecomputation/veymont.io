@@ -1,4 +1,4 @@
-import {assets,guides,guided,closeReadings} from '../.local/data.mjs';
+import {assets,guides,guided,closeReadings,themes} from '../.local/data.mjs';
 import {dailyCard} from './guided.mjs';
 import {citationText,citationTray} from './margins.mjs';
 
@@ -41,6 +41,8 @@ export function myStudy(gb=false){
  ${line('guided','Guided Study','/guided','/guided/1','One short passage and three questions')}
  ${line('course','Book courses','/courses','/courses/genesis/1','Follow a book chapter by chapter')}
  ${line('close','Close readings','/close-reading','/close-reading/genesis/1/1','Read slowly beside a second passage')}
+ <div class="term-resume" data-academic-list="${data(themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject]))}">
+ <h3><a href="/topics#subjects">Academic subjects</a></h3><div id="term-resume"><p class="small">Eleven open courses with a reading schedule, exam and paper.</p></div></div>
  <p class="small" id="ms-local">This browser saves your place. <a href="/notebook">Back up your work</a></p>
  <div class="actions small study-files"><a href="/guided/plan#schedule">Download a week</a><a href="/my-stats#transcript">My transcript</a></div>
  </section>

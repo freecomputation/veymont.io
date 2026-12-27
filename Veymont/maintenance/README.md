@@ -6,7 +6,7 @@ On the hosted edition, sign in on each device with the same account at My Study 
 
 ## What travels
 
-The browser sends daily dates and pace, guided completion counts, course and seminar completion codes, aggregate practice and activity counters, saved verse references and reading positions. All of this is private. Exclude text, private notes, names on transcripts, individual responses, manuscripts, media times and settings. On first sync overlapping counts take the larger value. Later deltas have per-device receipts. Completion sets are combined. Losing an acknowledgement must never double-count a retry. A stale revision receives the current snapshot for a retry. Do not infer that undo on one device deletes an account copy.
+The browser sends daily dates and pace, guided completion counts, course and seminar completion codes, academic subject completion marks and best exam totals, aggregate practice and activity counters, saved verse references and reading positions. All of this is private. Exclude text, private notes, names on transcripts, individual responses, manuscripts, media times and settings. On first sync overlapping counts take the larger value. Later deltas have per-device receipts. Completion sets are combined. Losing an acknowledgement must never double-count a retry. A stale revision receives the current snapshot for a retry. Do not infer that undo on one device deletes an account copy.
 
 ## Reimplementing the service
 

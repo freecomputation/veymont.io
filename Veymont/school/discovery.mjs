@@ -21,7 +21,7 @@ const indexes={
  '/bibliography':['Search the Christian library | Books and sermons','Find historical books, homilies and sermons by author or subject. Follow annotated Bible reading guides and prepare a bibliography for preaching or study.'],
  '/library':['Theological library and Bible reference works','Browse historical Christian books, dictionaries, commentaries and reference tools. Follow a passage from Scripture to the authors who discussed it.'],
  '/desk-tools':['Bible Study Desk | KJV study tools','Compare KJV passages, search a concordance, practise verses and look up Bible words. Save your reading notes and research in this browser.'],
- '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in four-lesson courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
+ '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in short studies and full courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
  '/seminars':['Free Bible and theology seminars','Choose from twelve seminars in biblical reading, doctrine and interpretation. Each includes three lessons with Scripture, discussion and a self-check.'],
  '/questions':['Questions of faith and Christian doctrine','Enter the debate hall to compare interpretations of Scripture. Read objections, replies and historical sources on faith, election, perseverance and more.'],
  '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and two illustrated lectures.'],
@@ -41,7 +41,7 @@ const art={
  scripture:['folio.jpg','Still Life with Bible by Vincent van Gogh',740,626],
  books:['books.jpg','Books and Pamphlets by Jan Davidsz. de Heem',740,576]
 };
-export const privateStudy=path=>path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/courses\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
+export const privateStudy=path=>path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
 export function metadata(path,publicTitle='',summary='',hide=false){
  const [,section,id,n,k]=path.split('/'),book=guides.find(x=>x.id===id);
  let [title,description]=indexes[path]||[publicTitle,summary];
@@ -85,9 +85,10 @@ export function metadata(path,publicTitle='',summary='',hide=false){
   description=lesson.ref+'. '+lesson.text[0];entity='LearningResource';
  }else if(section==='topics'&&id){
   const course=themes.find(t=>t.slug===id);
-  if(n)add(course.title,root+'/'+id);
-  title=n?publicTitle+' · '+(course.subject||course.title):course.title+' | '+(course.subject||'Topical Bible study');
-  description=n?(course.subject||course.title)+' · Lesson '+n+'. '+course.lessons[n-1].text:course.lead;
+  if(n)add(course.subject||course.title,root+'/'+id);
+  title=n?publicTitle+' · '+(course.subject||course.title):course.term?course.subject+' | 16-lesson course':course.title+' | Topical Bible study';
+  description=n==='exam'?'Review '+course.subject+' with eight questions across four units. Check the evidence behind each answer, revisit the readings and try again.':
+   n==='paper'?course.term.paper.task:n?(course.subject||course.title)+' · Lesson '+n+'. '+course.lessons[n-1].text:course.term?.goal||course.lead;
   entity=n?'LearningResource':'Course';
  }else if(section==='questions'&&id){
   description=tutorials.find(t=>t.slug===id).debate.hinge;entity='LearningResource';

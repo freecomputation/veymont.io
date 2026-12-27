@@ -1384,3 +1384,67 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .preservation li{margin-bottom:.75rem}
 .vm .preservation code{font-size:.95em;overflow-wrap:anywhere}
 @media(max-width:760px){.vm #sync-panel{grid-template-columns:1fr;gap:1rem}.vm .sync-actions{min-width:0}}
+
+/* The subject index and the four-unit syllabus share the book reader's paper and ink. */
+.vm .term-catalogue,.vm .term-unit,.vm .term fieldset,.vm .term-head,.vm .term-resume {
+ border:0;border-top:3px double #ac9267;margin:2rem 0 1.4rem;padding:1.35rem 0 0;min-width:0
+}
+.vm .term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}
+.vm .term-list article{display:flex;flex-direction:column;border-top:1px solid #c9b99d;padding:1.35rem 0 1.5rem}
+.vm .term-list h3 a{color:#472b1d;text-decoration-thickness:1px;text-decoration-color:#bc9564}
+.vm .term-list p{font-size:1.06rem;line-height:1.55}
+.vm .term-list .term-start{margin-top:auto;font-size:1rem}
+.vm .term-head,.vm .term-planner,.vm .term-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem 1.5rem}
+.vm .term-head{justify-content:space-between;margin:1.6rem 0 1rem}
+.vm .term-head>div{flex:1 1 16rem}
+.vm #term-count{margin:0;font-size:1.06rem}
+.vm .term-head progress{display:block;accent-color:#6e3622;width:100%;height:.9rem;margin-top:.45rem}
+.vm .term-nav{font-size:1.05rem;margin:1.3rem 0}
+.vm .term-unit h2{margin:0 0 .55rem;font-size:clamp(1.85rem,4vw,2.25rem)}
+.vm .term-unit .eyebrow{font-size:.88rem;margin-bottom:.6rem}
+.vm .term-unit .screen-row{padding:.85rem .25rem}
+.vm .term-unit .screen-row>span:first-child{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.vm .term-unit .screen-row .term-marks span{display:block;text-align:right;font-size:.94rem}
+.vm .term-unit .screen-row .term-marks span:first-child{color:#39572f;font-weight:700}
+.vm .term-unit .screen-row .term-marks:empty,.vm .term-unit .screen-row small:empty,.vm .term p:empty,.vm .term-finish p:empty{display:none}
+.vm .term-unit .screen-row small[id]{font-style:italic}
+.vm #schedule{font-size:1.05rem}
+.vm #schedule summary{cursor:pointer;padding:.6rem 0;color:#71361c;font-weight:bold}
+.vm .term-planner{align-items:flex-end;margin:1rem 0}
+.vm .term-planner label{display:grid;gap:.3rem;min-width:0}
+.vm .term-planner input,.vm .term-planner select{padding:.58rem .8rem;max-width:100%;background-color:#fff9e9;border:1px solid #957d5b;border-radius:2px;font:inherit;color:inherit;min-height:46px}
+.vm .term-planner select{appearance:none;padding-right:2.2rem;background-image:linear-gradient(45deg,transparent 49%,#633822 50% 69%,transparent 70%),linear-gradient(-45deg,transparent 49%,#633822 50% 69%,transparent 70%);background-size:.38rem .38rem;background-position:right 1.13rem center,right .78rem center;background-repeat:no-repeat}
+.vm .term-witness{margin:1.6rem 0 2rem;border-left:3px solid #ac8653;padding:.2rem 0 .2rem 1.2rem}
+.vm .term-witness p{margin-top:.55rem;font-size:1.05rem}
+.vm .term-witness a{overflow-wrap:anywhere}
+.vm .term fieldset{margin:1.7rem 0;padding:.7rem 0 .2rem;border-top:1px solid #b7996a;min-inline-size:0}
+.vm .term fieldset legend{padding:0 .8rem 0 0;font-weight:bold;line-height:1.45}
+.vm .term fieldset label{cursor:pointer;display:flex;align-items:baseline;gap:.8rem;line-height:1.5;font-size:1.12rem;padding:.7rem .8rem;margin:.22rem 0}
+.vm .term fieldset label:hover,.vm .term fieldset label:focus-within{background:#ebdcbd85}
+.vm .term fieldset input{width:1.12rem;height:1.12rem;margin:0;accent-color:#703920;flex:none;transform:translateY(.14rem)}
+.vm .term fieldset label:has(:disabled){cursor:default}
+.vm .term .term-reason{display:block;margin-top:.4rem;font-size:1.02rem;line-height:1.55}
+.vm .term .term-right{background:#dee4c9;color:#2e451d}
+.vm .term .term-wrong{background:#f2d9c6;color:#732a1a}
+.vm #term-result,.vm #term-status,.vm #term-target{margin:.8rem 0;font-weight:bold;color:#68331d}
+.vm .term-finish{margin:1.3rem 0}
+.vm .term-finish button{margin-bottom:.65rem}
+.vm .term-resume h3{font-size:1.5rem}
+.vm .term-resume #term-resume{font-size:1rem}
+.vm #transcript-subjects{width:100%;border-collapse:collapse;table-layout:fixed}
+.vm #transcript-subjects th:first-child{width:40%;overflow-wrap:anywhere}
+.vm #transcript-subjects td,.vm #transcript-subjects th{font-size:1rem;padding:.42rem .22rem;border-bottom:1px solid #b8a680;text-align:left}
+@media(max-width:640px){
+ .vm .term-list{grid-template-columns:minmax(0,1fr)}
+ .vm .term-unit .screen-row{flex-wrap:wrap;gap:.25rem}
+ .vm .term-unit .screen-row>span:first-child{flex:1 0 100%}
+ .vm .term-unit .screen-row .term-marks{display:flex;gap:1rem}
+ .vm .term fieldset label{padding:.65rem .1rem}
+ .vm .term fieldset legend{font-size:1.14rem}
+ .vm #transcript-subjects td,.vm #transcript-subjects th{font-size:.9rem}
+}
+@media print{
+ .vm .term-nav,.vm .term-planner,.vm .term-finish,.vm #schedule,.vm .term .actions,.vm .term-head .primary{display:none}
+ .vm .term-unit .screen-row,.vm .term fieldset{break-inside:avoid}
+ .vm .term-unit h2{break-after:avoid}
+}

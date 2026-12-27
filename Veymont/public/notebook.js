@@ -98,7 +98,7 @@
   })
  };
  var deskKeys=['archive-bookmarks','course-record','dark','entries','folios','last','memory-history','path-pace','projects','read','size'];
- var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','close-location','guided','record','daily']);
+ var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','close-location','guided','record','daily','academics','academic-plan']);
  for(var i=1;i<=total;i++)keys.push('response-'+i);
  function deskData(){
   var data={};
@@ -121,6 +121,10 @@
    if(key==='journal'||key.indexOf('response-')===0)return typeof v==='string'&&v.length<=(key==='journal'?120000:20000);
    if(key==='size'||key==='path-pace')return typeof v==='number';
    if(key==='dark')return typeof v==='boolean';
+   if(key==='academics')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,n])=>
+    /^(?:[1-9]|1[01])-(?:[1-9]|1[0-8])$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1));
+   if(key==='academic-plan')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,a])=>
+    /^(?:[1-9]|1[01])$/.test(k)&&Array.isArray(a)&&a.length===2&&typeof a[0]==='string'&&/^\d{4}-\d\d-\d\d$/.test(a[0])&&Number.isFinite(Date.parse(a[0]))&&[1,2,4].includes(a[1]));
    if(key==='daily')return window.dailyBible&&window.dailyBible.valid(v);
    if(key==='record')return window.validStudyRecord&&window.validStudyRecord(v);
    if(key==='guided')return v&&typeof v==='object'&&Object.keys(v).length===2&&Number.isInteger(v.last)&&v.last>0&&v.last<=9999&&v.lessons&&typeof v.lessons==='object'&&!Array.isArray(v.lessons)&&Object.keys(v.lessons).every(function(k){return /^[1-9]\d{0,3}$/.test(k)&&[1,2,3].indexOf(v.lessons[k])!==-1});
@@ -192,6 +196,11 @@
   ['entries','read','projects','course-record','memory-history','archive-bookmarks'].forEach(function(k){
    if(here[k]&&file[k])result[k]=Object.assign({},file[k],here[k])
   });
+  if(file.academics&&here.academics){
+   result.academics={...here.academics};
+   for(const [k,n] of Object.entries(file.academics))result.academics[k]=Math.max(n,result.academics[k]||0)
+  }
+  if(file['academic-plan']&&here['academic-plan'])result['academic-plan']={...file['academic-plan'],...here['academic-plan']};
   if(file.daily&&here.daily)result.daily={pace:here.daily.pace,done:Object.assign({},file.daily.done,here.daily.done)};
   if(file.guided&&here.guided){
    var lessons=Object.assign({},here.guided.lessons);
@@ -229,6 +238,8 @@
   function notes(f){return f.studies?f.studies.notes:{}}
   function sermons(f){return Object.keys(notes(f)).filter(function(k){return k.indexOf('sermon-')===0}).length}
   row('Daily chapters',function(f){return count(f.data.daily&&f.data.daily.done)});
+  row('Subject lessons, exams and papers',function(f){return count(f.data.academics)});
+  row('Subject schedules',function(f){return count(f.data['academic-plan'])});
   row('Short lessons completed',function(f){return Object.values(f.data.guided&&f.data.guided.lessons||{}).filter(function(n){return n===3}).length});
   row('Chapter and paper marks',function(f){return f.studies?f.studies.place.done:0});
   row('Seminar marks',function(f){return f.data.place?f.data.place.done:0});

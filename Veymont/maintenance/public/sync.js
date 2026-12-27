@@ -6,7 +6,7 @@
  const json=JSON.stringify,read=k=>JSON.parse(localStorage.getItem(k)||'null');
  const local=k=>read('veymont-'+k),raw=()=>localStorage.getItem(key);
  const positions=['chapter','study-location','close-location'];
- const fields=['daily','guided','record','books','place',...positions];
+ const fields=['academics','daily','guided','record','books','place',...positions];
  const isMap=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
  function same(a,b){
   if(a===b)return true;
@@ -42,6 +42,9 @@
   // Project a strict allowlist. Never JSON-encode the whole notebook, verse
   // records (which also hold notes), private answers, or the recent answer trail.
   const out={},daily=local('daily'),guided=local('guided'),record=local('record');
+  const marksBySubject=local('academics');
+  if(marksBySubject)out.academics=validMap(marksBySubject,(k,v)=>
+   /^(?:[1-9]|1[01])-(?:[1-9]|1[0-8])$/.test(k)&&Number.isInteger(v)&&v>=1&&v<=(k.endsWith('-17')?8:1));
   if(daily){
    if(![365,730,1189].includes(daily.pace))throw Error('storage');
    out.daily={pace:daily.pace,done:validMap(daily.done,(k,v)=>index.test(k)&&+k<=1189&&typeof v==='string'&&stamp.test(v))};
@@ -88,6 +91,11 @@
  function combine(here,there,base){
   const previous=base||{},out={};
   const prefer=(a,b,was)=>b==null||base&&a!=null&&!same(a,was)?a:b;
+  if(here.academics||there.academics){
+   const scores={...there.academics};
+   for(const [k,n] of Object.entries(here.academics||{}))scores[k]=Math.max(n,scores[k]||0);
+   out.academics=scores;
+  }
   if(here.daily||there.daily){
    const done={...there.daily?.done};
    for(const [k,date] of Object.entries(here.daily?.done||{})){

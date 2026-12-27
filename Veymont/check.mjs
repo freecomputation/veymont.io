@@ -30,7 +30,7 @@ assert.equal(new Set([...passes,...milestones]).size,1291)
 const routes=['/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters',
-  '/library','/bibliography','/topics','/sermons','/close-reading','/close-reading/genesis/1',
+  '/library','/bibliography','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
   '/lesson/1','/lesson/36','/about','/help','/questions','/privacy','/preserve','/standards',
   '/desk-tools',...films.map(f=>'/watch/'+f.slug)]
 for (const route of routes) {

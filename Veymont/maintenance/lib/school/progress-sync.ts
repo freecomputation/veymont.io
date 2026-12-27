@@ -43,6 +43,11 @@ function location(o:unknown, kind:'courses'|'bible'|'close-reading') {
 }
 function validField(key:string, o:unknown) {
   switch (key) {
+    // Course, slot (lesson 1–16, best examination 17, paper 18).
+    // The server accepts only numeric marks, never text or individual answers.
+    case 'academics':
+      return object(o) && Object.entries(o).every(([k,v]) =>
+        /^(?:[1-9]|1[01])-(?:[1-9]|1[0-8])$/.test(k) && number(v,1,k.endsWith('-17') ? 8 : 1));
     case 'daily':
       return fields(o,['done','pace']) && typeof o.pace === 'number' && [365,730,1189].includes(o.pace)
         && object(o.done) && Object.entries(o.done).every(([k,d])=>index(k,1189)&&date(d));
@@ -98,6 +103,14 @@ export async function saveProgress(db:SchoolDB,userId:string,body:Fields) {
   // A cookie may contain a prefix token or a sparse selection. Always keep
   // both sets of verified milestones even when the arriving device is empty.
   const merged = {...data};
+  // Older clients omit the subject ledger. They cannot erase work done elsewhere.
+  if (object(prior.data?.academics)) {
+    const marks: Fields = object(data.academics) ? {...data.academics} : {};
+    for (const [k,n] of Object.entries(prior.data.academics)) {
+      marks[k] = Math.max(Number(n),Number(marks[k] ?? 0));
+    }
+    merged.academics = marks;
+  }
   for (const [key,table] of [['books',chapterMarks],['place',seminarMarks]] as const) {
     const old = prior.data?.[key], fresh = data[key];
     if (!object(old)) continue;

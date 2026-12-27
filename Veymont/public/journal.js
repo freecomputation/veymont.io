@@ -136,7 +136,7 @@ function valid(notes){
     var parts=v.split('=');return parts[0]===m[1]&&+m[2]<=+parts[1]
    })
   }
-  return (/^study-[1-9]\d{0,3}$/.test(k)&&+k.slice(6)<=1255||/^topic-[a-z-]+-[1-9]$/.test(k)||/^tutorial-[a-z-]+$/.test(k))&&/^\/(courses|questions|topics)\/[a-z0-9-]+(\/(\d+|paper))?$/.test(n.href)
+  return (/^study-[1-9]\d{0,3}$/.test(k)&&+k.slice(6)<=1255||/^topic-[a-z-]+-(?:[1-9]|1[0-6]|paper)$/.test(k)||/^tutorial-[a-z-]+$/.test(k))&&/^\/(courses|questions|topics)\/[a-z0-9-]+(\/(\d+|paper))?$/.test(n.href)
  })
 }
 function resume(pass,n,cb){
@@ -335,6 +335,7 @@ if(outline){
  }
  window.addEventListener('hashchange',openTeaching);openTeaching();
  var slug=outline.getAttribute('data-topic'),jump=get('topic-next'),chapter=outline.getAttribute('data-close');
+ var academic=outline.getAttribute('data-size')==='16',size=academic?16:4;
  var recordKey=(chapter?'close-':'topic-')+slug+'-';
  function refreshOutline(){
   ready(function(){
@@ -342,7 +343,7 @@ if(outline){
    function showStatus(n,entry){
     answer[n]=!!(entry&&(entry.body.trim()||entry.later.trim()));
     get('topic-mark-'+n).textContent=answer[n]?'Notes saved':'';
-    if(++count!==4)return;
+    if(++count!==size||academic)return;
     var j=1;while(answer[j])j++;
     if(chapter){
      jump.href=chapter+'/'+Math.min(4,j);
@@ -353,11 +354,11 @@ if(outline){
     jump.textContent=j===5?'Review my work':j===1?'Begin the course':'Continue with lesson '+j;
    }
    if(!db){
-    all(function(notes){for(var n=1;n<=4;n++)showStatus(n,notes&&notes[recordKey+n])});
+    all(function(notes){for(var n=1;n<=size;n++)showStatus(n,notes&&notes[recordKey+n])});
     return
    }
    var store=db.transaction('notes').objectStore('notes');
-   for(i=1;i<=4;i++)(function(n){
+   for(i=1;i<=size;i++)(function(n){
     var item=store.get(recordKey+n);
     item.onsuccess=function(){showStatus(n,item.result)}
    })(i);
@@ -764,7 +765,7 @@ if(notebook){
 }
 var review=document.querySelector('[data-review]');
 if(review&&get('answer-1')){
- var group=review.getAttribute('data-review');
+ var group=review.getAttribute('data-review'),offset=Number(review.getAttribute('data-offset'))||0;
  function reviewAnswer(i,entry){
   var section=get('answer-'+i);
   section.textContent='';
@@ -774,10 +775,10 @@ if(review&&get('answer-1')){
  }
  ready(function(){
   var prefix=group;
-  if(!db){all(function(list){for(var i=1;i<=3;i++)reviewAnswer(i,list&&list[prefix+i])});return}
+  if(!db){all(function(list){for(var i=1;i<=3;i++)reviewAnswer(i,list&&list[prefix+(i+offset)])});return}
   var table=db.transaction('notes').objectStore('notes');
   [1,2,3].forEach(function(i){
-   var reading=table.get(prefix+i);
+   var reading=table.get(prefix+(i+offset));
    reading.onsuccess=function(){reviewAnswer(i,reading.result)}
   })
  })
@@ -1022,7 +1023,10 @@ function selected(){
 var paper=get('paper-sources');
 // A copied source label does not itself satisfy the assignment.
 function prose(){return paper?field.value.replace(/^\[From my notebook · .*\]$/gm,''):field.value}
-function wordCount(){return (prose().match(/\S+/g)||[]).length}
+function wordCount(){
+ if(get('term-submit'))return prose().split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
+ return (prose().match(/\S+/g)||[]).length
+}
 function printCopy(){print.textContent=paper?field.value:field.value+'\n'+later.value}
 var print=el('p','');print.className='print-note';work.appendChild(print);
 var baseline=null,pending=[],writing=false,unsaved=false;
@@ -1066,6 +1070,7 @@ window.addEventListener('beforeunload',function(e){
 function initialize(data){
  baseline=data||null;
  if(data){field.value=data.body;later.value=data.later;if(ev)ev.value=data.verse;selected();printCopy()}
+ if(get('term-submit'))window.saveAcademicWriting=save;
  field.disabled=later.disabled=false;if(record)record.disabled=false;
  saved.textContent=data?'Saved on this device · '+wordCount()+' words':'Your writing saves in this browser as you type.';
  field.oninput=later.oninput=function(){save()};

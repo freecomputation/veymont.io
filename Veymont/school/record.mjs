@@ -1,4 +1,4 @@
-import {guided,guides} from '../.local/data.mjs';
+import {guided,guides,themes} from '../.local/data.mjs';
 
 const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
 const metric=(label,id)=>`<div><dt>${label}</dt><dd id="rec-${id}">—</dd></div>`;
@@ -53,7 +53,7 @@ export function recordPage(progress){
  <label for="rec-search">Find a book or a date</label>
  <input type="search" autocomplete="off" id="rec-search" placeholder="Psalm 23 or 2028-02-29">
  <p id="rec-hits" class="small" role="status"></p><div id="daily-history"></div></details>
- <details id="transcript" data-ledger="${JSON.stringify(books).replaceAll('"','&quot;')}">
+ <details id="transcript" data-academic-list="${JSON.stringify(themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject])).replaceAll('"','&quot;')}" data-ledger="${JSON.stringify(books).replaceAll('"','&quot;')}">
  <summary>Study transcript and certificates</summary>
  <p class="small" id="transcript-local">This transcript uses work saved in this browser. Your writing and individual answers stay private.</p>
  <p id="transcript-empty" role="status">Checking this browser for study progress…</p>
@@ -70,9 +70,9 @@ export function recordPage(progress){
  <button type="button" class="text-button" id="print-transcript">Print transcript</button></div>
  <p class="small">On iPhone, open the PDF, tap Share and choose Save to Files.</p>
  <p class="small" id="transcript-status" role="status"></p>
- <p class="small" id="certificate-tip">Finish a book in the daily plan to print a personal certificate. Finish all 66 for a whole Bible certificate.</p>
+ <p class="small" id="certificate-tip">Finish a book in the daily plan to print a personal certificate. Finish all 66 for a whole Bible certificate. For a subject certificate, finish 16 lessons, score at least 6 of 8 and complete the paper.</p>
  <div id="certificate-tools" hidden>
- <div class="daily-settings"><label for="certificate-book">Completed reading</label><select id="certificate-book"></select></div>
+ <div class="daily-settings"><label for="certificate-book">Completed book or subject</label><select id="certificate-book"></select></div>
  <button type="button" class="text-button" id="print-certificate">Print certificate</button>
  </div>
  </div>
@@ -84,6 +84,8 @@ export function recordPage(progress){
  <p class="small" id="transcript-lessons"></p>
  <table id="transcript-books" aria-label="Completed work by book"><thead><tr><th scope="col">Book</th><th scope="col">Daily</th><th scope="col">Written</th><th scope="col">Paper</th></tr></thead>
  <tbody id="transcript-rows"></tbody></table>
+ <table id="transcript-subjects" aria-label="Academic subjects" hidden><thead><tr><th scope="col">Subject</th><th scope="col">Lessons</th><th scope="col">Best exam</th><th scope="col">Paper</th></tr></thead>
+ <tbody id="transcript-term-rows"></tbody></table>
  <p class="small" id="transcript-practice" hidden></p>
  <table id="transcript-dates" hidden><thead><tr><th scope="col">Reading date</th><th scope="col">Chapters</th></tr></thead>
  <tbody id="transcript-days"></tbody></table>
@@ -95,6 +97,7 @@ export function recordPage(progress){
  ${meter('Chapter studies','/courses','chapters',chapters,1189)}
  ${meter('Final papers','/courses','papers',papers,guides.length)}
  ${meter('Seminar lessons','/seminars','seminars',0,36)}
+ <div id="term-record"><a href="/topics#subjects">Academic subjects</a><p class="small" id="term-tally"></p></div>
  <p class="small">Chapter studies, papers and seminars count the work you marked complete. Guided lessons count after the third question.</p></section>
  <section><h2>Last seven days</h2><div id="rec-weekdays"></div>
  <p id="rec-change" class="small"></p></section></div>
@@ -122,7 +125,7 @@ export function recordPage(progress){
  <section id="certificate-copy" aria-label="Certificate preview" hidden>
  <p class="eyebrow">Veymont · School of Scripture</p>
  <h2>Certificate of completion</h2><p id="certificate-name"></p>
- <p>Daily study of the King James Bible</p>
+ <p id="certificate-kind">Daily study of the King James Bible</p>
  <h3 id="certificate-title"></h3>
  <p id="certificate-dates"></p>
  <p class="small">Personal record of independent study · Non-degree · No academic credit</p></section>`;

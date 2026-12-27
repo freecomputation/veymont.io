@@ -2,6 +2,10 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Academic subjects
+
+From Courses, choose Academic subjects. Each of the eleven subjects includes sixteen open lessons, an examination and a research assignment. The editable course material is in curriculum/themes.json. Preserve course IDs, slugs and lesson numbers when correcting an edition so readers keep their notes and progress. The paper, notebook and personal transcript are for private study. The independent edition saves these in the current browser. Source links to external editions and archival works may require internet access.
+
 ## Start your own copy
 
 Install Node.js 22 or later. Extract the entire release to a writable folder. In that folder, run these commands in order. No package install, private key, domain, database, account or registration is required.

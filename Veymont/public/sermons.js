@@ -314,7 +314,7 @@
     var ref=chapter+(verse?':'+verse:'');
     var type=m[4]?(m[4]==='4'?'Chapter exercise':'Close reading '+m[4]):'Chapter study';
     source(k,m[4]?'close':'chapter',type,n.title===chapter?ref:n.title,ref,n.href,n.body,n.date)
-   }else if(/^\/topics\/[a-z0-9-]+\/[1-9]$/.test(n.href)){
+   }else if(/^\/topics\/[a-z0-9-]+\/(?:[1-9]|1[0-6]|paper)$/.test(n.href)){
     source(k,'topic','Topical study',n.title,'',n.href,n.body,n.date)
    }else if(/^\/questions\/[a-z0-9-]+$/.test(n.href)){
     source(k,'question','Question of faith',n.title,'',n.href,n.body,n.date)

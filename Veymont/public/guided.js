@@ -74,7 +74,7 @@
  }
  // Construct the offline copy from a small list of display values. Never
  // serialise a live DOM subtree, storage entry, answer, or progress token.
- function transcriptFile(name,total,lessons,books,practice,days){
+ function transcriptFile(name,total,lessons,books,practice,days,subjects=[]){
   const clean=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const table=(columns,rows)=>rows.length?
    '<table><thead><tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+
@@ -93,13 +93,14 @@ footer{margin-top:1.5rem;border-top:1px solid #ad8e63;padding-top:1rem;font-size
 </style></head><body><header>Veymont · School of Scripture<h1>Personal study transcript</h1></header>
 <main>${name?'<p><strong>'+clean(name)+'</strong></p>':''}<p>${clean(total)}</p><p>${clean(lessons)}</p>
 ${table(['Book','Daily','Written','Paper'],books)}
+${table(['Subject','Lessons','Best exam','Paper'],subjects)}
 ${practice?'<p>'+clean(practice)+'</p>':''}
 ${table(['Reading date','Chapters'],days)}</main>
 <footer>${clean(get('transcript-disclaimer').textContent)}</footer></body></html>`;
  }
  // All PDF objects are ASCII. Hex strings keep display values out of the
  // operator stream, and make byte offsets independent of UTF-8 encoding.
- function transcriptPDF(name,total,lessons,books,practice,days,disclaimer){
+ function transcriptPDF(name,total,lessons,books,practice,days,disclaimer,subjects=[]){
   const pages=[],objects=['','<< /Type /Catalog /Pages 2 0 R >>','',
    ...['Helvetica','Times-Bold'].map(f=>`<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`)];
   const stream=(s,opts='')=>`<< ${opts} /Length ${s.length} >>\nstream\n${s}\nendstream`;
@@ -202,6 +203,7 @@ ${table(['Reading date','Chapters'],days)}</main>
   if(name&&!image)paragraph(name,15,rust);
   paragraph(total,10);paragraph(lessons,10);y+=6;
   table(['Book','Daily','Written','Paper'],[59,257,369,481],books);
+  table(['Subject','Lessons','Best exam','Paper'],[59,257,369,481],subjects);
   if(practice){paragraph(practice,10);y+=6}
   table(['Reading date','Chapters'],[59,173],days);
   const note=wrap(disclaimer,425,9);
@@ -257,7 +259,33 @@ ${table(['Reading date','Chapters'],days)}</main>
    rows.appendChild(tr);
   }
   const stats=plan.transcript,seminars=Number(document.body.dataset.done)||0;
-  const any=Boolean(books.length||stats?.guided||stats?.partial||seminars);
+  const subjects=[],subjectTitles=new Set();
+  const academicRows=get('transcript-term-rows');
+  if(academicRows&&panel.dataset.academicList&&window.academicProgress){
+   academicRows.textContent='';
+   const list=JSON.parse(panel.dataset.academicList);
+   let done=0;
+   for(const [id,slug,name] of list){
+    const result=window.academicProgress(id);
+    if(!result)continue;
+    const {count,score,paper,complete}=result;
+    if(!count&&!score&&!paper)continue;
+    done+=count;
+    const row=[name,count+' / 16',score?score+' / 8':'—',paper?'Done':'—'];
+    subjects.push(row);
+    const tr=el('tr',''),th=el('th',''),a=el('a',name);
+    th.scope='row';a.href='/topics/'+slug;th.appendChild(a);
+    tr.append(th,...row.slice(1).map(cell=>el('td',cell)));academicRows.appendChild(tr);
+    if(complete){
+     subjectTitles.add(name);
+     certificates.set(name,'16 lessons · Exam '+score+' of 8 · Independent research paper');
+     select.appendChild(el('option',name));
+    }
+   }
+   get('transcript-subjects').hidden=!subjects.length;
+   get('term-tally').textContent=done+' of '+list.length*16+' lessons · '+subjectTitles.size+' of '+list.length+' subjects complete';
+  }
+  const any=Boolean(subjects.length||books.length||stats?.guided||stats?.partial||seminars);
   const empty=get('transcript-empty');
   empty.hidden=any;
   empty.textContent=failed||stats?.guided===null?
@@ -314,7 +342,7 @@ ${table(['Reading date','Chapters'],days)}</main>
   const pdf=get('open-transcript'),share=get('share-transcript');
   pdf.href='#transcript';
   const filename='Veymont-transcript-'+overview.today;
-  const makePDF=()=>transcriptPDF(name(),total,lessons,books,selectedPractice(),selectedDates(),get('transcript-disclaimer').textContent);
+  const makePDF=()=>transcriptPDF(name(),total,lessons,books,selectedPractice(),selectedDates(),get('transcript-disclaimer').textContent,subjects);
   const pdfError=()=>{status.textContent='This browser could not open the PDF. Try Print transcript or download the HTML copy.'};
   share.hidden=true;
   try{
@@ -345,7 +373,7 @@ ${table(['Reading date','Chapters'],days)}</main>
    if(!any||!current())return;
    let url,link;
    try{
-    const html=transcriptFile(name(),total,lessons,books,selectedPractice(),selectedDates());
+    const html=transcriptFile(name(),total,lessons,books,selectedPractice(),selectedDates(),subjects);
     const blob=new Blob([html],{type:'text/html;charset=utf-8'});
     if(window.offerLocalFile){
      window.offerLocalFile(get('save-transcript'),blob,filename+'.html','transcript (HTML)');
@@ -377,6 +405,7 @@ ${table(['Reading date','Chapters'],days)}</main>
    const title=select.value;
    if(!certificates.has(title)||!current())return;
    clear();get('certificate-name').textContent=name();
+   if(get('certificate-kind'))get('certificate-kind').textContent=subjectTitles.has(title)?'Independent study of the King James Bible':'Daily study of the King James Bible';
    get('certificate-title').textContent=title;get('certificate-dates').textContent=certificates.get(title);
    get('certificate-copy').hidden=false;
    document.body.classList.add('print-award');window.print();
@@ -559,7 +588,7 @@ ${table(['Reading date','Chapters'],days)}</main>
  window.setInterval(checkDate,60000);
  window.addEventListener('pageshow',refresh);
  window.addEventListener('storage',e=>{
-  if(e.key===null||e.key===plan.key||(record&&['veymont-guided','veymont-record'].includes(e.key)))refresh();
+  if(e.key===null||e.key===plan.key||(record&&['veymont-guided','veymont-record','veymont-academics'].includes(e.key)))refresh();
  });
 })();
 

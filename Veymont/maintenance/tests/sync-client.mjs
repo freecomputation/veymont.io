@@ -192,3 +192,15 @@ test('backgrounding sends a pending local save immediately with keepalive, even 
  a.document.hidden=false;await a.event('pageshow');await a.event('focus');
  assert.equal(r.data.record.days[date],30);
 });
+
+test('two browsers retain subject marks and the best exam total without transmitting drafts or local plans',async()=>{
+ const r=cloud();
+ const a=browser(r,{academics:{'3-1':1,'3-17':7},studies:{'topic-bibliology-paper':{body:'PRIVATE'}},'academic-plan':{3:['2028-01-01',2]}});
+ const b=browser(r,{academics:{'3-16':1,'3-17':5,'3-18':1}});
+ await a.open();await b.open();await a.event('focus');
+ for(const profile of [a,b]){
+  assert.deepEqual(profile.get('academics'),{'3-1':1,'3-16':1,'3-17':7,'3-18':1});
+  assert.doesNotMatch(JSON.stringify(profile.requests),/PRIVATE|academic-plan|2028-01-01/);
+ }
+ assert.equal(b.get('academic-plan'),null);
+});

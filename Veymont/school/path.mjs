@@ -79,7 +79,7 @@ function catalogue(marks){
  ${resumeLink}
  <form id="course-picker" class="course-picker" hidden><label>Book<select id="course-book">${guides.map(x=>'<option value="'+x.id+'" data-count="'+x.chapters+'">'+x.name+'</option>').join('')}</select></label><label>Chapter<select id="course-chapter"></select></label><button class="primary">Open study</button></form>
  <div class="actions">${link(d?url:slug(g),d?'In order · '+title:'Begin Genesis','primary')}${link('#old','Old Testament')}${link('#new','New Testament')}${link('#subjects','By subject')}${link('/close-reading','Close readings')}${link('/guided','Guided Study')}</div>
- <section class="three electives"><article><h3><a href="/topics">Topical courses</a></h3><p>Follow a theme across books. Begin with prayer, salvation or the covenants.</p></article><article><h3><a href="/seminars">Seminars</a></h3><p>Work through 36 short lessons on interpretation and theology.</p></article><article><h3><a href="/questions">Questions of faith</a></h3><p>Consider two readings of a disputed passage and defend your conclusion.</p></article></section>
+ <section class="three electives"><article><h3><a href="/topics#subjects">Academic subjects</a></h3><p>Study one of eleven subjects in sixteen lessons or choose a <a href="/topics#themes">short Bible theme</a>.</p></article><article><h3><a href="/seminars">Seminars</a></h3><p>Work through 36 short lessons on interpretation and theology.</p></article><article><h3><a href="/questions">Questions of faith</a></h3><p>Consider two readings of a disputed passage and defend your conclusion.</p></article></section>
  ${groups}${subjects}<p>${link('/study?archive=1','Earlier coursework and account records')}</p>`,'medium course-index')
 }
 function bookCourse(g,marks){
@@ -118,6 +118,37 @@ const writing=(key,title,prompt,min,opts='')=>`<section class="work" data-writin
  <a class="sermon-use" id="s-use" href="/sermons#from-${key}">Use in a sermon</a>
  <noscript>Use a paper notebook or enable JavaScript for saved work.</noscript>
  <label class="later" for="open-question">A question to return to <small>(optional)</small></label><textarea disabled rows="2" id="open-question" maxlength="2500"></textarea>`;
+function paperLibrary(){return ` <details id="paper-sources" data-books="${safe(JSON.stringify(guides.map(b=>[b.id,b.name,b.studies.map(s=>s.length)])))}" hidden>
+ <summary>Copy from My Notebook</summary>
+ <div id="paper-library">
+ <p class="small">Place the cursor in your paper. Choose a title to review and edit a copy. Search stays in this browser and leaves your original writing untouched.</p>
+ <div class="paper-filters">
+ <input id="paper-query" type="search" maxlength="160" aria-label="Find saved writing" placeholder="Passage, title or phrase" autocomplete="off" spellcheck="false">
+ <select id="paper-kind" aria-label="Kind of writing">
+ <option value="">All writing</option><option value="note">Notebook notes</option><option value="chapter">Chapter studies</option>
+ <option value="close">Close readings</option><option value="journal">Journal</option><option value="sermon">Sermons</option>
+ </select>
+ </div>
+ <p class="small" id="paper-count" role="status"></p>
+ <div id="paper-results"></div>
+ <div class="paper-buttons">
+ <button type="button" class="text-button" id="paper-prev" hidden>Previous results</button>
+ <button type="button" class="text-button" id="paper-next" hidden>Next results</button>
+ </div>
+ </div>
+ <div id="paper-review" hidden>
+ <p class="small">This source line will appear above your excerpt.</p>
+ <strong id="paper-attribution"></strong>
+ <label for="paper-excerpt">Edit the copy before inserting it</label>
+ <textarea id="paper-excerpt" rows="6" maxlength="120000" autocomplete="off" spellcheck="false" aria-describedby="paper-attribution paper-fit"></textarea>
+ <div class="paper-buttons">
+ <button type="button" class="text-button" id="paper-keep">Keep selected text only</button>
+ <button type="button" class="text-button" id="paper-back">Choose another</button>
+ </div>
+ <p class="small" id="paper-fit" role="status"></p>
+ <button type="button" class="primary" id="paper-insert">Insert at cursor</button>
+ </div>
+ </details>`}
 const related={
  'john-10':'security','hebrews-3':'security','hebrews-6':'security','1-john-2':'security','john-6':'calling','john-12':'calling','romans-10':'calling','romans-9':'election','romans-11':'election','genesis-15':'faith','genesis-22':'faith','james-2':'faith','romans-4':'faith','psalms-12':'preservation','nehemiah-8':'preservation','2-timothy-3':'preservation','2-timothy-2':'division','matthew-10':'division','matthew-28':'division','ephesians-3':'division','psalms-13':'lament','psalms-88':'lament','mark-14':'lament','romans-8':'lament'
 };
@@ -163,37 +194,7 @@ async function chapter(g,c,marks,asset,gb){
  <input id="prior-search" type="search" aria-label="Find a phrase in this book’s notes" placeholder="Search this book’s notes">
  <label><input id="prior-open" type="checkbox"> Open questions</label>
  </div><div id="prior-notes"></div></div>
- <details id="paper-sources" data-books="${safe(JSON.stringify(guides.map(b=>[b.id,b.name,b.studies.map(s=>s.length)])))}" hidden>
- <summary>Copy from My Notebook</summary>
- <div id="paper-library">
- <p class="small">Place the cursor in your paper. Choose a title to review and edit a copy. Search stays in this browser and leaves your original writing untouched.</p>
- <div class="paper-filters">
- <input id="paper-query" type="search" maxlength="160" aria-label="Find saved writing" placeholder="Passage, title or phrase" autocomplete="off" spellcheck="false">
- <select id="paper-kind" aria-label="Kind of writing">
- <option value="">All writing</option><option value="note">Notebook notes</option><option value="chapter">Chapter studies</option>
- <option value="close">Close readings</option><option value="journal">Journal</option><option value="sermon">Sermons</option>
- </select>
- </div>
- <p class="small" id="paper-count" role="status"></p>
- <div id="paper-results"></div>
- <div class="paper-buttons">
- <button type="button" class="text-button" id="paper-prev" hidden>Previous results</button>
- <button type="button" class="text-button" id="paper-next" hidden>Next results</button>
- </div>
- </div>
- <div id="paper-review" hidden>
- <p class="small">This source line will appear above your excerpt.</p>
- <strong id="paper-attribution"></strong>
- <label for="paper-excerpt">Edit the copy before inserting it</label>
- <textarea id="paper-excerpt" rows="6" maxlength="120000" autocomplete="off" spellcheck="false" aria-describedby="paper-attribution paper-fit"></textarea>
- <div class="paper-buttons">
- <button type="button" class="text-button" id="paper-keep">Keep selected text only</button>
- <button type="button" class="text-button" id="paper-back">Choose another</button>
- </div>
- <p class="small" id="paper-fit" role="status"></p>
- <button type="button" class="primary" id="paper-insert">Insert at cursor</button>
- </div>
- </details>`:
+ ${paperLibrary()}`:
  `<p>Choose one verse that bears on your answer. Explain your reading in at least twenty words. Name a detail another reader might see differently.</p>
  <label for="evidence">Verse number <small>(1–${q.length})</small></label> <input id="evidence" type="text" inputmode="numeric" maxlength="3" size="4" data-max="${q.length}">
  <p class="selected-verse" id="verse-preview"></p>`;
@@ -312,7 +313,7 @@ export async function view(path,d,asset,gb){
  if(path==='/my-stats')return recordPage(d);
  if(path==='/guided'||path.startsWith('/guided/'))return guidedPage(path,asset,gb);
  if(path==='/close-reading'||path.startsWith('/close-reading/'))return closeCourse(path,writing,asset,gb);
- if(path==='/topics'||path.startsWith('/topics/'))return topics(path,writing,asset,gb);
+ if(path==='/topics'||path.startsWith('/topics/'))return topics(path,writing,asset,gb,paperLibrary);
  if(path==='/sermons')return sermons(gb);
  if(path==='/')return home(d);
  if(path==='/courses')return catalogue(d);
