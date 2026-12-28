@@ -2,7 +2,7 @@
 
 [Free KJV Bible courses](https://veymont.io) · [Offline recovery guide](https://veymont.io/preserve) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
 
-Veymont is a free online school for studying the King James Bible. Start with [daily reading](https://veymont.io/guided/plan), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary) or the [Historical Research Institute](https://veymont.io/institute).
+Veymont is a free online school for studying the King James Bible. Start with [daily reading](https://veymont.io/guided/plan), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary), the [School of New Testament Studies](https://veymont.io/new-testament) or the [Historical Research Institute](https://veymont.io/institute).
 
 Anyone can reproduce the school. No recovery key, personal account, database, original server or domain is required. Save the public edition in more than one place. You can use the copy here if veymont.io ever disappears.
 
@@ -39,6 +39,10 @@ The [Living School](https://veymont.io/guided/plan#school) combines daily KJV re
 
 The [School of Biblical Languages](https://veymont.io/languages) offers 12 lessons each in Biblical Hebrew, New Testament Greek and Biblical Aramaic. Each lesson pairs two KJV passages with marked source words and three questions. Each course has its own eight-question examination. Study any lesson in any order. Lesson marks and best scores appear in the study record. The independent copy keeps these marks in the browser.
 
+## School of New Testament Studies
+
+Choose any of the 27 books or use the [five-year plan](https://veymont.io/new-testament/plan). Each week covers one chapter in three close readings, a lesson in right division and an examination. The 1,300 daily lessons cover all 7,957 KJV verses. The curriculum includes [Pauline studies](https://veymont.io/new-testament/pauline), 27 book seminars and paper assignments, and [14 doctrine seminars](https://veymont.io/new-testament/doctrine). The independent edition includes the editable lessons and supports local progress. Keep private notes and progress in a separate notebook backup.
+
 ## Sermon archive
 
 The [sermon library](https://veymont.io/watch/pulpit) now includes 2,160 historical sermons, 61 addresses, 1,527 expositions, three other historical items and four alternate printings. The 66 original written sermons remain part of the public edition. The hosted school also offers 73 recordings supplied by their publisher. To open historical books locally, install the corresponding source volumes as described in the recovery guide. Subject and doctrine labels are suggested search terms. Opening matches indicate a KJV quotation found in the opening paragraphs.
@@ -51,7 +55,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 220 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 135 (source `b24abc37fba4950c762aacd8f5afe5fb167ec3c7`). The SHA-256 of the separately packaged Veymont.zip is `abaefceefb6946b7d629eef1f853899754d9de8058f9281e7af78be5f8faca05`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 224 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 136 (source `b95cb2755ce03ffa9bdd0889270a99ab721064ce`). The SHA-256 of the separately packaged Veymont.zip is `7f96cfd6ebc772def513e5c564676b45ebab71c8f2a054a782c29c777dedf56a`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 

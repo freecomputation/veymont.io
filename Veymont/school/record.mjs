@@ -28,6 +28,7 @@ export function recordPage(progress){
  <noscript>Turn on JavaScript to see your local study time and practice record.</noscript>
  <p id="rec-alert" class="small" role="status"></p>
  <dl class="rec-metrics">${metric('Active time','total')}${metric('Last 7 days','week')}${metric('Study days','days')}${metric('First try','accuracy')}</dl>
+ <section class="rec-daily"><h2><a href="/new-testament/plan">New Testament studies</a></h2><p data-nt-report>Open your five-year study plan.</p></section>
  <section class="rec-daily" id="daily-record" data-books="${JSON.stringify(guides.map(g=>[g.name,g.chapters])).replaceAll('"','&quot;')}">
  <h2><a href="/guided/plan">Daily Bible plan</a></h2>
  ${meter('Readings','/guided/plan','readings',0,1189)}

@@ -32,6 +32,7 @@ export function myStudy(gb=false){
  <a id="ms-bible" href="/bible">Open the Bible</a>
  </div></header>
  ${dailyCard()}
+ <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p data-nt-report>Five days a week, from Matthew to Revelation.</p><a href="/new-testament/plan">See my plan</a></section>
  <nav class="study-shortcuts" aria-label="My study shortcuts">
  <a href="/my-stats">Study record <small>Progress and time</small></a>
  <a href="/notebook">My Notebook</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a>

@@ -10,8 +10,8 @@
       "sha256": "a83cbc08ed9e8e4e505d252da3eb7d753e71aac1b2251c39db74eb5e3bdfe371"
     },
     "README.md": {
-      "bytes": 18641,
-      "sha256": "0246f6cad8c28e0178a4c1e52c01e551a56684733b853d499d097377689a57ec"
+      "bytes": 19173,
+      "sha256": "01541cb3ed6aa35604539a83a59bbbda18c323809c454ea1846388915f2b66cc"
     },
     "book-format.mjs": {
       "bytes": 1438,
@@ -22,8 +22,8 @@
       "sha256": "c05681ee69a5d0845de62f1f1501ba80bbcc486d2619e5cda39e95941d438801"
     },
     "check.mjs": {
-      "bytes": 4248,
-      "sha256": "f14edac821533c724b53bee639b921a191c42aa2ff5b64135beec5ea509ef18c"
+      "bytes": 4482,
+      "sha256": "43f2a26b151d71fba0d3c4550eab098f9925ea9eadd8c8f6024f58574697b6e0"
     },
     "collect.mjs": {
       "bytes": 3272,
@@ -373,6 +373,10 @@
       "bytes": 4200,
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
+    "curriculum/testament.json": {
+      "bytes": 287284,
+      "sha256": "2295a55bb814429cefdd1c811a1ac12043871472f8be9aa0435add91b4a89701"
+    },
     "curriculum/themes.json": {
       "bytes": 479416,
       "sha256": "e861cfe234d1a123dce72b6cc83eea61494f23fb4d4d933828a488b157335f73"
@@ -406,16 +410,16 @@
       "sha256": "19caaf4874e852f3bafe03791b2e77049dea93b2721c0908fc8646eb79489b63"
     },
     "maintenance/lib/school/progress-sync.ts": {
-      "bytes": 7722,
-      "sha256": "23ede805d57dca2198143fdf3c9f0e3a1cb068b8f9e30691f20e12134321e203"
+      "bytes": 7841,
+      "sha256": "b8d39c0523952a3b75e0749acabade563008ec1581a6aa17295db6da00926ed0"
     },
     "maintenance/public/scripture/index.json": {
       "bytes": 3212,
       "sha256": "3d5bb165d3680d45d8d251bbb2dbe29d6f101d9e7781ebbffd31557ec92ff797"
     },
     "maintenance/public/sync.js": {
-      "bytes": 16445,
-      "sha256": "bb192525cb4b0695bf1405646345b6d3e144fd9e36a022d21760561f2e7fc0a4"
+      "bytes": 16560,
+      "sha256": "e5f67a804df39a7ff70658506f4a8450727714ae40fb63d8444672ce3329789a"
     },
     "maintenance/school/progress.d.mts": {
       "bytes": 265,
@@ -426,8 +430,8 @@
       "sha256": "3ea47e58211498b4e27646b3498c665bfadd56f91d8f7205ad258b8a40363dc9"
     },
     "maintenance/tests/sync-client.mjs": {
-      "bytes": 11935,
-      "sha256": "b9280f1113337865553f122c9841193c44ba7120a5cf1b431eceba31444d91c3"
+      "bytes": 12646,
+      "sha256": "f5dad3bb45699dd414717b9a9f7ceb2f07dee37522db44b6aa7527ae3c0a7327"
     },
     "portable.mjs": {
       "bytes": 9364,
@@ -438,8 +442,8 @@
       "sha256": "d85416fd9fa243c7147eef8aaf531e124a8cf0e7e2dd676bb5f17e444959a825"
     },
     "public/academic.js": {
-      "bytes": 15230,
-      "sha256": "722903cb6fc32bd9fed4f28999538e44d49a27b9684a89fdb8bcde5f0b39778a"
+      "bytes": 15345,
+      "sha256": "cac30df4ee0df987111f6c1f575d56cf0ac2f1a8b15eca074f2cffd3cec28059"
     },
     "public/anna.jpg": {
       "bytes": 198026,
@@ -542,8 +546,8 @@
       "sha256": "bf57a1c64d89f71f7b75c268788f36c4bf36274b775df70a9c69b98ec2facb59"
     },
     "public/guided.js": {
-      "bytes": 50837,
-      "sha256": "d0f555192bbeeb8dcff7d1fa600fdca476c12a406463b8b23300cb771254e303"
+      "bytes": 51133,
+      "sha256": "d0cb36a2b9e387c634e825925b903a88032859a486866d87ea516c61101817a2"
     },
     "public/hall.js": {
       "bytes": 15346,
@@ -674,8 +678,8 @@
       "sha256": "b48f228beaefcb73c941b364cb26e64cc4fdd16035d7ca49fc883265e41781be"
     },
     "public/journal.js": {
-      "bytes": 57833,
-      "sha256": "131965f9c38134fbc19412db2665f24b3963ddaa9e057149331797b03479ab20"
+      "bytes": 58393,
+      "sha256": "4c429c39e43da2197f7d10522ae6c67cd5bae50c34b699a67275888fbce0fa6d"
     },
     "public/lecture.js": {
       "bytes": 6634,
@@ -698,16 +702,16 @@
       "sha256": "7d5da9838c9eac2234e2b9a9290d6e763316ab36d222cc17b222f773e75edfd3"
     },
     "public/notebook.js": {
-      "bytes": 26804,
-      "sha256": "ae2567bbe7d1026ddf77876584107a17a462fb69cf468e8ecdaff477750845b5"
+      "bytes": 26919,
+      "sha256": "f43aac9c855438fbe2a2fa2f5ce4e46dc7e45d7659fac3a035dce0faa5e4460c"
     },
     "public/philippi.jpg": {
       "bytes": 262237,
       "sha256": "4bc71ce0115be444a49eb42bca5dd570b582fba0b010f757be680e5ed3a190b5"
     },
     "public/record.js": {
-      "bytes": 22975,
-      "sha256": "d9303e6e88c37d467e31d13e434eec2b2a4fb6912bef6cc674c8199eee903422"
+      "bytes": 22989,
+      "sha256": "53aeee250b018f950989c036f40b07cbcd02018f867eccb2ea3666249e55c1c9"
     },
     "public/research/RIGHTS-AUDIT.md": {
       "bytes": 4208,
@@ -758,8 +762,8 @@
       "sha256": "f75c92aeed1a995d3a830dde8d011e34eec8635234f66ab9a4d2bb21b1da99ff"
     },
     "public/sermons.js": {
-      "bytes": 26559,
-      "sha256": "d01963b9834428488c0d60b7c8d10f8cf1c7bad8e5ff0dbc17760a11dfb02ffa"
+      "bytes": 26786,
+      "sha256": "87b889529979fbc4bad66c832f55aee62c06d48806c9519ebba22472392f6c1f"
     },
     "public/study.js": {
       "bytes": 4471,
@@ -768,6 +772,14 @@
     "public/temple.jpg": {
       "bytes": 127083,
       "sha256": "2c192e512d7113d13fae63d58a563dd148dadd25b6cde8312f920b49e6b04238"
+    },
+    "public/testament.css": {
+      "bytes": 7337,
+      "sha256": "48d5e757e4708b21ba6f2e84e204a08577d8c85b5e0d427800c2ff861456dc76"
+    },
+    "public/testament.js": {
+      "bytes": 10057,
+      "sha256": "b1bcd5476ac39e094e3af29dc04822ca3a2a6f1c9b65c45d3388ceb5c5ef80b2"
     },
     "public/walnut.jpg": {
       "bytes": 14240,
@@ -794,8 +806,8 @@
       "sha256": "9d00b536b7f0c790bfbb4905b83e2c9a763ed9e9736008b2a056627c248685e5"
     },
     "school/discovery.mjs": {
-      "bytes": 13651,
-      "sha256": "a3a01c65a8e8c8b1a46767ce0ba2e02c2613493f3af853a13ea7afe7609a689a"
+      "bytes": 14176,
+      "sha256": "d26b303b4b16edf4c9f8b4145ce16641c35617b837d495f49091b018017b7b72"
     },
     "school/guided.mjs": {
       "bytes": 26817,
@@ -822,12 +834,12 @@
       "sha256": "e6d9bc5741a2bd350dc5d96e2f7b32d8dba2507a8c09675068a85369e36bdb76"
     },
     "school/pages.mjs": {
-      "bytes": 45170,
-      "sha256": "043505b92ded5832db4565345b1b078460bdc79f8edc59071d2d70449fdecd09"
+      "bytes": 45837,
+      "sha256": "03f7673c0d8078fc242f99ba740bc7822e8341c1a781afde3935d32036e9e780"
     },
     "school/path.mjs": {
-      "bytes": 28187,
-      "sha256": "c59904f0c6b7befd817cc34f7f963650c11217e53cff5752376ee68b9fda6ebe"
+      "bytes": 28998,
+      "sha256": "a8b5097f65148d67d7feda6a2d18fa242db73d6ec51a64f104bd057fde075779"
     },
     "school/progress.mjs": {
       "bytes": 2143,
@@ -838,8 +850,8 @@
       "sha256": "f5ebbece4a48178c8f8855dc1cdb98af3c89ca8509fd4f08a46d53f050c40072"
     },
     "school/record.mjs": {
-      "bytes": 11476,
-      "sha256": "97fcb3738a0bb05c292b2595ede190d5de6e4701d1ea194828e056b12172bd1f"
+      "bytes": 11632,
+      "sha256": "ab81ebae711c1e36dc46ef6e2417a89f30366d755bc637e97f4065aa9284798b"
     },
     "school/sermons.mjs": {
       "bytes": 6835,
@@ -850,12 +862,16 @@
       "sha256": "d0ab98b05a85d35f57487a5782dc54ee769f1b0719bb965187fdeea8b7b62e68"
     },
     "school/study.mjs": {
-      "bytes": 5603,
-      "sha256": "5a4bad3d34f2c1dea53cbafad5a79a53bcc98c9beee1ce2cad92a20585c88f9f"
+      "bytes": 5825,
+      "sha256": "660f593746aa457f0622d88c75a95b7927fd0a1782ca18b24e532f0a6710e56b"
     },
     "school/subjects.mjs": {
       "bytes": 44770,
       "sha256": "8c0a3f0fb0cce762bc5fe1903487d66f29482b86b8ab07315f6527cbdfa31e01"
+    },
+    "school/testament.mjs": {
+      "bytes": 30190,
+      "sha256": "ea6cbf47023d1e1df766b37e8e7ed404e9e75a1e8542ba7ca143a17170fb598c"
     },
     "school/topics.mjs": {
       "bytes": 32537,
@@ -866,16 +882,16 @@
       "sha256": "7ddf0a83200db7bb22ca436c47b80e55660f8c704904df8793aec3be204b5065"
     },
     "setup.mjs": {
-      "bytes": 4462,
-      "sha256": "67d538e0e090bc69c0b0006f3c4229d268033d6cf9887238285dbb0c83ca452d"
+      "bytes": 4474,
+      "sha256": "d6b327469b473c1f8035b529246686af35fa946c159e8213fbfc688a6a5d63e2"
     },
     "start.mjs": {
       "bytes": 1511,
       "sha256": "068da3e21888c5440ea1dc635b39bc6e2d2fec18bf78d879bf08fa1b7a0fa796"
     },
     "static.json": {
-      "bytes": 1760,
-      "sha256": "162b2b6baddbc985fec1f0cbdd003564e99bc0895c95e65fdf41f09921f8ae29"
+      "bytes": 1791,
+      "sha256": "04c13372e2ff1b1bd011e9978ef33507cfdcf00de78e240194ab070db16eb7d9"
     }
   }
 }

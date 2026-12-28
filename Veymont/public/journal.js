@@ -137,6 +137,15 @@ function valid(notes){
      return p&&str(p.heading,300)&&str(p.ref,250)&&str(p.notes,80000)&&str(p.ask,2400)
     });
   }
+  if(k.indexOf('nt-')===0){
+   var nt=n.href.match(/^\/new-testament\/([a-z0-9-]+)(?:\/(paper|[1-9]\d?)(?:\/([1-5]))?)?$/);
+   if(!nt||k!=='nt-'+nt.slice(1).filter(Boolean).join('-'))return false;
+   if(nt[1]==='doctrine')return +nt[2]<=14&&!nt[3];
+   return (document.body.getAttribute('data-volumes')||'').split(' ').slice(39).some(function(v){
+    var b=v.split('=');
+    return b[0]===nt[1]&&((!nt[2]||nt[2]==='paper')?!nt[3]:!!nt[3]&&+nt[2]<=+b[1])
+   })
+  }
   var sem=k.match(/^seminary-(exposition|doctrine|care|stewardship|teaching|capstone)-([1-6]|paper|practice)$/);
   if(sem)return n.href==='/seminary/'+sem[1]+'/'+sem[2];
   if(m){
@@ -159,7 +168,7 @@ function validCollections(v){
      titles.has(row.title.toLowerCase())||typeof row.author!=='string'||row.author.length>120||
      !Array.isArray(row.keys)||!row.keys.length||new Set(row.keys).size!==row.keys.length)return false;
   titles.add(row.title.toLowerCase());
-  return row.keys.every(function(k){return typeof k==='string'&&/^(study|topic|tutorial|close|seminary)-[a-z0-9-]{1,120}$/.test(k)})
+  return row.keys.every(function(k){return typeof k==='string'&&/^(study|topic|tutorial|close|seminary|nt)-[a-z0-9-]{1,120}$/.test(k)})
  })
 }
 window.studyArchive={
@@ -646,7 +655,7 @@ if(notebook){
    var b=el('button',label);b.type='button';b.onclick=fn;b.className='text-button';return b
   }
   function reference(n){
-   var m=n.href.match(/^\/(?:courses|close-reading)\/([a-z0-9-]+)\/(\d+|paper)(?:\/(\d+))?$/);
+   var m=n.href.match(/^\/(?:courses|close-reading|new-testament)\/([a-z0-9-]+)\/(\d+|paper)(?:\/(\d+))?$/);
    if(!m)return [100,0,0];
    return [indices.indexOf(m[1]),m[2]==='paper'?1000:+m[2],Number(m[3])||5]
   }
@@ -678,12 +687,12 @@ if(notebook){
    keys.forEach(function(k,i){
     var n=notes[k],row=el('li',''),a=el('a',n.title),part=el('section',''),source=el('a','Return to this study');
     part.id='reading-'+(i+1);a.href='#'+part.id;row.appendChild(a);contents.appendChild(row);
-    var category=k.indexOf('seminary-')===0?'Pastoral Seminary':k.indexOf('close-')===0?'Close reading':k.indexOf('study-')===0?'Book course':k.indexOf('topic-')===0?'Topical study':'Question of faith';
+    var category=k.indexOf('nt-')===0?'New Testament studies':k.indexOf('seminary-')===0?'Pastoral Seminary':k.indexOf('close-')===0?'Close reading':k.indexOf('study-')===0?'Book course':k.indexOf('topic-')===0?'Topical study':'Question of faith';
     part.appendChild(el('small',String(i+1).padStart(2,'0')+'   ·   '+category));
     part.appendChild(el('h3',n.title));
     if(n.verse&&/^\d{1,3}$/.test(n.verse))part.appendChild(el('em','Verse '+n.verse));
     part.appendChild(el('p',n.body.trim()));
-    if(/^\/(?:courses|close-reading|topics|questions)\/[a-z0-9/-]+$/.test(n.href)){
+    if(/^\/(?:courses|close-reading|topics|questions|new-testament)\/[a-z0-9/-]+$/.test(n.href)){
      source.href=location.origin+n.href;part.appendChild(source)
     }
     paper.appendChild(part)
@@ -871,7 +880,7 @@ function paperSources(panel){
    rows.push({id:id,type:type,title:title.replace(/\s+/g,' ').trim(),body:body,date:date||0})
   }
   Object.keys(notes).forEach(function(k){
-   if(k===key||!/^(?:study|close|topic|tutorial|sermon|seminary)-/.test(k))return;
+   if(k===key||!/^(?:study|close|topic|tutorial|sermon|seminary|nt)-/.test(k))return;
    var n=notes[k],check={},chapter=chapters[k];check[k]=n;
    if(!valid(check)){partial=true;return}
    if(n.sermon){
@@ -887,7 +896,7 @@ function paperSources(panel){
     add(k,'chapter','Chapter study · '+n.title+verse,n.body,n.date,80000)
    }else if(k.indexOf('close-')===0){
     add(k,'close','Close reading · '+n.title,n.body,n.date,80000)
-   }else if(/^(?:topic|tutorial|seminary)-/.test(k)&&/^\/(?:topics|questions|seminary)\//.test(n.href)){
+   }else if(/^(?:topic|tutorial|seminary|nt)-/.test(k)&&/^\/(?:topics|questions|seminary|new-testament)\//.test(n.href)){
     add(k,'note','Notebook note · '+n.title,n.body,n.date,80000)
    }
   });

@@ -2,6 +2,10 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## School of New Testament Studies
+
+Open /new-testament to choose a book or verse. The optional plan at /new-testament/plan covers one chapter a week for 260 weeks. Each week pairs three close readings with a study in right division and a five-question examination. Four correct answers pass. Students can revisit any passage, prepare a paper for each of the 27 books and compare related passages in 14 doctrine seminars. The Pauline sequence starts at /new-testament/pauline. Papers and seminars include guidance for self-review.
+
 ## Keep a copy that works offline
 
 The [public download](https://veymont.io/preserve) and the [Veymont folder on GitHub](https://github.com/freecomputation/veymont.io/tree/main/Veymont) carry the same school files for each mirrored release. Keep one complete release together. On a computer with Node.js 22 or later, open a terminal in the folder containing this guide. Check the ZIP checksum against an independent copy before running its scripts. On the GitHub copy, check SHA256SUMS from the repository root. An internal checksum detects damage but cannot authenticate a replacement archive.

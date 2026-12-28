@@ -27,7 +27,7 @@ for (const [i,b] of books.entries()) {
 assert.equal(chapters,1189)
 assert.equal(verses,31102)
 assert.equal(new Set([...passes,...milestones]).size,1291)
-const routes=['/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+const routes=['/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',

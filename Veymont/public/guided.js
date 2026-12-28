@@ -289,6 +289,12 @@ ${table(['Reading date','Chapters'],days)}</main>
      select.appendChild(el('option',name));
     }
    }
+   for(const row of window.testamentRecord?.()||[]){
+    subjects.push(row);
+    const tr=el('tr',''),th=el('th',''),a=el('a',row[0]);
+    th.scope='row';a.href='/new-testament/plan';th.appendChild(a);
+    tr.append(th,...row.slice(1).map(cell=>el('td',cell)));academicRows.appendChild(tr);
+   }
    get('transcript-subjects').hidden=!subjects.length;
    get('term-tally').textContent=done+' of '+terms*16+' lessons · '+termComplete+' of '+terms+' subjects complete';
    if(get('sem-tally'))get('sem-tally').textContent=seminaryDone+' of 54 requirements · '+seminaryComplete+' of 6 courses complete';

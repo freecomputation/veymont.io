@@ -301,6 +301,9 @@
   Object.keys(data).forEach(function(k){
    var n=data[k];
    if(!n||n.sermon||typeof n.title!=='string'||typeof n.href!=='string')return;
+   if(k.indexOf('nt-')===0&&/^\/new-testament\/[a-z0-9-]+(\/(paper|\d+)(\/[1-5])?)?$/.test(n.href)){
+    source(k,n.href.endsWith('/paper')?'paper':'chapter','New Testament studies',n.title,'',n.href,n.body,n.date);return
+   }
    var m=n.href.match(/^\/(courses|close-reading)\/([a-z0-9-]+)\/(paper|[1-9]\d{0,2})(?:\/([1-4]))?$/);
    var b=m&&books.find(function(book){return book[0]===m[2]});
    if(b){

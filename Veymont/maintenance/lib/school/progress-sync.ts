@@ -49,7 +49,7 @@ function validField(key:string, o:unknown) {
     // The server accepts only numeric marks, never text or individual answers.
     case 'academics':
       return object(o) && Object.entries(o).every(([k,v]) =>
-        /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k) && number(v,1,k.endsWith('-17') ? 8 : 1));
+        /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17)|t(?:[1-9]\d?|1\d\d|2[0-5]\d|260)-(?:[1-5]|17)|b(?:[1-9]|1\d|2[0-7])-[12]|d(?:[1-9]|1[0-4])-1)$/.test(k) && number(v,1,k.endsWith('-17') ? (k.startsWith('t') ? 5 : 8) : 1));
     case 'daily':
       return fields(o,['done','pace']) && typeof o.pace === 'number' && [365,730,1189].includes(o.pace)
         && object(o.done) && Object.entries(o.done).every(([k,d])=>index(k,1189)&&date(d));

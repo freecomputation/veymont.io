@@ -429,7 +429,7 @@
   get('rec-toggle').onclick=()=>{const s=read();if(!s)return;s.paused=!s.paused;if(write(s))report(s)};
   window.addEventListener('storage',update);window.addEventListener('pageshow',update);update();
  }
- const tracking=/^\/(bible|courses|close-reading|guided|seminars|lesson|notebook|sermons|topics|questions|library|watch)(\/|$)/.test(location.pathname);
+ const tracking=/^\/(new-testament|bible|courses|close-reading|guided|seminars|lesson|notebook|sermons|topics|questions|library|watch)(\/|$)/.test(location.pathname);
  if(!tracking)return;
  document.addEventListener('guided-attempt',event=>{
   const {n,correct,first,assisted}=event.detail;

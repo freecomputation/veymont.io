@@ -8,7 +8,7 @@
   const value=JSON.parse(localStorage.getItem(key)||'{}');
   if(!value||typeof value!=='object'||Array.isArray(value))throw Error('storage');
   if(key===storage&&!Object.entries(value).every(([k,n])=>
-   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17))$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?8:1)))throw Error('invalid');
+   /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17)|t(?:[1-9]\d?|1\d\d|2[0-5]\d|260)-(?:[1-5]|17)|b(?:[1-9]|1\d|2[0-7])-[12]|d(?:[1-9]|1[0-4])-1)$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?(k.startsWith('t')?5:8):1)))throw Error('invalid');
   return value;
  }
  function subject(id){

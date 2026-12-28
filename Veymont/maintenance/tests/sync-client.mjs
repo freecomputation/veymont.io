@@ -204,3 +204,20 @@ test('two browsers retain subject marks and the best exam total without transmit
  }
  assert.equal(b.get('academic-plan'),null);
 });
+
+test('New Testament daily lessons, seminars and best exam scores merge without sending notes',async()=>{
+ const r=cloud(),marks={};
+ for(let i=1;i<=260;i++){
+  for(let d=1;d<=5;d++)marks['t'+i+'-'+d]=1;
+  marks['t'+i+'-17']=4;
+ }
+ for(let i=1;i<=27;i++){marks['b'+i+'-1']=1;marks['b'+i+'-2']=1}
+ for(let i=1;i<=14;i++)marks['d'+i+'-1']=1;
+ const a=browser(r,{academics:marks,studies:{'nt-jude-paper':{body:'PRIVATE'}}});
+ const b=browser(r,{academics:{'t260-17':5}});
+ await a.open();await b.open();await a.event('focus');
+ for(const profile of [a,b]){
+  assert.deepEqual(profile.get('academics'),{...marks,'t260-17':5});
+  assert.doesNotMatch(JSON.stringify(profile.requests),/PRIVATE|nt-jude-paper/);
+ }
+});

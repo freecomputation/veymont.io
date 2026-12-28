@@ -1,3 +1,4 @@
+import {testamentPage} from './testament.mjs';
 import {institutePage} from './institute.mjs';
 import {debatePage} from './debate.mjs';
 import {inReader,citationText} from './margins.mjs';
@@ -65,6 +66,7 @@ function home(marks){
  <h3>${link(slug(g),g.name)}</h3><p>${d?(done?'All sixty-six books and final papers complete.':'Continue with '+safe(title)+'.'):'Follow the promise of blessing from the first days of creation to Joseph’s last words in Egypt.'}</p>
  <div class="meta">${g.chapters} chapter${g.chapters===1?'':'s'} &nbsp; · &nbsp; ${g.units.length} unit${g.units.length===1?'':'s'} &nbsp; · &nbsp; Final paper</div>
  ${link(slug(g),'Course outline','textlink')}</div></article>
+ <p class="guided-start"><a href="/new-testament">School of New Testament Studies</a><span>Study every verse from Matthew to Revelation, with a dedicated course in Paul’s letters.</span></p>
  <p class="guided-start"><a href="/guided">Guided Study</a><span>Follow the daily Bible plan or choose a short lesson with a little help along the way.</span></p></section>
  <aside><h2 class="section-title">Study resources</h2>
  <a class="resource" href="/my-study">${icon('M3 15 16 4l13 11M6 13v15h20V13M12 28V17h8v11')}<span>My Study<small>Resume your reading and see your progress</small></span></a>
@@ -81,6 +83,7 @@ function catalogue(marks){
  ${resumeLink}
  <form id="course-picker" class="course-picker" hidden><label>Book<select id="course-book">${guides.map(x=>'<option value="'+x.id+'" data-count="'+x.chapters+'">'+x.name+'</option>').join('')}</select></label><label>Chapter<select id="course-chapter"></select></label><button class="primary">Open study</button></form>
  <div class="actions">${link(d?url:slug(g),d?'In order · '+title:'Begin Genesis','primary')}${link('#old','Old Testament')}${link('#new','New Testament')}${link('#subjects','By subject')}${link('/close-reading','Close readings')}${link('/guided','Guided Study')}</div>
+ <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p>Study all 27 books in six divisions. Follow a five-year plan or begin with <a href="/new-testament/pauline">Pauline studies</a> and <a href="/new-testament/doctrine">advanced doctrine</a>.</p></section>
  <section class="term-resume"><h2><a href="/institute">Historical Research Institute</a></h2><p>Follow church history through letters, councils and early printed books. Trace journeys on the map and write a paper from the evidence.</p></section>
  <section class="term-resume"><h2><a href="/languages">School of Biblical Languages</a></h2><p>Learn to read Biblical Hebrew, New Testament Greek and Biblical Aramaic alongside the KJV. Start with the letters and work through a passage one word at a time.</p></section>
  <section class="term-resume"><h2><a href="/seminary">Pastoral Seminary</a></h2><p>Work through six courses in preaching, doctrine, pastoral care, church order, teaching and ministry research. Each includes an examination, a research paper and a written practicum.</p></section>
@@ -104,6 +107,7 @@ function bookCourse(g,marks){
  <h1>${g.name}</h1><h2 class="subtitle">${safe(g.theme)}</h2>
  <p class="opening">${safe(g.intro)}</p>
  <div class="actions">${link(complete?step(g,1):step(g,n),complete?'Revisit the first chapter':count?'Next unfinished · '+label(g,n):'Begin '+label(g,1),'primary')}${link('/bible/'+g.id,'Open the Bible')}${link(step(g,g.chapters+1),'Final paper')}</div><p class="small">${g.chapters===1?(count?'Chapter study complete.':'One chapter study.'):(count+' of '+g.chapters+' studies complete.')} ${paper?'Final paper complete.':count===g.chapters?'Your paper is still open.':g.chapters===1?'The final paper is also open.':'Choose any chapter below.'}</p>
+ ${g.number>39?link("/new-testament/"+g.id,"New Testament studies · "+g.name,"textlink"):""}
  ${companion(g)}
  <div class="outline">${rows}</div>
  <section class="unit"><p class="eyebrow">Final paper</p><h2>Reading the book as a whole</h2><p>${safe(g.project)}</p>${link(step(g,g.chapters+1),paper?'Review your paper':'Write your paper','primary')}</section>`)
@@ -274,7 +278,7 @@ export function journeyNotebook(marks){
  <div hidden id="collection-preview">
  <div class="actions"><button type="button" class="text-button" id="collection-edit">Edit selection</button><button type="button" class="text-button" id="collection-print">Print or save PDF</button><button type="button" class="text-button" id="collection-save">Save offline copy</button></div>
  <article id="collection-book" class="collected" tabindex="-1"></article></div>
- <div class="note-filters"><select id="study-kind" aria-label="Filter by study"><option value="">All studies</option><option value="sermon-">Sermons</option><option value="study-">Book courses</option><option value="close-">Close readings</option><option value="seminary-">Pastoral Seminary</option><option value="topic-">Topical courses</option><option value="tutorial-">Questions of faith</option></select><input id="find-notes" type="search" aria-label="Filter studies and sermons" placeholder="Filter studies and sermons"> <label><input type="checkbox" id="questions-only"> Open questions</label></div>
+ <div class="note-filters"><select id="study-kind" aria-label="Filter by study"><option value="">All studies</option><option value="sermon-">Sermons</option><option value="nt-">New Testament studies</option><option value="study-">Book courses</option><option value="close-">Close readings</option><option value="seminary-">Pastoral Seminary</option><option value="topic-">Topical courses</option><option value="tutorial-">Questions of faith</option></select><input id="find-notes" type="search" aria-label="Filter studies and sermons" placeholder="Filter studies and sermons"> <label><input type="checkbox" id="questions-only"> Open questions</label></div>
  <div id="book-pages"></div></section>`
 }
 export async function view(path,d,asset,gb){
@@ -282,6 +286,7 @@ export async function view(path,d,asset,gb){
  if(path==='/my-stats')return recordPage(d);
  if(path==='/guided'||path.startsWith('/guided/'))return guidedPage(path,asset,gb);
  if(path==='/close-reading'||path.startsWith('/close-reading/'))return closeCourse(path,writing,asset,gb);
+ if(path==='/new-testament'||path.startsWith('/new-testament/'))return testamentPage(path,asset,gb,writing,paperLibrary);
  if(path==='/institute'||path.startsWith('/institute/'))return institutePage(path,asset,gb);
  if(path==='/languages'||path.startsWith('/languages/'))return languagePage(path,asset,gb);
  if(path==='/seminary'||path.startsWith('/seminary/'))return seminaryPage(path,writing,asset,gb,paperLibrary);
