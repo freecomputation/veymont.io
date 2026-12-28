@@ -48,6 +48,7 @@ async function asset(path) {
     load(lessons.get(id)).forEach((chapter,i)=>{
       const key=id+'/'+(i+1)
       if ((testament.notes[key]||testament.oldNotes?.[key])) chapter.exposition=load('curriculum/exposition/'+key+'.json')
+      if (testament.further?.[key]) chapter.further=load('curriculum/further/'+key+'.json')
       assets.set('/companions/'+id+'-'+(i+1)+'.json',chapter)
     })
     if (assets.has(path)) return assets.get(path)

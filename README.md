@@ -51,6 +51,8 @@ Choose any of the 27 books or use the [five-year plan](https://veymont.io/new-te
 
 The [Bible reader](https://veymont.io/bible) includes individual commentary on all 7,957 New Testament verses and the 31 verses of [Genesis 1](https://veymont.io/bible/genesis/1#comment-1). Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
 
+From Titus through Revelation, open **Further study** beneath a Veymont entry for a second reading. These 1,209 readings are preserved separately in [curriculum/further](Veymont/curriculum/further). Each verse counts once. Try [Revelation 22:21](https://veymont.io/bible/revelation/22#comment-21).
+
 ## Sermon archive
 
 The [sermon library](https://veymont.io/watch/pulpit) now includes 2,160 historical sermons, 61 addresses, 1,527 expositions, three other historical items and four alternate printings. The 66 original written sermons remain part of the public edition. The hosted school also offers 73 recordings supplied by their publisher. To open historical books locally, install the corresponding source volumes as described in the recovery guide. Subject and doctrine labels are suggested search terms. Opening matches indicate a KJV quotation found in the opening paragraphs.
@@ -63,7 +65,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 489 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 150 (source `3b8c5262a4c010cfc866c62f17eb1d1ac880e308`). The SHA-256 of the separately packaged Veymont.zip is `2f5e0cf87d71e3743a157a953a6bd0a54eb7165940f5c2fdb3ba77ffd2f779cb`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 549 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 151 (source `2e48f63e2006fbe7a31b5716baf216a388aa6299`). The SHA-256 of the separately packaged Veymont.zip is `5d6896bf1feb7e370f8f15a54b6a7ac1a1762437bf05340105c0c39378deda03`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 

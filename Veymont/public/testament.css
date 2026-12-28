@@ -52,11 +52,11 @@
 .nt .nt-text {border-block:3px double #b79a73;margin:2rem 0}
 .nt .nt-text h2 {margin-top:1.1rem}
 .nt .nt-text small {display:inline}
-.nt .nt-verse summary {list-style:none;display:grid;grid-template-columns:2em 1fr auto;gap:.45rem;padding:.6rem 0;color:#322417;font-size:1.24rem;line-height:1.65}
-.nt .nt-verse summary::-webkit-details-marker{display:none}
-.nt .nt-verse summary:after {content:'+';color:#88492f}
-.nt .nt-verse[open] summary:after {content:'−'}
-.nt .nt-verse summary:hover,.nt .nt-speaking,.nt .nt-verse[open] {background:#ecdbb785}
+.nt .nt-verse>summary {list-style:none;display:grid;grid-template-columns:2em 1fr auto;gap:.45rem;padding:.6rem 0;color:#322417;font-size:1.24rem;line-height:1.65}
+.nt .nt-verse>summary::-webkit-details-marker{display:none}
+.nt .nt-verse>summary:after {content:'+';color:#88492f}
+.nt .nt-verse[open]>summary:after {content:'−'}
+.nt .nt-verse>summary:hover,.nt .nt-speaking,.nt .nt-verse[open] {background:#ecdbb785}
 .nt .nt-verse sup {font-size:.94rem;top:0;color:#84442e;align-self:start;text-align:center}
 .nt .christ {color:#9d281c;font-weight:400}
 .nt .nt-tools {padding:.4rem 1.2rem 1rem 3rem;font-size:1.05rem}
@@ -83,7 +83,7 @@
  .nt .nt-nav{font-size:1rem;margin-bottom:1.5rem;justify-content:flex-start}
  .nt .nt-nav+.nt-week{margin-top:0}
  .nt .nt-tools{padding:.3rem .8rem 1rem}
- .nt .nt-verse summary{grid-template-columns:1.42rem 1fr auto;font-size:1.16rem}
+ .nt .nt-verse>summary{grid-template-columns:1.42rem 1fr auto;font-size:1.16rem}
  .nt .nt-list a {flex-wrap:wrap;gap:.18rem;font-size:1.16rem}
  .nt .nt-list small{font-size:1rem}
  .nt .nt-actions,.nt .nt-audio{gap:.5rem}
@@ -92,7 +92,7 @@
 @media print {
  .vm .nt {max-width:none;width:100%}
  .nt .nt-nav,.nt .nt-actions,.nt .nt-end,.nt .nt-tools,.nt .nt-audio,.nt .nt-week,.nt .nt-resume {display:none}
- .nt .nt-verse summary:after{content:''}
+ .nt .nt-verse>summary:after{content:''}
  .nt .print-note{display:block;white-space:pre-wrap}
  .nt .nt-exam{display:block}
  .nt .nt-exam fieldset{break-inside:avoid}

@@ -1951,3 +1951,11 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .return-day{padding-top:1.15rem;margin:2rem 0;border-top:3px double #b7a782;text-align:center}
 .vm .return-day a{display:inline-block;padding:.75rem}
 @media print{.vm .return-day{display:none}}
+
+/* Supplemental readings inherit the page or folio palette, including night mode. */
+.vm .further-study{margin:1.25rem 0 .35rem;border-top:1px solid var(--f-light,#bda575)}
+.vm .further-study>summary{display:list-item;cursor:pointer;min-height:44px;padding:.78rem .45rem .6rem;color:var(--f-red,#713622);font:small-caps 700 1rem/1.25 Georgia,serif;letter-spacing:.06em}
+.vm .further-study>summary span{display:block;margin:.3rem 0 0 1rem;letter-spacing:normal;color:var(--f-ink,#40261a);font:700 1.35rem/1.19 Veymont,Georgia,serif}
+.vm .further-study>summary:hover{background:var(--f-wash,#a27e3617)}
+.vm .further-study>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.vm .further-study[open]>summary{border-bottom:1px solid var(--f-light,#bda575)}

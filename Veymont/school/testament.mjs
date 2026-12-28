@@ -1,7 +1,7 @@
 import {books,guides,testament} from '../.local/data.mjs';
 import {words,listeningChapter} from './reading.mjs';
 import {watchBeside} from './media.mjs';
-import {citationText as cite} from './margins.mjs';
+import {citationText as cite,furtherStudy} from './margins.mjs';
 const root='/new-testament';
 const portable=true;
 const nt=guides.slice(39);
@@ -259,7 +259,7 @@ function recurring(lines,v){
   if(best)return best;
  }
 }
-function closeText(w,range,lines,margin,program,notes){
+function closeText(w,range,lines,margin,program,notes,further){
  const {g,c}=w,ref=display(w),base='/bible/'+g.id+'/'+c;
  const [a,z=a]=range.split('-').map(Number);
  return `<section class="nt-text"><h2>${ref}:${range.replace('-','–')} <small>KJV</small></h2>
@@ -274,7 +274,7 @@ function closeText(w,range,lines,margin,program,notes){
  return `<details id="v${v}" class="nt-verse"><summary><sup>${v}</sup><span>${words(g.id,c,v,line)}</span></summary>
  <div class="nt-tools"><div class="nt-actions">${program?`<button type="button" data-play="${v}">Hear verse ${v}</button>`:''}
  <button type="button" data-ref="${tag}">Add to notes</button><a href="${handle}">Full chapter</a>${portable?'':`<a href="/scripture/${g.id}/${c}/${v}">Research verse</a>`}</div>
- ${note?`<section class="nt-exposition"><p class="eyebrow">Verse commentary &nbsp; · &nbsp; ${tag}</p><h3>${safe(note[0])}</h3>${note.slice(1).map(t=>'<p>'+cite(t)+'</p>').join('')}<a href="${base}#comment-${v}">Read beside the chapter</a></section>`:''}
+ ${note?`<section class="nt-exposition"><p class="eyebrow">Verse commentary &nbsp; · &nbsp; ${tag}</p><h3>${safe(note[0])}</h3>${note.slice(1).map(t=>'<p>'+cite(t)+'</p>').join('')}<a href="${base}#comment-${v}">Read beside the chapter</a>${furtherStudy(further?.[v-1])}</section>`:''}
  ${pair?`<p>Trace <b>“${safe(pair.phrase)}”</b> in ${pair.other.slice(0,4).map(k=>cite(ref+':'+k)).join(', ')}. What changes with the speaker or the subject?</p>`:`<p>Read ${cite(ref+':'+Math.max(1,v-1)+'–'+Math.min(lines.length,v+1))}. What does verse ${v} add to the thought?</p>`}
  ${related?'Compare <span class="nt-refs">'+related+'</span>':''}</div></details>`;
  }).join('')}
@@ -282,7 +282,7 @@ function closeText(w,range,lines,margin,program,notes){
 }
 function reading(w,d,ch,lines,margin,program){
  const r=ch.sessions[d-1],v=ch.discussion.sessions[d-1];
- const body=lines?closeText(w,r.range,lines,margin,program,ch.exposition):'<p>The KJV text and recordings are unavailable in this region. Follow the references in your own King James Bible.</p>';
+ const body=lines?closeText(w,r.range,lines,margin,program,ch.exposition,ch.further):'<p>The KJV text and recordings are unavailable in this region. Follow the references in your own King James Bible.</p>';
 
  return [r.title,r.prompt,body+`<h2>Follow the passage</h2>${r.paragraphs.map(t=>'<p>'+cite(t)+'</p>').join('')}
  <aside class="nt-note"><h3>Compare the witnesses</h3><p>${passage(r.paired)} &nbsp; · &nbsp; ${passage(r.further)}</p><p>${cite(r.prompt)}</p></aside>

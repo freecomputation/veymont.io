@@ -5,7 +5,7 @@ import {bibliography,libraryView,writingSources,requestEdition} from './bibliogr
 import {metadata,privateStudy} from './discovery.mjs';
 import {sermonChapter} from './sermons.mjs';
 import {closeLink,volumeSizes,teachingCopy} from './close.mjs';
-import {margin,marginText,inReader,verseIndex,citationTray,citationText} from './margins.mjs';
+import {margin,marginText,inReader,verseIndex,citationTray,citationText,furtherStudy} from './margins.mjs';
 import {annotatedChapters,ornament,bookOpening,chapterCrown,chapterGrid,settings,words,stacks,bookList,psalmHeading,stanza,chapterPlayer,audioPage} from './reading.mjs';
 import {theatre,watchBeside} from './media.mjs';
 import {view,readingProgress,record,journeyNotebook} from './path.mjs';
@@ -280,6 +280,7 @@ function notesBeside(title,id,k,companion){
  const lesson=nt?'/new-testament/'+id+'/'+k+'/'+day+'#v'+(i+1):'/close-reading/'+id+'/'+k+'/'+day;
  return `<section class="f-leaf" id="comment-${i+1}" tabindex="-1"><header><a class="f-reference" href="#v${i+1}">${ref}</a><h3>${esc(heading)}</h3></header>
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
+ ${furtherStudy(companion.further?.[i])}
  <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="${lesson}">Study the passage</a></div>
  ${i===0&&previous?move(+k-1,previous,'Previous chapter’s commentary'):''}
  ${i===rows.length-1&&following?move(+k+1,1,'Next chapter’s commentary'):''}

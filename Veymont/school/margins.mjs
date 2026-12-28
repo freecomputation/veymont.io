@@ -15,6 +15,12 @@ export function citationText(value){
   return '<a class="citation" href="/bible/'+g.id+'/'+c+(a?'#v'+a:'')+'">'+label+'</a>';
  });
 }
+export function furtherStudy(row){
+ if(!row)return '';
+ const [heading,...paragraphs]=row;
+ return '<details class="further-study"><summary>Further study <span>'+safe(heading)+'</span></summary>'+
+  paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')+'</details>';
+}
 export const citationTray=`<dialog id="citation" class="margin" aria-labelledby="citation-name" hidden>
  <div class="tray-head"><div class="margin-bar"><h2 id="citation-name"></h2><button type="button" autofocus id="citation-close">Close</button></div></div>
  <div class="tray-scroll" id="citation-page" tabindex="0">
