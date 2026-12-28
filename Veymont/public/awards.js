@@ -18,14 +18,15 @@
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const each=(x,fn)=>obj(x)&&Object.entries(x).every(([i,v])=>fn(i,v));
  const int=(n,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+ const validForm=n=>int(n,999999)||int(n,1999999)&&n>1000000;
  const date=x=>int(x,8640000000000000)&&x>0;
  const level=k=>/^[123]$/.test(k),bytes=x=>new TextEncoder().encode(x).length;
  const clean=()=>({version:1,read:{},results:{},drafts:{},papers:{},awarded:{}});
  function validate(x){
   return obj(x)&&Object.keys(x).length===6&&x.version===1&&
    each(x.read,(id,v)=>tests.get(id)?.read&&v===true)&&
-   each(x.results,(id,v)=>tests.has(id)&&obj(v)&&Object.keys(v).length===5&&int(v.best,size(id))&&int(v.last,v.best)&&int(v.form,999999)&&int(v.count)&&v.count>0&&date(v.date))&&
-   each(x.drafts,(id,v)=>tests.has(id)&&obj(v)&&Object.keys(v).length===2&&int(v.form,999999)&&Array.isArray(v.answers)&&v.answers.length===size(id)&&v.answers.every(a=>Number.isInteger(a)&&a>=-1&&a<=3))&&
+   each(x.results,(id,v)=>tests.has(id)&&obj(v)&&Object.keys(v).length===5&&int(v.best,size(id))&&int(v.last,v.best)&&validForm(v.form)&&int(v.count)&&v.count>0&&date(v.date))&&
+   each(x.drafts,(id,v)=>tests.has(id)&&obj(v)&&Object.keys(v).length===2&&validForm(v.form)&&Array.isArray(v.answers)&&v.answers.length===size(id)&&v.answers.every(a=>Number.isInteger(a)&&a>=-1&&a<=3))&&
    each(x.papers,(k,t)=>level(k)&&typeof t==='string'&&!t.includes('\0')&&t.length<=524288&&bytes(t)<=524288)&&each(x.awarded,(k,v)=>level(k)&&date(v));
  }
  window.validIndependent=validate;
@@ -98,20 +99,22 @@
     if((updated.read!==s.read||updated.results!==s.results)&&localStorage.getItem(main)===baseRaw){
      updated=dateNewAwards(f,f,s,updated);
     }
-    const value=JSON.stringify(updated);localStorage.setItem(key,value);s=updated;raw=value;tell('');return true;
+    const notify=updated.read!==s.read||updated.awarded!==s.awarded;
+    const value=JSON.stringify(updated);localStorage.setItem(key,value);s=updated;raw=value;tell('');
+    if(notify)window.dispatchEvent(new Event('veymont:student-update'));
+    return true;
    }catch{tell('Could not save. Check browser storage and download a separate copy of your work.');return false}
  }
  function store(section,id,val){
    const group={...s[section]};if(val===null)delete group[id];else group[id]=val;
    return persist({...s,[section]:group});
  }
- const examUrl=(id,form)=>root+'/check/'+id+(form?'?form='+form:'');
- const successor=id=>s.drafts[id]?.form??(((s.results[id]?.form??-1)+1)%1000000);
+ const examUrl=(id,form)=>root+'/check/'+id+(form!=null?'?form='+form:'');
+ const successor=id=>s.drafts[id]?.form;
  const detail=(r,len)=>r?(pass(r.best,len)?'Passed':'Review needed')+' · Best '+r.best+'/'+len+' · Last '+r.last+'/'+len+' · '+r.count+(r.count===1?' attempt':' attempts'):'Not yet taken';
  const annual=i=>{
    const draft=Object.keys(f.drafts||{}).find(k=>+k[0]===i);
-   const form=draft?+draft[2]:((f.results[i]?.form??-1)+1)%6;
-   return root+(i===5?'/final':'/'+i+'/exam')+(form?'?form='+form:'');
+   return root+(i===5?'/final':'/'+i+'/exam')+(draft?'?form='+draft.slice(2):'');
  };
  function checklist(n){
   const list=[];
@@ -224,6 +227,20 @@
   if(draft)draft.value=s.papers[draft.dataset.level]||'';
   for(const e of all('[data-ia-done]'))e.checked=!!s.read[e.dataset.iaDone];
  }
+ window.addEventListener('veymont:student-sync',()=>{
+  if(blocked)return;
+  try{
+   const updated=localStorage.getItem(key);
+   if(updated===raw&&localStorage.getItem(main)===baseRaw)return;
+   const after=updated===null?clean():JSON.parse(updated);
+   if(!validate(after)||['papers','drafts'].some(k=>JSON.stringify(after[k])!==JSON.stringify(s[k]))){
+    recheck();return;
+   }
+   // Do not reinitialize the paper field or exam. They may be in use.
+   read();refresh();
+   for(const e of all('[data-ia-done]'))e.checked=!!s.read[e.dataset.iaDone];
+  }catch{tell('Check the updated record before saving more work.')}
+ });
  window.addEventListener('storage',e=>{if(!e.key||e.key===key||e.key===main)recheck()});
  window.addEventListener('pageshow',e=>{if(e.persisted&&!blocked)recheck()});
  for(const e of all('[data-ia-done]')){
@@ -231,9 +248,11 @@
    e.onchange=()=>{if(store('read',id,e.checked?true:null))refresh();else e.checked=!e.checked};
  }
  if(by('ia-clear'))by('ia-clear').onclick=()=>{
-  if(!confirm('Remove independent marks, scores and optional papers on this device? Keep a notebook backup first.'))return;
-  if(blocked||localStorage.getItem(key)!==raw){tell('Reload to check the current record before clearing.');return}
-  localStorage.removeItem(key);location.reload();
+  if(!confirm('Remove independent marks, scores, exam history, awards and optional papers from this browser? Your four-year work stays. Synced marks can return when diploma sync is on. Save a notebook backup first.'))return;
+  try{
+   if(blocked||localStorage.getItem(key)!==raw){tell('Reload to check the current record before clearing.');return}
+   window.veymontClearProgram(key,raw);location.reload();
+  }catch{tell('Unable to clear this browser’s record. Check the student portal and browser storage before trying again.')}
  };
  if(by('ia-transcript'))by('ia-transcript').onclick=()=>{
    const closed=all('.ia-sheet:not([open])');closed.forEach(d=>d.open=true);
@@ -362,10 +381,12 @@
  function restart(){
   if(s.drafts[id]&&!confirm('Start over at question one? Your unfinished answers for this exam will be cleared. Recorded scores stay.'))return;
   if(s.drafts[id]&&!store('drafts',id,null))return;
-  location.assign(examUrl(id,(index+1)%1000000));
+  const next=1000001+Math.floor(Math.random()*999999);
+  location.assign(examUrl(id,next===index?(next===1999999?1000001:next+1):next));
  }
  const reset=by('ia-restart');reset.onclick=restart;
  if(pending&&pending.form!==index){
+   if(!location.search){location.replace(examUrl(id,pending.form));return}
    const alert=el('p','An unfinished attempt is saved. ');alert.append(el('a','Resume that attempt',examUrl(id,pending.form)),document.createTextNode(' or start over above.'));
    exam.before(alert);exam.hidden=true;return;
  }
@@ -397,12 +418,15 @@
     const next={...s,drafts:{...s.drafts},results:{...s.results,[id]:{best,last:r.score,count:(prev?.count||0)+1,form:index,date:Date.now()}}};
     delete next.drafts[id];
     const saved=persist(next);
+    if(saved&&!window.veymontRecordExam?.({id,form:index,date:next.results[id].date,score:r.score,total:r.total,
+      missed:[...new Set(r.review.filter(q=>!q.ok).map(q=>q.study))]}))window.dispatchEvent(new Event('veymont:student-update'));
     button.hidden=true;reset.disabled=false;result.hidden=false;
     result.replaceChildren(el('h2',r.score+' of '+r.total+' · '+(r.passed?'Passed':'Review needed')),el('p',saved?'Recorded. Your best score is '+best+' of '+r.total+'.':'Unable to save. Copy this result and check your browser storage.'),el('a',first?'See first missed question':'Read the explanations','#q-'+(first||1)));
     const actions=el('div','');actions.className='actions';
     const nextStep=checklist(tests.get(id).n).find(x=>!x.ok);
     actions.append(action('Retake from the beginning',restart,'primary'),el('a','My diplomas',root+'/awards'));
     if(nextStep&&saved&&pass(best,r.total))actions.append(el('a','Continue · '+nextStep.title,nextStep.url));
+    if(first)window.veymontReviewPlan?.(result,r);
     result.append(actions);refresh();result.focus();
    }catch{
     button.disabled=reset.disabled=false;button.textContent='Try marking again';fields.forEach(f=>f.disabled=false);

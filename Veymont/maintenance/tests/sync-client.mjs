@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { existsSync,readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
-import { unpack, publicPosition, mergePositions } from '../school/progress.mjs';
+import { unpack, publicPosition, mergePositions, studentRecords } from '../school/progress.mjs';
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const source=read('public/sync.js');
+const student=read(existsSync(new URL('../public/student.js',import.meta.url))?'public/student.js':'../public/student.js');
 // In a preservation kit the optional sync example lives under maintenance/.
 const player=read(existsSync(new URL('../public/resume.js',import.meta.url))?'public/resume.js':'../public/resume.js');
 const fixture=(n,offset)=>Array.from({length:n},(_,i)=>(i+offset).toString(16).padStart(32,'0'));
@@ -41,6 +42,7 @@ function browser(remote,initial={},panel=true){
  function ledger(opts){
   const copy=structuredClone(remote);
   if(copy.data&&opts.headers?.['X-Veymont-Positions']!==copy.userId)delete copy.data.resume;
+  if(copy.data&&opts.headers?.['X-Veymont-Diplomas']!==copy.userId)delete copy.data.diplomas;
   return copy;
  }
  async function fetch(path,opts){
@@ -63,6 +65,8 @@ function browser(remote,initial={},panel=true){
    }
    if(body.data.resume)assert.equal(opts.headers?.['X-Veymont-Positions'],remote.userId);
    if(body.data.resume||remote.data?.resume)body.data.resume=mergePositions(remote.data?.resume,body.data.resume);
+   if(body.data.diplomas)assert.equal(opts.headers?.['X-Veymont-Diplomas'],remote.userId);
+   if(remote.data?.diplomas&&!body.data.diplomas)body.data.diplomas=remote.data.diplomas;
    remote.data=body.data;remote.revision++;
    if(controllers.drop){controllers.drop=false;throw Error('lost response')}
   }
@@ -76,6 +80,7 @@ function browser(remote,initial={},panel=true){
  const context={window,document,localStorage,location,fetch,crypto:webcrypto,navigator:{onLine:true},confirm:()=>true,
   AbortController,Event,StorageEvent:class{constructor(type,options){Object.assign(this,{type},options)}},
   setTimeout(fn,ms){timers.set(fn,ms);return fn},clearTimeout(fn){timers.delete(fn)}};
+ runInNewContext(student,context);
  runInNewContext(player,context);
  runInNewContext(source,context);
  async function flush(){
@@ -317,4 +322,49 @@ test('the 100 most recent positions sync without evicting private recordings fro
  assert.equal(b.places.read('local:john/3:0:123').time,1);
  assert.match(b.node('status').textContent,/200 places/);
  assert.doesNotMatch(JSON.stringify(b.requests),/local:|PRIVATE/);
+});
+
+test('two opt-in devices sync diploma and OT records without sending papers, names or unfinished answers',async()=>{
+ const r=cloud(),codec=studentRecords();
+ const sample=(n,score,stamp)=>({
+  'four-years':{version:1,marks:{['w'+n]:true,u1:true},results:{1:{form:1234567,best:11,last:11,date:stamp,count:1}},work:{u1:'PRIVATE'},drafts:{'2-3':[0,2,3]},term:1},
+  independent:{version:1,read:{['case-'+n]:true},results:{'dept-1':{form:1200001,best:score,last:score,date:stamp,count:1}},drafts:{'case-2':{form:1200001,answers:[1,2,3]}},papers:{1:'PRIVATE'+n},awarded:{}},
+  student:{...codec.blank(),old:{[n]:stamp},history:[{id:'dept-1',form:1200001,date:stamp,score,total:10,missed:['dept-1']}]}
+ });
+ const a=browser(r,sample(1,9,1001)),b=browser(r,sample(2,7,1002)),c=browser(r);
+ const toggle=async(x,on=true)=>{
+  const t=x.elements['sync-diplomas'];assert.equal(t.disabled,false);
+  t.checked=on;await t.onchange();await x.flush();
+ };
+ await a.open();assert.ok(!r.data?.diplomas);
+ await toggle(a);assert.equal(r.data.diplomas.weeks.w1,true);
+ await b.open();assert.equal(b.get('four-years').marks.w1,undefined);
+ await toggle(b);await a.click('now');
+ for(const x of [a,b]){
+  assert.deepEqual(x.get('four-years').marks,{u1:true,w1:true,w2:true});
+  assert.equal(x.get('four-years').work.u1,'PRIVATE');
+  assert.deepEqual(x.get('independent').drafts['case-2'].answers,[1,2,3]);
+  assert.equal(x.get('independent').results['dept-1'].best,9);
+  assert.equal(x.get('independent').results['dept-1'].last,7);
+  assert.equal(x.get('independent').results['dept-1'].count,2);
+  assert.deepEqual(x.get('student').old,{1:1001,2:1002});
+  assert.equal(x.get('student').history.length,2);
+  assert.doesNotMatch(JSON.stringify(x.requests),/PRIVATE|answers|drafts|papers/);
+ }
+ assert.equal(b.get('independent').papers[1],'PRIVATE2');
+ assert.ok(codec.allowed(r.data.diplomas));
+ await c.open();assert.equal(c.get('student'),null);
+ await toggle(a,false);b.put('student',{...b.get('student'),reading:{14:1200}});
+ await b.click('now');await a.click('now');assert.equal(a.get('student').reading[14],undefined);
+ a.controllers.offline=true;await toggle(a);a.controllers.offline=false;await a.event('online');assert.equal(a.get('student').reading[14],1200);
+ r.userId='someone-else';await a.event('online');assert.ok(!a.get('sync-v1').diplomas);
+});
+test('the sync codec accepts only published course identifiers, numeric marks and bounded dates',()=>{
+ const f=studentRecords();
+ assert.equal(runInNewContext(student+';studentRecords.toString()',{window:{}}),studentRecords.toString());
+ const data=f.project(null,null,null);
+ assert.ok(f.allowed(data));
+ for(const patch of [{awarded:{4:1}},{weeks:{w145:true}},{read:{'dept-3':true}},{student:{...f.blank(),old:{930:1}}},{student:{...f.blank(),reading:{100:'PRIVATE'}}},{results:{'dept-1':{best:11,last:9,form:0,count:1,date:1}}},{papers:{}}]){
+  assert.ok(!f.allowed({...data,...patch}));
+ }
 });

@@ -44,6 +44,25 @@
  }
  function label(g){return range(g.a,g.z)}
  function target(a,text,path){a.textContent=text;a.href=path}
+ // Diploma study uses a different daily list from the 365-day Bible plan.
+ // A completed chapter can leave another reading or a weekly check pending.
+ function diplomaReading(n,s,date){
+  if(!window.VeymontStudent)return null;
+  try{
+   const student=window.VeymontStudent.load(),schedule=student.plan;
+   const book=JSON.parse(localStorage.getItem('veymont-daybook'));
+   const cache=JSON.parse(localStorage.getItem('veymont-portal-day'));
+   const selected=book?.settings?.track==='diploma'||schedule?.changed>(book?.revised||0);
+   const current=cache?.date===date&&cache.changed===(schedule?.changed||0);
+   const ids=schedule?.assignment?.date===date?schedule.assignment.ids:current?cache.ids:null;
+   const assigned=Array.isArray(ids)&&ids.includes('r'+n);
+   if(!selected&&(!assigned||book?.settings?.track))return null;
+   const marks=JSON.parse(localStorage.getItem('veymont-four-years'))?.marks;
+   const pending=assigned?ids.filter(k=>typeof k==='string'&&/^r[1-9]\d{0,3}$/.test(k)).map(k=>+k.slice(1))
+    .find(i=>i!==n&&i<=1189&&!s.done[i]&&!student.reading[i]&&!marks?.['w'+Math.ceil(i*144/1189)]):null;
+   return {pending,done:s.done[n]||student.reading[n]};
+  }catch{return null}
+ }
  function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
  function saved(s,n){return Boolean(s.done[n])}
  let view=0;
@@ -516,6 +535,23 @@ ${table(['Reading date','Chapters'],days)}</main>
    else{line.textContent='You’ve reached the end of Revelation. This visit could not be saved.';target(go,'Back to the plan',root)}
    target(extra,'All readings',root+'#schedule');return;
   }
+  const diploma=diplomaReading(n,s,o.today);
+  const scheduleLink=article.querySelector?.('.daily-links a[href$="#schedule"],.daily-links a[href$="#today"]');
+  if(scheduleLink)target(scheduleLink,diploma?'My diploma plan':'My schedule',diploma?'/my-study/portal#today':root+'#schedule');
+  if(diploma){
+   get('daily-place').textContent='Independent diplomas · '+names[n]+(diploma.done?' · Completed':'');
+   result.textContent=names[n]+' complete';
+   if(diploma.pending){
+    line.textContent='Your next diploma reading is '+names[diploma.pending]+'.';
+    target(go,'Read '+names[diploma.pending],base+diploma.pending);
+    target(extra,'Student portal','/my-study/portal#today');
+   }else{
+    line.textContent='Check your diploma plan for any remaining assignments or weekly confirmation.';
+    target(go,'Return to my diploma plan','/my-study/portal#today');
+    target(extra,'My Study','/my-study#daybook');
+   }
+   return;
+  }
   if(o.complete){
    result.textContent='You’ve finished the whole Bible';
    line.textContent='All 66 books and 1,189 chapters. Revisit any passage whenever you like.';
@@ -567,6 +603,11 @@ ${table(['Reading date','Chapters'],days)}</main>
    if(!correct){feedback.textContent='Have another look. Open the hint for the verse, then try again.';return}
    const s=read();
    if(!s.done[n]){s.done[n]=plan.dateKey(new Date());save(s)}
+   if(window.VeymontStudent){
+    try{
+     if(window.VeymontStudent.load().plan)window.VeymontStudent.save({reading:{[n]:Date.now()}});
+    }catch{warn()}
+   }
    refresh();help.hidden=true;answer.hidden=false;
    feedback.classList.add('guided-explained');
    feedback.textContent=(assisted?'Let’s read it together. ':'That’s right. ')+get('daily-result').textContent+'.';
@@ -604,7 +645,9 @@ ${table(['Reading date','Chapters'],days)}</main>
  window.setInterval(checkDate,60000);
  window.addEventListener('pageshow',refresh);
  window.addEventListener('storage',e=>{
-  if(e.key===null||e.key==='veymont-curriculum'||e.key===plan.key||(record&&['veymont-guided','veymont-record','veymont-academics'].includes(e.key)))refresh();
+  if(e.key===null||e.key==='veymont-curriculum'||e.key===plan.key||
+    (article&&['veymont-student','veymont-portal-day','veymont-daybook','veymont-four-years'].includes(e.key))||
+    (record&&['veymont-guided','veymont-record','veymont-academics'].includes(e.key)))refresh();
  });
 })();
 

@@ -1,7 +1,7 @@
 import 'server-only';
 import { InputError } from './http';
 import type { SchoolDB } from './database';
-import { unpack, mergePositions, publicPosition, type ResumePositions } from '../../school/progress.mjs';
+import { unpack, studentRecords, mergePositions, publicPosition, type ResumePositions } from '../../school/progress.mjs';
 import books from '../../public/scripture/index.json';
 import chapterMarks from '../../school/milestones.json';
 import seminarMarks from '../../school/places.json';
@@ -82,6 +82,7 @@ function validField(key:string, o:unknown) {
     case 'study-location': return location(o,'courses');
     case 'close-location': return location(o,'close-reading');
     case 'bookmarks': return bookmarks(o);
+    case 'diplomas': return studentRecords().allowed(o);
     case 'resume': return resumePositions(o);
     case 'receipts':
       return object(o) && Object.keys(o).length <= 128 && Object.entries(o).every(
@@ -119,6 +120,10 @@ export async function saveProgress(db:SchoolDB,userId:string,body:Fields) {
   // both sets of verified milestones even when the arriving device is empty.
   const merged = {...data};
   // A client that does not sync playback positions must leave them alone.
+  // A browser without per-device consent must not erase another browser's diploma record.
+  if (prior.data?.diplomas) {
+    merged.diplomas=data.diplomas ? studentRecords().merge(prior.data.diplomas,data.diplomas) : prior.data.diplomas;
+  }
   const oldPlaces=prior.data?.resume;
   if(resumePositions(oldPlaces)||resumePositions(data.resume)){
     merged.resume=mergePositions(oldPlaces as ResumePositions|undefined,data.resume as ResumePositions|undefined);

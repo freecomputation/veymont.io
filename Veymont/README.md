@@ -174,3 +174,9 @@ Visit /curriculum/awards for remaining requirements, transcript printing and ear
 Keep school/independent.mjs, school/foundations-checks.mjs and school/higher-studies.mjs with the four-year syllabus, examinations and curriculum. The portable server marks the assessments locally. The browser runs public/awards.js and public/four-years.js.
 
 Keep the three marked specimens in public/diplomas with Pinyon Script and its SIL Open Font License. After a level is complete, the browser uses its artwork to prepare the named preview, one-page Letter PDF and print copy on the student’s device. The personal name is never added to the school archive.
+
+## Student portal and Old Testament studies
+
+Open /my-study/portal to schedule diploma work, review marks or print a transcript. It uses public/student.js and public/portal.js. The portable edition keeps these records in this browser. Use a notebook backup to transfer work. Keep school/rigor.mjs, school/rigor-questions.mjs and the original papers so a saved form still opens. The 34 assessments draw from subject-specific pools across 2,908 questions. An individual retake can include earlier questions.
+
+Open /old-testament to study 39 books in five divisions. Each book has a paired-passage seminar. Each of the 929 chapters has a reading check. Keep school/old.mjs, public/old.js and the close readings together. The longer verse commentary is a separate work in progress. This edition includes Genesis 1–25 alongside the complete New Testament series.

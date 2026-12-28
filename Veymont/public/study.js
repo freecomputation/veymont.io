@@ -161,7 +161,7 @@ function daybookPlan({date,settings,prior,bible,school,academic,marks,practice,c
  const school=window.dailyBible,page=get('my-study'),form=get('today-form');
  const canon=JSON.parse(page.dataset.canon),titles=JSON.parse(page.dataset.lessons),subjects=JSON.parse(panel.dataset.subjects);
  const defaults={track:'bible',minutes:45,level:2,subject:0};
- const valid=p=>p&&['bible','nt','guided'].includes(p.track)&&[15,30,45,60].includes(p.minutes)&&[1,2,3].includes(p.level)&&Number.isInteger(p.subject)&&p.subject>=0&&p.subject<=11;
+ const valid=p=>p&&['bible','nt','guided','diploma','old'].includes(p.track)&&[15,30,45,60].includes(p.minutes)&&[1,2,3].includes(p.level)&&Number.isInteger(p.subject)&&p.subject>=0&&p.subject<=11;
  const key='veymont-daybook',notice=get('today-notice');
  function read(k,fallback){
   const raw=localStorage.getItem('veymont-'+k);
@@ -171,24 +171,37 @@ function daybookPlan({date,settings,prior,bible,school,academic,marks,practice,c
   const e=document.createElement(tag);e.textContent=label;return e;
  }
  let displayed='',initialized=false;
+ window.addEventListener("veymont:student-sync",()=>refresh());
  function refresh(replace){
   const date=school.dateKey(new Date());
   let settings=replace||defaults;
   try{
    const saved=replace?null:read('daybook',null);
    if(saved)settings=saved.settings;
+   const schedule=window.VeymontPortal?.schedule();
+   if(!replace&&schedule&&(schedule.changed>(saved?.revised||0)||settings.track==='diploma'))settings={...settings,track:'diploma',minutes:schedule.minutes};
    if(!valid(settings))throw Error('Settings unavailable');
    const bible=school.read(),marks=read('academics',{}),practice=read('guided',{lessons:{}});
    if(!bible||!practice?.lessons||typeof practice.lessons!=='object'||Array.isArray(practice.lessons))throw Error('Reading unavailable');
    const p=read('curriculum',null);
    let calendar=null;
-   if(p&&!settings.subject&&settings.level>1){
+   if(p&&!['old','diploma'].includes(settings.track)&&!settings.subject&&settings.level>1){
     if(!['scripture','ministry','history'].includes(p.path)||![1,2,3,4].includes(p.years)||!['any','weekdays'].includes(p.days)||
       typeof p.start!=='string'||!/^\d{4}-\d\d-\d\d$/.test(p.start)||p.start<'1900-01-01'||p.start>'9995-12-31'||new Date(p.start).toISOString().slice(0,10)!==p.start)throw Error('Calendar unavailable');
     calendar=schoolCalendar(p,subjects,window.academicProgress);
    }
-   const plan=daybookPlan({date,settings,prior:saved,bible,school,academic:window.academicProgress,marks,practice,canon,titles,subjects,calendar});
-   const value=JSON.stringify({settings,date,ids:plan.ids});
+   const diploma=settings.track==='diploma',old=settings.track==='old';
+   let plan;
+   if(diploma)plan=window.VeymontPortal.today(settings.minutes,!!replace);
+   else if(old){
+    const completed=window.VeymontStudent.load().old,rows=[];
+    for(const [slug,name,verses] of canon.slice(0,39))verses.forEach((len,i)=>{
+     const n=rows.length+1;
+     rows.push({id:'ot'+n,n,kind:'Old Testament study',label:(slug==='psalms'?'Psalm':name)+' '+(i+1),minutes:Math.ceil(len/6)+12,href:'/old-testament/'+slug+'/'+(i+1),done:!!completed[n]});
+    });
+    plan=diplomaDay(rows,settings.minutes,saved?.date===date?saved.ids:null);
+   }else plan=daybookPlan({date,settings,prior:saved,bible,school,academic:window.academicProgress,marks,practice,canon,titles,subjects,calendar});
+   const value=JSON.stringify({settings,date,ids:plan.ids,revised:plan.plan?.changed||schedule?.changed||0});
    if(value!==JSON.stringify(saved))localStorage.setItem(key,value);
    const list=get('today-list'),go=get('today-go'),now=new Date();
    list.replaceChildren();
@@ -212,6 +225,15 @@ function daybookPlan({date,settings,prior,bible,school,academic,marks,practice,c
    go.href=next?.href||'/my-stats#transcript';
    go.textContent=next?(plan.pending.length===plan.chosen.length?'Begin today’s study':'Continue today’s study'):'View study record';
    get('today-next').textContent=plan.next?'Next reading · '+plan.next.label:'';
+   if(diploma){
+    const link=get('today-go').parentNode.querySelector('a[href^="/guided/plan#schedule"],a[data-portal]');
+    if(link){link.dataset.portal='1';link.href='/my-study/portal';link.textContent='Calendar and transcript'}
+    if(!plan.active)get('today-heading').textContent='Next study day · Study ahead';
+    if(!next){go.href='/my-study/portal';go.textContent='Open student portal'}
+   }else{
+    const link=get('today-go').parentNode.querySelector('a[data-portal]');
+    if(link){link.href='/guided/plan#schedule';link.textContent='Bible schedule';delete link.dataset.portal}
+   }
    if(!initialized||replace||!get('today-settings').open)for(const k of Object.keys(defaults))form.elements[k].value=String(settings[k]);
    if(!initialized)get('ms-plans').open=false;
    displayed=date;initialized=true;
@@ -240,7 +262,7 @@ function daybookPlan({date,settings,prior,bible,school,academic,marks,practice,c
  refresh();
  window.addEventListener('pageshow',()=>refresh());
  window.addEventListener('storage',e=>{
-  if(!e.key||[key,school.key,'veymont-guided','veymont-academics','veymont-curriculum'].includes(e.key))refresh();
+  if(!e.key||[key,'veymont-student','veymont-four-years','veymont-independent',school.key,'veymont-guided','veymont-academics','veymont-curriculum'].includes(e.key))refresh();
  });
  const rollover=()=>{if(!document.hidden&&school.dateKey(new Date())!==displayed)refresh()};
  document.addEventListener('visibilitychange',rollover);

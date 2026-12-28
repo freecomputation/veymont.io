@@ -121,7 +121,7 @@
    Object.entries(v.notes).every(([id,n])=>/^[a-z0-9-]{1,100}$/.test(id)&&typeof n==='string'&&n.length<=8000&&!n.includes('\0'))
  };
  var deskKeys=['archive-bookmarks','course-record','dark','entries','folios','last','memory-history','path-pace','projects','read','size'];
- var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan','curriculum','four-years','independent','institute']);
+ var keys=deskKeys.concat(['place','chapter','journal','study-location','collections','shelves','writing','close-location','guided','record','daily','academics','academic-plan','curriculum','four-years','independent','student','institute']);
  for(var i=1;i<=total;i++)keys.push('response-'+i);
  function deskData(){
   var data={};
@@ -146,6 +146,7 @@
    if(key==='dark')return typeof v==='boolean';
    if(key==='academics')return !!v&&typeof v==='object'&&!Array.isArray(v)&&Object.entries(v).every(([k,n])=>
     /^(?:(?:[1-9]|1[01])-(?:[1-9]|1[0-8])|s[1-6]-(?:[1-7]|1[78])|l[1-3]-(?:[1-9]|1[0-2]|17)|t(?:[1-9]\d?|1\d\d|2[0-5]\d|260)-(?:[1-5]|17)|b(?:[1-9]|1\d|2[0-7])-[12]|d(?:[1-9]|1[0-4])-1)$/.test(k)&&Number.isInteger(n)&&n>=1&&n<=(k.endsWith('-17')?(k.startsWith('t')?5:8):1));
+   if(key==='student')return window.VeymontStudent?.valid(v)===true;
    if(key==='independent')return window.validIndependent?.(v)===true;
    if(key==='four-years')return window.validFourYears?.(v)===true;
    if(key==='curriculum')return !!v&&typeof v==='object'&&Object.keys(v).length===4&&['scripture','ministry','history'].includes(v.path)&&
@@ -232,6 +233,7 @@
     result.institute.body=file.institute.body;
    }
   }
+  if(file.student&&here.student)result.student=window.VeymontStudent.join(here.student,file.student);
   if(file.independent&&here.independent)result.independent=window.combineIndependent(file.independent,here.independent);
   if(file['four-years']&&here['four-years'])result['four-years']=window.combineFourYears(file['four-years'],here['four-years']);
   if(file.academics&&here.academics){
@@ -289,6 +291,7 @@
   function sermons(f){return Object.keys(notes(f)).filter(function(k){return k.indexOf('sermon-')===0}).length}
   row('Daily chapters',function(f){return count(f.data.daily&&f.data.daily.done)});
   row('Subject lessons, exams and papers',function(f){return count(f.data.academics)});
+  row('Study calendar, chapter marks and exam history',function(f){return f.data.student?1:0});
   row('Independent diploma results and private papers',function(f){return f.data.independent?1:0});
   row('Four-year course record and writing',function(f){return f.data['four-years']?1:0});
   row('Living School schedule',function(f){return f.data.curriculum?1:0});

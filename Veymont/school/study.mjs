@@ -1,3 +1,4 @@
+import {portalData,portalLink} from './portal.mjs';
 import {assets,guides,guided,closeReadings,themes} from '../.local/data.mjs';
 import {dailyCard} from './guided.mjs';
 import {citationText,citationTray} from './margins.mjs';
@@ -27,6 +28,7 @@ function line(key,area,path,initial,description){
 
 export function myStudy(gb=false){
  const body=`<div id="my-study" data-canon="${data(canon)}" data-lessons="${data(titles)}">
+ ${portalData}
  <header class="frontis jerome"><div>
  <p class="eyebrow" id="ms-welcome">Welcome to Veymont</p><h1>My Study</h1>
  <p id="ms-intro">Take a little time with a passage. You can pick up here when you return.</p>
@@ -43,7 +45,7 @@ export function myStudy(gb=false){
  <button type="button" id="erase-places" class="text-button">Clear saved places</button>
  <a href="/my-stats#record-page">Study record</a>
  </details></section>
- <nav class="vm-tools-row" aria-label="Study tools"><a href="/offline">Offline shelf</a><a href="/my-stats">Study record</a></nav>
+ <nav class="vm-tools-row" aria-label="Study tools">${portalLink}<a href="/offline">Offline shelf</a><a href="/my-stats">Study record</a></nav>
  <section id="daybook" hidden aria-labelledby="today-heading" data-subjects="${data(subjects)}">
  <header><div><p id="today-date" class="eyebrow"></p><h2 id="today-heading">Today’s study</h2></div><a href="/my-stats#transcript">My transcript</a></header>
  <p id="today-total" role="status"></p>
@@ -53,17 +55,18 @@ export function myStudy(gb=false){
  <p id="today-next" class="small"></p>
  <details id="today-settings"><summary>Choose my study plan</summary>
  <form id="today-form">
- <label>Daily reading<select name="track"><option value="bible">Through the Bible</option><option value="nt">New Testament studies</option><option value="guided">Guided Study</option></select></label>
+ <label>Daily reading<select name="track"><option value="bible">Through the Bible</option><option value="diploma">Independent diplomas</option><option value="old">Old Testament studies</option><option value="nt">New Testament studies</option><option value="guided">Guided Study</option></select></label>
  <label>Time available<select name="minutes"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
  <label>Study intensity<select name="level"><option value="1">One reading session</option><option value="2">Reading and coursework</option><option value="3">In-depth study and practice</option></select></label>
  <label>Preferred subject<select name="subject"><option value="0">Curriculum or next course</option>${subjects.map(([id,,title])=>'<option value="'+id+'">'+title+'</option>').join('')}</select></label>
- <p class="small">The time is a guide. Your reading comes first. A longer assignment can take more than one sitting. A subject choice changes the suggested lessons here, leaving your course calendars intact. These preferences stay in this browser.</p>
+ <p class="small">For a diploma, set your study days in the <a href="/my-study/portal#calendar">student portal</a>. Subject and intensity apply to the other reading plans. The time is a guide. Your reading comes first. A longer assignment can take more than one sitting. A subject choice changes the suggested lessons here, leaving your course calendars intact. These preferences stay in this browser.</p>
  <div><button class="primary" type="submit">Save plan</button> <button type="button" id="today-reset">Use default plan</button></div></form>
  </details><p role="status" class="small" id="today-notice"></p>
  </section>
- <section class="term-resume fm-study"><h2><a href="/curriculum">Independent diplomas</a></h2><p>Follow three levels, beginning with the four-year curriculum. All exams are open-book.</p><a data-ia-next href="/curriculum/1/1">Begin Year 1</a> &nbsp; · &nbsp; <a href="/curriculum/awards">My diplomas</a></section>
+ <section class="term-resume fm-study"><h2><a href="/curriculum">Independent diplomas</a></h2><p>Plan your diploma studies, check results and review missed subjects in the <a href="/my-study/portal">student portal</a>. All exams are open-book.</p><a data-ia-next href="/curriculum/1/1">Begin Year 1</a> &nbsp; · &nbsp; <a href="/curriculum/awards">My diplomas</a></section>
  <div id="ms-other"><details id="ms-plans" open><summary>Other reading plans</summary>
  ${dailyCard()}
+ <section class="term-resume"><h2><a href="/old-testament">School of Old Testament Studies</a></h2><p>Genesis through Malachi in 929 chapter studies.</p></section>
  <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p data-nt-report>Five days a week, from Matthew to Revelation.</p><a href="/new-testament/plan">See my plan</a></section>
  </details></div>
  <nav class="study-shortcuts" aria-label="My study shortcuts">

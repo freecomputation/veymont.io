@@ -8,6 +8,7 @@
  const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const entries=(o,check)=>obj(o)&&Object.entries(o).every(([k,v])=>check(k,v));
  const bounded=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+ const validForm=n=>bounded(n,5)||bounded(n,1999999)&&n>1000000;
  const workId=k=>/^[upy][1-9]\d?$/.test(k)&&+k.slice(1)<={u:36,p:12,y:4}[k[0]];
  const enough=(k,v)=>typeof v==='string'&&(v.match(/\S+/g)||[]).length>=(k[0]==='u'?20:50);
  const length=y=>+y===5?24:12;
@@ -16,10 +17,30 @@
    entries(o.work,(k,v)=>workId(k)&&typeof v==='string'&&v.length<=(k[0]==='u'?12000:60000)&&!v.includes('\0'))&&
    entries(o.marks,(k,v)=>v===true&&(/^w[1-9]\d{0,2}$/.test(k)&&+k.slice(1)<=144||workId(k)&&enough(k,o.work[k])))&&
    entries(o.results,(k,r)=>/^[1-5]$/.test(k)&&obj(r)&&Object.keys(r).length===5&&bounded(r.count,1000000)&&r.count>0&&
-    bounded(r.best,length(k))&&bounded(r.last,r.best)&&bounded(r.form,5)&&Number.isSafeInteger(r.date)&&r.date>0&&r.date<8640000000000000)&&
-   entries(o.drafts,(k,v)=>/^[1-5]-[0-5]$/.test(k)&&Array.isArray(v)&&v.length===length(k[0])&&v.every(a=>typeof a==='number'&&bounded(a+1,4)));
+    bounded(r.best,length(k))&&bounded(r.last,r.best)&&validForm(r.form)&&Number.isSafeInteger(r.date)&&r.date>0&&r.date<8640000000000000)&&
+   entries(o.drafts,(k,v)=>/^[1-5]-(?:[0-5]|1\d{6})$/.test(k)&&validForm(+k.slice(2))&&Array.isArray(v)&&v.length===length(k[0])&&v.every(a=>typeof a==='number'&&bounded(a+1,4)));
  }
  window.validFourYears=valid;
+ // An exam is recorded in two places. Remove only this program's attempts
+ // from the local transcript, retaining the calendar and other courses.
+ window.veymontClearProgram=(program,expected)=>{
+  if(program!==key&&program!=='veymont-independent')throw Error('Unknown program');
+  const historyKey='veymont-student',previous=localStorage.getItem(historyKey);
+  let updated=previous;
+  if(previous!==null){
+   const student=JSON.parse(previous);
+   if(!window.VeymontStudent?.valid(student))throw Error('Check student record');
+   const keep=student.history.filter(h=>h.id.startsWith('year-')!==(program===key));
+   if(keep.length!==student.history.length)updated=JSON.stringify({...student,history:keep});
+  }
+  if(localStorage.getItem(program)!==expected||localStorage.getItem(historyKey)!==previous)throw Error('Record changed');
+  if(updated!==previous)localStorage.setItem(historyKey,updated);
+  try{localStorage.removeItem(program)}
+  catch(error){
+   if(updated!==previous&&localStorage.getItem(historyKey)===updated)localStorage.setItem(historyKey,previous);
+   throw error;
+  }
+ };
  window.combineFourYears=(file,local)=>{
   const result={...local,work:{...file.work,...local.work},marks:{...file.marks,...local.marks},
    drafts:{...file.drafts,...local.drafts},results:{...file.results,...local.results}};
@@ -31,6 +52,29 @@
    if(previous)result.results[k]={...(r.date>previous.date?r:previous),count:Math.max(r.count,previous.count),best:Math.max(r.best,previous.best)};
   }
   return result;
+ };
+ // Both examination clients use the same ranked, section-specific
+ // recommendations. Only subject IDs go into the academic history.
+ window.veymontReviewPlan=(box,result)=>{
+  const groups=new Map();
+  for(const [i,q] of result.review.entries()){
+   if(q.ok)continue;
+   const href=q.practice||q.unit;
+   if(!groups.has(href))groups.set(href,{title:q.title||q.ref?.text||'Review this lesson',href,items:[]});
+   groups.get(href).items.push(i+1);
+  }
+  if(!groups.size)return;
+  const intro=document.createElement('h3'),list=document.createElement('ol');
+  intro.textContent=result.passed?'For further study':'Before your next attempt';
+  for(const g of [...groups.values()].sort((a,b)=>b.items.length-a.items.length)){
+   const li=document.createElement('li'),a=document.createElement('a');
+   a.textContent=g.title;a.href=g.href;a.target='_blank';a.rel='noopener';
+   li.append(a,' · '+(g.items.length===1?'Question ':'Questions ')+g.items.join(', '));list.append(li);
+  }
+  const note=document.createElement('p');
+  note.textContent='Start with the first reading. Compare your choice with the explanation for each listed question. Review opens in a new tab.';
+  const record=document.createElement('a');record.href='/my-study/portal#review';record.textContent='My review subjects';
+  box.append(intro,note,list,record);
  };
  if(!page&&!start)return;
  const notice=by('fm-status'),form=by('fm-exam');
@@ -68,8 +112,7 @@
  const target=y=>base+(+y===5?'/final':'/'+y+'/exam');
  function examUrl(y){
   const open=Object.keys(state.drafts).find(id=>+id[0]===y);
-  const n=open?+open[2]:state.results[y]?(state.results[y].form+1)%6:0;
-  return target(y)+(n?'?form='+n:'');
+  return target(y)+(open?'?form='+open.slice(2):'');
  }
  function nextTerm(t){
   const y=Math.ceil(t/3),term=(t-1)%3+1,url=base+'/'+y+'/'+term,lead='Year '+y+' · Term '+term+' · ';
@@ -138,6 +181,21 @@
   }catch{/* storage may be disabled */}
   locked=true;warn('Your four-year record changed in another tab. Copy any edits, then reload before recording more work.');
  }
+ // A sync only replaces marks and scores. Keep inputs and radio choices
+ // live, and refuse to overwrite unsaved work or another tab’s draft.
+ window.addEventListener('veymont:student-sync',()=>{
+  if(locked)return;
+  try{
+   const updated=localStorage.getItem(key);
+   if(updated===raw)return;
+   const after=updated===null?empty():JSON.parse(updated);
+   if(!valid(after)||['drafts','work'].some(k=>JSON.stringify(after[k])!==JSON.stringify(state[k]))){
+    external();return;
+   }
+   state=after;raw=updated;refresh();
+   for(const box of all('[data-read]'))box.checked=!!state.marks[box.dataset.read];
+  }catch{warn('Check the updated record before saving more work.')}
+ });
  window.addEventListener('storage',e=>{if(!e.key||e.key===key)external()});
  window.addEventListener('pageshow',e=>{if(e.persisted)external()});
  refresh();
@@ -149,7 +207,7 @@
   box.onchange=()=>{
    state.term=Math.ceil(+id.slice(1)/12);
    if(box.checked)state.marks[id]=true;else delete state.marks[id];
-   if(save()){refresh();window.dispatchEvent?.(new Event('veymont-four-updated'))}else{box.checked=!box.checked;if(box.checked)state.marks[id]=true;else delete state.marks[id]}
+   if(save()){refresh();window.dispatchEvent?.(new Event('veymont-four-updated'));window.dispatchEvent?.(new Event('veymont:student-update'))}else{box.checked=!box.checked;if(box.checked)state.marks[id]=true;else delete state.marks[id]}
   };
  }
  for(const panel of all('[data-work]')){
@@ -188,20 +246,26 @@
  }
  if(by('fm-print'))by('fm-print').onclick=()=>window.print();
  if(by('fm-clear'))by('fm-clear').onclick=()=>{
-  if(!window.confirm('Clear all four-year work, including drafts and scores, from this browser?'))return;
+  if(!window.confirm('Clear four-year work, drafts, scores and annual exam history from this browser? Synced marks can return when diploma sync is on. Save a notebook backup first.'))return;
   try{
-   if(localStorage.getItem(key)!==raw){warn('The record changed in another tab. Reload before clearing.');return}
-   localStorage.removeItem(key);location.reload();
-  }catch{warn('Unable to clear this browser’s record.')}
+   if(locked||localStorage.getItem(key)!==raw){warn('Reload and check your record before clearing.');return}
+   window.veymontClearProgram(key,raw);location.reload();
+  }catch{warn('Unable to clear this browser’s record. Check the student portal and browser storage before trying again.')}
  };
  if(!form)return;
  const y=+form.dataset.year,f=+form.dataset.form,k=y+'-'+f;
  const fields=all('fieldset',form),submit=form.querySelector('button'),result=by('fm-result');
+ const previousDraft=Object.keys(state.drafts).find(id=>id.startsWith(y+'-'));
+ if(previousDraft&&previousDraft!==k&&!location.search){
+  location.replace(examUrl(y)+'#fm-exam');return;
+ }
  function retry(){
+  if(submit.disabled&&!submit.hidden)return;
   if(Object.keys(state.drafts).some(id=>id.startsWith(y+'-'))&&!window.confirm('Discard any unfinished answers to this exam and return to question one? Your scores are safe.'))return;
   for(const id in state.drafts)if(id.startsWith(y+'-'))delete state.drafts[id];
   if(!save())return;
-  location.assign(target(y)+'?form='+((f+1)%6)+'#fm-exam');
+  const next=1000001+Math.floor(Math.random()*999999);
+  location.assign(target(y)+'?form='+(next===f?(next===1999999?1000001:next+1):next)+'#fm-exam');
  }
  by('fm-restart').onclick=retry;
  const answers=state.drafts[k]||fields.map(()=>-1);
@@ -228,12 +292,14 @@
     body:JSON.stringify({year:y,form:f,answers}),credentials:'same-origin'});
    if(!response.ok)throw Error();
    const r=await response.json();
-   if(!Array.isArray(r.review)||r.total!==fields.length||r.review.length!==fields.length)throw Error();
+   if(!Array.isArray(r.review)||r.total!==fields.length||r.review.length!==fields.length||
+    !bounded(r.score,r.total)||r.passed!==(r.score*10>=r.total*9))throw Error();
    let first;
    r.review.forEach((q,i)=>{
     const out=fields[i].querySelector('.fm-feedback');
     out.hidden=false;out.replaceChildren(text('strong',q.ok?'Correct.':'Review this answer. '+q.answer),
      text('p',q.why),text('a',q.ref.text,q.ref.url),' · ',text('a','Revisit this unit',q.unit));
+    if(q.practice)out.append(' · ',text('a',q.title,q.practice));
     fields[i].id='item-'+(i+1);
     if(!q.ok){out.classList.add('fm-missed');if(!first)first=fields[i].id}
    });
@@ -242,13 +308,18 @@
    state.results[y]={count:(previous?.count||0)+1,last:r.score,best,date:Date.now(),form:f};
    delete state.drafts[k];
    const saved=save();
-   if(saved)window.dispatchEvent?.(new Event('veymont-four-updated'));
+   if(saved){
+    window.dispatchEvent?.(new Event('veymont-four-updated'));
+    if(!window.veymontRecordExam?.({id:'year-'+y,form:f,date:state.results[y].date,score:r.score,total:r.total,
+     missed:[...new Set(r.review.filter(q=>!q.ok).map(q=>q.study))]}))window.dispatchEvent?.(new Event('veymont:student-update'));
+   }
    submit.hidden=true;result.hidden=false;
    result.replaceChildren(text('h2',r.score+' of '+r.total+' · '+(r.passed?'Passed':'Review needed')),
     text('p',saved?'Best score '+best+' of '+r.total+'. Your result was recorded in this browser.':'Your score could not be saved. Print or copy it now.'));
    const retake=text('button','Retake from the beginning');retake.onclick=retry;
    result.append(text('a',first?'Review first missed question':'Review answers','#'+(first||'item-1')),' · ',
     retake,' · ',text('a','View record',base+'/record'));
+   if(first)window.veymontReviewPlan?.(result,r);
    refresh();result.append(' · ',text('a','Diplomas',base+'/awards'));result.focus();
   }catch{
    submit.disabled=false;submit.textContent='Try marking again';fields.forEach(field=>{field.disabled=false});

@@ -1,4 +1,5 @@
-import {independentPage,gradeStudy,pathway} from './independent.mjs';
+import {extended,paperNumber,annualItems,feedback} from './rigor.mjs';
+import {independentPage,gradeStudy,pathway,studies} from './independent.mjs';
 import {books} from '../.local/data.mjs';
 import {years} from './syllabus.mjs';
 import {papers} from './examinations.mjs';
@@ -105,6 +106,7 @@ function transcript(){
 // Select four items per term on an annual paper and two from every term on
 // the comprehensive paper. Rotating forms draw from both halves of each unit.
 function questions(y,form){
+ if(extended(form))return annualItems(y,form,studies,years);
  const list=[];
  for(const [i,year] of papers.entries()){
   if(y!==5&&y!==i+1)continue;
@@ -114,7 +116,7 @@ function questions(y,form){
     const u=Math.floor(n/2);
     if(y===5?(u+skip)%3!==2&&n%2===(form+j+u)%2:u===skip||n%2===(form+j+u)%2){
      const shift=(form+i*2+j+n)%4;
-     list.push({...q,choices:q.choices.slice(shift).concat(q.choices.slice(0,shift)),answer:(q.answer+4-shift)%4,
+     list.push({...q,prompt:q.ask,study:'dept-'+(i*3+j+1),title:years[i].terms[j].units[u].title,choices:q.choices.slice(shift).concat(q.choices.slice(0,shift)),answer:(q.answer+4-shift)%4,
       unit:route(i+1,j+1)+'#unit-'+(i*9+j*3+u+1)});
     }
    });
@@ -125,22 +127,23 @@ function questions(y,form){
 export function grade(input){
  if(input&&Object.hasOwn(input,'study'))return gradeStudy(input);
  const {year,form,answers}=input||{};
- if(!Number.isInteger(year)||year<1||year>5||!Number.isInteger(form)||form<0||form>5||!Array.isArray(answers))return null;
+ if(!Number.isInteger(year)||year<1||year>5||!Number.isInteger(form)||form<0||(form>5&&!extended(form))||!Array.isArray(answers))return null;
  const items=questions(year,form);
- if(answers.length!==items.length||answers.some(n=>!Number.isInteger(n)||n<0||n>3))return null;
- const review=items.map((q,i)=>({ok:q.answer===answers[i],answer:q.choices[q.answer],why:q.why,ref:ref(q.read),unit:q.unit}));
+ if(answers.length!==items.length||items.some((q,i)=>!Number.isInteger(answers[i])||answers[i]<0||answers[i]>=q.choices.length))return null;
+ const review=items.map((q,i)=>({...feedback(q,answers[i]),ref:ref(q.read)}));
  const score=review.filter(q=>q.ok).length;
  return {review,score,total:review.length,passed:score*10>=review.length*9};
 }
 function examination(y,form){
  const items=questions(y,form);
- return `<p class="eyebrow">${y===5?'All four years':'Year '+y} &nbsp; · &nbsp; Paper ${form+1}</p>
+ return `<p class="eyebrow">${y===5?'All four years':'Year '+y} &nbsp; · &nbsp; ${extended(form)?'Open book':'Paper '+(form+1)}</p>
  <h1>${y===5?'Comprehensive examination':esc(years[y-1].title)}</h1>
- <p>Choose one answer to each question. You need ${Math.ceil(items.length*.9)} of ${items.length} to pass (90% minimum). This exam is open-book and untimed. Retake it as often as needed. Your choices are saved here as you go. Only the paper number and choices go to the school for marking.</p>
+ <p>Choose one answer to each question. You need ${Math.ceil(items.length*.9)} of ${items.length} to pass (90% minimum). This exam is open-book and untimed. Retake it as often as needed. A new paper draws from each department and shuffles the choices. Your choices are saved here as you go. Only the paper number and choices go to the school for marking.</p>
  <div class="ia-tools"><a href="/bible" target="_blank" rel="noopener">Open KJV</a><a href="${y===5?root:route(y)}" target="_blank" rel="noopener">Consult lessons</a><button type="button" class="text-button" id="fm-restart">Start over</button></div>
  <form id="fm-exam" data-year="${y}" data-form="${form}" autocomplete="off">
  <p id="fm-count" aria-live="polite"></p>
- ${items.map((q,n)=>`<fieldset><legend><b>${n+1}.</b> ${esc(q.ask)}</legend>
+ ${items.map((q,n)=>`<fieldset><legend><b>${n+1}.</b> ${esc(q.prompt)}</legend>
+ ${q.source?`<a class="ia-study-link" href="${esc(q.source.url)}" target="_blank" rel="noopener">${esc(q.source.text)} · Open passage</a>`:q.practice?`<a class="ia-study-link" href="${esc(q.practice)}" target="_blank" rel="noopener">${esc(q.title)} · Study notes</a>`:''}
  ${q.choices.map((a,i)=>`<label><input type="radio" name="q${n}" value="${i}" required> <span>${esc(a)}</span></label>`).join('')}
  <div class="fm-feedback" hidden></div></fieldset>`).join('')}
  <button type="submit" class="primary">Mark examination</button></form>
@@ -160,7 +163,7 @@ export function curriculum(path,url){
   title=y===5?'Comprehensive examination':'Year '+y+' examination';
   description='Review this examination with passage references and feedback for each question.';
   const form=url.searchParams.get('form');
-  body=examination(y,form&&/^[0-5]$/.test(form)?Number(form):0);
+  body=examination(y,paperNumber(form,5));
  }else if(term){
   title=term.title+' · Year '+y+', term '+t;description=term.aim;body=termPage(y,t);
  }else{
@@ -169,7 +172,7 @@ export function curriculum(path,url){
  const nav=`<nav class="crumb fm-nav" aria-label="Four-year study">${link('/courses','Academy')+link(root+'/awards','My diplomas')}${id?link(root,'Curriculum'):''}${part?link(route(y),'Year '+y):''}${id&&id!=='record'?record:''}</nav>`;
  return {title,description,section:'Courses',cls:'narrow four-year',body:`<article id="four-year">
  ${nav}${body}
- <p class="small fm-privacy">This program keeps drafts, answers and results in this browser. They travel in your ${link('/notebook#backup','private notebook backup')}. Account sync does not include them.</p>
+ <p class="small fm-privacy">On the hosted school, ${link('/my-study','My Study')} offers optional diploma progress sync. Unfinished answers and writing stay in this browser. Keep a ${link('/notebook#backup','private notebook backup')} for your work.</p>
  <p role="status" id="fm-status" class="small"></p><noscript>Read the syllabus freely. Enable JavaScript to record your progress and mark an examination.</noscript>
  </article>`};
 }

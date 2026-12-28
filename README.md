@@ -45,13 +45,19 @@ The [Living School](https://veymont.io/guided/plan#school) combines daily KJV re
 
 The [School of Biblical Languages](https://veymont.io/languages) offers 12 lessons each in Biblical Hebrew, New Testament Greek and Biblical Aramaic. Each lesson pairs two KJV passages with marked source words and three questions. Each course has its own eight-question examination. Study any lesson in any order. Lesson marks and best scores appear in the study record. The independent copy keeps these marks in the browser.
 
+The [student portal](https://veymont.io/my-study/portal) offers a daily assignment, seven upcoming study days, printable transcripts and links to review missed subjects. Save your pace or choose another plan at any time. The 34 open-book examinations draw on 2,908 distinct questions. Students can resume an unfinished paper or take a new one. Hosted diploma sync is optional on each device. The independent copy keeps records in the browser.
+
+## School of Old Testament Studies
+
+Choose any of the [39 books](https://veymont.io/old-testament). Each book has a seminar comparing passages. All 929 chapters have close readings and a reading check. The verse commentary follows its own publication schedule.
+
 ## School of New Testament Studies
 
 Choose any of the 27 books or use the [five-year plan](https://veymont.io/new-testament/plan). Each week covers one chapter in three close readings, a lesson in right division and an examination. The 1,300 daily lessons cover all 7,957 KJV verses. The curriculum includes [Pauline studies](https://veymont.io/new-testament/pauline), 27 book seminars and paper assignments, and [14 doctrine seminars](https://veymont.io/new-testament/doctrine). The independent edition includes the editable lessons and supports local progress. Keep private notes and progress in a separate notebook backup.
 
 ## Verse commentary
 
-The [Bible reader](https://veymont.io/bible) includes individual commentary on all 7,957 New Testament verses and the 31 verses of [Genesis 1](https://veymont.io/bible/genesis/1#comment-1). Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
+The [Bible reader](https://veymont.io/bible) includes individual commentary on all 7,957 New Testament verses and all 693 verses of [Genesis 1–25](https://veymont.io/bible/genesis/25#comment-1). Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
 
 From Titus through Revelation, open **Further study** beneath a Veymont entry for a second reading. These 1,209 readings are preserved separately in [curriculum/further](Veymont/curriculum/further). Each verse counts once. Try [Revelation 22:21](https://veymont.io/bible/revelation/22#comment-21).
 
@@ -67,7 +73,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 576 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 159 (source `5c3e38da5319d82fc2cb53260607e060fa1f101f`). The SHA-256 of the separately packaged Veymont.zip is `49dc94bc8b869501e18d8d954ebf7b1c6b2b0fc3fabc700227b6e905ed364334`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 597 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 160 (source `ebdcd42a4690568f4939788c91cff979f8d6cf56`). The SHA-256 of the separately packaged Veymont.zip is `03647a49f075ee6bd2aa13665f4612a763716d172b06b59581cf26bc06dcd9cc`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 

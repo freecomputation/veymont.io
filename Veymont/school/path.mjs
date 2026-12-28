@@ -66,6 +66,7 @@ function home(marks){
  <h3>${link(slug(g),g.name)}</h3><p>${d?(done?'All sixty-six books and final papers complete.':'Continue with '+safe(title)+'.'):'Follow the promise of blessing from the first days of creation to Joseph’s last words in Egypt.'}</p>
  <div class="meta">${g.chapters} chapter${g.chapters===1?'':'s'} &nbsp; · &nbsp; ${g.units.length} unit${g.units.length===1?'':'s'} &nbsp; · &nbsp; Final paper</div>
  ${link(slug(g),'Course outline','textlink')}</div></article>
+ <p class="guided-start"><a href="/old-testament">School of Old Testament Studies</a><span>Trace the promise from Genesis to Malachi with three close readings in every chapter.</span></p>
  <p class="guided-start"><a href="/new-testament">School of New Testament Studies</a><span>Study every verse from Matthew to Revelation, with a dedicated course in Paul’s letters.</span></p>
  <p class="guided-start"><a href="/guided">Guided Study</a><span>Follow the daily Bible plan or choose a short lesson with a little help along the way.</span></p></section>
  <aside><h2 class="section-title">Around the school</h2>
@@ -86,6 +87,7 @@ function catalogue(marks){
  <form id="course-picker" class="course-picker" hidden><label>Book<select id="course-book">${guides.map(x=>'<option value="'+x.id+'" data-count="'+x.chapters+'">'+x.name+'</option>').join('')}</select></label><label>Chapter<select id="course-chapter"></select></label><button class="primary">Open study</button></form>
  <div class="actions">${link(d?url:slug(g),d?'In order · '+title:'Begin Genesis','primary')}${link('#old','Old Testament')}${link('#new','New Testament')}${link('#subjects','By subject')}${link('/close-reading','Close readings')}${link('/guided','Guided Study')}</div>
  <div id="schools" class="academy-departments"><h2 class="section-title">Schools and subjects</h2><div>
+ <a href="/old-testament">School of Old Testament Studies<small>Study 39 books and 929 chapters.</small></a>
  <a href="/new-testament">School of New Testament Studies<small>Study all 27 books, verse by verse.</small></a>
  <a href="/topics#subjects">Academic subjects<small>Eleven subjects with examinations and papers.</small></a>
  <a href="/institute">Historical Research Institute<small>Read manuscripts, letters and early editions.</small></a>
@@ -112,7 +114,7 @@ function bookCourse(g,marks){
  <h1>${g.name}</h1><h2 class="subtitle">${safe(g.theme)}</h2>
  <p class="opening">${safe(g.intro)}</p>
  <div class="actions">${link(complete?step(g,1):step(g,n),complete?'Revisit the first chapter':count?'Next unfinished · '+label(g,n):'Begin '+label(g,1),'primary')}${link('/bible/'+g.id,'Open the Bible')}${link(step(g,g.chapters+1),'Final paper')}</div><p class="small">${g.chapters===1?(count?'Chapter study complete.':'One chapter study.'):(count+' of '+g.chapters+' studies complete.')} ${paper?'Final paper complete.':count===g.chapters?'Your paper is still open.':g.chapters===1?'The final paper is also open.':'Choose any chapter below.'}</p>
- ${g.number>39?link("/new-testament/"+g.id,"New Testament studies · "+g.name,"textlink"):""}
+ ${g.number>39?link("/new-testament/"+g.id,"New Testament studies · "+g.name,"textlink"):link("/old-testament/"+g.id,"Old Testament studies · "+g.name,"textlink")}
  ${companion(g)}
  <div class="outline">${rows}</div>
  <section class="unit"><p class="eyebrow">Final paper</p><h2>Reading the book as a whole</h2><p>${safe(g.project)}</p>${link(step(g,g.chapters+1),paper?'Review your paper':'Write your paper','primary')}</section>`)

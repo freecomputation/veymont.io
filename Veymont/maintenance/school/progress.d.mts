@@ -13,3 +13,4 @@ export type ResumePositions = {
 };
 export function publicPosition(key: string, row: unknown): ResumePositions['items'][string] | true | null;
 export function mergePositions(left?: ResumePositions, right?: ResumePositions): ResumePositions;
+export function studentRecords(): { allowed(o:unknown):boolean; merge(a:unknown,b:unknown):Record<string,unknown> };

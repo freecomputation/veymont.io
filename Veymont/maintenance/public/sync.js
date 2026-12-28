@@ -87,7 +87,52 @@ function mergePositions(left,right){
  function state(){return read(key)}
  function save(s){localStorage.setItem(key,json(s))}
  let account=null,busy=false,timer,next=false;
- let option,positionToggle;
+ let option,positionToggle,studentOption,studentToggle;
+ const codec=window.VeymontStudent;
+ const diplomaOwner=s=>s?.active&&s.diplomas&&codec&&s.diplomaSession===localStorage.getItem('veymont.account-change')?s.owner:null;
+ function studentControls(){
+  if(!codec||!document.createElement)return;
+  studentOption=document.createElement('div');studentOption.hidden=true;
+  const label=document.createElement('label'),help=document.createElement('p');
+  studentToggle=document.createElement('input');studentToggle.type='checkbox';studentToggle.id='sync-diplomas';studentToggle.autocomplete='off';
+  studentToggle.setAttribute('aria-describedby','sync-diplomas-help');
+  help.id='sync-diplomas-help';help.className='small';
+  help.textContent='On each personal device, combine your schedule, completed readings, exam history, review topics and awards. Names, unfinished answers and manuscripts stay here. The best score stands. A local reset cannot erase synced marks.';
+  label.append(studentToggle,' Sync diploma and Old Testament progress');
+  studentOption.append(label,help);get('sync-status').parentNode.append(studentOption);
+  studentToggle.onchange=()=>{
+   try{
+    const s=state();
+    if(busy||!s?.active||s.owner!==account?.userId){controls(s);return}
+    if(studentToggle.checked){
+     s.diplomas=true;s.diplomaSession=localStorage.getItem('veymont.account-change');delete s.undo;
+     save(s);return run('manual');
+    }
+    stopDiplomas(s);save(s);controls(s);
+    status('Diploma sync is off on this device. Both copies have been kept.');
+   }catch{status(blocked)}
+  };
+ }
+ function stopDiplomas(s){
+  delete s.diplomas;delete s.diplomaSession;
+  for(const x of [s.base,s.pending?.here,s.undo,s.before])if(x)delete x.diplomas;
+ }
+ function diplomaWrites(writes,data){
+  if(!codec.allowed(data))throw Error('storage');
+  const f=local('four-years')??{version:1,marks:{},work:{},results:{},drafts:{},term:0};
+  const i=local('independent')??{version:1,read:{},results:{},drafts:{},papers:{},awarded:{}};
+  if(f.version!==1||i.version!==1||!isMap(f.marks)||!isMap(i.read)||!isMap(f.results)||!isMap(i.results))throw Error('storage');
+  const oldFour=json(f),oldIndependent=json(i);
+  Object.assign(f.marks,data.weeks);Object.assign(i.read,data.read);Object.assign(i.awarded,data.awarded);
+  for(const [id,r] of Object.entries(data.results)){
+   if(id.startsWith('year-'))f.results[id.slice(5)]=r;
+   else i.results[id]=r;
+  }
+  if(window.validFourYears&&!window.validFourYears(f)||window.validIndependent&&!window.validIndependent(i))throw Error('storage');
+  if(json(f)!==oldFour)writes.push(['veymont-four-years',json(f)]);
+  if(json(i)!==oldIndependent)writes.push(['veymont-independent',json(i)]);
+  if(!same(local('student')??codec.blank(),data.student))writes.push(['veymont-student',json(data.student)]);
+ }
  function positionControls(){
   if(!window.VeymontResume||!document.createElement)return;
   const label=document.createElement('label');
@@ -117,6 +162,10 @@ function mergePositions(left,right){
  function controls(s){
   if(!panel)return;
   const other=s&&account&&s.owner!==account.userId;
+  if(studentOption){
+   studentOption.hidden=!account||!!other||!s?.active;
+   studentToggle.checked=!!diplomaOwner(s)&&!other;studentToggle.disabled=busy;
+  }
   if(option){
    option.hidden=!account||!!other||!s?.active;
    positionToggle.checked=!!s?.places&&!other;
@@ -299,6 +348,7 @@ function mergePositions(left,right){
   }
   if(Object.keys(marks).length)out.bookmarks=marks;
   const s=state();
+  if(diplomaOwner(s))out.diplomas=codec.project(local('four-years'),local('independent'),codec.load());
   if(sharing(s))out.resume=localPositions(s);
   return out;
  }
@@ -307,6 +357,7 @@ function mergePositions(left,right){
  // historical count for each overlap. From then on add only new local activity.
  function combine(here,there,base){
   const previous=base||{},out={};
+  if(here.diplomas)out.diplomas=there.diplomas?codec.merge(there.diplomas,here.diplomas):here.diplomas;
   if(here.resume)out.resume=mergePositions(safePositions(there.resume),here.resume);
   const prefer=(a,b,was)=>b==null||base&&a!=null&&!same(a,was)?a:b;
   if(here.academics||there.academics){
@@ -358,6 +409,8 @@ function mergePositions(left,right){
  }
  function apply(here,merged,s){
   const writes=[],marks=[],changed=[];
+  const studentChanged=diplomaOwner(s)&&merged.diplomas&&!same(here.diplomas,merged.diplomas);
+  if(studentChanged)diplomaWrites(writes,merged.diplomas);
   for(const k of fields){
    if(same(here[k],merged[k]))continue;
    let v=merged[k];
@@ -393,6 +446,7 @@ function mergePositions(left,right){
    for(const [k,,t] of marks)cookie(k,t);
    throw Error('storage');
   }
+  if(studentChanged)window.dispatchEvent(new Event('veymont:student-sync'));
   if(writes.length)window.dispatchEvent(new StorageEvent('storage',{key:null}));
   if(writes.length>beforePlaces)window.dispatchEvent(new Event('veymont:places'));
   // Only refresh server-rendered totals on the dashboard. A student may
@@ -407,13 +461,14 @@ function mergePositions(left,right){
  function refreshable(){
   return !get('restore-preview')||get('restore-preview').hidden;
  }
- async function request(body,owner){
+ async function request(body,owner,student){
   const login=localStorage.getItem('veymont.account-change');
   const opts={method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',redirect:'error'};
   if(body){
    opts.headers={'Content-Type':'application/json'};opts.body=json(body);
    opts.keepalive=opts.body.length<48000;
   }
+  if(student)opts.headers={...opts.headers,'X-Veymont-Diplomas':student};
   if(owner)opts.headers={...opts.headers,'X-Veymont-Positions':owner};
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   try{
@@ -421,6 +476,10 @@ function mergePositions(left,right){
    if(!r.ok&&r.status!==409)throw Error(String(r.status));
    const result=await r.json();
    if(localStorage.getItem('veymont.account-change')!==login)throw Error('403');
+   if(result.data?.diplomas){
+    if(!student||student!==result.userId)delete result.data.diplomas;
+    else if(!codec.allowed(result.data.diplomas))throw Error('storage');
+   }
    if(result.data?.resume){
     if(owner&&owner===result.userId)result.data.resume=safePositions(result.data.resume);
     else delete result.data.resume;
@@ -451,14 +510,15 @@ function mergePositions(left,right){
   // save, POST against the last authenticated revision without first waiting
   // for another GET. If it is stale, the server supplies the newer revision.
   let result;
-  const owner=sharing(s);
+  const owner=sharing(s),student=diplomaOwner(s);
   if(intent==='flush'){
    if(!s?.active||!s.base||s.pending||s.owner!==account?.userId)return;
    result={...account,revision:s.revision,data:{...s.base,receipts:s.receipts}};
-  }else result=(await request(null,owner)).result;
+  }else result=(await request(null,owner,student)).result;
   if(raw()!==expected||!refreshable())return;
   account={userId:result.userId,username:result.username};
   if(s&&s.owner!==account.userId||consent&&consent!==account.userId){
+   if(s?.diplomas){stopDiplomas(s);save(s)}
    if(s?.places||s?.imported)disconnectPositions(s,true);
    status('This browser belongs to another study account. Sign in to the original account or use a separate browser profile.');return;
   }
@@ -466,7 +526,7 @@ function mergePositions(left,right){
    s=connect(s);expected=raw();
   }
   if(!s?.active){status(ready({active:false}));return}
-  if(owner!==sharing(s)){next=true;return}
+  if(owner!==sharing(s)||student!==diplomaOwner(s)){next=true;return}
   const here=snapshot();
   for(let tries=0;tries<4;tries++){
    if(result.userId!==s.owner)throw Error('403');
@@ -482,7 +542,7 @@ function mergePositions(left,right){
    s.pending={seq:seen+1,here};
    save(s);expected=raw();
    const update=await request({userId:s.owner,revision:result.revision,
-    data:{...merged,receipts:{...receipts,[s.device]:s.pending.seq}}},owner);
+    data:{...merged,receipts:{...receipts,[s.device]:s.pending.seq}}},owner,student);
    if(raw()!==expected||!refreshable())return;
    if(!same(here,snapshot())){next=true;return}
    result=update.result;
@@ -507,6 +567,7 @@ function mergePositions(left,right){
   if(code==='401'||code==='403'){
    account=null;
    const s=state();
+   if(s?.diplomas){stopDiplomas(s);save(s)}
    if(s?.places||s?.imported)disconnectPositions(s,true);
    status('Sign in to your Veymont account to sync progress across devices. You can always study here without signing in.');
   }else if(code==='storage'||error instanceof SyntaxError||error.name==='QuotaExceededError')status(blocked);
@@ -545,7 +606,7 @@ function mergePositions(left,right){
     apply(s.base,before,s);
     status('First sync undone on this device. Your account copy is unchanged.');
    }else{
-    s.active=false;delete s.undo;disconnectPositions(s);
+    s.active=false;delete s.undo;stopDiplomas(s);disconnectPositions(s);
     status('Sync stopped on this device. Its progress and your account copy have been kept.');
    }
    controls(s);
@@ -555,9 +616,10 @@ function mergePositions(left,right){
   const linked=state();
   // The browser does not deliver a storage event to the tab that changed
   // accounts. Check that tab's last login before its first request too.
+  if(linked?.diplomas&&!diplomaOwner(linked)){stopDiplomas(linked);save(linked)}
   if(linked?.places&&linked.placeSession!==localStorage.getItem('veymont.account-change'))disconnectPositions(linked,true);
   if(panel){
-   panel.hidden=false;positionControls();
+   panel.hidden=false;studentControls();positionControls();
    get('sync-enable').onclick=()=>run('enable');
    get('sync-now').onclick=()=>run('manual');
    get('sync-disable').onclick=()=>turnOff(false);
@@ -576,7 +638,8 @@ function mergePositions(left,right){
    account=null;
    try{
     const s=state();
-    if(s?.places||s?.imported)disconnectPositions(s,true);
+    if(s?.diplomas){stopDiplomas(s);save(s)}
+   if(s?.places||s?.imported)disconnectPositions(s,true);
     controls(s);schedule(0);
    }catch{status(blocked)}
   }
@@ -591,6 +654,7 @@ function mergePositions(left,right){
   }catch{status(blocked);return false}
  }
  function changed(){if(!busy&&dirty())schedule(0)}
+ window.addEventListener('veymont:student-update',()=>{if(!busy)changed();else next=true});
  document.addEventListener('click',()=>setTimeout(changed,500));
  document.addEventListener('change',()=>setTimeout(changed,150));
  function flush(){if(!busy&&dirty())run('flush')}

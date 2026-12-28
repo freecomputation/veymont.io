@@ -1,3 +1,4 @@
+import {extended,paperNumber,studyItems,feedback} from './rigor.mjs';
 import {books} from '../.local/data.mjs';
 import {foundationChecks} from './foundations-checks.mjs';
 import {higherStudies} from './higher-studies.mjs';
@@ -83,10 +84,11 @@ function unit(s){
 }
 function record(){
  return `<p class="eyebrow">Veymont &nbsp; · &nbsp; Independent study</p><h1>My diplomas & transcript</h1>
+ <p><a href="/my-study/portal">Student portal · Exam history and review</a></p>
  <p>Every assessment is open-book. A pass means at least 90% on that examination. You can retake any paper from the beginning. The highest score counts. All writing and uploads are optional.</p>
  <p>When you finish a level, enter the name you want on your diploma. Preview it here, download the PDF or print another copy at any time. Your name stays on this device.</p>
  <div class="ia-actions actions"><button class="primary" type="button" id="ia-transcript">Print transcript</button>${href('/notebook#backup','Back up my record')}</div>
- <p class="small">This record belongs to this browser. A notebook backup carries it to another device. Do not share a backup or leave your record on a shared computer.</p>
+ <p class="small">Your progress is saved here. On the hosted school you can opt into diploma sync in <a href="/my-study">My Study</a>. A private notebook backup carries your work to another device. Do not share a backup or leave your record on a shared computer.</p>
  ${[1,2,3].map(n=>`<section class="ia-award" id="level-${n}"><p class="eyebrow">Level ${roman[n]}</p><h2>${href(levelPath(n),awards[n])}</h2>
  <div data-ia-award="${n}"><p>Checking the record on this device…</p></div>
  <details class="ia-sheet"><summary>Scores and remaining requirements</summary><ul class="ia-lines" data-ia-lines="${n}"></ul></details>
@@ -96,8 +98,7 @@ function record(){
 }
 
 
-// A form is deterministic so an interrupted attempt and its marking request agree.
-// A rotating window changes the passage set, then independently shuffles each set.
+// Keep the original shuffle and window for pre-existing drafts.
 function shuffled(values,seed){
  const a=values.slice();
  let x=seed>>>0;
@@ -116,36 +117,41 @@ function specification(id){
  return {title:'Level '+roman[level]+' final examination',level,source:subjects(level),take:level===2?5:10};
 }
 function itemsFor(spec,form){
+ if(extended(form))return studyItems(spec,form);
  const items=[];
  spec.source.forEach((s,k)=>{
   const bank=s.questions;
   const start=(form*Math.max(1,Math.floor(spec.take/2))+k)%bank.length;
   const order=shuffled(bank,1999+studies.indexOf(s)*331);
   for(let n=0;n<spec.take;n++){
-   const [prompt,correct,a,b,c,why]=order[(start+n)%bank.length];
+   const row=order[(start+n)%bank.length];
+   const [prompt,correct,a,b,c,why]=row;
    const choices=shuffled([correct,a,b,c],Math.imul(2654435761,11+form*37+k*29+n));
-   items.push({s,prompt,answer:choices.indexOf(correct),choices,why});
+   const lesson=Math.floor(bank.indexOf(row)/(s.level===1?5:8));
+   items.push({s,prompt,answer:choices.indexOf(correct),choices,why,study:s.id,unit:slug(s)+'#section-'+lesson,title:s.lessons[lesson].title});
   }
  });
  return shuffled(items,Math.imul(2246822519,form+31));
 }
 export function gradeStudy(data){
  const {study,form,answers}=data||{},spec=specification(study);
- if(!spec||!Number.isSafeInteger(form)||form<0||form>999999||!Array.isArray(answers)||answers.length!==spec.source.length*spec.take||Array.from(answers).some(a=>!Number.isInteger(a)||a<0||a>3))return null;
- const review=itemsFor(spec,form).map((q,i)=>({ok:q.answer===answers[i],answer:q.choices[q.answer],why:q.why,unit:slug(q.s),title:q.s.title}));
+ if(!spec||!Number.isSafeInteger(form)||form<0||(form>999999&&!extended(form))||!Array.isArray(answers)||answers.length!==spec.source.length*spec.take||Array.from(answers).some(a=>!Number.isInteger(a)||a<0||a>3))return null;
+ const items=itemsFor(spec,form);
+ if(items.some((q,i)=>answers[i]>=q.choices.length))return null;
+ const review=items.map((q,i)=>feedback(q,answers[i]));
  const score=review.filter(q=>q.ok).length;
  return {review,score,total:review.length,passed:score*10>=review.length*9};
 }
 function exam(id,spec,form){
  const items=itemsFor(spec,form);
  return `<p class="eyebrow">Level ${roman[spec.level]} &nbsp; · &nbsp; Open book</p><h1>${esc(spec.title)}</h1>
- <p>Choose one answer per question. You need ${Math.ceil(items.length*.9)} of ${items.length} correct (90%). Use your King James Bible and lessons. There is no time limit. Your answers stay in this browser until you submit them for marking.</p>
+ <p>Choose one answer per question. You need ${Math.ceil(items.length*.9)} of ${items.length} correct (90%). Use your King James Bible and lessons. There is no time limit. Retakes draw a new paper. Some questions may recur. Your answers stay in this browser until you submit them for marking.</p>
  <div class="ia-tools"><a href="/bible" target="_blank" rel="noopener">Open KJV</a><a href="${spec.source.length===1?slug(spec.source[0]):levelPath(spec.level)}" target="_blank" rel="noopener">Consult lessons</a><button type="button" id="ia-restart" class="text-button">Start over</button></div>
  <p data-ia-result="${id}"></p>
  <form id="ia-exam" data-id="${id}" data-form="${form}" autocomplete="off">
  <p id="ia-count" aria-live="polite"></p>
  ${items.map((q,n)=>`<fieldset><legend><b>${n+1}.</b> ${esc(q.prompt)}</legend>
- <a class="ia-study-link" href="${slug(q.s)}" target="_blank" rel="noopener">${esc(q.s.title)} · Study notes</a>
+ <a class="ia-study-link" href="${esc(q.source?.url||q.unit)}" target="_blank" rel="noopener">${esc(q.source?.text||q.title)} · ${q.source?'Open passage':'Study notes'}</a>
  ${q.choices.map((a,j)=>`<label><input type="radio" name="q${n}" value="${j}" required> <span>${esc(a)}</span></label>`).join('')}
  <div class="fm-feedback" hidden></div></fieldset>`).join('')}
  <button type="submit" class="primary">Mark examination</button></form>
@@ -165,13 +171,13 @@ export function independentPage(path,url){
   }else if(section==='check'){
    const spec=specification(id);if(!spec)return null;
    const q=url.searchParams.get('form');
-   level=spec.level;title=spec.title+' · Examination';body=exam(id,spec,q&&/^\d{1,6}$/.test(q)?+q:0);
+   level=spec.level;title=spec.title+' · Examination';body=exam(id,spec,paperNumber(q,999999));
   }
  }
  if(!title)return null;
  return {title,section:'Courses',cls:'narrow four-year',description:title+' at Veymont. Free independent King James Bible study and open-book assessment.',
  body:`<article id="four-year"><nav class="crumb fm-nav" aria-label="Independent study">${href(root,'Curriculum')}${level?href(levelPath(level),'Level '+roman[level]):''}${path===root+'/awards'?'':href(root+'/awards','My diplomas')}</nav>
- ${body}<p class="fm-privacy small">Progress stays on this browser. ${href('/notebook#backup','Save a notebook backup')} before clearing data or moving devices.</p>
+ ${body}<p class="fm-privacy small">On the hosted school, <a href="/my-study">My Study</a> offers optional diploma progress sync. Drafts and private papers stay in this browser. ${href('/notebook#backup','Save a notebook backup')} before clearing data or moving devices.</p>
  <p role="status" id="fm-status" class="small"></p><p role="status" id="ia-message" class="small"></p><noscript>Enable JavaScript for saved progress, assessments and diplomas.</noscript></article>`};
 }
 

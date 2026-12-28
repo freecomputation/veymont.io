@@ -2141,3 +2141,66 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
  .vm.ia-printing{page:diploma;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;background:white!important}
  @page diploma{size:letter landscape;margin:8mm}
 }
+
+/* Student portal and Old Testament course */
+.vm :is(.scholar-portal,.ot-school){padding-block:2.5rem 5rem;overflow-wrap:anywhere}
+.vm :is(.scholar-portal,.ot-school) header{margin-bottom:1.6rem}
+.vm :is(.scholar-portal,.ot-school) h1{font-size:clamp(2.6rem,6vw,4.1rem);max-width:20ch}
+.vm :is(.scholar-portal,.ot-school) :is(h2,h3){line-height:1.12}
+.vm :is(.scholar-portal,.ot-school) section{border-top:1px solid #a99369;padding-block:2.1rem}
+.vm :is(.portal-tabs,.ot-sections){display:flex;flex-wrap:wrap;gap:.45rem 1.7rem;margin:1.1rem 0}
+.vm :is(.portal-tabs,.ot-sections) a{padding:.4rem 0;display:inline-block}
+.vm .scholar-portal .portal-today,.vm .ot-continue{background:#fdf8ed94;padding:clamp(1.1rem,3.5vw,2.2rem);border:1px solid #c5ac84;border-top:4px double #955836;margin-bottom:2.1rem}
+.vm .portal-today #portal-extra:not(:empty){border-top:1px solid #c5ac84;margin-top:1.45rem;padding-top:1.2rem}
+.vm .portal-list,.vm .portal-dates,.vm .ot-books{list-style:none;margin:1rem 0;padding:0}
+.vm :is(.portal-list,.portal-dates) li{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;padding:.85rem 0;border-bottom:1px solid #c6ad855c}
+.vm .portal-list li>span:last-child,.vm .portal-dates small{color:#5b4934;font-size:1rem;font-variant-numeric:tabular-nums;text-align:right;max-width:52%}
+.vm .portal-dates li{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 5rem}
+.vm .portal-dates small{max-width:none}
+.vm .portal-settings{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem;margin:1rem 0}
+.vm .portal-settings label{font-size:1rem;flex:1 1 9.5rem;min-width:0}
+.vm .portal-settings input,.vm .portal-settings select{font:1rem Georgia,serif;width:100%;min-height:3.2rem;padding:.7rem .6rem;background-color:#fffaf0;border:1px solid #91795a;border-radius:3px;margin-top:.3rem;color:#392217}
+.vm .portal-settings select{appearance:none;padding-right:1.65rem;background-image:linear-gradient(45deg,transparent 50%,#613f2b 50%),linear-gradient(135deg,#613f2b 50%,transparent 50%);background-position:calc(100% - 16px) 54%,calc(100% - 11px) 54%;background-size:5px 5px;background-repeat:no-repeat}
+.vm #portal-progress{margin:1.7rem 0}
+.vm #portal-progress div{display:grid;gap:.45rem 1rem;grid-template-columns:6rem 1fr minmax(17rem,50%);align-items:center;margin:.7rem 0}
+.vm #portal-progress progress{width:100%;height:.9rem;accent-color:#753f23}
+.vm #portal-progress span{font-size:1rem}
+.vm #portal-grades{margin-bottom:2rem}
+.vm :is(#portal-grades details,.ot-reading){border-top:1px solid #c1a884;padding:.6rem 0}
+.vm :is(#portal-grades,.ot-reading) summary{padding:.6rem 0;cursor:pointer;font-weight:bold;color:#733820}
+.vm #portal-history{max-height:25rem;overflow-y:auto}
+.vm #review article{padding:1.2rem 0;border-bottom:1px solid #c5ac84;margin-bottom:1rem}
+.vm .ot-books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.75rem}
+.vm .ot-books a{display:flex;flex-direction:column;height:100%;padding:1rem 0;gap:.3rem;border-top:1px solid #c6ad85;text-decoration:none}
+.vm .ot-books a:hover strong{text-decoration:underline}
+.vm .ot-books strong{font:700 1.65rem/1.1 Veymont,Georgia,serif}
+.vm .ot-books span{font-size:1.05rem;color:#3b2c1e}
+.vm .ot-books small{margin-top:auto}
+.vm .ot-reading summary small{display:inline-block;min-width:8rem;color:#6b5135}
+.vm #ot-check fieldset{border:1px solid #b1986d;padding:1rem;margin:1rem 0;min-width:0}
+.vm #ot-check legend{font-weight:bold;padding:0 .5rem}
+.vm #ot-check label{display:block;cursor:pointer;padding:.65rem .3rem}
+.vm #ot-check input{accent-color:#79392b}
+.vm #ot-status{margin-block:1rem}
+@media(max-width:740px){
+ .vm .ot-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vm #portal-progress div{grid-template-columns:5rem minmax(0,1fr)}
+ .vm #portal-progress span{grid-column:1/-1}
+ .vm .portal-dates li{grid-template-columns:1fr auto}
+ .vm .portal-dates li div{grid-column:1/-1;grid-row:2}
+ .vm :is(.scholar-portal,.ot-school) h2{font-size:2rem}
+ .vm .portal-list li{display:grid;gap:.2rem}
+ .vm .portal-list li>span:last-child{max-width:none;text-align:left}
+ .vm .portal-settings label{flex-basis:100%}
+ .vm .portal-tabs,.vm .ot-sections{gap:.2rem 1rem}
+}
+@media(max-width:430px){.vm .ot-books{grid-template-columns:1fr}}
+@media print{
+ .vm:has(.scholar-portal) :is(.vm-head,.vm-foot,.vm-skip,.scholar-portal> :not(#transcript),#transcript> :not(#portal-print)){display:none!important}
+ .vm .scholar-portal,.vm .scholar-portal #transcript{width:100%;max-width:none;padding:0;border:0}
+ .vm .scholar-portal #portal-history{max-height:none;overflow:visible}
+ .vm .scholar-portal :is(a,li,span,p){font-size:10pt;color:#111;text-decoration:none}
+ .vm .scholar-portal li{break-inside:avoid;padding:.2rem 0}
+ .vm .scholar-portal #portal-grades details{break-inside:auto}
+ .vm .scholar-portal #portal-print a::after{content:none}
+}
