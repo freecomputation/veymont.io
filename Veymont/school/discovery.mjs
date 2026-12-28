@@ -13,6 +13,7 @@ function excerpt(value){
  return end>82?line.slice(0,end+1):line.slice(0,161).replace(/\s+\S*$/,'').replace(/[,:;–]$/,'')+'…';
 }
 const indexes={
+ '/watch/teachers':['Preachers and teachers | KJV Bible teaching','Explore guest sermons and Bible teaching by Peter S. Ruckman, Gene Kim, Bryan Denlinger and other teachers. Study each message alongside the King James Bible.'],
  '/curriculum':['Independent KJV Bible curriculum','Study twelve terms, six advanced seminars and independent research. Earn three nondegree diplomas with open-book examinations.'],
  '/offline':['Offline shelf','Open saved Veymont studies on this device.'],
  '/old-testament':['School of Old Testament Studies | Free KJV courses','Explore the Law, history, poetry, wisdom and prophets in 39 books, 929 chapter studies and 2,787 close readings.'],

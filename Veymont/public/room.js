@@ -4,20 +4,26 @@
  'use strict';
  function by(id){return document.getElementById(id)}
  var recording=by('sermon-audio'),publisher=by('publisher-player');
+ if(publisher){
+  var player=publisher.querySelector('iframe');
+  var playerURL=player.getAttribute('data-player-src')||player.getAttribute('src');
+  // Keep the publisher identity available while its closed frame is unloaded.
+  if(playerURL)player.setAttribute('data-player-src',playerURL);
+  function togglePlayer(){
+   if(publisher.open){
+    if(recording)recording.pause();
+    if(playerURL&&!player.hasAttribute('src'))player.setAttribute('src',playerURL);
+   }else player.removeAttribute('src');
+  }
+  publisher.addEventListener('toggle',togglePlayer);
+  togglePlayer();
+ }
  if(recording&&publisher){
-  var player=publisher.querySelector('iframe'),status=by('sermon-status');
-  var playerURL=player.getAttribute('src');
+  var status=by('sermon-status');
   function trouble(){
    status.textContent='Audio did not load. Try the player below or open the recording at SermonAudio.';
    status.hidden=false;
   }
-  function togglePlayer(){
-   if(publisher.open){
-    recording.pause();
-    if(!player.hasAttribute('src'))player.setAttribute('src',playerURL);
-   }else player.removeAttribute('src');
-  }
-  publisher.addEventListener('toggle',togglePlayer);
   recording.addEventListener('error',trouble);
   var sources=recording.querySelectorAll('source');
   sources[sources.length-1].addEventListener('error',trouble);

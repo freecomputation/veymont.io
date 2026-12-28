@@ -1,8 +1,10 @@
 import {books,directory,pulpitIndex} from '../.local/data.mjs';
 import {citationText} from './margins.mjs';
+import {guestTeachingNotice,assertTeachingSourcesAllowed} from './teaching-policy.mjs';
 
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const {data,guides,requests=[],legacy={}}=directory;
+assertTeachingSourcesAllowed({books:data.books,requests,legacy});
 const pending=new Map(requests.map(r=>['pg-'+r[0],r]));
 export function requestEdition(path,request,store){
  const row=pending.get(path.split('/').at(-1));
@@ -38,6 +40,7 @@ export function bibliography(available=new Set()){
  return `<p class="crumb"><a href="/library">Library</a></p>
  <p class="eyebrow">Books and preaching</p><h1>Find a reading</h1>
  <p class="lead">Browse records for ${grouped(local.size)} complete editions. Search ${grouped(passages)} individual sermons, stories, devotions and reference entries within the collection.</p>
+ ${guestTeachingNotice()}
  <nav class="actions"><a href="/bibliography/sets">Books in series</a><a href="/bibliography/treasury">The Treasury of David</a><a href="/bibliography/homiletic">Homiletical commentary</a><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
  <section id="search"><h2>Library search</h2>
  <p class="small">Search here in your browser. Save a reading with a short quotation and a page or paragraph. Choose a shelf to download its bibliography. Your shelves and private quotations travel with your <a href="/notebook">notebook backup</a>.</p>

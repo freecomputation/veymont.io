@@ -78,6 +78,17 @@ for (const route of routes) {
     assert.doesNotMatch(html,/href="\/fellowship"/)
   }
   if (route==='/my-stats') assert.match(html,/id="transcript"/)
+  if (route==='/standards') {
+    const guestTeaching=html.match(/<section\b[^>]*\bid="guest-teaching"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(guestTeaching,'Sources must contain the guest-teaching notice destination')
+    assert.match(guestTeaching,/Inclusion does not mean that Veymont adopts every interpretation or opinion expressed/)
+    assert.match(guestTeaching,/The King James Bible remains the school’s standard/)
+  }
+  if (route==='/watch/hall'||route==='/watch/pulpit') {
+    const teacherLinks=[...html.matchAll(/href="([^"]*\/watch\/teachers)"/g)].map(([,href])=>href)
+    assert.ok(teacherLinks.length,route+' must retain the online teacher-directory link')
+    assert.deepEqual([...new Set(teacherLinks)],['https://veymont.io/watch/teachers'],route+' must keep guest recordings on the online school')
+  }
   if (route==='/watch/ga-riplinger') {
     assert.match(html,/New Age Bible Versions/)
     assert.doesNotMatch(html,/youtube|guest-load|data-video/)

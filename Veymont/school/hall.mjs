@@ -1,12 +1,13 @@
 import {books,lectures,listening,pulpitIndex} from '../.local/data.mjs';
 import {listeningChapter} from './reading.mjs';
+import {guestTeachingNotice} from './teaching-policy.mjs';
 
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const {series,lessons,sermons}=lectures;
 const all=[...series,...lessons];
 const paper=s=>'/watch/sermon-'+s.id;
 const localAudio=!!listening.recordings.length;
-const bar=`<nav class="hall-links" aria-label="Lecture hall"><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a><a href="/watch">Films and services</a></nav>`;
+const bar=`<nav class="hall-links" aria-label="Lecture hall"><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a><a href="https://veymont.io/watch/teachers">Preachers and teachers</a><a href="/watch">Films and services</a></nav>`;
 function reference(key){
  const [id,c,verses]=key.split('/');
  return (id==='psalms'?'Psalm':books.find(b=>b.id===id).name)+' '+c+':'+verses.replace('-','–');
@@ -102,9 +103,9 @@ function pulpit(talks){
  };
  const recordings=talks.map(([slug,title,ref,name,length,,key,topic,collection])=>{
   const [,chapter]=key.split('/');
-  const verses=ref.match(new RegExp('\\b'+chapter+':(\\d+(?:[-–]\\d+)?)\\b'));
+  const verses=chapter?ref.match(new RegExp('\\b'+chapter+':(\\d+(?:[-–]\\d+)?)\\b')):null;
   const citation=ref==='Hebrews 4 · Psalm 23:2'?key:verses?key+'/'+verses[1].replace('–','-'):key;
-  return present('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,name,ref==='Hebrews 4 · Psalm 23:2'?[citation,'psalms/23/2']:[citation],collection||'',collection,/king-james/.test(slug)?['Scripture']:[]);
+  return present('/watch/'+slug,title,name+' · '+ref+' · '+topic,length,'talk',topic,name,ref==='Hebrews 4 · Psalm 23:2'?[citation,'psalms/23/2']:citation?[citation]:[],collection||'',collection,/king-james/.test(slug)?['Scripture']:[]);
  });
  const modern=sermons.map(s=>present(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,'Veymont',[s.ref],[...s.tags,...s.paragraphs,s.question].join(' ')));
  const historic=index.map(([id,start,title,author,series,volume,refs,subject,topic,tags,type,explicit])=>{
@@ -135,7 +136,7 @@ function pulpit(talks){
  <div class="pulpit-line"><span role="status"></span><a data-results-link hidden>Link to these results</a></div>
  <details><summary>How to use the index</summary><p>Use a full book name with a chapter or verse, such as Psalm 23 or John 3:16. A verse search includes passages that span that verse. A chapter-only entry appears when searching the chapter. Omit the passage to include readings without a verified reference.</p>
  <p>Subjects and doctrines are suggested search terms based on titles, descriptions and opening paragraphs. An opening match identifies wording shared with a KJV verse. It may be a supporting quotation. The “All sermons” filter includes recordings, written sermons and historical preaching, including homilies. Expositions, addresses and alternate printings have separate filters. Use “Link to these results” to open a bookmarkable search. The search terms stay in the part of the link after the # sign. Historical authors sometimes quote other translations. Check their conclusions in the KJV.</p></details></div>
- ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2><p class="small">SermonAudio hosts the recordings. Guest speakers present their own views and may quote other translations. Follow along in the KJV.</p>${recordings.join('')}</section>`:''}
+ ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2>${guestTeachingNotice()}<p class="small">Recordings play with their publishers’ players. <a href="https://veymont.io/watch/teachers">Explore preachers and teachers</a>.</p>${recordings.join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">One original sermon from each book of the Bible. Each closes with a question and a prayer.</p>${modern.join('')}</section>
  <section data-group id="historical"><h2>From the historical shelves</h2>
  <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings','Historical item':'historical items'}[type]||type.toLowerCase())).join(' · ')}</p>

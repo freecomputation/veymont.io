@@ -22,8 +22,8 @@
       "sha256": "c05681ee69a5d0845de62f1f1501ba80bbcc486d2619e5cda39e95941d438801"
     },
     "check.mjs": {
-      "bytes": 7922,
-      "sha256": "35ba4b687df8febe6404a7c238d713c8ed45868175f91fc2fe2a7fd9b1fe2ee8"
+      "bytes": 8753,
+      "sha256": "710f0ed8d07f1447a79b46c678eb0d4871f6f442514e3e3c7f27c1c0e41f7086"
     },
     "collect.mjs": {
       "bytes": 3272,
@@ -1814,8 +1814,8 @@
       "sha256": "e766b75b2b0169f8661424577ff5bbfeaeefebf341b31b0d5c81fbb083300953"
     },
     "portable.mjs": {
-      "bytes": 9632,
-      "sha256": "5056eae9e8e9e34fed240a90e77a88b4eea84af709af3fc4c530263ea048e1b2"
+      "bytes": 10090,
+      "sha256": "76b11716502d64c731a5ddf14e78a4a37dc7a7ea5b954b763d441006ef372911"
     },
     "preserve.mjs": {
       "bytes": 14038,
@@ -2174,16 +2174,16 @@
       "sha256": "a45d964db714053b3d9562214d011845638fa2bacee6f861ed4fdbb4c37d6f7a"
     },
     "public/room.js": {
-      "bytes": 16358,
-      "sha256": "0f5e7bcfdaf5ccf288a2ccc4348efc42db033b7a3d03eb15ceebc06051d25886"
+      "bytes": 16610,
+      "sha256": "195a75f7ef3fea236139ab2d7cf2a06d97dfa1a9e2da68d0a32552165a3c4dcb"
     },
     "public/scholar.jpg": {
       "bytes": 201574,
       "sha256": "46097a9caa0841494177a623f21313cb829a038c5bc82e740496d48e00b9914f"
     },
     "public/school.css": {
-      "bytes": 164758,
-      "sha256": "e62d1c96512e4763ad38a2a83658f859ce8cee1a320cf5c997277f763a1a2f29"
+      "bytes": 165631,
+      "sha256": "831ce24078d8a5da2f616c5604ef421ad091d582afb3e3c363b2e90266308bfb"
     },
     "public/scripture/LICENSE.txt": {
       "bytes": 1066,
@@ -2238,8 +2238,8 @@
       "sha256": "39c036f94fccba24137225f35337c8469ee0f1381858f9d4a4a29d0c99a0bd2f"
     },
     "school/bibliography.mjs": {
-      "bytes": 38550,
-      "sha256": "5e0e1248cb26792a591a352ba3eaa8702c161ae074e60678e619520c3f10bba5"
+      "bytes": 38730,
+      "sha256": "6df8af7ce9ebaa8df64cdb71b0efcbcb70c00719cfaf029acf59f42ac9e798ee"
     },
     "school/close.mjs": {
       "bytes": 29975,
@@ -2254,8 +2254,8 @@
       "sha256": "9d00b536b7f0c790bfbb4905b83e2c9a763ed9e9736008b2a056627c248685e5"
     },
     "school/discovery.mjs": {
-      "bytes": 15045,
-      "sha256": "60c7ee29cc317843c7ca32a3b1ed0c2e2686419b3cf1d6019a2a9c2368a52028"
+      "bytes": 15274,
+      "sha256": "9bb0ab4ca0fc031ee57c605c2acb21836b2ae2547588ec27c08ae5867cecf19a"
     },
     "school/examinations.mjs": {
       "bytes": 52666,
@@ -2270,8 +2270,8 @@
       "sha256": "914006f11729a573720551cc076a359aeb1eb12314edcd44f5ac805398c51d8f"
     },
     "school/hall.mjs": {
-      "bytes": 15930,
-      "sha256": "92e18bb43cf52c0edf3b5fee50eff1439b6275e94cffb2dde87c97bef9384dcb"
+      "bytes": 16106,
+      "sha256": "b968a252fa229c2b78fcfe4b1d8ae7428346028960f0c80c24d68d0a1cd4aea4"
     },
     "school/higher-studies.mjs": {
       "bytes": 105462,
@@ -2360,6 +2360,10 @@
     "school/syllabus.mjs": {
       "bytes": 37823,
       "sha256": "f2457688f6bd50df3f744edcef4894fc3a61bf9786c97411660978adc285df9c"
+    },
+    "school/teaching-policy.mjs": {
+      "bytes": 1197,
+      "sha256": "554fa9874ff1ecb79c715a8d0742903f505a7e1bb654e085cefb64951e62a6c9"
     },
     "school/testament.mjs": {
       "bytes": 31533,

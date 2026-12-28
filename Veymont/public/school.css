@@ -2204,3 +2204,16 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
  .vm .scholar-portal #portal-grades details{break-inside:auto}
  .vm .scholar-portal #portal-print a::after{content:none}
 }
+
+/* Guest teaching uses the same reading width and type as the school. */
+.vm .teaching-notice{margin:1.4rem 0;padding:1rem 1.2rem;border-inline-start:3px solid #9d773f;background:#eee2c766;font-size:1rem;line-height:1.65}
+.vm .teaching-notice p{margin:0 0 .45rem}
+.vm .teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:1.5rem 0}
+.vm .teacher-card{border:1px solid #c1a878;padding:1.25rem;min-width:0;background:#fffbef}
+.vm .teacher-card h2{margin:.25rem 0 .7rem;font-size:1.85rem}
+.vm .teacher-card p{line-height:1.65}
+.vm .teacher-library .teacher-source,.vm .teacher-series{margin:1.5rem 0}
+.vm .teacher-library .hall-head h1{overflow-wrap:anywhere}
+.vm .teacher-series li{padding:.45rem 0}
+.vm .teacher-series [aria-current=page]{font-weight:bold}
+@media(max-width:620px){.vm .teacher-grid{grid-template-columns:minmax(0,1fr)}}
