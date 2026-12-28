@@ -1,5 +1,6 @@
 // Only public, original study material and references. Do not serialize the
 // course objects themselves: they also carry passages, answer keys and media.
+import {termPack} from './curriculum.mjs';
 import {books,guides,guided,courses,themes,seminary,languageCourses} from '../.local/data.mjs';
 
 const chapter=(book,n)=>(book.id==='psalms'?'Psalm':book.name)+' '+n;
@@ -21,6 +22,8 @@ const seminars=courses.flatMap(course=>course.lessons);
 export async function offlinePack(name,asset){
  if(typeof name!=='string'||!name||name.length>120)return null;
  const pack=(title,sections,path='/'+name)=>({version:1,path,title,sections});
+ const term=/^curriculum\/([1-4])\/([1-3])$/.exec(name);
+ if(term){const {title,sections}=termPack(+term[1],+term[2]);return pack(title,sections)}
  const book=guides.find(g=>g.id===name||'courses/'+g.id===name);
  if(book){
   return pack(book.name+' · Book course',[

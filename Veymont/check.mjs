@@ -96,6 +96,14 @@ assert.equal(clip.status,206)
 assert.equal((await clip.arrayBuffer()).byteLength,16)
 const post={method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
   body:JSON.stringify({lesson:1,choice:courses[0].lessons[0].correct})}
+for(const path of ['/curriculum','/curriculum/4/3','/curriculum/record','/curriculum/1/exam','/curriculum/final']){
+ const study=await request(path)
+ assert.equal(study.status,200,path)
+ assert.match(await study.text(),/four-years\.js/)
+}
+const finalPaper=await request('/school/examination',{...post,body:JSON.stringify({year:5,form:5,answers:Array(24).fill(0)})})
+assert.equal(finalPaper.status,200)
+assert.equal((await finalPaper.json()).review.length,24)
 const progress=await request('/school/check',post)
 assert.equal(progress.status,200)
 assert.equal((await progress.json()).done,1)

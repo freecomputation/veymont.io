@@ -3,7 +3,7 @@
 (() => {
  'use strict';
  const bucket='veymont-study-v1',shelf='/offline';
- const route=/^\/(?:courses\/[a-z0-9-]+(?:\/[1-9]\d{0,2})?|bible\/[a-z0-9-]+\/[1-9]\d{0,2}|(?:lesson|guided(?:\/plan)?)\/[1-9]\d{0,3}|(?:topics|seminary|languages)\/[a-z0-9-]+\/[1-9]\d?|(?:close-reading|new-testament)\/[a-z0-9-]+\/[1-9]\d{0,2}\/[1-5])$/;
+ const route=/^\/(?:curriculum\/[1-4]\/[1-3]|courses\/[a-z0-9-]+(?:\/[1-9]\d{0,2})?|bible\/[a-z0-9-]+\/[1-9]\d{0,2}|(?:lesson|guided(?:\/plan)?)\/[1-9]\d{0,3}|(?:topics|seminary|languages)\/[a-z0-9-]+\/[1-9]\d?|(?:close-reading|new-testament)\/[a-z0-9-]+\/[1-9]\d{0,2}\/[1-5])$/;
  const urlFor=path=>location.origin+shelf+'?study='+encodeURIComponent(path);
  const escape=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  // Rebuild the document from a finite list of plain text fields. Even an

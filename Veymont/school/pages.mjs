@@ -1,5 +1,6 @@
 import {readingWeek,readerPractice} from './guided.mjs';
 
+import {curriculum,grade} from './curriculum.mjs';
 import {offlinePack} from './offline.mjs';
 import {writingDesk} from './writing.mjs';
 import {bibliography,libraryView,writingSources,requestEdition} from './bibliography.mjs';
@@ -321,6 +322,7 @@ function about(done,help){
  <h2>How do I plan today’s study?</h2>
  <p>Open <a href="/my-study">My Study</a> and choose your study plan. Pick a reading, the time you have and a subject. Reading times are estimates. Use the completion control in each lesson, then return to today’s study. Opening a page alone earns no credit. The list stays in this browser for the day and refreshes after midnight. You can change the plan at any time without losing marks.</p>
  <p>To follow a course calendar, choose <a href="/guided/plan#school">My curriculum</a> and set a start date. With no calendar, the first unfinished course is suggested. You can still open any course from the <a href="/courses">Academy</a>.</p>
+ <h2>How do I study for four years?</h2><p>The <a href="/curriculum">four-year curriculum</a> covers the entire KJV in 144 study weeks. Choose any year. On My Study, return to the first unfinished reading or assignment. Include your papers and marks in a <a href="/notebook#backup">notebook backup</a> if you move to another browser.</p>
  <h2>Where should I begin?</h2><p>Choose any <a href="/courses">book of the Bible</a> or <a href="/seminars">seminar</a>. Every chapter and lesson is open. Read the passage in full, record the verse that best supports your answer and explain why. You can switch subjects at any time. The notebook records your book studies and seminar lessons separately.</p>
  <h2>Can I study the whole Bible a little each day?</h2><p>Open <a href="/guided/plan">your daily reading</a>. Choose one year, two years or one chapter a day. Read the chapter and answer its question. A walkthrough counts too. If you started in the Bible reader, the link at the end of each chapter takes you straight to its daily question. Each finished reading gets a date in this browser. When the last reading is done, the day is complete. If you miss a day, your next reading waits for you. You can change pace, work ahead or revisit any chapter.</p>
  <h2>Can I study without a connection?</h2><p>Open <a href="/guided/plan#schedule">My schedule</a>, choose the days you want and download the week. Open the saved file in a browser. Read each chapter, try its question and use the verse hint or the two related passages. Your choices last while the file stays open. Choose “Print only the question sheet” to keep a paper record. When you’re back online, use “Check your answer online” and answer there to record the chapter. The completion date is the day you finish the online question.</p>
@@ -380,12 +382,16 @@ export async function school(request,asset,store,bookAsset=asset){
  const marks=requestState(request,'vm_place',passes),done=marks.done;
  const gb=request.cf?.country==='GB',progress=readingProgress(request);
  const literary=path==='/school/advance'||path==='/school/resume';
- if(literary||path==='/school/check'||path==='/school/restore'){
+ if(literary||path==='/school/examination'||path==='/school/check'||path==='/school/restore'){
   const reply=(obj,status=200,token)=>Response.json(obj,{status,headers:{'Cache-Control':'no-store',...(token?{'Set-Cookie':(literary?'vm_books=':'vm_place=')+token+'; Max-Age=31536000; Path=/; SameSite=Lax'+(url.protocol==='https:'?'; Secure':'')}:{} )}});
   if(request.method!=='POST'||request.headers.get('Origin')!==url.origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'Open the lesson on Veymont and try again.'},403);
   if(Number(request.headers.get('Content-Length'))>450)return reply({error:'Request too long.'},400);
   const buf=await request.text();if(buf.length>450)return reply({error:'Request too long.'},400);
   let input;try{input=JSON.parse(buf)}catch{}
+  if(path==='/school/examination'){
+   const result=grade(input);
+   return result?reply(result):reply({error:'Check every answer before submitting.'},400);
+  }
   if(literary)return record(input,progress,reply,path==='/school/resume');
   if(path==='/school/restore'){
    const restored=unpack(input?.pass,passes);
@@ -419,7 +425,7 @@ export async function school(request,asset,store,bookAsset=asset){
  let html;
  if(path==='/study'&&!url.searchParams.has('archive'))return Response.redirect(new URL('/courses',url),308);
  if(path==='/support'||path==='/membership')return Response.redirect(new URL('/',url),302);
- const v=path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
+ const v=path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   const refs=!gb&&(v.cls?.startsWith('nt')||v.guest||v.section==='Courses'&&v.body.includes('data-writing="'));
   const back=/^\/(?:guided\/(?:plan\/)?\d+|new-testament\/[a-z0-9-]+\/\d+\/[1-5]|topics\/[a-z0-9-]+\/(?:\d+|exam|paper))$/.test(path)?
@@ -446,7 +452,10 @@ export async function school(request,asset,store,bookAsset=asset){
  else return null;
  if(request.cf?.country==='US'&&html)html=html.replace('id="term-wordbook"','id="term-wordbook" data-excerpts');
  if(!html)return new Response('Page not found',{status:404});
- if(/^\/(?:offline$|courses\/[a-z0-9-]+(?:\/\d+)?$|bible\/[a-z0-9-]+\/\d+$|(?:lesson|guided(?:\/plan)?)\/\d+$|(?:topics|seminary|languages)\/[a-z0-9-]+\/\d+$|(?:close-reading|new-testament)\/[a-z0-9-]+\/\d+\/[1-5]$)/.test(path)&&(!gb||!path.startsWith('/bible/'))){
+ if(path.startsWith('/curriculum')||path==='/my-study'||path==='/notebook'){
+  html=html.replace('</body>','<script src="'+assets['four-years.js']+'" defer></script></body>');
+ }
+ if(/^\/(?:offline$|curriculum\/[1-4]\/[1-3]$|courses\/[a-z0-9-]+(?:\/\d+)?$|bible\/[a-z0-9-]+\/\d+$|(?:lesson|guided(?:\/plan)?)\/\d+$|(?:topics|seminary|languages)\/[a-z0-9-]+\/\d+$|(?:close-reading|new-testament)\/[a-z0-9-]+\/\d+\/[1-5]$)/.test(path)&&(!gb||!path.startsWith('/bible/'))){
   html=html.replace('</body>','<script src="'+assets['offline.js']+'" defer></script></body>');
  }
  const hidden=privateStudy(path)||path.startsWith('/bibliography/edition/')&&v?.body.includes('Request a book ·')||gb&&(/^\/bible\/[^/]+\/\d+$/.test(path)||films.some(f=>path==='/watch/'+f.slug));

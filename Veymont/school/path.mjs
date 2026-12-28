@@ -71,6 +71,7 @@ function home(marks){
  <aside><h2 class="section-title">Around the school</h2>
  <a class="resource" href="/my-study">${icon('M3 15 16 4l13 11M6 13v15h20V13M12 28V17h8v11')}<span>My Study<small>Resume your reading and see your progress</small></span></a>
  ${[['/bible','Holy Bible','Read the KJV',openBook],['/courses','Academy','Book courses, languages and seminary',badge],['/library','Library','Historical works and reference books',shelf],['/desk-tools','Study Desk','Search for words and phrases',pen]].map(([u,t,s,i])=>`<a class="resource" href="${u}">${i}<span>${t}<small>${s}</small></span></a>`).join('')}</aside></div>
+ <div class="vm-wrap fm-home"><a href="/curriculum">Four-year curriculum</a><span>Read the whole Bible in twelve terms, with papers and examinations.</span></div>
  <section class="vm-wrap home-extra"><div><h2>Questions of faith</h2><p>Read the promises in John alongside the warnings in Hebrews. Then make the strongest case you can for each reading.</p></div><div>${link('/questions/security','Can a believer fall away?')}${link('/questions/calling','Who can come to Christ?')}${link('/questions','All seven tutorials')}${link('/topics','Topical courses')}</div></section>`,'home','Home')
 }
 function catalogue(marks){
@@ -79,7 +80,7 @@ function catalogue(marks){
  const groups=groupNames.map(([heading,a,z])=>`${a===0||a===39?`<h2 id="${a?'new':'old'}" class="part">${a?'New':'Old'} Testament</h2>`:''}
   <section class="collection"><h3>${heading}</h3><div>${guides.slice(a,z).map(x=>`<a href="${slug(x)}" class="bookrow ${x===g?'current':''}"><span class="no">${roman(x.number)}</span><span>${x.name}<small>${safe(x.theme)}</small></span><span class="bookstatus">${status(x,marks)}</span></a>`).join('')}</div></section>`).join('');
  return result('Courses',`<header class="frontis academy-plate"><div><p class="eyebrow">66 books &nbsp; · &nbsp; 1,189 chapters</p><h1>Academy</h1><a href="/about#art">Rembrandt, 1634</a></div></header>
- <nav class="academy-ways" aria-label="Find a course"><a href="#book-courses">Book courses</a><a href="#schools">Schools &amp; subjects</a><a href="#subjects">Passage index</a><a href="/guided">Guided Study</a></nav>
+ <nav class="academy-ways" aria-label="Find a course"><a href="/curriculum">Four-year curriculum</a><a href="#book-courses">Book courses</a><a href="#schools">Schools &amp; subjects</a><a href="#subjects">Passage index</a><a href="/guided">Guided Study</a></nav>
  <h2 id="book-courses">Course of study</h2><p>Begin with any book or chapter. All studies and final papers are open from the start.</p>
  ${resumeLink}
  <form id="course-picker" class="course-picker" hidden><label>Book<select id="course-book">${guides.map(x=>'<option value="'+x.id+'" data-count="'+x.chapters+'">'+x.name+'</option>').join('')}</select></label><label>Chapter<select id="course-chapter"></select></label><button class="primary">Open study</button></form>
