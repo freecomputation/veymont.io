@@ -104,21 +104,33 @@
  }
  if(by('filters')){
   by('filters').hidden=false;
+  var shelves=Array.from(document.querySelectorAll('[data-shelf]'));
+  var clearBooks=by('clear-volumes'),queryBooks=by('search-books'),subjectBooks=by('choose-shelf');
+  var savedOpen=null;
   function filter(){
-   var q=by('search-books').value.toLowerCase().trim().split(/\s+/),s=by('choose-shelf').value,all=document.querySelectorAll('[data-shelf]'),count=0;
-   for(var i=0;i<all.length;i++){
-    var rows=all[i].querySelectorAll('a'),subtotal=0;
-    for(var j=0;j<rows.length;j++){
-     var hay=(rows[j].textContent+' '+all[i].firstChild.textContent).toLowerCase();
-     var show=(!s||s===String(i))&&q.every(function(w){return hay.indexOf(w)!==-1});
-     rows[j].hidden=!show;
+   var query=queryBooks.value.toLowerCase().trim(),q=query.split(/\s+/),s=subjectBooks.value;
+   var active=!!(query||s),count=0;
+   if(active&&!savedOpen)savedOpen=shelves.map(function(row){return row.open});
+   shelves.forEach(function(group,i){
+    var rows=group.querySelectorAll('a'),subtotal=0;
+    var name=group.querySelector('summary span').textContent.toLowerCase();
+    rows.forEach(function(link){
+     var hay=link.textContent.toLowerCase()+' '+name;
+     var show=(!s||s===String(i))&&q.every(function(w){return hay.includes(w)});
+     link.hidden=!show;
      if(show)subtotal++;
-    }
-    count+=subtotal;all[i].hidden=!subtotal;
-   }
+    });
+    count+=subtotal;group.hidden=!subtotal;
+    group.querySelector('summary small').textContent=subtotal+(subtotal===1?' work':' works');
+    if(active)group.open=!!subtotal;
+    else if(savedOpen)group.open=savedOpen[i];
+   });
+   if(!active)savedOpen=null;
+   clearBooks.hidden=!active;
    by('found').textContent=count?count+(count===1?' work':' works'):'No matches. Try a surname or another subject.';
   }
-  by('choose-shelf').onchange=by('search-books').oninput=filter;
+  clearBooks.onclick=function(){queryBooks.value=subjectBooks.value='';filter();queryBooks.focus()};
+  subjectBooks.onchange=queryBooks.oninput=filter;
   filter();
  }
 

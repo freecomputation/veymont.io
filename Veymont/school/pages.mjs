@@ -159,25 +159,86 @@ function notebookPage(marks,progress){
 const links=groups=>`<div class="shelves">${groups.map(([title,items])=>`<section><h2>${title}</h2>${items.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</section>`).join('')}</div>`
 function library(done){
  return page('Library','Library',`${stacks()}
- <section class="finder-intro"><h2><a href="/bibliography">Find a reading</a></h2>
- <nav class="actions"><a href="/institute">Historical Research Institute</a><a href="/bibliography/sets">Books in series</a><a href="/bibliography/treasury">Spurgeon on Psalms</a><a href="/bibliography/homiletic">Homiletical commentary</a><a href="/bibliography/subjects">Subject shelves</a><a href="/bibliography/authors">Authors</a><a href="/bibliography#saved">My shelves</a><a href="/writing">Writing desk</a></nav>\n <p>Search by author, title or subject. Go straight to a homily within a volume, collect quotations on your own shelf or follow a <a href="/bibliography#reading-guides">pastor’s reading guide</a>.</p></section>
  ${links([
- ['Scripture',[['Read the Bible','/bible'],['Bible concordance','/concordance'],['Parallel passages','/desk-tools#research'],['Cross-references','/cross-references']]],
- ['Historical texts',[['Historical Research Institute','/institute'],['Authors and books','/bibliography/authors'],['Subject shelves','/bibliography/subjects'],['Original archive','/library?catalogue=1'],['Selected volumes','/desk-tools#archive'],['Manuscripts and early editions','/museum'],['Compare editions','/museum/compare'],['Research collections','/collections']]],
+ ['Bible study',[['New Testament Studies','/new-testament'],['Bible concordance','/concordance'],['Parallel passages','/desk-tools#research'],['Cross-references','/cross-references'],['Guides to all 66 books','/desk-tools#survey']]],
+ ['Browse the library',[['Authors and editors','/bibliography/authors'],['Subject shelves','/bibliography/subjects'],['Books in series','/bibliography/sets'],['Pastors’ reading guides','/bibliography#reading-guides'],['Original archive','/library?catalogue=1'],['Study Desk volumes','/desk-tools#archive']]],
+ ['Historical research',[['Historical Research Institute','/institute'],['Manuscripts and early editions','/museum'],['Compare editions','/museum/compare'],['Research collections','/collections'],['G. A. Riplinger · New Age Bible Versions','/watch/ga-riplinger#study']]],
  ['Words and languages',[['School of Biblical Languages','/languages'],['English dictionaries','/desk-tools#dictionary'],['Historical wordbook','/dictionary/historical'],['Hebrew and Greek','/language'],['Word forms','/morphology'],['Grammar','/dictionary/grammar']]],
  ['Places and people',[['Biblical atlas','/atlas'],['Journeys and chronology','/atlas/chronology'],['People and places','/encyclopedia'],['Biblical timeline','/desk-tools#timeline']]],
- ['Further study',[['G. A. Riplinger · New Age Bible Versions','/watch/ga-riplinger#study'],['Interactive lecture hall','/watch/hall'],['Sermon library','/watch/pulpit'],['Pastoral Seminary','/seminary'],['Topical courses','/topics'],['Watch','/watch'],['Questions of faith','/questions'],['Theological seminars','/seminars'],['Guides to all 66 books','/desk-tools#survey'],['Topical outlines','/desk-tools#doctrine'],['Research projects','/desk-tools#practicum'],['Supplementary seminars','/desk-tools#academy'],['Lectures and sermons','/desk-tools#lectures']]],
- ['School records',[['Journal','/journal'],['Research desk','/research'],['Earlier coursework','/study?archive=1'],['Sources and standards','/standards'],['Report a correction','/errata']]]
- ])}`,done,'library')
+ ['Lectures and sermons',[['Interactive lecture hall','/watch/hall'],['Sermon library','/watch/pulpit'],['Watch','/watch'],['Study Desk lectures','/desk-tools#lectures']]],
+ ['Courses and topics',[['Pastoral Seminary','/seminary'],['Topical courses','/topics'],['Questions of faith','/questions'],['Theological seminars','/seminars'],['Topical outlines','/desk-tools#doctrine'],['Supplementary seminars','/desk-tools#academy']]],
+ ['Writing and research',[['Writing desk','/writing'],['Journal','/journal'],['Research desk','/research'],['Research projects','/desk-tools#practicum']]],
+ ['School records',[['Earlier coursework','/study?archive=1'],['Sources and standards','/standards'],['Report a correction','/errata']]]
+ ])}`,done,'library reading-hall')
 }
 function bibleIndex(done){return page('Bible','The Holy Bible',bookList(),done,'library f-library')}
+// Reuse the catalogue's paths and asset gate. The independent edition can
+// serve a historical book here only after its supplement has been restored.
+async function readingPassages(path,asset,bookAsset,gb){
+ const group=/^\/(bible|bibliography\/homiletic)\/([a-z0-9-]+)\/([1-9]\d{0,2})$/.exec(path);
+ const psalm=/^\/bibliography\/treasury\/([1-9]\d{0,2})$/.exec(path);
+ const id=psalm?'psalms':group?.[2],k=+(psalm?.[1]||group?.[3]);
+ const b=books.findIndex(x=>x.id===id);
+ const reply=(rows,status=200)=>Response.json(rows,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
+ if(b<0||k>books[b].chapters)return reply([],404);
+ if(gb)return reply([],451);
+ try{
+  if(group?.[1]==='bible'){
+   const {sessions}=await asset('/companions/'+id+'-'+k+'.json');
+   return reply(sessions.map(({range,title,paragraphs})=>{
+    const [a,z=a]=range.split('-').map(Number);
+    return {a,z,title,paragraphs};
+   }));
+  }
+  if(!bookAsset)return reply([],404);
+  if(psalm){
+   const {headings,paragraphs}=await bookAsset('/research/treasury/'+k+'.json');
+   const rows=[];
+   for(const [i,h] of headings.entries()){
+    const label=paragraphs[h];
+    if(!/^EXPOSITION\b/i.test(label))continue;
+    const span=/VERSES\s+(\d+)\s+(?:TO|[-–])\s*(\d+)/i.exec(label);
+    const a=span?+span[1]:1,z=span?+span[2]:guides[b].studies[k-1].length;
+    const section=paragraphs.slice(h+1,headings[i+1]);
+    // Numbered verse comments have a full stop. Scripture blocks do not.
+    // Keep a whole section when even one marker is missing or ambiguous.
+    const starts=[];
+    section.forEach((p,j)=>{
+     const mark=/^(\d+)\.\s/.exec(p);
+     if(mark)starts.push({j,n:+mark[1]});
+    });
+    if(starts.length===z-a+1&&starts.every(({n},j)=>n===a+j)){
+     starts.forEach(({j,n},i)=>{
+      let stop=starts[i+1]?.j??section.length;
+      while(stop>j+1&&/^\d+\s/.test(section[stop-1]))stop--;
+      rows.push({a:n,z:n,anchor:'p-'+(h+2+j),paragraphs:section.slice(j,stop)});
+     });
+    }else{
+     const opening=section.findIndex(p=>!/^\d+\s/.test(p));
+     rows.push({a,z,anchor:'p-'+(h+1),paragraphs:section.slice(Math.max(0,opening))});
+    }
+   }
+   // Preserve anomalous transcription headings as a whole-psalm reading.
+   return reply(rows.length?rows:[{a:1,z:guides[b].studies[k-1].length,anchor:'p-1',paragraphs}]);
+  }
+  const rows=(await bookAsset('/research/phc/'+id+'.json'))[k-1];
+  return reply(rows.map(([a,z,text],i)=>({a,z:z||a,anchor:'entry-'+(i+1),paragraphs:text.split(/\n+/).filter(p=>p.trim())})));
+ }catch{return reply([],503)}
+}
+function sourceSelect(id,hasVerse){
+ return `<label class="f-source" hidden><span>Commentary</span>
+ <select data-source-choice><option value="veymont">Veymont · ${hasVerse?'verse by verse':'passage study'}</option>
+ <option value="preacher">Preacher’s Homiletical · passages</option>${id==='psalms'?'<option value="spurgeon">C. H. Spurgeon · Psalms</option>':''}</select>
+ <small class="f-feedback" role="status"></small></label>`;
+}
 function notesBeside(title,id,k,rows){
- if(!rows)return '';
  const previous=testament.notes[id+'/'+(+k-1)],following=testament.notes[id+'/'+(+k+1)];
  const move=(ch,v,name)=>'<a class="f-link-chapter" href="/bible/'+id+'/'+ch+'#comment-'+v+'">'+name+'</a>';
- return `<aside class="f-comment" id="commentary" aria-label="Verse commentary"><div class="f-pin">
- <div class="f-note-top"><h2>Verse commentary</h2><button type="button" data-done-notes hidden>Close</button></div>
- <div class="f-leaves">${rows.map(([heading,...paragraphs],i)=>{
+ return `<aside class="f-comment" id="commentary" data-volume="${id}" data-number="${k}" aria-label="Commentary"${rows?'':' hidden'}><div class="f-pin">
+ <div class="f-note-top"><h2>${rows?'Verse commentary':'Commentary'}</h2><button type="button" data-done-notes hidden>Close</button></div>
+ ${sourceSelect(id,!!rows)}
+ <section id="reading-source" class="f-reading" hidden tabindex="-1"></section>
+ <div class="f-leaves">${(rows||[]).map(([heading,...paragraphs],i)=>{
  const ref=title+':'+(i+1),day=testament.ranges[books.findIndex(g=>g.id===id)-39][+k-1].findIndex(x=>x>=i+1)+1;
  return `<section class="f-leaf" id="comment-${i+1}" tabindex="-1"><header><a class="f-reference" href="#v${i+1}">${ref}</a><h3>${esc(heading)}</h3></header>
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
@@ -200,11 +261,11 @@ async function biblePage(path,done,asset,gb){
  const prev=+k>1?id+'/'+(+k-1):b?books[b-1].id+'/'+books[b-1].chapters:'';
  const next=+k<info.chapters?id+'/'+(+k+1):b<65?books[b+1].id+'/1':'';
  const compare=[info.name+' '+k,...guides[b].studies[k-1].refs.map(([,i,ch,a,z])=>books[i].name+' '+ch+':'+a+(z>a?'-'+z:''))].join('; ');
- return page('Bible',title,`<div class="running">${crumb}${settings}</div>
+ return page('Bible',title,`<div class="running">${crumb}${settings(sourceSelect(id,!!notes))}</div>
  <div class="f-sheet">${chapterCrown(b,+k,title,prev,next)}
  <p hidden id="missing-verse" role="status">That verse is beyond the end of the chapter.</p>
  <div class="f-compass"><details><summary>Chapters</summary>${chapterGrid(b,+k)}</details>
- ${notes?'<a href="#comment-1" class="f-open" aria-controls="commentary">Verse commentary</a>':''}
+ ${notes?'<a href="#comment-1" class="f-open" aria-controls="commentary">Verse commentary</a>':`<a class="f-open f-collection" href="/courses/${id}/${k}" aria-controls="commentary">Commentary</a>`}
  <details><summary>Study tools</summary><div class="actions annotations"><a href="/desk-tools#read/${b}/${k}">Study Desk</a><a href="/courses/${id}/${k}">Chapter study</a>${b>=39?`<a href="/new-testament/${id}/${k}">New Testament studies</a>`:''}${closeLink(id,+k)}<a href="/bibliography/homiletic/${id}/${k}">Preaching notes</a>${id==='psalms'?`<a href="/bibliography/treasury/${k}">Spurgeon on Psalm ${k}</a>`:''}<a href="/desk-tools#research/${encodeURIComponent(compare)}">Compare passages</a><a href="/sermons#text-${id}-${k}">Prepare a sermon</a>${watchBeside(id+'/'+k)}</div></details></div>
  ${chapterPlayer(id,+k,data,!gb)}
  ${psalmHeading(id,+k)}${inReader(b,k,1,data[+k-1].length,true)}
@@ -298,6 +359,7 @@ export async function school(request,asset,store,bookAsset=asset){
   return reply({ok:true,why:l.why,pass:updated.pass,done:updated.done},200,updated.pass);
  }
  if(!['GET','HEAD'].includes(request.method))return null;
+ if(url.searchParams.get('reader')==='passages'&&/^\/(?:bible|bibliography)\//.test(path))return readingPassages(path,asset,bookAsset,gb);
  if(path.startsWith('/listening/'))return audioPage(path,gb,asset,request.method);
  if(path.startsWith('/teaching/'))return teachingCopy(path,asset,gb,request.method);
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);

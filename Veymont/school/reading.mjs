@@ -64,13 +64,13 @@ export function words(id,ch,n,s){
  return out+safe(s.slice(i));
 }
 export const musicLink='';
-export const settings=`<div class="type-controls"><div hidden id="reader-prefs">
+export const settings=(choice='')=>`<div class="type-controls"><div hidden id="reader-prefs">
  <label><input id="red-type" type="checkbox" checked> Red letters</label>
  <button type="button" id="smaller" aria-label="Smaller type">A</button>
  <button type="button" id="larger" aria-label="Larger type">A</button>
  <button type="button" id="page-style" aria-expanded="false" aria-controls="style-options">Reading view</button></div>${musicLink}</div>
  <div id="style-options" hidden>
- <label><input type="checkbox" id="quiet-view"> Hide study links</label>
+ ${choice}<label><input type="checkbox" id="quiet-view"> Hide study links</label>
  <label><input type="checkbox" id="night-view"> Night paper</label>
  <label><input type="checkbox" id="wide-view"> Extra line spacing</label>
  <label><input type="checkbox" id="simple-view"> Sans serif</label>
@@ -130,16 +130,21 @@ export function chapterCrown(b,k,title,prev,next){
 export function stacks(){
  const count=shelves.reduce((n,s)=>n+s[2].length,0);
  return `${plate('books','Historical collection','The Library','Commentaries, sermons and works of devotion')}
- <nav class="folio-tabs"><a href="/bibliography">Search the library</a><a href="#volumes">Selected volumes</a><a href="#tools">Reference desk</a><a href="/bibliography/authors">All authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="/writing">Writing desk</a><a href="/museum">Manuscripts</a></nav>
+ <nav class="folio-tabs stacks-nav" aria-label="Library shortcuts"><a href="/bibliography">Search the full library</a><a href="/bibliography#saved">My shelves</a><a href="#volumes">Selected volumes</a><a href="#tools">Reference desk</a></nav>
+ <section class="reading-cases" aria-labelledby="open-volume"><h2 class="section-title" id="open-volume">Scripture and commentary</h2>
+ <div class="reading-options">
+ <article><small>King James Version</small><h3><a href="/bible">The Holy Bible</a></h3><p>Choose a chapter. Open the book beside a verse to read a study or switch commentaries.</p></article>
+ <article><small>Preaching · 66 books</small><h3><a href="/bibliography/homiletic">The Preacher’s Complete Homiletical Commentary</a></h3><p>Follow a passage through its setting, preaching outlines and applications.</p></article>
+ <article><small>C. H. Spurgeon · Psalms</small><h3><a href="/bibliography/treasury">The Treasury of David</a></h3><p>Read the exposition of a psalm alongside collected observations and hints for preachers.</p></article></div></section>
+ <section id="volumes"><h2 class="section-title">Selected volumes</h2>
+ <div hidden id="filters" class="opening-tools"><label>Search these ${count} works<input type="search" id="search-books" placeholder="Title, author or subject"></label>
+ <label>Subject<select id="choose-shelf"><option value="">All subjects</option>${shelves.map(([s],i)=>`<option value="${i}">${s}</option>`).join('')}</select></label><button id="clear-volumes" type="button" hidden>Clear filters</button><span id="found" role="status"></span></div>
+ ${shelves.map(([s,p,list],i)=>`<details class="stack" data-shelf="${i}"><summary><span>${s}</span><small>${list.length} works</small></summary><p>${p}</p><div>${list.map(([id,t,a])=>`<a href="/bibliography/read/pg-${id}">${safe(t)}<small>${safe(a)}</small></a>`).join('')}</div></details>`).join('')}
+ <p class="small">Titles are shortened on these shelves. Each volume carries its own catalogue entry. Historical authors speak for their own traditions. Access to full texts varies by country.</p></section>
  <section class="recommend"><h2 class="section-title">Where to begin</h2><div class="three">
  <article><small>Reading the Gospels</small><h3><a href="/bibliography/read/pg-36264">A Harmony of the Gospels</a></h3><p>Lay the accounts of the empty tomb side by side. Keep a separate list of the witnesses named by each evangelist.</p></article>
  <article><small>Private devotion</small><h3><a href="/bibliography/read/pg-26709">Lord, Teach Us to Pray</a></h3><p>Read Andrew Murray with Luke 11 open. Why do the disciples ask to be taught just after watching Jesus pray?</p></article>
  <article><small>Language</small><h3><a href="/bibliography/read/pg-6480">On the Study of Words</a></h3><p>Take one unfamiliar word from your King James Bible. Follow Trench’s examples, then test its meaning in another passage.</p></article></div></section>
- <section id="volumes"><h2 class="section-title">Selected volumes</h2>
- <div hidden id="filters" class="opening-tools"><label>Search ${count} works<input type="search" id="search-books" placeholder="Title, author or subject"></label>
- <label>Subject<select id="choose-shelf"><option value="">All subjects</option>${shelves.map(([s],i)=>`<option value="${i}">${s}</option>`).join('')}</select></label><span id="found" role="status"></span></div>
- ${shelves.map(([s,p,list],i)=>`<section class="stack" data-shelf="${i}"><h3>${s}</h3><p>${p}</p><div>${list.map(([id,t,a])=>`<a href="/bibliography/read/pg-${id}">${safe(t)}<small>${safe(a)}</small></a>`).join('')}</div></section>`).join('')}
- <p class="small">Titles are shortened on these shelves. Each volume carries its own catalogue entry. Historical authors speak for their own traditions. Access to full texts varies by country.</p></section>
  <h2 class="section-title" id="tools">Reference desk</h2>`;
 }
 

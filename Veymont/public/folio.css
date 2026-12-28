@@ -239,3 +239,21 @@
 }
 .vm .f-reader .f-link-chapter{display:block;text-align:center;padding-top:.7rem;margin-top:1rem;border-top:1px solid var(--f-rule);font-size:1rem}
 @media print{.vm .f-link-chapter{display:none!important}}
+
+/* Keep the edition controls separate from the type and the red-letter text. */
+.vm .f-pin .f-source,.vm #style-options .f-source{box-sizing:border-box;display:grid;gap:.35rem;min-width:0;max-width:100%;width:100%;font:1rem/1.4 Georgia,serif;color:var(--f-small)}
+.vm .f-pin .f-source{padding:.8rem 1.2rem;border-bottom:1px solid var(--f-rule)}
+.vm #style-options .f-source{grid-template-columns:auto minmax(0,22rem) 1fr;gap:.6rem}
+.vm .f-source select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:1rem/1.45 Georgia,serif;border:1px solid var(--f-light);padding:.42rem .4rem;min-height:44px;background:var(--f-paper);color:var(--f-ink);border-radius:2px}
+.vm .f-source .f-feedback:empty,.vm .f-pin .f-source>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vm .f-reader .f-source[hidden],.vm .f-reader #style-options .f-source[hidden],.vm .f-reader .f-reading[hidden]{display:none}
+.vm .f-reading{padding:1.1rem clamp(1.1rem,2vw,1.7rem);font:1.06rem/1.6 Georgia,serif;letter-spacing:normal}
+.vm .f-reading h3{font:700 1.7rem/1.14 Veymont,Georgia,serif;color:var(--f-ink);margin:.5rem 0 .75rem}
+.vm .f-reading .f-range{font:600 1.16rem/1.4 Georgia,serif;color:var(--f-red);margin:1.1rem 0 .65rem;padding-top:1rem;border-top:3px double var(--f-rule)}
+.vm .f-reader .f-reading p,.vm .f-reader #scripture .f-reading p{font:1.07rem/1.58 Georgia,serif;letter-spacing:normal;margin:.9em auto}
+.vm .f-reader .f-reading p.f-origin,.vm .f-reader #scripture .f-reading p.f-origin{font-size:.95rem;color:var(--f-small)}
+.vm .f-reading .f-context{display:block;font-size:1rem;margin-top:1rem;color:var(--f-red);text-underline-offset:.22rem}
+.vm .f-reading .f-more{display:block;font:1rem/1.35 Georgia,serif;min-height:44px;cursor:pointer;padding:.6em .7em}
+.vm .f-source select:focus-visible,.vm .f-reading :focus-visible{outline:2px solid var(--f-gilt);outline-offset:2px}
+@media(max-width:720px){.vm #style-options .f-source{grid-template-columns:minmax(0,1fr);gap:.25rem}.vm .f-reader .f-pin .f-source{padding:.6rem .85rem}}
+@media print{.vm .f-pin .f-source,.vm #style-options .f-source,.vm .f-more{display:none!important}}

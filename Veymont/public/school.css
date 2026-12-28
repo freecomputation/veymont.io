@@ -1790,3 +1790,46 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  .vm .lang-school fieldset,.vm .lang-text{break-inside:avoid}
  .vm .lang-line mark{color:inherit;background:none;text-decoration:underline}
 }
+
+/* Library catalogue. Leave the most-used destinations in sight as the collection grows. */
+.vm .reading-hall{--library-line:#ad895f73;--library-wine:#722e21;--library-gold:#845d2d}
+.vm .reading-hall :is(#volumes,#tools){scroll-margin-top:1.5rem}
+.vm .reading-hall .stacks-nav{gap:.8rem 1.8rem;padding-block:1.2rem}
+.vm .reading-hall .stacks-nav a{color:var(--library-wine);text-decoration-color:#c0a277;text-underline-offset:.25rem}
+.vm .reading-hall .stacks-nav a:first-child{padding:.58rem 1.05rem;background:var(--library-wine);color:#fff6de;text-decoration:none;border:1px solid #6a3527;box-shadow:inset 0 0 0 3px #743527,inset 0 0 0 4px #f7d99885}
+.vm .reading-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:1.7rem .4rem;background:linear-gradient(100deg,#bd914420,transparent 32%,#fff7e780),url('/grain.png'),#fff9ed;border:1px solid #b89b6f;box-shadow:inset 0 0 0 4px #fff8e5,inset 0 0 0 5px #b999616e,0 5px 12px #3a1c0811;margin-bottom:2.55rem}
+.vm .reading-options article{padding:.4rem clamp(1.1rem,2.3vw,2rem)}
+.vm .reading-options article+article{border-left:1px solid var(--library-line)}
+.vm .reading-options small{font:normal .77rem/1.5 Georgia,serif;letter-spacing:.11em;text-transform:uppercase;color:var(--library-gold)}
+.vm .reading-options h3{font:700 clamp(1.52rem,2.05vw,1.94rem)/1.12 Veymont,Georgia,serif;margin:.52rem 0}
+.vm .reading-options h3 a{color:var(--library-wine);text-decoration:none}
+.vm .reading-options h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.vm .reading-options p{font:1rem/1.55 Georgia,serif;margin:0;color:#49311d}
+.vm .reading-hall #filters{align-items:end;gap:.85rem 1.25rem}
+.vm .reading-hall #filters :is(input,select){max-width:100%;min-height:45px;box-sizing:border-box}
+.vm .reading-hall #filters #found{align-self:center;color:var(--library-gold);font-style:italic}
+.vm .reading-hall .stack{margin:0;border:0;border-bottom:1px solid var(--library-line);padding:0;background:none}
+.vm .reading-hall .stack summary{display:grid;grid-template-columns:1rem 1fr auto;align-items:center;gap:.85rem;cursor:pointer;list-style:none;padding:1.05rem .35rem;font:700 1.4rem/1.22 Veymont,Georgia,serif;color:#482718}
+.vm .reading-hall .stack summary::-webkit-details-marker{display:none}
+.vm .reading-hall .stack summary:before{content:"";width:.43rem;height:.43rem;border:solid var(--library-wine);border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-inline:auto}
+.vm .reading-hall .stack[open] summary:before{transform:rotate(135deg)}
+.vm .reading-hall .stack summary small{font:1rem/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+.vm .reading-hall .stack[open] summary,.vm .reading-hall .stack summary:hover{color:var(--library-wine);background:#a27e3620}
+.vm .reading-hall .stack p{margin:1rem 0}
+.vm .reading-hall .stack>div{margin-bottom:1.75rem}
+.vm .reading-hall #volumes>.small{margin:1.1rem 0 2.8rem}
+.vm .reading-hall .shelves{padding-top:.25rem;gap:2.25rem 4%}
+.vm .reading-hall .shelves section{padding-top:1rem;min-width:0}
+.vm .reading-hall .shelves h2{font-size:1.6rem;min-height:0;margin-bottom:.5rem;color:#712e1c}
+.vm .reading-hall .shelves a{font-size:1.06rem;line-height:1.42;padding:.6rem 0}
+@media(max-width:780px){
+ .vm .reading-options{display:block;padding:.5rem 1.3rem}
+ .vm .reading-options article{padding:1.15rem .12rem}
+ .vm .reading-options article+article{border-left:0;border-top:1px solid var(--library-line)}
+ .vm .reading-hall #filters label,.vm .reading-hall #filters :is(input,select){width:100%}
+ .vm .reading-hall .stacks-nav{display:grid;grid-template-columns:1fr 1fr;font-size:1rem;gap:.65rem;text-align:center}
+ .vm .reading-hall .stacks-nav a{padding:.4rem .15rem}
+ .vm .reading-hall .stacks-nav a:first-child{padding:.45rem .3rem}
+ .vm .reading-hall .stack summary{font-size:1.24rem;gap:.53rem;padding:1rem .15rem}
+ .vm .reading-hall .stack summary small{font-size:.92rem}
+}

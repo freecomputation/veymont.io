@@ -20,8 +20,114 @@
  const spread=book.parentElement,turn=book.querySelector('.f-turn'),close=book.querySelector('[data-done-notes]');
  const prev=turn.querySelector('[data-step="-1"]'),next=turn.querySelector('[data-step="1"]');
  const narrow=window.matchMedia('(max-width: 960px)'),tools=by('margin');
- const count=leaves.length,links=[null],title=by('chapter').textContent;
- let current=0;
+ const {volume,number}=book.dataset;
+ const choices=Array.from(main.querySelectorAll('[data-source-choice]'));
+ const other=by('reading-source'),builtIn=leaves.length>0;
+ const count=chapter.querySelectorAll(':scope > p[id^="v"]').length,links=[null],title=by('chapter').textContent;
+ const urls={
+  veymont:'/bible/'+volume+'/'+number,
+  preacher:'/bibliography/homiletic/'+volume+'/'+number,
+  spurgeon:'/bibliography/treasury/'+number
+ };
+ const cache=new Map();
+ let current=0,source='veymont',revision=0;
+ const psalm=volume==='psalms';
+ try{
+  const saved=(psalm&&localStorage.getItem('vm-commentary-psalms'))||localStorage.getItem('vm-commentary');
+  if(saved==='preacher'||(psalm&&saved==='spurgeon'))source=saved;
+ }catch{}
+ function pick(value,write){
+  source=value;
+  let status='';
+  if(write)try{
+   if(psalm)localStorage.setItem('vm-commentary-psalms',value);
+   else localStorage.setItem('vm-commentary',value);
+   status=psalm?'Saved for Psalms in this browser.':'Saved in this browser.';
+  }catch{status='For this page only. Browser storage is unavailable.'}
+  choices.forEach(s=>{
+   s.value=source;s.parentElement.hidden=false;
+   s.parentElement.querySelector('small').textContent=status;
+  });
+  if(current){
+   display(current,false);
+   if(!narrow.matches&&book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'});
+  }
+ }
+ choices.forEach(s=>s.onchange=()=>pick(s.value,true));
+ by('reset-view').addEventListener('click',()=>{
+  try{localStorage.removeItem('vm-commentary-psalms');localStorage.removeItem('vm-commentary')}catch{}
+  pick('veymont',false);
+ });
+ pick(source,false);
+ function add(parent,tag,value,cls){
+  const el=document.createElement(tag);el.textContent=value;
+  if(cls)el.className=cls;
+  parent.appendChild(el);return el;
+ }
+ function contextLink(label,href){add(other,'a',label,'f-context').href=href}
+ function textRows(parent,paragraphs){
+  let index=0;
+  function reveal(){
+   const end=Math.min(paragraphs.length,index+6);
+   for(;index<end;index++)add(parent,'p',paragraphs[index]);
+  }
+  reveal();
+  if(index<paragraphs.length){
+   const more=add(parent,'button','Read more of this passage','f-more');
+   more.type='button';
+   more.onclick=()=>{
+    const start=parent.lastElementChild;
+    more.remove();reveal();
+    if(index<paragraphs.length)parent.appendChild(more);
+    const first=start.nextElementSibling;
+    first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'nearest'});
+   };
+  }
+ }
+ async function display(n,focus){
+  const seq=++revision,local=source==='veymont',entry=local&&builtIn?leaves[n-1]:other;
+  other.hidden=entry!==other;
+  if(builtIn)leaves[n-1].hidden=entry!==leaves[n-1];
+  book.querySelector('.f-pin').scrollTop=0;
+  entry.hidden=false;
+  if(focus)entry.focus({preventScroll:true});
+  book.querySelector('.f-note-top h2').textContent=entry===other?'Commentary':'Verse commentary';
+  if(entry!==other)return;
+  const key=source,url=urls[key],psalms=key==='spurgeon';
+  other.replaceChildren();
+  add(other,'a',title+':'+n,'f-reference').href='#v'+n;
+  add(other,'h3',local?'Veymont passage study':psalms?'The Treasury of David':'The Preacher’s Complete Homiletical Commentary');
+  if(!local)add(other,'p',(psalms?'C. H. Spurgeon · Marshall Brothers edition':'SermonIndex edition · Various authors')+'. Historical commentary. Check quotations against the KJV.','f-origin');
+  const status=add(other,'p','Opening the reading…','f-origin');status.setAttribute('role','status');
+  try{
+   if(!cache.has(key)){
+    const task=fetch(url+'?reader=passages',{credentials:'same-origin'}).then(res=>{
+     if(!res.ok)throw Error('unavailable');
+     return res.json();
+    }).catch(err=>{cache.delete(key);throw err});
+    cache.set(key,task);
+   }
+   const rows=await cache.get(key);
+   if(seq!==revision||current!==n)return;
+   const hits=rows.filter(r=>r.a>0&&r.a<=n&&r.z>=n);
+   status.textContent=hits.length?'':'This edition has no separate entry covering this verse.';
+   if(hits.length)status.remove();
+   for(const row of hits){
+    const ref=title+':'+row.a+(row.a!==row.z?'–'+row.z:'');
+    const section=add(other,'div','','f-passage');
+    add(section,'h4',ref+(row.title?' · '+row.title:''),'f-range');
+    textRows(section,row.paragraphs);
+    if(row.anchor)contextLink('Open the full edition at '+ref,url+'#'+row.anchor);
+   }
+   if(local)contextLink('Open the chapter study','/courses/'+volume+'/'+number);
+   else if(!hits.length)contextLink('Check the chapter in the library',url);
+  }catch{
+   if(seq!==revision||current!==n)return;
+   status.textContent='This reading is unavailable here. Try again or select another commentary.';
+   const retry=add(other,'button','Try again','f-more');retry.type='button';retry.onclick=()=>display(n,true);
+   if(!local)contextLink('View the library record',url);
+  }
+ }
  function place(){
   if(!current||!narrow.matches){if(book.parentElement!==spread)spread.appendChild(book)}
   else by('v'+current).after(book);
@@ -35,38 +141,37 @@
   if(location.hash==='#comment-'+n)linkTo(0);
   links[n].setAttribute('aria-expanded','false');
   by('v'+n).classList.remove('f-chosen');
-  current=0;book.hidden=true;main.classList.remove('f-study');place();
+  if(builtIn)leaves[n-1].hidden=true;
+  revision++;current=0;book.hidden=true;main.classList.remove('f-study');place();
   open.setAttribute('aria-expanded','false');
   if(focus){links[n].focus({preventScroll:true});by('v'+n).scrollIntoView({block:'nearest'})}
  }
  function show(n,focus=true,save=true){
-  if(!leaves[n-1])return;
+  if(!Number.isInteger(n)||n<1||n>count)return;
   if(current){
    links[current].setAttribute('aria-expanded','false');
    by('v'+current).classList.remove('f-chosen');
-   leaves[current-1].hidden=true;
+   if(builtIn)leaves[current-1].hidden=true;
   }
   current=n;
   panels.forEach(p=>p.open=false);
   if(save)linkTo(n);
   main.classList.add('f-study');book.hidden=false;place();
-  const v=by('v'+n),entry=leaves[n-1];
-  entry.hidden=false;
+  const v=by('v'+n);
   v.classList.add('f-chosen');
   links[n].setAttribute('aria-expanded','true');
   open.setAttribute('aria-expanded','true');
   turn.querySelector('span').textContent=n+' of '+count;
   prev.disabled=n===1;next.disabled=n===count;
-  book.querySelector('.f-pin').scrollTop=0;
-  if(focus)entry.focus({preventScroll:true});
+  display(n,focus);
   const pos=v.getBoundingClientRect();
   if(narrow.matches||pos.top<12||pos.bottom>innerHeight-50||(!narrow.matches&&book.getBoundingClientRect().top>innerHeight*.39)){
    v.scrollIntoView({block:'start'});
   }
  }
- leaves.forEach((entry,i)=>{
+ for(let i=0;i<count;i++){
   const n=i+1,link=document.createElement('a');
-  entry.hidden=true;
+  if(builtIn)leaves[i].hidden=true;
   link.className='f-pen';link.href='#comment-'+n;
   link.setAttribute('aria-label','Read commentary on '+title+':'+n);
   link.title='Verse '+n+' commentary';
@@ -78,7 +183,7 @@
    e.preventDefault();if(current===n)hide(true);else show(n);
   };
   by('v'+n).querySelector('sup').appendChild(link);links.push(link);
- });
+ }
  function verseFromHash(){return +(location.hash.match(/^#(?:v|note-v)(\d+)/)?.[1]||1)}
  function hash(){
   const n=+(location.hash.match(/^#comment-(\d+)$/)?.[1]||0);
@@ -100,7 +205,7 @@
  else narrow.addListener(place);
  if(tools){
   const more=document.createElement('button');
-  more.type='button';more.className='f-tray-link';more.textContent='Open verse commentary';
+  more.type='button';more.className='f-tray-link';more.textContent='Open commentary';
   by('tray-verse').after(more);
   more.onclick=()=>{
    const n=+tools.dataset.verse;

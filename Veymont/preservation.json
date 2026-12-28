@@ -894,16 +894,16 @@
       "sha256": "26bc6728e1cc440199749f1ef6cb44aa1060b4d71c9c8a846cb14d487d71405a"
     },
     "public/folio.css": {
-      "bytes": 19374,
-      "sha256": "18286f050b06e814a903012cbca69ace91b66950de4eb77ed031c76a4bc26853"
+      "bytes": 21544,
+      "sha256": "52080006a7ae7d2c0b3f31fc9f6e4be9afa25f4f2ee9732d9c0188697719c9a0"
     },
     "public/folio.jpg": {
       "bytes": 104944,
       "sha256": "81b5af3c42e3eab2f17fa341fa91093f4b43815796c858fb47acad2d005d5e74"
     },
     "public/folio.js": {
-      "bytes": 5108,
-      "sha256": "a32feeae5a8662e6a952d9b9859656d828569e7c08e8c106d888039b167f50c3"
+      "bytes": 9846,
+      "sha256": "58a9d3ef2648881b6d1e346ed00fce352280156aea9ce8c8e8ca00d0072080c2"
     },
     "public/grain.png": {
       "bytes": 1836,
@@ -1102,12 +1102,12 @@
       "sha256": "15e2f16b4f53c8b5aaa26242d2bea8e2e1cb466b2b5c224db10d693abc56b72a"
     },
     "public/room.js": {
-      "bytes": 15739,
-      "sha256": "507fb2f2660092fdab1348e6365d9e410c5062d0777b625811d8ae4225731643"
+      "bytes": 16358,
+      "sha256": "0f5e7bcfdaf5ccf288a2ccc4348efc42db033b7a3d03eb15ceebc06051d25886"
     },
     "public/school.css": {
-      "bytes": 132335,
-      "sha256": "8aa94684d92a14a9a5d545d4bba09ef4e712db78028988ba8a925f575483e278"
+      "bytes": 136292,
+      "sha256": "1ba9ccc73a2d75abbfc9e0235f5bddd31a74789c789f912dfd5a0ce32c696d05"
     },
     "public/scripture/LICENSE.txt": {
       "bytes": 1066,
@@ -1198,8 +1198,8 @@
       "sha256": "0b47cd7d73f1d5fd71edba1c7f818304dfa060c5662328e3a1b3c2957d72af3b"
     },
     "school/pages.mjs": {
-      "bytes": 47834,
-      "sha256": "f9285536232004ac1c7a98b6a03a8b6156a004270a76f198680ca31aa8f85593"
+      "bytes": 50822,
+      "sha256": "b5d7ee69cded232bf2e8db55c939e4e8054429b50f12eb419ee0b989c59aa457"
     },
     "school/path.mjs": {
       "bytes": 28998,
@@ -1210,8 +1210,8 @@
       "sha256": "3ea47e58211498b4e27646b3498c665bfadd56f91d8f7205ad258b8a40363dc9"
     },
     "school/reading.mjs": {
-      "bytes": 13187,
-      "sha256": "9a1d40684f22874e72651abc6e2295e5626e5fef79e7db6af3361aabb5852d51"
+      "bytes": 14095,
+      "sha256": "10ac242cc96c151039bf045e87982c1e8a8ee57188402d5712873f70fa089163"
     },
     "school/record.mjs": {
       "bytes": 11632,
