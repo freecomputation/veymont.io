@@ -71,7 +71,7 @@ function study(t,writing){
  <nav class="term-nav" aria-label="Reading and debate">${link('#debate','Enter the debate hall')}${link('#compare','Compare the evidence')}${link('#judgement','Weigh the evidence')}${link(path(t)+'/guide','Group guide')}</nav>
  <nav class="passages">${t.readings.map(x=>'<a class="citation" href="'+safe(x.url)+'">'+safe(x.ref)+'</a>').join('')}</nav>
  ${t.sections.map(([heading,...prose])=>`<h2>${safe(heading)}</h2>${prose.map(p=>'<p>'+citationText(p)+'</p>').join('')}`).join('')}
- ${t.slug==='preservation'?'<p>'+link('/museum/compare','Compare editions')+' &nbsp; · &nbsp; '+link('/dictionary/historical','Historical wordbook')+'</p>':''}
+ ${t.slug==='preservation'?'<p>'+link('/museum/compare','Compare editions')+' &nbsp; · &nbsp; '+link('/dictionary/grammar','KJV English guide')+'</p>':''}
  ${brief(t)}
  ${writing('tutorial-'+t.slug,t.title,t.assignment,0)}${compareWriting}
  <nav class="hall-links">${link('/notebook','Open my notebook')}${link('/questions','All questions')}${rules}</nav></section>`);

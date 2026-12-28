@@ -99,7 +99,7 @@ export function myStudy(gb=false){
  </div>
  <div id="ms-pairs" aria-live="polite" aria-atomic="true">${readings}</div>
  </section>
- <nav class="study-explore" aria-label="Explore Veymont"><h2>Explore</h2><a href="/bible">Bible</a><a href="/atlas">Biblical atlas</a><a href="/library">Library</a><a href="/desk-tools">Study Desk</a><a href="/watch">Watch</a></nav>
+ <nav class="study-explore" aria-label="Explore Veymont"><h2>Explore</h2><a href="/bible">Bible</a><a href="/atlas">Biblical atlas</a><a href="/library">Library</a><a href="/desk-tools">Study Desk</a><a href="/watch">Lecture Hall</a><a href="/music">Study music</a></nav>
  </div>${gb?'':citationTray}<script src="${assets['study.js']}" defer></script>`;
  return {title:'My Study',section:'My Study',body,cls:'medium my-study'};
 }

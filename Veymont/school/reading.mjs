@@ -63,7 +63,7 @@ export function words(id,ch,n,s){
  }
  return out+safe(s.slice(i));
 }
-export const musicLink='';
+export const musicLink='<a href="/music">Study music</a>';
 export const settings=(choice='')=>`<div class="type-controls"><div hidden id="reader-prefs">
  <label><input id="red-type" type="checkbox" checked> Red letters</label>
  <button type="button" id="smaller" aria-label="Smaller type">A</button>
@@ -131,12 +131,12 @@ export function chapterCrown(b,k,title,prev,next){
 export function stacks(){
  const count=shelves.reduce((n,s)=>n+s[2].length,0);
  return `${plate('books','Historical collection','The Library','Commentaries, sermons and works of devotion')}
- <nav class="folio-tabs stacks-nav" aria-label="Library shortcuts"><a href="/bibliography">Search the full library</a><a href="/bibliography#saved">My shelves</a><a href="#volumes">Selected volumes</a><a href="/watch">Watch</a><a href="/watch/pulpit">Sermons</a><a href="#tools">Reference desk</a></nav>
+ <nav class="folio-tabs stacks-nav" aria-label="Library shortcuts"><a href="/bibliography">Search the full library</a><a href="/bibliography#saved">My shelves</a><a href="#volumes">Selected volumes</a><a href="/watch">Lecture Hall</a><a href="/watch/pulpit">Sermons</a><a href="#tools">Reference desk</a></nav>
  <section class="reading-cases" aria-labelledby="open-volume"><h2 class="section-title" id="open-volume">Scripture and commentary</h2>
  <div class="reading-options">
  <article><small>King James Version</small><h3><a href="/bible">The Holy Bible</a></h3><p>Choose a chapter. Open the book beside a verse to read a study or switch commentaries.</p></article>
- <article><small>Preaching · 66 books</small><h3><a href="/bibliography/homiletic">The Preacher’s Complete Homiletical Commentary</a></h3><p>Follow a passage through its setting, preaching outlines and applications.</p></article>
- <article><small>C. H. Spurgeon · Psalms</small><h3><a href="/bibliography/treasury">The Treasury of David</a></h3><p>Read the exposition of a psalm alongside collected observations and hints for preachers.</p></article></div></section>
+ <article><small>Across the whole Bible</small><h3><a href="/courses">Chapter studies</a></h3><p>Follow the KJV passage through its setting, argument and application.</p></article>
+ <article><small>Read with care</small><h3><a href="/bibliography">The school library</a></h3><p>Explore the current reading collection. Scripture remains the standard by which every explanation is tested.</p></article></div></section>
  <section id="volumes"><h2 class="section-title">Selected volumes</h2>
  <div hidden id="filters" class="opening-tools"><label>Search these ${count} works<input type="search" id="search-books" placeholder="Title, author or subject"></label>
  <label>Subject<select id="choose-shelf"><option value="">All subjects</option>${shelves.map(([s],i)=>`<option value="${i}">${s}</option>`).join('')}</select></label><button id="clear-volumes" type="button" hidden>Clear filters</button><span id="found" role="status"></span></div>

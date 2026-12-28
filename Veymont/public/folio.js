@@ -36,7 +36,7 @@
  const preference=psalm?'vm-commentary-psalms':gal?'vm-commentary-galatians':'vm-commentary';
  try{
   const saved=localStorage.getItem(preference)||localStorage.getItem('vm-commentary');
-  if(saved==='preacher'||(gal&&saved==='luther')||(psalm&&saved==='spurgeon'))source=saved;
+  if(saved&&choices.some(select=>Array.from(select.options).some(option=>option.value===saved)))source=saved;
  }catch{}
  function pick(value,write){
   source=value;

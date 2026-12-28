@@ -79,7 +79,7 @@
  const mount=one('[data-music]'),music=mount?document.createElement('audio'):null;
  if(music){
   const picker=one('[data-track-list]');
-  music.preload='none';music.controls=true;music.loop=true;music.src='/listen/matins.mp3';music.setAttribute('aria-label','Instrumental study music');mount.append(music);music.volume=.2;
+  music.preload='none';music.controls=true;music.loop=true;music.src='/listen/bach-c-major.mp3';music.setAttribute('aria-label','Instrumental study music');mount.append(music);music.volume=.2;
   picker.onchange=()=>{music.pause();music.src='/listen/'+picker.value+'.mp3'};
   music.addEventListener('play',()=>stop());
  }

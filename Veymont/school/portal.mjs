@@ -1,6 +1,7 @@
 import {guides,lectures} from '../.local/data.mjs';
 import {years} from './syllabus.mjs';
 import {studies} from './independent.mjs';
+import {reviewPanel,reviewPage} from './review.mjs';
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const schedule={
@@ -11,7 +12,8 @@ const schedule={
 };
 export const portalData='<div hidden id="portal-course" data-program="'+esc(JSON.stringify(schedule))+'"></div>';
 export const portalLink='<a href="/my-study/portal">Student portal</a>';
-export function portalPage(){
+export function portalPage(url){
+ const practice=reviewPage(url);if(practice)return practice;
  return {section:'My Study',cls:'medium scholar-portal',title:'Student portal',body:`
  ${portalData}
  <nav class="crumb"><a href="/my-study">My Study</a> &nbsp; / &nbsp; Independent study</nav>
@@ -24,6 +26,7 @@ export function portalPage(){
  <p id="portal-intro"></p><ol id="portal-list" class="portal-list"></ol>
  <div class="actions" id="portal-go"><a href="/curriculum/1/1">Begin Year 1</a></div>
  <div id="portal-extra"></div>
+ <p class="review-today" id="review-today" hidden></p>
  </section>
  <section id="calendar"><p class="eyebrow">Plan your studies</p><h2>Academic calendar</h2>
  <form id="portal-settings" class="portal-settings">
@@ -49,7 +52,7 @@ export function portalPage(){
  <div class="actions"><button id="portal-download" class="primary" type="button">Download transcript</button><button type="button" class="text-button" id="portal-paper">Print or save PDF</button></div>
  <p class="small">The transcript download is a standalone HTML file. Use <a href="/notebook#backup">Download notebook</a> to keep a restorable copy, including private writing.</p>
  <p><a href="/my-stats#transcript">Other courses and study time</a> &nbsp; · &nbsp; <a href="/curriculum/awards">My diplomas and requirements</a></p></section>
- <section id="review"><p class="eyebrow">Return to the evidence</p><h2>Subjects to review</h2><div id="portal-review"></div>
+ <section id="review"><p class="eyebrow">Return to the evidence</p><h2>Review and remember</h2>${reviewPanel()}<h3>Subjects from your latest examinations</h3><div id="portal-review"></div>
  <p class="small">Review a missed topic, then start a fresh open-book attempt. An earlier pass still counts. There is no limit on retakes.</p></section>
  `};
 }

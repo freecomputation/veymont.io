@@ -41,7 +41,8 @@ export function bibliography(available=new Set()){
  <p class="eyebrow">Books and preaching</p><h1>Find a reading</h1>
  <p class="lead">Browse records for ${grouped(local.size)} complete editions. Search ${grouped(passages)} individual sermons, stories, devotions and reference entries within the collection.</p>
  ${guestTeachingNotice()}
- <nav class="actions"><a href="/bibliography/sets">Books in series</a><a href="/bibliography/treasury">The Treasury of David</a><a href="/bibliography/homiletic">Homiletical commentary</a><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Six reading guides</a><a href="#editions">About the editions</a></nav>
+ <nav class="actions"><a href="/bibliography/sets">Books in series</a><a href="/bibliography/authors">Authors</a><a href="/bibliography/subjects">Subject shelves</a><a href="#saved" id="saved">My shelves</a><a href="/writing">Writing desk</a><a href="#reading-guides">Reading guides</a><a href="#editions">About the editions</a></nav>
+ <p class="small">The collection has been screened for its treatment of the King James Bible. Sources with unresolved translation or textual-reliability concerns are withheld. <a href="/standards#kjv">Read the school’s editorial standard</a>.</p>
  <section id="search"><h2>Library search</h2>
  <p class="small">Search here in your browser. Save a reading with a short quotation and a page or paragraph. Choose a shelf to download its bibliography. Your shelves and private quotations travel with your <a href="/notebook">notebook backup</a>.</p>
  <p class="small">Full texts require a separately installed, verified local copy in the United States. Select an edition to see its source and terms.</p>
@@ -53,7 +54,7 @@ export function bibliography(available=new Set()){
     <div class="book-filters">
       <div class="book-query">
         <label for="book-query">Title, author or subject</label>
-        <input id="book-query" type="search" maxlength="200" placeholder="Try prayer or Maclaren Matthew">
+        <input id="book-query" type="search" maxlength="200" placeholder="Try prayer or Bunyan">
       </div>
       <div>
         <label for="book-category">Collection</label>
@@ -113,13 +114,13 @@ export function bibliography(available=new Set()){
   </nav>
 </section>
  </section>
- <section id="reading-guides"><p class="eyebrow">A pastor’s reading list</p><h2>Three readings beside a passage</h2>
- <p>Start with the passage. Each guide takes you to a particular paragraph in three historical works. Read around it, decide where the writer is persuasive and try the preaching exercise.</p>
+ <section id="reading-guides"><p class="eyebrow">A pastor’s reading list</p><h2>Readings beside a passage</h2>
+ <p>Start with the KJV passage. Each guide opens particular paragraphs from the current historical collection. Read the context and try the preaching exercise.</p>
  <ol>${guides.map(g=>`<li><a href="#${g.slug}">${safe(g.title)}</a></li>`).join('')}</ol>
  ${guides.map(guide).join('')}</section>
  <section id="editions"><h2>About the editions</h2>
  <p>The Veymont collection retains the source transcription and its licence. The numbered locations refer to paragraphs in that edition. The preaching index includes published sermons, revised addresses and written homilies. A heading can recur when a preacher treats different texts.</p>
- <p>Each edition identifies the Project Gutenberg transcription, its issue date and the source files checked by Veymont. The reference indexes include Watson’s dictionary, Trench’s glossary, Moody stories and selections from Spurgeon. Historical writers disagree with one another. Test their arguments against the KJV.</p>
+ <p>Each edition identifies the Project Gutenberg transcription, its issue date and the source files checked by Veymont. Historical writers remain responsible for their own words. Veymont does not rewrite them to create apparent agreement. The school explains and upholds the KJV; it withholds identified conflicts and unresolved screening candidates.</p>
  <p><a href="/standards#rights">Rights and sources</a> &nbsp; · &nbsp; <a href="#search">Return to search</a></p></section>`;
 }
 
@@ -227,13 +228,13 @@ function setPage(){
   <ol class="ed-list${kind==='related'?' unnumbered':''}">${volumes.map(([n,id])=>`<li value="${n}"><a href="${partURL(id)}">${safe(partName(id))}</a>${id.startsWith('pg-')?` <a class="small" href="${record(id)}">Contents</a>`:''}</li>`).join('')}</ol>
   <a class="small" href="#collections">Return to the shelves</a></details>`
  }
- const shelves=[['set','Complete sets','Read in the order shown. Some editions bind several volumes together.'],['partial','Partial sets','These entries identify the volumes still missing. The original numbering is preserved.'],['related','Other collections','Related editions and continuing series for which a final volume has not been established.']];
+ const shelves=[['set','Complete sets','Read in the order shown. Some editions bind several volumes together.'],['partial','Selected volumes','Some volumes are unavailable or held for editorial review. Original volume numbers are preserved.'],['related','Other collections','Related editions and continuing series for which a final volume has not been established.']];
  return `<p class="eyebrow">Historical library</p><h1 id="collections">Books in series</h1>
  <p class="lead">Choose a work to see its volumes in order. Open a volume to read it, or use its contents to find an indexed sermon.</p>
  <nav class="actions">${shelves.map(([key,label])=>`<a href="#${key}">${label} (${collections.filter(s=>s.kind===key).length})</a>`).join('')}</nav>
- <section class="reading-guide"><p class="eyebrow">From the pulpit</p><h2><a href="#world">The World’s Great Sermons</a></h2>
- <p>Ten volumes, from Basil to the early twentieth century. Find all 113 sermons by speaker or title in the <a href="/watch/pulpit">pulpit index</a>.</p>
- <nav class="actions"><a href="/bibliography/read/pg-11981">Begin volume I</a><a href="/bibliography/treasury">Spurgeon on all 150 psalms</a><a href="/bibliography/homiletic">Homiletical commentary on 66 books</a></nav></section>
+ <section class="reading-guide"><p class="eyebrow">From the pulpit</p><h2>Find a sermon to study</h2>
+ <p>Search the available historical sermons by speaker, text or subject, or choose a reviewed recording in the Lecture Hall.</p>
+ <nav class="actions"><a href="/watch/pulpit">Written sermon index</a><a href="/watch#sermons">Recorded KJV teaching</a></nav></section>
  ${shelves.map(([key,label,intro])=>`<section id="${key}"><h2>${label}</h2><p>${intro}</p>${collections.filter(s=>s.kind===key).map(card).join('')}</section>`).join('')}`
 }
 function treasuryIndex(){
@@ -260,6 +261,8 @@ async function studyVolume(n,asset){
 }
 
 function list(entries,credits=true){
+ entries=entries.filter(Boolean);
+ if(!entries.length)return '<p class="small">The historical editions on this shelf are under editorial review. Begin with the linked KJV passage and the school’s subject course.</p>';
  return '<ol class="ed-list">'+entries.map(([id,title,author])=>`<li><a href="${readAt(id)}">${safe(title)}</a>${credits?' · '+safe(lead(author)):''} <a class="small" href="${record(id)}">Edition ${id.slice(3)}</a></li>`).join('')+'</ol>'
 }
 function authorPage(added){
@@ -282,7 +285,7 @@ function authorPage(added){
 const shelves=[
  ['biblical-studies','Biblical studies','luke/1/1-4','Where does the writer place an event in time? Mark the order Luke gives and compare it with a proposed harmony.',[15771,36264,42891,42027]],
  ['biblical-languages','Biblical languages','nehemiah/8/8','Choose a word whose English sense has shifted. Use the glossary to describe the shift, then test the sense in two KJV passages.',[70210,6480,20900,62598]],
- ['bibliology','Bibliology','2-timothy/3/14-17','Compare two accounts of the last verses of Mark. Record what each author reports about a manuscript separately from the conclusion he draws.',[36548,36549,26134,21112,36722,38960]],
+ ['bibliology','Bibliology','2-timothy/3/14-17','Read Mark 16 as a complete chapter. Trace the commission, the disciples’ response and the Lord’s work with them; distinguish the text from later explanations.',[36548,36549,26134,21112,36722,38960]],
  ['eschatology','Eschatology','daniel/7/15-18','Make two columns for the vision and its interpretation. Note which details the interpreter explains and which the commentators supply.',[44103,15836,52648]],
  ['systematic-theology','Systematic theology','john/14/16-18','List the names and actions Christ gives the Comforter. Which of them does each account of the Holy Spirit emphasize?',[30241,53884,52648]],
  ['historical-theology','Historical theology','hebrews/13/7','Choose one life and locate the oldest witness cited. How much of the story comes from that witness?',[32451,22400,10846]],

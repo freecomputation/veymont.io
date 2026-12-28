@@ -13,6 +13,7 @@ function excerpt(value){
  return end>82?line.slice(0,end+1):line.slice(0,161).replace(/\s+\S*$/,'').replace(/[,:;–]$/,'')+'…';
 }
 const indexes={
+ '/daily':['Verse of the Day | King James Bible','Read a carefully selected KJV passage with its context, a reflection, a cross-reference and a question for study.'],
  '/watch/teachers':['Preachers and teachers | KJV Bible teaching','Explore guest sermons and Bible teaching by Peter S. Ruckman, Gene Kim, Bryan Denlinger and other teachers. Study each message alongside the King James Bible.'],
  '/curriculum':['Independent KJV Bible curriculum','Study twelve terms, six advanced seminars and independent research. Earn three nondegree diplomas with open-book examinations.'],
  '/offline':['Offline shelf','Open saved Veymont studies on this device.'],
@@ -33,7 +34,7 @@ const indexes={
  '/seminars':['Free Bible and theology seminars','Choose from twelve seminars in biblical reading, doctrine and interpretation. Each includes three lessons with Scripture, discussion and a self-check.'],
  '/questions':['Questions of faith and Christian doctrine','Enter the debate hall to compare interpretations of Scripture. Read objections, replies and historical sources on faith, election, perseverance and more.'],
  '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and the interactive lecture hall.'],
- 
+ '/music':['Instrumental music for Bible study','Choose a quiet instrumental piece to accompany your study at Veymont. Playback starts only when you choose to listen.'],
  '/about':['About the School of Scripture','Veymont is a free, KJV-only Bible school. Learn how the courses work and how the school selects its sources, artwork and red-letter readings.'],
  '/help':['Help with Bible study and the notebook','Learn how to follow a Bible course, compare Scripture, prepare a sermon, print a study collection and keep a backup of your notebook.'],
  '/guided':['Guided Study | Daily KJV Bible lessons','Follow a whole-Bible reading plan or try a short multiple-choice study. Get hints and explanations, with no required writing.'],
@@ -50,7 +51,7 @@ const art={
  scripture:['folio.jpg','Still Life with Bible by Vincent van Gogh',740,626],
  books:['books.jpg','Books and Pamphlets by Jan Davidsz. de Heem',740,576]
 };
-export const privateStudy=path=>/^\/curriculum\/(?:check\/|awards$)/.test(path)||/^\/curriculum\/(?:[1-4]\/exam|final|record)$/.test(path)||path==='/offline'||/^\/new-testament\/[a-z0-9-]+\/paper$/.test(path)||path==='/institute/desk'||/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-study/portal','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
+export const privateStudy=path=>/^\/curriculum\/(?:check\/|awards$)/.test(path)||/^\/curriculum\/(?:[1-4]\/exam|final|record)$/.test(path)||path==='/offline'||path==='/music/study'||/^\/new-testament\/[a-z0-9-]+\/paper$/.test(path)||path==='/institute/desk'||/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-study/portal','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
 export function metadata(path,publicTitle='',summary='',hide=false){
  const [,section,id,n,k]=path.split('/'),book=guides.find(x=>x.id===id);
  let [title,description]=indexes[path]||[publicTitle,summary];

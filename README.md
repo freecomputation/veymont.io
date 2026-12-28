@@ -1,104 +1,192 @@
-# Veymont
+# Veymont — public preservation copy
 
-[Free KJV Bible courses](https://veymont.io) · [Offline recovery guide](https://veymont.io/preserve) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
+Veymont is a free, independent school of the **King James Bible**. This repository preserves an editable edition that can be studied, copied and maintained independently of the original operator. The current school is in **[Veymont/](Veymont/)**. Begin with its [independent-edition guide](Veymont/README.md).
 
-Veymont is a free online school for studying the King James Bible. Start with [My Study](https://veymont.io/my-study), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary), the [School of New Testament Studies](https://veymont.io/new-testament) or the [Historical Research Institute](https://veymont.io/institute).
+The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-Anyone can reproduce the school. No recovery key, personal account, database, original server or domain is required. Save the public edition in more than one place. You can use the copy here if veymont.io ever disappears.
+## Release 163 preservation record
 
-**Keep the name Veymont. Use the King James Version alone for Scripture. Keep every part free. Never seek or accept donations, profit, advertising income, payments or fundraising of any kind through Veymont.** Identify independent operators separately. Keep the [license](LICENSE) and credits with each copy and make the editable materials available under the same terms.
+**Published school release: 163.** Native deployment `appgdep_6b32534fcd888191a8b1e8011442f678` reported **SUCCEEDED** on **December 28, 2026, at 06:17:32 CST (12:17:32 UTC)**. The source commit and portable archive below identify that release. Its packaged checks, fresh offline US recovery and public-file comparison completed successfully.
 
-## Today’s study
+| Release identity | Value |
+| --- | --- |
+| Originating school source commit | `03f225157d48b93b5fd7d1841100509504adc28a` |
+| SHA-256 of `Veymont.zip` | `3db1383ff331574e202f8b2d2c2ae97f69708450ffd53deb5744a3a3b32ce32c` |
+| Public files in the ZIP and root `SHA256SUMS` inventory | `648` |
+| Library recovery groups declared for this release | `40` |
+| Supplementary recovery groups declared for this release | `3` |
 
-Choose a reading plan, a time allowance, the intensity and a preferred course. The list uses your saved work on this browser. Completing a lesson updates the list. On the hosted site the Bible reader can also open Luther’s commentary beside [Galatians](https://veymont.io/bible/galatians/2#comment-16) where the source edition is available.
+The originating source commit identifies the school checkout used to prepare the kit; it need not be the GitHub mirror commit. Recovery groups are packaging units, not counts of books or readings. Use this release's `Veymont/book-manifest.json` for the exact part names and checksums.
 
-## Reproduce the school
+The release workflow recorded these results:
 
-[Open the recovery guide](Veymont/README.md) before setup. Get a copy with **Code → Download ZIP** or clone this repository. Open the inner `Veymont` folder, where you will find `preserve.mjs`. Use Node.js 22 or later. No package installation is required.
+| Validation | Recorded result |
+| --- | --- |
+| Packaged school runtime | Passed, including the daily reading, its geographic gate, the local music study frame, music manifest, all six music byte ranges, study tools and account/privacy checks. |
+| Portable file integrity | **647 core files** verified by byte count and SHA-256; the public tree contains **648 files including `preservation.json`**, all compared with the packaged ZIP. |
+| Fresh offline US recovery | **1,275 files restored**; all **395 editions**, their source records, first and last paragraphs, and **22 supplemental payloads** verified. The supplements comprise 21 admitted volumes and the separate Luther reading. |
+| Restored school checks | All **66 KJV books, 1,189 chapters and 31,102 verses**, plus 298 checked pages, local progress, private-path exclusions and silent-film seeking passed. |
+| Repeat and conflict handling | A repeat restore preserved matching files; the rehearsal rejected corrupt inputs and conflicting existing files without replacing the existing work. |
 
-Check a fresh copy with `node preserve.mjs --verify`. Where permitted outside the UK, run the following commands in order. The first collects the matching KJV text while the source is still available. The last two work offline.
+Live checks confirmed playback on all four Ruckman recording pages, working Daily context and dated navigation, continued study-room music at 18% across a date change, eight Shumate search results and 20 Lecture Hall recordings.
 
-```sh
-node collect.mjs --outside-uk
-node preserve.mjs --restore --outside-uk
-node start.mjs
-```
+Keep both [SHA256SUMS](SHA256SUMS) and [Veymont.zip.sha256](Veymont.zip.sha256) with this record. The root inventory identifies the same 648-file `Veymont/` tree. Recovery groups comprise **40 library parts and three supplementary parts**; these are packaging units, not numbers of titles. The Git bundle commands below are operator backup instructions, outside the validation recorded for this release.
 
-For a **private US reading copy** where permitted, append `--us` to both the collection and restore commands. Collection then also saves 60 Gutenberg parts and 27 supplementary parts from Veymont. They contain the 593 complete editions with source records, plus 264 supplemental files including the historical transcriptions, The Treasury of David and the homiletical commentary. Save this material before losing access to the original servers. Run `node preserve.mjs --verify --us` to check all library parts. The [guide](Veymont/README.md) explains how to use a permitted local Bible source and where to find the source notices.
+## What this edition preserves
 
-Store the exact school release with `bible-source` and any `book-parts` in two private locations. Test a fresh working copy offline. Open the address printed by `node start.mjs`. Try Genesis, Revelation, a map, an installed edition and a citation. Restore checks all 31,102 KJV verses. Full US restoration also checks each text, its source record, its opening and closing paragraphs and all supplements. A damaged file or a conflicting installation stops recovery.
+| Area | Scope |
+| --- | --- |
+| Scripture study | Courses and chapter studies across all 66 books. Permitted setup verifies the KJV's 1,189 chapters and 31,102 verses. |
+| Individual verse commentary | **Genesis 1–50: 1,533 original entries**, plus **all 7,957 New Testament verses**. The remaining Old Testament books have chapter studies; their complete individual verse exposition remains future work. |
+| Verse of the Day | **84 curated readings** in a repeating cycle using America/Chicago dates, with complete KJV verses or short passages, optional context and reflection, a question and an explained cross-reference. |
+| Optional sustained review | **Review and remember** uses the existing study bank, weak-subject priority and one-, seven- and thirty-day intervals. It creates no new diploma requirement and cannot change examination marks or awards. |
+| Study tools | The student portal, notebook tools, writing and sermon preparation, guided study, examinations, maps, illustrated studies and their editable materials. Private student records are separate. |
+| Music | **Six complete Bach piano recordings performed by Kimiko Ishizaka under CC0 1.0**, included with credits, licence information and the optional music room. |
+| Admitted historical collection | Catalogue and recovery support for **395 Project Gutenberg editions and 21 supplementary volumes**, with **1,084 indexed historical readings**. Indexed readings are portions of source works, not additional complete books. |
 
-Keep the reading server local. Never publish `.local`, Bible or library files collected for private use, accounts, credentials or student work. Read the rights and public hosting instructions before opening a school. Keep the original notices, identify the operator and share the editable materials under the same license.
+The music room starts only when the reader chooses playback. Its study frame maintains a player while supported school pages change, with speech priority, a sleep timer, media controls and optional offline saving. Installation and background playback depend on the device and browser; closing the app ends playback.
 
-## What travels with the school
+The hosted Lecture Hall selection contains **20 public recordings**: **eleven recordings selected through publisher-transcript screening**, including **eight by Jared Shumate** and one each by James W. Knox, Jason Messer and Mark D. Campbell, plus **nine additional guest teaching recordings offered through their publishers’ players**. The nine additions belong to four teacher collections described below. **None of these 20 guest recordings is included in this offline kit.** Live-service players and LibriVox Bible streams are also omitted. Inclusion in a hosted catalogue does not grant permission to redistribute a recording.
 
-The [independent curriculum](https://veymont.io/curriculum) covers Biblical Studies and Ministry, Biblical Exposition and Independent Biblical Research. The three nondegree diplomas require at least 90% on each open-book examination. Retakes are unlimited. Students can complete everything on their own and preview, download or print their earned diplomas from [their record](https://veymont.io/curriculum/awards). Each one-page PDF is personalized on the student’s device. All writing is optional. The [Scholars’ Reading Room](https://veymont.io/reading-room) hosts papers only after separate consent and editorial review. Personal records, accounts and submissions stay out of this public edition.
-
-The independent school includes the editable curriculum for all 66 books, 1,189 chapter studies, 11 academic subjects with 176 lessons, examinations, guided study, seven debates with group guides, seminars, a pastoral writing desk with printing and downloads, a library catalogue, ten illustrated lectures, six silent films, 66 written sermons, transcripts and local progress. A [separate guide](Veymont/README.md) explains how to keep the courses, illustrations, indexes and credit lines together.
-
-Online accounts, private notes, cloud sync, editorial queues, uploads, request-only volumes, specialist collections and external recordings are separate. The maintenance folder includes sync examples. Export personal writing and progress from My Notebook and keep them private.
-
-
-## Curriculum and pastoral study
-
-The [Living School](https://veymont.io/guided/plan#school) combines daily KJV readings with three paths through all 11 academic subjects. Choose one to four years and keep your previous work. The [Pastoral Seminary](https://veymont.io/seminary) includes six independent courses, 36 case studies, six exams, six research papers and six written practicums. No recording is required. Both programs run in the independent edition. The public archive excludes private writing and progress records.
-
-The [School of Biblical Languages](https://veymont.io/languages) offers 12 lessons each in Biblical Hebrew, New Testament Greek and Biblical Aramaic. Each lesson pairs two KJV passages with marked source words and three questions. Each course has its own eight-question examination. Study any lesson in any order. Lesson marks and best scores appear in the study record. The independent copy keeps these marks in the browser.
-
-The [student portal](https://veymont.io/my-study/portal) offers a daily assignment, seven upcoming study days, printable transcripts and links to review missed subjects. Save your pace or choose another plan at any time. The 34 open-book examinations draw on 2,908 distinct questions. Students can resume an unfinished paper or take a new one. Hosted diploma sync is optional on each device. The independent copy keeps records in the browser.
-
-## School of Old Testament Studies
-
-Choose any of the [39 books](https://veymont.io/old-testament). Each book has a seminar comparing passages. All 929 chapters have close readings and a reading check. The verse commentary follows its own publication schedule.
-
-## School of New Testament Studies
-
-Choose any of the 27 books or use the [five-year plan](https://veymont.io/new-testament/plan). Each week covers one chapter in three close readings, a lesson in right division and an examination. The 1,300 daily lessons cover all 7,957 KJV verses. The curriculum includes [Pauline studies](https://veymont.io/new-testament/pauline), 27 book seminars and paper assignments, and [14 doctrine seminars](https://veymont.io/new-testament/doctrine). The independent edition includes the editable lessons and supports local progress. Keep private notes and progress in a separate notebook backup.
-
-## Verse commentary
-
-The [Bible reader](https://veymont.io/bible) includes individual commentary on all 7,957 New Testament verses and all 693 verses of [Genesis 1–25](https://veymont.io/bible/genesis/25#comment-1). Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
-
-From Titus through Revelation, open **Further study** beneath a Veymont entry for a second reading. These 1,209 readings are preserved separately in [curriculum/further](Veymont/curriculum/further). Each verse counts once. Try [Revelation 22:21](https://veymont.io/bible/revelation/22#comment-21).
-
-## Sermon archive
-
-The [sermon library](https://veymont.io/watch/pulpit) now includes 2,160 historical sermons, 61 addresses, 1,527 expositions, three other historical items and four alternate printings. The 66 original written sermons remain part of the public edition. The hosted school also offers 82 recordings supplied by their publishers. To open historical books locally, install the corresponding source volumes as described in the recovery guide. Subject and doctrine labels are suggested search terms. Opening matches indicate a KJV quotation found in the opening paragraphs.
-
-The [six volumes of The New Park Street Pulpit](https://veymont.io/bibliography/sets#park) include all 347 printed numbers, some issued jointly. The 338 entries consist of 333 sermons, two expositions, one collection of tracts and two events. This Classic Christian Library transcription includes some modernized wording. The reader identifies source discrepancies and links to the KJV separately.
-
-[All sermons](https://veymont.io/watch/pulpit#find?kind=sermons) covers 2,308 historical, written and recorded sermons on the hosted site. You can link to filtered results and move between texts in a volume. The new editions include 16 Gutenberg collections and 17 numbered sequences from early Christian writers. The translated homilies retain historical quotations. KJV links and reference notes appear separately.
-
-The [Historical Research Institute](https://veymont.io/institute) adds 82 studies across manuscripts, church history, the biblical atlas, primary documents and the history of the KJV. This copy includes all 23 credited historical illustrations, eight interactive maps with 48 stops and the research desk. Annotations and research papers stay on the reader’s device and travel with a full notebook backup. Paper previews, printing and text downloads include the cited sources and omit private annotations.
+The public kit contains the daily-reading catalogue and its original study material. Its KJV passage text is supplied from the verified canonical files during permitted outside-UK setup. A clean source kit alone is not a ready full-text Bible installation.
 
 ## Guest teaching
 
-The hosted [Preachers and teachers collection](https://veymont.io/watch/teachers) now includes [Peter S. Ruckman](https://veymont.io/watch/teachers/peter-ruckman), [Gene Kim](https://veymont.io/watch/teachers/gene-kim), [Bryan Denlinger](https://veymont.io/watch/teachers/bryan-denlinger) and [Old School Bible Baptist](https://veymont.io/watch/teachers/old-school-bible-baptist). Nine selected recordings use the publishers’ own players. Third-party recordings stay with their publishers and are not copied into this independent edition.
+The hosted [Preachers and teachers collection](https://veymont.io/watch/teachers) groups the nine additional recordings using publisher players into these four profiles:
 
-Veymont provides sermons and other teachers’ materials for study. Inclusion does not mean that Veymont adopts every interpretation or opinion expressed. The King James Bible remains the school’s standard; examine every teaching in the light of Scripture. The independent edition includes this notice and a link to the online collection.
+| Teacher profile | Selected recordings |
+| --- | --- |
+| [Peter S. Ruckman](https://veymont.io/watch/teachers/peter-ruckman) | Four archival messages published by Bible Believers Baptist Church, Jacksonville. |
+| [Gene Kim](https://veymont.io/watch/teachers/gene-kim) | One recording from REAL Bible Believers. |
+| [Bryan Denlinger](https://veymont.io/watch/teachers/bryan-denlinger) | Two recordings published by King James Video Ministries. |
+| [Old School Bible Baptist](https://veymont.io/watch/teachers/old-school-bible-baptist) | Two recordings from Roy Bell’s channel. |
 
-## Check and renew the archive
+These nine recordings use the publishers’ own players. Their catalogue evidence records publisher identity and embedding availability; the eleven transcript-screened recordings above have a separate review record. The school does not claim that all 20 recordings received the same transcript review or that every spoken word was independently verified. Third-party recordings remain with their publishers and are not copied into this independent edition. The portable school retains the general notice below and links to the online teacher directory; those links require an internet connection and do not load third-party players offline.
 
-The [file checksums](SHA256SUMS) cover all 598 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 162 (source `fce88536ce47d357508a1c04df52df85e04d82b3`). The SHA-256 of the separately packaged Veymont.zip is `2f21a54d967d0852e0b210eb659dbcc6eadf50381d5181b3f5e6644e864de9ca`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+Veymont provides sermons and other teachers’ materials for study. Inclusion does not mean that Veymont adopts every interpretation or opinion expressed. The King James Bible remains the school’s standard; examine every teaching in the light of Scripture.
 
-### Back up the Git history
+## KJV selection and historical sources
 
-Use Git on a private drive. The following example saves every advertised ref and its reachable history, then tests a clone from that file. Use a new folder and file name for each backup. Keep a copy away from GitHub.
+Veymont uses the King James Version alone as Scripture, including readings, quotations, lessons, audio, video, search and downloads. Commentary, lexical material and dramatization must be clearly distinguished from Scripture.
+
+The current editorial holds cover **198 Gutenberg editions, 24 supplementary volumes, the Preacher's Complete Homiletical Commentary, The Treasury of David, the Bible Wordbook and 45 Strong's entries**. Held sources and their derivative public delivery are excluded from the current selection. The original historical files remain unchanged in the separate editorial archive; they do not belong in this public kit merely because an older release offered them.
+
+The retained New Park Street Pulpit selection is **volume six**. Volumes one through five are held. Original volume and sermon numbers remain intact, and incomplete sets must remain visibly incomplete.
+
+The source review used phrase screening and contextual inspection of relevant matches. It is not a line-by-line doctrinal endorsement of every retained work. An independent sample examined twelve consequential New Testament commentary entries; it did not certify the entire commentary. For the eleven transcript-screened recordings, selected Scripture readings were checked in the publishers’ transcripts for KJV wording. Publisher transcripts can contain errors; those checks do not certify every spoken word. The nine additional recordings have the separate evidence scope described above. Future live programming has not been reviewed in advance.
+
+Older inventories and release descriptions remain historical records. They must not be presented as the current public book, recording or sermon selection. The current admitted catalogue and matching recovery manifest determine what this edition can restore.
+
+## Reproduce Veymont freely
+
+The [Veymont Public Preservation License](Veymont/LICENSE) permits independent copying, repair, modification, hosting and distribution of the original Veymont materials, subject to its conditions. Read the complete licence; the principal obligations are:
+
+- Keep the name **Veymont**, identify independent operation and material changes, and do not imply another operator's endorsement.
+- Keep the **King James Version as the sole Scripture text** throughout the school.
+- Keep the school and corresponding editable materials free of charge and free of financial benefit. No profit, advertising revenue, fees, paid access, donations, tips, fundraising, sponsorships, affiliate income or reimbursement requests connected with Veymont are permitted. An operator may bear its own expenses.
+- Preserve the licence, copyright, source attribution and third-party notices. Make the corresponding editable Veymont materials freely available without a key, payment or account.
+- Keep personal information, student records, credentials, private keys and production configuration private.
+
+The preservation licence grants only rights held in the original Veymont material. Separately licensed Bible text, recordings, artwork, fonts and other third-party works retain their own terms and territorial limits. Keep the CC0 performance credits and all other supplied notices. This licence does not provide worldwide permission to redistribute the full KJV or every source mentioned in the catalogue.
+
+## Check the public copy
+
+Obtain a complete release in a fresh folder. From this repository's root, check the file inventory before running the school:
 
 ```sh
-git clone --mirror https://github.com/freecomputation/veymont.io.git veymont-mirror.git
-git -C veymont-mirror.git fsck --full
-git -C veymont-mirror.git bundle create ../Veymont.bundle --all
-git -C veymont-mirror.git bundle verify ../Veymont.bundle
-git clone Veymont.bundle rehearsal
-git -C rehearsal fsck --full
-cd rehearsal
 sha256sum -c SHA256SUMS
-node Veymont/preserve.mjs --verify
+cd Veymont
+node preserve.mjs --verify
 ```
 
-This bundle preserves Git history. Hosting settings, credentials, separately collected sources, GitHub issues and other services stay outside it. Retain the matching private reading archive alongside the bundle. Repeat the recovery check on each new release and periodically between releases.
+On macOS, use `shasum -a 256 -c SHA256SUMS` for the first command. The root inventory covers the public `Veymont/` tree, including `preservation.json`. The internal verification checks the files recorded in that manifest.
 
-## Historical files
+If you have also saved the original `Veymont.zip`, put its matching `Veymont.zip.sha256` beside it and check:
 
-The [older handoff](ARCHIVE-46.md), source/ and recovery/ preserve the earlier hosted release 46. Its encrypted files and original handoff instructions are for recovery of that historical system only. They are unnecessary for the independent school above. No private key is published here.
+```sh
+sha256sum -c Veymont.zip.sha256
+```
+
+Compare the ZIP digest with a separately retained copy of the release record. Checksums detect changed bytes; a checksum distributed with a substituted archive cannot establish its authenticity. Stop on a mismatch, preserve the damaged or conflicting copy separately, and obtain the matching release from another trusted backup. Do not edit a checksum to make a failed verification pass.
+
+Keep the ZIP, its external digest, the root file inventory and the extracted public folder together. Do not mix files or manifests from different releases.
+
+## Set up and rehearse an offline copy
+
+Install **Node.js 22 or later**. No package installation, account, domain, database or private recovery key is needed for the independent school. Work inside `Veymont/` and follow the complete [setup and recovery guide](Veymont/README.md).
+
+Use full-text KJV setup only where permitted **outside the United Kingdom**. The location flag confirms that the documented conditions apply; it does not grant rights or perform geolocation. UK Crown rights remain separate from the digital transcription's licence.
+
+While online, choose the source collection appropriate to your circumstances:
+
+```sh
+# KJV school, where permitted outside the UK:
+node collect.mjs --outside-uk
+
+# Alternatively, include the admitted library for authorized private US use:
+node collect.mjs --outside-uk --us
+```
+
+Collection saves the matching KJV files in `bible-source`. The US option also saves the exact recovery parts listed in this release's manifest to `book-parts`. Keep these separately collected files with a compatible Node.js installer on independent private drives. An interrupted collection can be repeated to check existing parts and fill missing ones.
+
+Then disconnect from the network and rehearse in a fresh working copy using the same location and library choice:
+
+```sh
+# Restore the KJV school from saved sources:
+node preserve.mjs --restore --outside-uk
+
+# Or restore the KJV school and authorized private US library:
+node preserve.mjs --restore --outside-uk --us
+
+node start.mjs
+```
+
+The restore reads saved sources and never fetches missing material. It verifies the Bible files, prepares the school, runs its checks and, with the US option, verifies and installs the admitted library and supplements. A conflicting file stops the restore. Open the address printed by the server and try Genesis 1, Revelation 22, a daily reading, the review tools, the music room and an installed book. Stop the server with Ctrl+C. Record the actual results of the rehearsal; the commands themselves are not evidence of a successful restore.
+
+The bundled server binds to `127.0.0.1`. Do not forward or tunnel a private installation or expose its folder as a static website. Public independent hosting has additional delivery and territorial requirements described in the included guide.
+
+## Preserve Git history independently of GitHub
+
+Keep a separate backup of the repository history as well as the runnable kit. From a fresh backup directory:
+
+```sh
+git clone --mirror https://github.com/freecomputation/veymont.io.git veymont-history.git
+git -C veymont-history.git bundle create ../veymont-history.bundle --all
+git -C veymont-history.git bundle verify ../veymont-history.bundle
+sha256sum veymont-history.bundle > veymont-history.bundle.sha256
+```
+
+Test that bundle in another clean directory, without relying on the original GitHub checkout:
+
+```sh
+sha256sum -c veymont-history.bundle.sha256
+git clone veymont-history.bundle veymont-restored
+git -C veymont-restored fsck --full
+cd veymont-restored
+sha256sum -c SHA256SUMS
+cd Veymont
+node preserve.mjs --verify
+```
+
+Use `shasum -a 256` in place of `sha256sum` on macOS. Repeat the offline setup rehearsal using separately saved, permitted Bible and library sources. A Git bundle preserves the Git objects and refs it contains; it does not preserve hosting configuration, GitHub issues, release attachments, production accounts, uploaded files or private reader data. Save any separately needed public release assets and permitted recovery parts explicitly.
+
+Keep at least two independent copies, preferably in different places. Recheck them after transfers and releases, and periodically rehearse a fresh restoration. Do not replace the last known working backup until its replacement has been checked.
+
+## Repository history and release 46
+
+| Repository area | Purpose |
+| --- | --- |
+| `Veymont/` | The current independent school tree associated with the release record above. |
+| `SHA256SUMS` and `Veymont.zip.sha256` | File and archive checksums for the corresponding current kit. |
+| `source/`, `recovery/` and `ARCHIVE-46.md` | Retained historical source and recovery records from earlier work. |
+| Earlier Git commits and tags | The repository's preservation history, to retain alongside new snapshots. |
+
+The historical **encrypted release 46** archive is separate from the current independent school. It is not required to run or reproduce `Veymont/`. **No release 46 decryption key is published here, and no such key is needed for the current kit.** Keep its existing history and explanatory record intact; do not publish a private key or replace the current recovery instructions with an older encrypted-release procedure.
+
+An update to the current kit should preserve the older root `source/` and `recovery/` directories, `ARCHIVE-46.md`, and Git history. Historical contents and statements remain associated with their own releases rather than becoming claims about the current school.
+
+## Keep personal work separate
+
+The public preservation copy contains no production accounts, secrets, private manuscripts, notebook exports, private messages or student records. Download your own notebook backup before changing browsers or clearing browser storage. The independent school cannot recover another operator's private reader data.
+
+Keep `.local`, `bible-source`, `book-parts`, `recovered-books`, browser profiles and personal exports out of public repositories and web roots. Preserve a working installation's `.local/marks.json` privately when maintaining its local progress. Share a fresh public release, its editable materials and the required notices; keep personal recovery copies separate.

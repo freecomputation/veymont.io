@@ -1,5 +1,6 @@
 import {books,lectures,listening,pulpitIndex} from '../.local/data.mjs';
 import {listeningChapter} from './reading.mjs';
+import {musicTracks} from './music-tracks.mjs';
 import {guestTeachingNotice} from './teaching-policy.mjs';
 
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -7,7 +8,7 @@ const {series,lessons,sermons}=lectures;
 const all=[...series,...lessons];
 const paper=s=>'/watch/sermon-'+s.id;
 const localAudio=!!listening.recordings.length;
-const bar=`<nav class="hall-links" aria-label="Lecture hall"><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a><a href="https://veymont.io/watch/teachers">Preachers and teachers</a><a href="/watch">Films and services</a></nav>`;
+const bar=`<nav class="hall-links" aria-label="Teaching collections"><a href="/watch">Lecture Hall</a><a href="/watch/hall">Illustrated studies</a><a href="/watch/pulpit">Sermon library</a><a href="https://veymont.io/watch/teachers">Preachers and teachers</a></nav>`;
 function reference(key){
  const [id,c,verses]=key.split('/');
  return (id==='psalms'?'Psalm':books.find(b=>b.id===id).name)+' '+c+':'+verses.replace('-','–');
@@ -19,8 +20,9 @@ export function companions(key){
  if(written)links.push(`<a href="${paper(written)}">Sermon · ${esc(written.title)}</a>`);
  return links.join('');
 }
-export function watchRows(){
- return `<section id="manuscripts"><h2 class="part">Written sermons</h2><p><a href="/watch/pulpit">Browse sermons by topic or book</a></p>
+export function watchRows({nested=false}={}){
+ const h=nested?'h3':'h2';
+ return `<section id="manuscripts"${nested?' class="lecture-manuscripts"':''}><${h} class="part">Written sermons</${h}><p>${sermons.length} original readings, one for every book of the Bible. <a href="/watch/pulpit#written">Browse the sermon catalogue</a>.</p>
  <details><summary>Old Testament · 39 sermons</summary>${sermons.slice(0,39).map(shortRow).join('')}</details>
  <details><summary>New Testament · 27 sermons</summary>${sermons.slice(39).map(shortRow).join('')}</details></section>`;
 }
@@ -32,7 +34,7 @@ export function historyRows(){
 }
 export function tools(){
  return `<div class="hall-tools" hidden data-tools><button class="text-button" type="button" data-print>Print or save PDF</button><button class="text-button" type="button" data-copy>Download text</button>
- ${localAudio?'<details class="hall-music"><summary>Study music</summary><label>Instrumental selection <select data-track-list><option value="matins">Matins</option><option value="cloister">The Cloister</option><option value="vespers">Vespers</option></select></label><div data-music></div><small>Music pauses for Scripture. Press play to resume.</small></details>':''}</div>`;
+ ${localAudio?`<details class="hall-music"><summary>Study music</summary><label>Bach · piano <select data-track-list>${musicTracks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)} · ${esc(t.work)}</option>`).join('')}</select></label><div data-music></div><small>Kimiko Ishizaka, piano. Music pauses for Scripture. Press play to resume. <a href="/music#music-collection">Recordings and credits</a>.</small></details>`:''}</div>`;
 }
 export function notes(){
  return `<details data-notes class="hall-notes" hidden><summary>Write a private note</summary>
@@ -81,8 +83,8 @@ export function endStudy(l,gb){
  ${credit(gb)}<p>Next lecture · <a href="/watch/${next.slug}">${esc(next.title)}</a></p></section>`;
 }
 function hall(){
- return `${bar}<header class="hall-head"><p class="eyebrow">Veymont · School of Scripture</p><h1>Interactive Lecture Hall</h1>
- <p class="lead">Follow a journey on the map, examine a historical source or listen to the passage. Start with any scene.</p></header>
+ return `${bar}<header class="hall-head"><p class="eyebrow">Lecture Hall · ${all.length} studies · ${all.reduce((sum,l)=>sum+l.scenes.length,0)} scenes</p><h1>Illustrated studies</h1>
+ <p class="lead">Follow a journey on the map, examine a historical source or listen to the passage. Each study has six scenes, questions and a complete transcript. Start with any scene.</p></header>
  <div data-finder hidden><label>Search the transcripts<input type="search" autocomplete="off" placeholder="Try Lachish, Lydia or the ship"></label><p class="small" role="status"></p></div>
  <div class="hall-list">${all.map(l=>`<article data-result class="hall-entry" data-lecture="${l.slug}">
  <p class="eyebrow">${esc(l.period||l.ref)} · Six scenes</p><h2><a href="/watch/${l.slug}">${esc(l.title)}</a></h2><p>${esc(l.summary||l.lead)}</p>
@@ -136,12 +138,12 @@ function pulpit(talks){
  <div class="pulpit-line"><span role="status"></span><a data-results-link hidden>Link to these results</a></div>
  <details><summary>How to use the index</summary><p>Use a full book name with a chapter or verse, such as Psalm 23 or John 3:16. A verse search includes passages that span that verse. A chapter-only entry appears when searching the chapter. Omit the passage to include readings without a verified reference.</p>
  <p>Subjects and doctrines are suggested search terms based on titles, descriptions and opening paragraphs. An opening match identifies wording shared with a KJV verse. It may be a supporting quotation. The “All sermons” filter includes recordings, written sermons and historical preaching, including homilies. Expositions, addresses and alternate printings have separate filters. Use “Link to these results” to open a bookmarkable search. The search terms stay in the part of the link after the # sign. Historical authors sometimes quote other translations. Check their conclusions in the KJV.</p></details></div>
- ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2>${guestTeachingNotice()}<p class="small">Recordings play with their publishers’ players. <a href="https://veymont.io/watch/teachers">Explore preachers and teachers</a>.</p>${recordings.join('')}</section>`:''}
+ ${talks.length?`<section data-group id="recordings"><h2>Recorded sermons</h2>${guestTeachingNotice()}<p class="small">Recordings use their publishers’ SermonAudio or YouTube players. Source and review details accompany each selection. <a href="https://veymont.io/watch/teachers">Explore preachers and teachers</a>.</p>${recordings.join('')}</section>`:''}
  <section data-group id="written"><h2>Written sermons</h2><p class="small">One original sermon from each book of the Bible. Each closes with a question and a prayer.</p>${modern.join('')}</section>
  <section data-group id="historical"><h2>From the historical shelves</h2>
  <p>${sorted(index.map(s=>s[10])).map(type=>index.filter(s=>s[10]===type).length.toLocaleString('en-US')+' '+({Sermon:'sermons',Exposition:'expositions',Address:'addresses','Alternate printing':'alternate printings','Historical item':'historical items'}[type]||type.toLowerCase())).join(' · ')}</p>
  <p class="small">${localAudio?'Choose a reading to open the complete book at the indexed paragraph.':'For books, install the corresponding local edition first.'} <a href="/bibliography/sets#earlyjohn">Chrysostom on John</a> · <a href="/bibliography/sets#earlyaugustine">Augustine on the New Testament</a> · <a href="/bibliography/sets#world">Browse all ten volumes of <i>The World’s Great Sermons</i></a> · <a href="/bibliography/sets#park">All six volumes of <i>The New Park Street Pulpit</i></a></p>
- ${historic.join('')}</section><nav class="actions"><a href="/watch/hall">Lecture hall</a><a href="/sermons">Prepare a sermon</a></nav>`;
+ ${historic.join('')}</section><nav class="actions"><a href="/watch/hall">Illustrated studies</a><a href="/sermons">Prepare a sermon</a></nav>`;
 }
 function manuscript(s,gb,talks){
  const i=sermons.indexOf(s),next=sermons[(i+1)%sermons.length],v=s.ref.split('/')[2];
@@ -163,8 +165,8 @@ function manuscript(s,gb,talks){
  <p>Next book · ${esc(next.book)} · ${sermonLink(next)}</p></section>`;
 }
 export function directoryPage(slug,gb,talks){
- const view=(title,body,description,cls='medium study-hall')=>({section:'Watch',title,body,description,cls});
- if(slug==='hall')return view('Interactive Lecture Hall',hall(),'Illustrated KJV lectures with maps, primary sources, questions and transcripts.');
+ const view=(title,body,description,cls='medium study-hall')=>({section:'Lecture Hall',title,body,description,cls});
+ if(slug==='hall')return view('Illustrated studies',hall(),'Illustrated KJV studies with maps, primary sources, questions and complete transcripts.','medium study-hall illustrated-studies');
  if(slug==='pulpit')return view('Sermon library',pulpit(talks),'Search sermons by book, passage, topic or speaker, from Genesis through Revelation.');
  const s=sermons.find(x=>'sermon-'+x.id===slug);
  if(s)return view(s.title,manuscript(s,gb,talks),reference(s.ref)+'. '+s.paragraphs[0],'narrow study-hall');

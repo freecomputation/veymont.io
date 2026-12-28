@@ -57,7 +57,7 @@ function plate(p){
 export function lecturePage(l,gb=false){
  const journey=l.slug==='voyage',original=!!l.plate;
  const contents=l.scenes.map((s,i)=>`<li><a href="#scene-${i+1}">${esc(s.title)}</a></li>`).join('');
- return `<p class="crumb"><a href="/watch">Watch</a> &nbsp; / &nbsp; <a href="/watch/hall">Interactive Lecture Hall</a></p>
+ return `<p class="crumb"><a href="/watch">Lecture Hall</a> &nbsp; / &nbsp; <a href="/watch/hall">Illustrated studies</a></p>
  <p class="eyebrow">${esc(l.period||l.ref)} &nbsp; · &nbsp; Six scenes</p>
  <h1>${esc(l.title)}</h1><p class="lead">${esc(l.summary||l.lead)}</p>
  <nav class="actions"><a class="primary" href="#lecture">Begin the lecture</a><a href="#chart">${l.slug==='waters'?'Refrain':'Map'}</a><a href="${original?'#timeline':'#scenes'}">Scenes</a><a href="#sources">Sources</a></nav>

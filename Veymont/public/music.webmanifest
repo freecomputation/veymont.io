@@ -1,0 +1,25 @@
+{
+  "id": "/music",
+  "name": "Veymont · Music for study",
+  "short_name": "Veymont Music",
+  "start_url": "/music/study",
+  "scope": "/music",
+  "display": "standalone",
+  "background_color": "#f7efdc",
+  "theme_color": "#30190f",
+  "description": "Quiet public-domain piano performances beside your Veymont studies.",
+  "icons": [
+    {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/veymont-emblem.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

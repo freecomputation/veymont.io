@@ -1,0 +1,108 @@
+/* Keep the full catalogue in HTML; native disclosures make it comfortable to browse. */
+.vm .lecture-hall{max-width:1040px}
+.vm .lecture-welcome{padding-bottom:.5rem}
+.vm .lecture-welcome h1{font-size:clamp(3.1rem,7vw,4.65rem);margin-bottom:.27em}
+.vm .lecture-hall .lecture-intro{max-width:42rem;margin:0;font-size:1.22rem;line-height:1.6}
+.vm .lecture-hall .lecture-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0 1.7rem;padding:0;border:0}
+.vm .lecture-paths a{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.35rem .8rem;align-content:start;min-width:0;min-height:11rem;padding:1.3rem 1.4rem;border:1px solid #c5ae8a;border-top:3px double #94744e;background:#fffaf15e;text-decoration:none;color:#42291b;transition:background-color .15s ease,border-color .15s ease}
+.vm .lecture-paths a:hover{background:#fffaf1b8;border-color:#8e6740}
+.vm .lecture-paths a:focus-visible{outline:3px solid #8a412a;outline-offset:3px}
+.vm .lecture-paths .lecture-path-number{grid-column:1;grid-row:1/4;font:italic 1.1rem/1.65 Georgia,serif;color:#8a5836}
+.vm .lecture-paths strong{grid-column:2;font:700 1.8rem/1.15 Veymont,Georgia,serif;letter-spacing:-.02em}
+.vm .lecture-paths .lecture-path-description{grid-column:2;font-size:1.03rem;line-height:1.5;color:#594231}
+.vm .lecture-paths small{grid-column:2;margin-top:.25rem;font-size:.88rem;color:#70513a}
+.vm .lecture-finding{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.6rem 2.4rem;align-items:start;border-block:1px solid #bfa680;padding:1.35rem 0 1.1rem}
+.vm .lecture-hall #watch-search{display:block;min-width:0}
+.vm .lecture-hall #watch-search label{display:block;font-size:1.05rem;font-weight:bold;margin-bottom:.55rem;color:#4f3020}
+.vm .lecture-hall #find-film{width:100%;min-width:0;min-height:48px;padding:.65rem .8rem;background:#fffbf3;border:1px solid #a58c66;border-radius:2px;font:1.05rem/1.45 Georgia,serif}
+.vm .lecture-hall #watch-count{display:block;min-height:1.5em;margin-top:.5rem;font-size:.95rem}
+.vm .lecture-catalogues{border-left:1px solid #c4ad88;padding-left:1.6rem;min-width:0}
+.vm .lecture-catalogues .eyebrow{font-size:.7rem;margin-bottom:.45rem}
+.vm .lecture-catalogues a{display:block;padding:.3rem 0;font-size:1rem;line-height:1.5}
+.vm .lecture-hall .lecture-section{margin-top:3.5rem;border-top:3px double #ab8b62;padding-top:1.8rem;scroll-margin-top:1.3rem}
+.vm .lecture-section-head{max-width:44rem;margin-bottom:1.15rem}
+.vm .lecture-section-head .eyebrow{margin-bottom:.6rem;font-size:.74rem}
+.vm .lecture-section-head h2{font-size:2.55rem;margin-bottom:.4em}
+.vm .lecture-section-head p:last-child{font-size:1.12rem;line-height:1.6}
+.vm .lecture-section-note{font-size:1rem;color:#654a34;margin-bottom:1.1rem}
+.vm .lecture-hall #programme .lecture-shelf{margin:0;border:0;border-bottom:1px solid #c6ae8a;scroll-margin-top:1.3rem}
+.vm .lecture-hall #programme .lecture-shelf>summary{padding:1.05rem .45rem 1.05rem 0;min-height:80px;line-height:1.4;color:#61341f}
+.vm .lecture-shelf>summary strong{font:700 1.48rem/1.3 Veymont,Georgia,serif;letter-spacing:-.01em}
+.vm .lecture-shelf>summary small{display:block;padding:.2rem 0 0 1.35rem;font-size:.92rem;line-height:1.45;color:#74543a}
+.vm .lecture-shelf>summary::marker,.vm .lecture-subcollection>summary::marker{color:#9b7045;font-size:.8em}
+.vm .lecture-shelf>summary:hover,.vm .lecture-subcollection>summary:hover{color:#8c3c24;background:#dfc99d26}
+.vm .lecture-shelf[open]>summary{border-bottom:1px solid #d4bd97;margin-bottom:.7rem}
+.vm .lecture-shelf-body{padding:0 .6rem 1rem 1.3rem}
+.vm .lecture-shelf-body>p{max-width:43rem;font-size:1.05rem}
+.vm .lecture-hall #programme .lecture-subcollection{border:0;border-bottom:1px solid #d1bb98}
+.vm .lecture-hall #programme .lecture-subcollection>summary{font-size:1.1rem;padding:.75rem .1rem;min-height:48px;color:#654027}
+.vm .lecture-hall #programme .screen-row{padding:1rem .6rem;font-size:1.1rem;align-items:baseline;gap:1rem;color:#4b2c1b}
+.vm .lecture-hall #programme .screen-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.vm .lecture-hall #programme .screen-row small{font-size:.94rem;line-height:1.5;color:#775438;margin-top:.3rem}
+.vm .lecture-hall #programme .screen-row>span:last-child{font-size:.92rem;color:#794c2b}
+.vm .lecture-manuscripts{margin-top:1.7rem;padding:1.25rem 1.4rem;border:1px solid #c6ae8a;background:#ede0c62b}
+.vm .lecture-manuscripts h3.part{margin:0 0 .5rem;border:0;padding:0;font-size:1.7rem}
+.vm .lecture-manuscripts p{font-size:1rem;line-height:1.55}
+.vm .lecture-hall #programme .lecture-manuscripts summary{font-size:1.1rem;color:#69432a;padding:.7rem 0}
+.vm .lecture-hall .film-list{margin:.7rem 0 .2rem;gap:.8rem 1.3rem}
+.vm .lecture-hall .film-list a{padding:1.15rem 1.1rem;background:#ecdfc52e;border-top:1px solid #bda17a}
+.vm .lecture-hall .film-list strong{font-size:1.55rem;line-height:1.25}
+.vm .lecture-hall .film-list span{font-size:1rem;line-height:1.55}
+.vm .lecture-hall .film-list small{font-size:.75rem;margin-bottom:.5rem}
+.vm .lecture-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem;align-items:center;margin:1.4rem 0 .5rem;padding:1.4rem 1.6rem;background:#35251b;color:#f7ebd2;border:3px double #b48b54}
+.vm .lecture-feature .eyebrow{color:#e4c48c;font-size:.68rem;margin-bottom:.6rem}
+.vm .lecture-feature h3{font:700 2.5rem/1.1 Veymont,Georgia,serif;letter-spacing:.02em;color:#fff5dd;margin-bottom:.3rem}
+.vm .lecture-feature p:last-child{max-width:30rem;font-size:1.05rem;line-height:1.5}
+.vm .lecture-feature>a{color:#fff1d0;padding:.8rem 0 .8rem 1.3rem;border-left:1px solid #a98452;white-space:nowrap;text-underline-offset:.25em;font-size:1.05rem}
+.vm .lecture-feature>a span{display:block;font-size:.87rem;color:#dec196;margin-top:.35rem}
+.vm .lecture-closing{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem;padding-top:1.8rem;margin-top:3rem;border-top:3px double #ab8b62}
+.vm .lecture-closing h2{font-size:1.8rem}
+.vm .lecture-closing p{font-size:1rem;line-height:1.65}
+.vm .lecture-closing .small{font-size:.92rem;color:#6c523c}
+.vm .illustrated-studies .hall-head{max-width:44rem}
+.vm .illustrated-studies .hall-head h1{font-size:clamp(2.7rem,6vw,4.1rem)}
+.vm .illustrated-studies .hall-list{gap:1.2rem 1.5rem;margin-top:1.7rem}
+.vm .illustrated-studies .hall-list>.hall-entry{margin:0;padding:1.35rem 1.2rem;border:1px solid #c4ab83;border-top:3px double #97734a;background:#fff8e846}
+.vm .illustrated-studies .hall-entry h2{font-size:1.8rem;line-height:1.17;margin-top:.45rem}
+.vm .illustrated-studies .hall-entry>p:not(.eyebrow){font-size:1.03rem;line-height:1.6}
+.vm .illustrated-studies .hall-entry .eyebrow{font-size:.68rem;line-height:1.55;letter-spacing:.11em}
+.vm .illustrated-studies .hall-entry details{margin-top:.7rem}
+.vm .illustrated-studies .hall-entry summary{font-size:1rem}
+@media(max-width:700px){
+ .vm .lecture-finding,.vm .lecture-closing{grid-template-columns:1fr;gap:1.1rem}
+ .vm .lecture-catalogues{border-left:0;border-top:1px solid #d3bf9c;padding:1rem 0 0}
+ .vm .lecture-hall .lecture-section{margin-top:2.8rem;padding-top:1.4rem}
+ .vm .lecture-section-head h2{font-size:2.2rem}
+ .vm .lecture-paths a{padding:1.15rem 1rem;gap:.35rem .55rem}
+ .vm .lecture-paths strong{font-size:1.6rem}
+ .vm .lecture-feature{padding:1.15rem;gap:1rem}
+ .vm .lecture-hall #programme .screen-row{gap:.25rem;flex-wrap:wrap;padding:.8rem .25rem}
+ .vm .lecture-hall #programme .screen-row>span:first-child{flex:1 0 100%}
+ .vm .lecture-shelf-body{padding:0 .15rem .9rem .6rem}
+ .vm .lecture-manuscripts{padding:1.1rem}
+}
+@media(max-width:520px){
+ .vm .lecture-hall .lecture-paths{grid-template-columns:1fr;gap:.65rem;margin:1.5rem 0}
+ .vm .lecture-paths a{min-height:0;grid-template-columns:1.45rem minmax(0,1fr);padding:1rem 1.05rem}
+ .vm .lecture-paths strong{font-size:1.6rem}
+ .vm .lecture-paths .lecture-path-description{font-size:1rem}
+ .vm .lecture-hall .lecture-intro{font-size:1.13rem}
+ .vm .lecture-feature{grid-template-columns:1fr;gap:.5rem}
+ .vm .lecture-feature>a{border-left:0;border-top:1px solid #a98452;padding:.8rem 0 .2rem;white-space:normal}
+ .vm .lecture-feature>a span{display:inline;margin-left:.6rem}
+ .vm .lecture-shelf>summary strong{font-size:1.35rem}
+ .vm .lecture-shelf>summary small{font-size:.88rem}
+ .vm .illustrated-studies .hall-list>.hall-entry{padding:1.15rem 1rem}
+}
+@media(prefers-reduced-motion:reduce){.vm .lecture-paths a{transition:none}}
+@media print{
+ .vm .lecture-paths,.vm .lecture-finding,.vm .lecture-closing{display:none!important}
+ .vm .lecture-hall .lecture-section{margin-top:1.5rem;padding-top:1rem}
+ .vm .lecture-section-head h2{font-size:22pt}
+ .vm .lecture-feature{background:none;color:inherit;border:1px solid #888}
+ .vm .lecture-feature :is(h3,a,.eyebrow),.vm .lecture-feature>a span{color:inherit}
+ .vm .lecture-hall .screen-row,.vm .illustrated-studies .hall-entry{break-inside:avoid}
+}
+
+.vm .lecture-hall .lecture-selection{border-left:2px solid #a98452;padding:.7rem 1rem;background:rgba(205,183,144,.12);font-size:1rem;line-height:1.6}
+.vm .lecture-hall .lecture-selection>span{scroll-margin-top:2rem}

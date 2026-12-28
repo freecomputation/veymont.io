@@ -1,0 +1,136 @@
+/* A quiet reading leaf. No image or remote font dependency. */
+.vm .daily-page{max-width:920px;padding-bottom:48px}
+.vm .daily-heading{text-align:center;padding:25px 0 24px}
+.vm .daily-heading .eyebrow{font-size:14px;letter-spacing:.12em;margin:0 0 14px;color:#71583c}
+.vm .daily-heading h1{font-size:clamp(2.4rem,5.5vw,3.6rem);line-height:1.15;margin:0 0 17px;letter-spacing:-.025em}
+.vm .daily-date-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;font-size:17px;color:#67543e;margin:0}
+.vm .daily-today{font-size:14px;line-height:1.4;padding:3px 9px;border:1px solid #b5a17c;border-radius:2px;color:#63472b}
+.vm .daily-leaf{position:relative;padding:29px 56px 27px;border:1px solid #c9b68c;border-top:3px solid #96713e;background:linear-gradient(135deg,#fffaf0 0%,#fcf5e5 100%);box-shadow:0 10px 28px #49311d0a}
+.vm .daily-leaf-meta{display:flex;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid #dfd1b3;color:#715638;font-size:14px;letter-spacing:.045em}
+.vm .daily-reading-title{font-size:16px;color:#6d5238;text-align:center;margin:28px 0 8px}
+.vm .daily-reference{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:400;line-height:1.35;text-align:center;margin:0 0 28px}
+.vm .daily-reference a{color:#762f24;text-decoration-thickness:1px;text-underline-offset:5px}
+.vm .daily-scripture{padding:0;margin:0;color:#35291f;border:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.45rem,2.7vw,1.9rem);font-style:normal;line-height:1.65;letter-spacing:-.012em;text-align:left}
+.vm .daily-scripture p{margin:0 0 .72em;max-width:none}
+.vm .daily-scripture p:last-child{margin-bottom:0}
+.vm .daily-verse-number{font-family:Georgia,'Times New Roman',serif;font-size:13px;line-height:1;color:#775932;vertical-align:super;letter-spacing:0;margin-right:.2em;user-select:none}
+.vm .daily-leaf-footer{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:31px;padding-top:18px;border-top:1px solid #dfd1b3;font-size:16px}
+.vm .daily-leaf-footer a{padding:5px 0;text-underline-offset:4px}
+.vm .daily-actions{display:flex;justify-content:center;align-items:center;gap:7px 17px;flex-wrap:wrap;margin:17px 0 0}
+.vm .daily-actions button,.vm .daily-actions a{min-height:44px;display:inline-flex;align-items:center;font-family:inherit;font-size:15px;line-height:1.3}
+.vm .daily-actions button{background:transparent;color:#74402c;border:0;border-radius:0;padding:8px 2px;box-shadow:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+.vm .daily-actions button:hover,.vm .daily-actions a:hover{color:#3a2418;text-decoration-thickness:2px}
+.vm .daily-actions button:disabled{opacity:.6;cursor:wait}
+.vm .daily-status{min-height:1.5em;text-align:center;font-size:15px;color:#624c35;margin:1px 0 15px}
+.vm .daily-actions[hidden],.vm .daily-copy-panel[hidden],.vm .daily-new-day[hidden]{display:none!important}
+.vm .daily-notes{border-top:1px solid #bca67c;border-bottom:1px solid #bca67c;margin:0 0 28px}
+.vm .daily-notes>summary{padding:18px 3px;min-height:44px;color:#4e3522;font-size:20px;cursor:pointer}
+.vm .daily-summary-note{float:right;font-size:14px;color:#766047;padding-top:5px;letter-spacing:.025em}
+.vm .daily-notes[open]>summary{border-bottom:1px solid #dfd1b3}
+.vm .daily-notes-body{display:grid;grid-template-columns:1fr 1fr;gap:25px 34px;padding:26px 2px 29px}
+.vm .daily-notes-body h3{font-family:Georgia,'Times New Roman',serif;font-weight:600;font-size:18px;margin:0 0 10px;line-height:1.4}
+.vm .daily-notes-body p{font-size:17px;line-height:1.7;margin:0}
+.vm .daily-notes-body section{min-width:0}
+.vm .daily-question,.vm .daily-cross-reference{border-top:1px solid #d4c19e;padding-top:20px}
+.vm .daily-question p{font-style:italic;color:#4e3828}
+.vm .daily-cross-reference p+p{margin-top:7px}
+.vm .daily-day-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;border-bottom:1px solid #d4c19e;padding:0 0 17px;margin:0}
+.vm .daily-day-nav>a,.vm .daily-date-limit{font-size:16px;line-height:1.4;padding:12px 0;min-height:44px;box-sizing:border-box}
+.vm .daily-day-nav>:last-child{text-align:right}
+.vm .daily-today-link{color:#624326}
+.vm .daily-day-nav [aria-current=date]{font-weight:700;text-decoration:none}
+.vm .daily-date-limit{color:#806c55}
+.vm .daily-browse{margin:0;padding:12px 0 0}
+.vm .daily-browse>summary{width:fit-content;margin:0 auto;padding:11px 10px;min-height:44px;box-sizing:border-box;cursor:pointer;font-size:16px;color:#6d4429}
+.vm .daily-date-form{max-width:445px;margin:18px auto 12px}
+.vm .daily-date-form label{display:block;font-size:16px;margin:0 0 8px;color:#503c29}
+.vm .daily-date-fields{display:flex;gap:9px;align-items:stretch}
+.vm .daily-date-fields input{width:100%;min-width:0;min-height:46px;box-sizing:border-box;font:17px Georgia,'Times New Roman',serif;color:#3b2c1f;background:#fffaf0;border:1px solid #ad956b;border-radius:2px;padding:9px 11px}
+.vm .daily-date-fields button{white-space:nowrap;font-family:inherit;font-size:16px;min-height:46px;padding:8px 17px;background:#49301e;color:#fffaf0;border:1px solid #49301e;border-radius:2px;cursor:pointer}
+.vm .daily-form-note{font-size:14px;color:#735e46;margin:8px 0 0;line-height:1.5}
+.vm .daily-editorial{max-width:660px;margin:30px auto 0;text-align:center;color:#715a40}
+.vm .daily-editorial>p:first-child{font-style:italic;font-size:20px;color:#62472e;margin-bottom:10px}
+.vm .daily-editorial p{font-size:14px;line-height:1.7;margin:0 0 9px}
+.vm .daily-copy-panel,.vm .daily-new-day{border:1px solid #bca67c;background:#fff9e9;padding:20px;margin:18px 0}
+.vm .daily-copy-panel label{display:block;margin-bottom:8px;font-size:17px}
+.vm .daily-copy-panel textarea{display:block;box-sizing:border-box;width:100%;font:17px/1.5 Georgia,'Times New Roman',serif;background:#fffdf7;color:#35291f;border:1px solid #bca67c;padding:12px;resize:vertical}
+.vm .daily-copy-panel p,.vm .daily-new-day p{font-size:16px;margin:9px 0}
+.vm .daily-copy-panel button{font-family:inherit;font-size:16px;min-height:44px;padding:8px 15px;background:#49301e;color:#fffaf0;border:1px solid #49301e;border-radius:2px;cursor:pointer}
+.vm .daily-date-error{max-width:670px;margin:10px auto;padding:25px 30px;border:1px solid #c9b68c;background:#fff9ec}
+.vm .daily-date-error h2{font-size:27px;margin-top:0}
+.vm .daily-date-error p{font-size:18px}
+.vm .daily-page :is(a,button,input,textarea,summary):focus-visible,.vm .daily-card a:focus-visible{outline:3px solid #a76024;outline-offset:5px;border-radius:1px}
+
+/* The homepage carries the whole selection, without clipping the Scripture. */
+.vm .daily-card{margin:42px 0;padding:28px 34px 29px;border-top:3px solid #96713e;border-bottom:1px solid #c9b68c;background:#fff9ec}
+.vm .daily-card-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding-bottom:17px;border-bottom:1px solid #dac9a8}
+.vm .daily-card-heading .eyebrow{font-size:14px;line-height:1.5;letter-spacing:.08em;color:#725a3d;margin:0 0 7px}
+.vm .daily-card-heading h2{font-size:30px;line-height:1.25;margin:0}
+.vm .daily-card-heading h2 a{color:#492e1e;text-decoration:none}
+.vm .daily-card-heading time{flex-shrink:0;font-size:16px;color:#745c40;padding-bottom:3px}
+.vm .daily-card-reference{display:flex;flex-wrap:wrap;gap:5px 15px;align-items:baseline;margin:19px 0 15px;font-size:17px}
+.vm .daily-card-reference span{font-size:15px;color:#745c40}
+.vm .daily-scripture-card{font-size:23px;line-height:1.65}
+.vm .daily-card-link{display:inline-block;font-size:16px;min-height:44px;box-sizing:border-box;padding:12px 0 0;margin-top:16px;text-underline-offset:4px}
+
+@media(max-width:650px){
+ .vm .daily-heading{padding-top:16px}
+ .vm .daily-heading h1{font-size:2.5rem}
+ .vm .daily-leaf{padding:20px 24px 19px}
+ .vm .daily-leaf-meta{font-size:14px;gap:12px;padding-bottom:17px;letter-spacing:0}
+ .vm .daily-reading-title{margin-top:21px}
+ .vm .daily-reference{font-size:21px;margin-bottom:23px}
+ .vm .daily-scripture{font-size:24px;line-height:1.65}
+ .vm .daily-leaf-footer{flex-direction:column;align-items:flex-start;gap:4px;margin-top:25px;padding-top:13px}
+ .vm .daily-leaf-footer a{min-height:37px;box-sizing:border-box}
+ .vm .daily-actions{justify-content:flex-start;gap:3px 19px;margin:13px 2px 0}
+ .vm .daily-status{text-align:left;margin-left:2px}
+ .vm .daily-notes-body{grid-template-columns:1fr;gap:23px;padding-top:22px}
+ .vm .daily-summary-note{display:none}
+ .vm .daily-day-nav{gap:9px}
+ .vm .daily-day-nav>a,.vm .daily-date-limit{font-size:15px}
+ .vm .daily-card{padding:22px 23px;margin:30px 0}
+ .vm .daily-card-heading{align-items:flex-start;gap:15px}
+ .vm .daily-card-heading h2{font-size:28px}
+ .vm .daily-card-heading time{font-size:14px;padding-top:4px}
+ .vm .daily-scripture-card{font-size:22px}
+}
+@media(max-width:380px){
+ .vm .daily-leaf{padding-left:18px;padding-right:18px}
+ .vm .daily-leaf-meta{display:block}
+ .vm .daily-leaf-meta span{display:block}
+ .vm .daily-leaf-meta span+span{margin-top:4px}
+ .vm .daily-card-heading{display:block}
+ .vm .daily-card-heading time{display:block;margin-top:12px}
+ .vm .daily-date-fields{flex-direction:column}
+ .vm .daily-scripture{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.vm .daily-page *,.vm .daily-card *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){.vm .daily-leaf,.vm .daily-card,.vm .daily-notes{border-color:CanvasText}.vm .daily-actions button{text-decoration:underline}}
+@media print{
+ .vm .daily-page{max-width:none;width:100%;padding:0}
+ .vm .daily-heading{padding:0 0 15px}
+ .vm .daily-heading h1{font-size:25pt;margin:6px 0}
+ .vm .daily-heading .eyebrow,.vm .daily-date-line{font-size:10pt}
+ .vm .daily-leaf{padding:18px 24px;border:1px solid #888;background:none;box-shadow:none}
+ .vm .daily-reference{font-size:15pt;margin-bottom:17px}
+ .vm .daily-reading-title{font-size:11pt;margin-top:16px}
+ .vm .daily-scripture{font-size:15pt;line-height:1.55}
+ .vm .daily-scripture p{break-inside:avoid}
+ .vm .daily-leaf-meta{font-size:9pt;padding-bottom:12px}
+ .vm .daily-leaf-footer,.vm .daily-actions,.vm .daily-status,.vm .daily-day-nav,.vm .daily-browse,.vm .daily-copy-panel,.vm .daily-new-day,.vm .daily-today{display:none!important}
+ .vm .daily-notes{margin:18px 0;border:0}
+ .vm .daily-notes>summary{display:none}
+ .vm .daily-notes::details-content{display:block;content-visibility:visible}
+ .vm .daily-notes-body{display:grid!important;grid-template-columns:1fr 1fr;padding:0;gap:14px 25px}
+ .vm .daily-notes-body section{break-inside:avoid}
+ .vm .daily-notes-body h3{font-size:11pt;margin-bottom:5px}
+ .vm .daily-notes-body p{font-size:10pt;line-height:1.5}
+ .vm .daily-question,.vm .daily-cross-reference{padding-top:12px}
+ .vm .daily-editorial{margin-top:18px}
+ .vm .daily-editorial p{font-size:8pt}
+ .vm .daily-editorial>p:first-child{font-size:12pt}
+ .vm .daily-editorial>p:last-child{display:none}
+ .vm .daily-page a{color:#222;text-decoration:none}
+ .vm .daily-page a:after{content:none!important}
+}

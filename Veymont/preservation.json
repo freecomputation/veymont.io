@@ -10,20 +10,20 @@
       "sha256": "a83cbc08ed9e8e4e505d252da3eb7d753e71aac1b2251c39db74eb5e3bdfe371"
     },
     "README.md": {
-      "bytes": 22857,
-      "sha256": "9beaed0cc0f8ab7176eac63084b4c384c63301c6fd803b8e0358cba4ad26f361"
+      "bytes": 28629,
+      "sha256": "af0c65c9610d5f8bbc5f836bb985e59918501cc0329d613c0e35e60e0fa29ab8"
     },
     "book-format.mjs": {
       "bytes": 1438,
       "sha256": "f79e34f5a9ad0c156a4106bbd94ee456ccdbbf362760b1d839a462aa62080542"
     },
     "book-manifest.json": {
-      "bytes": 102374,
-      "sha256": "c05681ee69a5d0845de62f1f1501ba80bbcc486d2619e5cda39e95941d438801"
+      "bytes": 48071,
+      "sha256": "863d38d0bedc065615666af24dc7e0750e8b4e028f7df44b2ea2e8109a38f78a"
     },
     "check.mjs": {
-      "bytes": 8753,
-      "sha256": "710f0ed8d07f1447a79b46c678eb0d4871f6f442514e3e3c7f27c1c0e41f7086"
+      "bytes": 9683,
+      "sha256": "7fce2e311aad33e52df78e5649961203195c722a7f5fff203a8d1ae0d1fb31d4"
     },
     "collect.mjs": {
       "bytes": 3272,
@@ -309,9 +309,13 @@
       "bytes": 65672,
       "sha256": "83c2aa2a185f72af4800c867c00ca85632f4f75919ecdaee954e8f8a17b1e6e9"
     },
+    "curriculum/daily-readings.json": {
+      "bytes": 81839,
+      "sha256": "a56253c4fbcc52d01d0dc55af04e081c9ea2a7aa773222e350722a3872f40865"
+    },
     "curriculum/directory.json": {
-      "bytes": 590104,
-      "sha256": "66427a1dda954c52a99567105e827d8cd7870daa1408fa8be83ee9402a879a6f"
+      "bytes": 302289,
+      "sha256": "fbdeb3454034ad449be147e69720a3e5f33f71628b10e8b1f8c1d46b3e333764"
     },
     "curriculum/exposition/1-corinthians/1.json": {
       "bytes": 28508,
@@ -606,8 +610,8 @@
       "sha256": "c6e3d1574b50b983202e7c09476a681781e8bd0ca1fa4132d45df5a5ff85f7ca"
     },
     "curriculum/exposition/acts/2.json": {
-      "bytes": 38175,
-      "sha256": "9ed2fd688b335e2884d1e72f8b4019884f1c6276f12c9662bfcef769082a1a98"
+      "bytes": 38150,
+      "sha256": "49131f14184074112ad27ac82588b694624a7e1d2d3139b57ab323cac5ba7cdc"
     },
     "curriculum/exposition/acts/20.json": {
       "bytes": 34447,
@@ -809,17 +813,117 @@
       "bytes": 19808,
       "sha256": "246278fda956f1de0b6bea732f9ac1b6c9aaa4147a5eb47595fc21c92c9564da"
     },
+    "curriculum/exposition/genesis/26.json": {
+      "bytes": 30100,
+      "sha256": "05cb27d5d1690e75cf396c7871a2a0dbeedeb177f605929a59045ae0fd2b82d4"
+    },
+    "curriculum/exposition/genesis/27.json": {
+      "bytes": 38961,
+      "sha256": "418cdbda12b98455b7bafc76b9fe64fea0f4ac44ea695e066a1b2ff64c16c675"
+    },
+    "curriculum/exposition/genesis/28.json": {
+      "bytes": 19015,
+      "sha256": "ae3724dfc1a18ba55dda8f1a61d68b3c244042fd6a1bcf3de70b6a7b7a1dce92"
+    },
+    "curriculum/exposition/genesis/29.json": {
+      "bytes": 30249,
+      "sha256": "d6c7b81a55b1bdb2f76dd22154dea7682f5dd9da4247848ee84cf914ed06dbe2"
+    },
     "curriculum/exposition/genesis/3.json": {
       "bytes": 16432,
       "sha256": "3f493c0cd379173b49e0a199acba4c731d3c06a232d9f1675a11b485350ae9a9"
+    },
+    "curriculum/exposition/genesis/30.json": {
+      "bytes": 37559,
+      "sha256": "e024b1d9f3338f90c02c3bc4da590f59a6274a85644c4a874d1e926acdb106e6"
+    },
+    "curriculum/exposition/genesis/31.json": {
+      "bytes": 47875,
+      "sha256": "af0bf5b71a52518645c58bd9cd24fbeaf18cba05d172adf0e51688b95ba82a94"
+    },
+    "curriculum/exposition/genesis/32.json": {
+      "bytes": 27535,
+      "sha256": "987cb160ea7bf1fe6a19937dcc69a93ebe3026de7c8f7a8762f6bbee4a202c2e"
+    },
+    "curriculum/exposition/genesis/33.json": {
+      "bytes": 17523,
+      "sha256": "7fbdf40b562e35077500f88e8a3a2f9057bb76b7f4e206cebd29abd8987b109b"
+    },
+    "curriculum/exposition/genesis/34.json": {
+      "bytes": 27319,
+      "sha256": "b8d540a4f5e668fb629d52a34791e9dfc324ad37f98bcf22fe1a9d2dbf2353af"
+    },
+    "curriculum/exposition/genesis/35.json": {
+      "bytes": 25255,
+      "sha256": "bd87980187a864267c6cff0e4b4e518809a653695c08ca6c458840da7368969d"
+    },
+    "curriculum/exposition/genesis/36.json": {
+      "bytes": 37170,
+      "sha256": "5a0c0ae4fb92f08c483f1c655bf995d17faabccbaafa7ae480f8ae57ec57f36a"
+    },
+    "curriculum/exposition/genesis/37.json": {
+      "bytes": 31755,
+      "sha256": "6d8fbbe0ee7bf92d9aae1bc466ba8225c9a8071a8687c63b5b3a75732fa47aa8"
+    },
+    "curriculum/exposition/genesis/38.json": {
+      "bytes": 30716,
+      "sha256": "05a162588a56acf4e8df245c36efc17bb362f6517981618285be881c679fdd87"
+    },
+    "curriculum/exposition/genesis/39.json": {
+      "bytes": 19869,
+      "sha256": "70d515e84e04526467edf9e43862f43898ab8c1f90ef7bc5cbaa73c628c924f2"
     },
     "curriculum/exposition/genesis/4.json": {
       "bytes": 17604,
       "sha256": "efa953d7ca8df82318d98964960709994ac9d874298b47fdfa8277d2c053f46b"
     },
+    "curriculum/exposition/genesis/40.json": {
+      "bytes": 19335,
+      "sha256": "45244ea12c63a63ddff99b335c62d59e030456e74b31c7b50e0c1102cbd37e49"
+    },
+    "curriculum/exposition/genesis/41.json": {
+      "bytes": 46835,
+      "sha256": "e236f19522c9b497ee75afa46577416c127c1ca3fcc009b9f58e0edc983b3985"
+    },
+    "curriculum/exposition/genesis/42.json": {
+      "bytes": 30865,
+      "sha256": "461dcfa5293f3bed6cec54de439ec3b941c052be4fa885fbc67620cab220d0cf"
+    },
+    "curriculum/exposition/genesis/43.json": {
+      "bytes": 27707,
+      "sha256": "8d6ff88863061d4cf341e7a5817252a641c1bc7b96dd382057cb34c59fbabd97"
+    },
+    "curriculum/exposition/genesis/44.json": {
+      "bytes": 27596,
+      "sha256": "2cbc9dcd3c34c5e67f3621081dc4413f387f853aaca0744cafcb7bacb8e6c3e5"
+    },
+    "curriculum/exposition/genesis/45.json": {
+      "bytes": 22753,
+      "sha256": "db2139e88edffa2afd93c4849d02cf3efc37798a523600488faf9af5592980c2"
+    },
+    "curriculum/exposition/genesis/46.json": {
+      "bytes": 27433,
+      "sha256": "c13e95402061b48ad58d49e3cae2223fa97971aec0719732e62dfc6980d4d7bc"
+    },
+    "curriculum/exposition/genesis/47.json": {
+      "bytes": 25328,
+      "sha256": "1be1eb1f8c27a08e30888cc3b412765a8ea790076c409cbb18b6f1996375e5c4"
+    },
+    "curriculum/exposition/genesis/48.json": {
+      "bytes": 17846,
+      "sha256": "8b239ae1e72188aa2569dab521b6f0432e22e91d727a8d97581403857b634868"
+    },
+    "curriculum/exposition/genesis/49.json": {
+      "bytes": 27411,
+      "sha256": "e32ff6f0edf097918051ce3a9f627e58a936b838a122937ea0f44d5a7d5e12ad"
+    },
     "curriculum/exposition/genesis/5.json": {
       "bytes": 20889,
       "sha256": "58f36fa1eeb5d7c5f88e6fe7ff527ea23c13e5f81ffcad5b81398468b66e850d"
+    },
+    "curriculum/exposition/genesis/50.json": {
+      "bytes": 20936,
+      "sha256": "01f2b66eb895bbe2b6df127049c471aed475d0ea4548d6c35ffa2701abc155a1"
     },
     "curriculum/exposition/genesis/6.json": {
       "bytes": 14796,
@@ -1718,12 +1822,12 @@
       "sha256": "4502da1f904ed7db644612f01c6d1bf667d335a895d3365561a0bc960ae2025e"
     },
     "curriculum/lectures.json": {
-      "bytes": 219216,
-      "sha256": "64406d87c0aaf9b9d801f54136e496d3c09c4dd3a72f76e26e25527593f57a85"
+      "bytes": 209688,
+      "sha256": "bc3ed8f9899a217710c5c26925fb3cefdaf388f97eccf60a5e82a8d5d008d46a"
     },
     "curriculum/margins.json": {
-      "bytes": 1709870,
-      "sha256": "ea0058c7aec04e2f33484814241cdb76f24a378991c51d16768d2d5a9d3a353d"
+      "bytes": 1412297,
+      "sha256": "1dd2aeb665de1c8f55aab3bc7494822194c070a3dae6af10d813dbcea0e8e63a"
     },
     "curriculum/proverbPairs.json": {
       "bytes": 6772,
@@ -1734,8 +1838,8 @@
       "sha256": "a2183fb75627160a1b0873e3d15f042c12d32144bdd15d82bc42dd931a49545e"
     },
     "curriculum/pulpitIndex.json": {
-      "bytes": 747297,
-      "sha256": "25ba52ea55abd2b16b08fad8b35be0498043658219ad8ff8b533c3c98059bff6"
+      "bytes": 220488,
+      "sha256": "284fa84135299a14bea9e2ac435c7a918fadfbe9ef923db576dbac859126140c"
     },
     "curriculum/red.json": {
       "bytes": 35500,
@@ -1746,16 +1850,16 @@
       "sha256": "cb274c1b7589af9393d58d27d5b3704d4308eb6cd2fa5de3418481d7a2e7e3ce"
     },
     "curriculum/shelves.json": {
-      "bytes": 4899,
-      "sha256": "6a5089e59572db13153d9b1b5b38448285aad4ec4a84967d10abb082955e4c8d"
+      "bytes": 3632,
+      "sha256": "355fb2efe15b4b8000f29ceb1f1330e3d2e1d00ef44ba885ee0015906849cccc"
     },
     "curriculum/stanzas.json": {
       "bytes": 4200,
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
     "curriculum/testament.json": {
-      "bytes": 292741,
-      "sha256": "5773d02a64fcd3a76bedbcffc2cbe9d6027199bfae1197455bdc018287cdeb72"
+      "bytes": 293141,
+      "sha256": "a314059daf048fab71c9b6d8dceaa87be3cc584242bb0fdcc6642f2b310ccf31"
     },
     "curriculum/themes.json": {
       "bytes": 479416,
@@ -1813,9 +1917,13 @@
       "bytes": 22516,
       "sha256": "e766b75b2b0169f8661424577ff5bbfeaeefebf341b31b0d5c81fbb083300953"
     },
+    "music-rights.json": {
+      "bytes": 6803,
+      "sha256": "94faf0d316ce664a10e1ecca14fb989d0e137ab514d18e9b11a83e16e1ff85ee"
+    },
     "portable.mjs": {
-      "bytes": 10090,
-      "sha256": "76b11716502d64c731a5ddf14e78a4a37dc7a7ea5b954b763d441006ef372911"
+      "bytes": 10071,
+      "sha256": "5e6fe5f3c135904277ed7846c0d5cc3b131c4c3928799e2a8ff87706de146452"
     },
     "preserve.mjs": {
       "bytes": 14038,
@@ -1853,6 +1961,10 @@
       "bytes": 88685,
       "sha256": "85564e3dd0f0eb0714a1da461eba80309a1203d32f59dda0ec28cb93b3a3347f"
     },
+    "public/brand/veymont-emblem.png": {
+      "bytes": 1299939,
+      "sha256": "940213132cb265bc7d9f6bc05531e216c1898e589b8209603d967df245189f9f"
+    },
     "public/cole-eden.jpg": {
       "bytes": 39300,
       "sha256": "8275aff2a1bbff6277f2b7a893c2b9edbdb4502b0815cd612fcddc6f43950216"
@@ -1860,6 +1972,14 @@
     "public/cyrus.jpg": {
       "bytes": 661330,
       "sha256": "4345abad53565ddab186635a5716eb9ac22dd51ada13df32ff4a97dce5b8ee40"
+    },
+    "public/daily.css": {
+      "bytes": 11102,
+      "sha256": "91791df81a0226f7c92e926485c55f5e000651546a28df344e5bb61f7421ca91"
+    },
+    "public/daily.js": {
+      "bytes": 4739,
+      "sha256": "294dfe5e83675b097e10067a5a7d3922606c41868ae86b68e9383e20e0a3dc18"
     },
     "public/diplomas/level-1.jpg": {
       "bytes": 926018,
@@ -1950,8 +2070,8 @@
       "sha256": "81b5af3c42e3eab2f17fa341fa91093f4b43815796c858fb47acad2d005d5e74"
     },
     "public/folio.js": {
-      "bytes": 11186,
-      "sha256": "b8bf1dfa243725d694bf4ffe2dd5decbb2faea1a00045a76e237491435bab5ab"
+      "bytes": 11204,
+      "sha256": "b7b052556c5854c2ceb0dee5ef5e9673d49ebd45de7bda7b0f37bc5a93f22ae6"
     },
     "public/four-years.js": {
       "bytes": 17026,
@@ -1966,8 +2086,8 @@
       "sha256": "b932503226d4bcf170b4a25765ced6aad1054ee0c37fcc454b147ffb6d028123"
     },
     "public/hall.js": {
-      "bytes": 17795,
-      "sha256": "dca638e84bcd4cdd6843c6ed5c05096195661577c38f4b68a7e5ad6e468c0338"
+      "bytes": 17801,
+      "sha256": "39c1b4b91ef1de6e81c3322baf497d2f0d42fd4182d5af3c42befdd17df62454"
     },
     "public/hand-license.txt": {
       "bytes": 4385,
@@ -2097,6 +2217,10 @@
       "bytes": 58393,
       "sha256": "4c429c39e43da2197f7d10522ae6c67cd5bae50c34b699a67275888fbce0fa6d"
     },
+    "public/lecture-hall.css": {
+      "bytes": 9148,
+      "sha256": "e746034bbac921cd3fa12549a1f0dc83f4d464d7d8dad80b25287bcda693b590"
+    },
     "public/lecture.js": {
       "bytes": 7636,
       "sha256": "e0cd1bbf1ddd66b8ae1075874f17be049779f28c0d337551c2559f7231300a20"
@@ -2109,6 +2233,30 @@
       "bytes": 14936,
       "sha256": "e9e4badd69531b9d570638879b24614fbcc50adc4eb8fb23e7437c8d6002ada6"
     },
+    "public/listen/bach-b-minor.mp3": {
+      "bytes": 2727340,
+      "sha256": "924531c93cbb747bd94015fa37b4bdbed3ec2aea97d3a3e60d28644bba335276"
+    },
+    "public/listen/bach-c-major.mp3": {
+      "bytes": 2601459,
+      "sha256": "acd8b64f578b33f430459eb9c66b7b2beb04dce210f14f741fe982f16a529bf5"
+    },
+    "public/listen/bach-c-sharp-minor.mp3": {
+      "bytes": 3197121,
+      "sha256": "eaf75c6df805f4317bf8131909acb10a9255bc34099955c5e2c79effe355e61f"
+    },
+    "public/listen/bach-e-flat-minor.mp3": {
+      "bytes": 4021184,
+      "sha256": "fbea71fce0732edc1c444f4fe06a39a4ed8240cd607699495ea369aa3c5a00af"
+    },
+    "public/listen/bach-e-major.mp3": {
+      "bytes": 1842747,
+      "sha256": "7aac0ce21114c9ac2d341b2f5a3773dade1f2066049034c512bfcfb1c2eedc46"
+    },
+    "public/listen/bach-f-sharp-major.mp3": {
+      "bytes": 1767154,
+      "sha256": "e1139a17f20a8d8ed221b440f2257682986c282a59a9690474805c33847607b9"
+    },
     "public/margins.js": {
       "bytes": 146303,
       "sha256": "70dccb10edcb5f8314db8c133c8a0634bf31fd2797400661ce65d04a86754422"
@@ -2117,13 +2265,25 @@
       "bytes": 97239,
       "sha256": "5906f6ba77e82b79d3b9f460c0ff9ea460a1a02f25aa5119f481c46f10612d30"
     },
+    "public/music-worker.js": {
+      "bytes": 6035,
+      "sha256": "3e3fc655ab1f1fe681176bdad84458da9479637292683f8fdd974b6976c7fb34"
+    },
+    "public/music.js": {
+      "bytes": 16295,
+      "sha256": "d50800acb2357bb33761747c88ac77cd543abad5d419dff0c890b9d13734ce81"
+    },
+    "public/music.webmanifest": {
+      "bytes": 587,
+      "sha256": "e257f6364efe2e8094f3f3da88eafd71bc58f7fa18032fde9b0c9c1902bafbd6"
+    },
     "public/notebook.js": {
-      "bytes": 27801,
-      "sha256": "4a1585c5203e8297afa2912a74baeea042b8a4a9b5ea740ebc3808099908162e"
+      "bytes": 28093,
+      "sha256": "2671a2d0c95207687753f1d1bfd0af2354ba175c8eb8221a18a1221e7e2106a5"
     },
     "public/offline.js": {
       "bytes": 11526,
-      "sha256": "b5be2bff57a8f5045664e35a628ac88c193cd79ba101a0b16f1cfb72f892ed4b"
+      "sha256": "284f30f8d1ff5d787bef861238c4428acd74bc326878fc7f106a8b8e847976e6"
     },
     "public/old.js": {
       "bytes": 2565,
@@ -2144,6 +2304,10 @@
     "public/record.js": {
       "bytes": 23121,
       "sha256": "8da4741116a81bd74bfe343a02f0c14b89d29b45fbdc72b98e6eb43a5d9c0416"
+    },
+    "public/refinement.css": {
+      "bytes": 11709,
+      "sha256": "5d010ab2f9a3fe39b367f3059db36e9f6feebce0323a75dd5d34f081a285cc9b"
     },
     "public/research/RIGHTS-AUDIT.md": {
       "bytes": 4208,
@@ -2172,6 +2336,10 @@
     "public/resume.js": {
       "bytes": 14564,
       "sha256": "a45d964db714053b3d9562214d011845638fa2bacee6f861ed4fdbb4c37d6f7a"
+    },
+    "public/review.js": {
+      "bytes": 16339,
+      "sha256": "8a4fb131d4b46eee620cdc0226356e36e9df7b8455c8968aef232358f1035156"
     },
     "public/room.js": {
       "bytes": 16610,
@@ -2238,24 +2406,36 @@
       "sha256": "39c036f94fccba24137225f35337c8469ee0f1381858f9d4a4a29d0c99a0bd2f"
     },
     "school/bibliography.mjs": {
-      "bytes": 38730,
-      "sha256": "6df8af7ce9ebaa8df64cdb71b0efcbcb70c00719cfaf029acf59f42ac9e798ee"
+      "bytes": 38955,
+      "sha256": "82ac6fb97545e8e582c62bc5e903f0b27b641ed715335ac1a373520be0613ef4"
     },
     "school/close.mjs": {
       "bytes": 29975,
       "sha256": "d6e4557001fcee59cc046d264713eb040d077ef2ac8d7a980423a626d9e83075"
     },
+    "school/curation-data.mjs": {
+      "bytes": 35453,
+      "sha256": "b51bdafff5b5b1911e992adb6d4f099eb5bb933c6ad9a7475f5e758b9921431f"
+    },
+    "school/curation.mjs": {
+      "bytes": 7292,
+      "sha256": "db1a8d64fe01f60e2592b9a84f2912cb0eba8a785a17373bf56d11a8b22f443d"
+    },
     "school/curriculum.mjs": {
       "bytes": 14885,
       "sha256": "001a91a6ac9a0ae1ef85e6ae968dc896b40f02c783caa9a19e28b85079a3e415"
     },
+    "school/daily.mjs": {
+      "bytes": 11241,
+      "sha256": "b8aa1e423305495332cb5d9d87388e4a353a8dab49ff47b60da57b7b039603c5"
+    },
     "school/debate.mjs": {
-      "bytes": 12647,
-      "sha256": "9d00b536b7f0c790bfbb4905b83e2c9a763ed9e9736008b2a056627c248685e5"
+      "bytes": 12642,
+      "sha256": "ffe165d7e886169bad414fa58ba7d03415e2636fab58b0c7358d3e9a8ee04785"
     },
     "school/discovery.mjs": {
-      "bytes": 15274,
-      "sha256": "9bb0ab4ca0fc031ee57c605c2acb21836b2ae2547588ec27c08ae5867cecf19a"
+      "bytes": 15632,
+      "sha256": "c9be8183fd25aea23ef9ae4edb25c8e0acf17dc4d75b5015ba1e19686e1c3179"
     },
     "school/examinations.mjs": {
       "bytes": 52666,
@@ -2270,8 +2450,8 @@
       "sha256": "914006f11729a573720551cc076a359aeb1eb12314edcd44f5ac805398c51d8f"
     },
     "school/hall.mjs": {
-      "bytes": 16106,
-      "sha256": "b968a252fa229c2b78fcfe4b1d8ae7428346028960f0c80c24d68d0a1cd4aea4"
+      "bytes": 16635,
+      "sha256": "f7404d5baec09ce4b99d17b99ed118e9cb30a32e5b384313d0e4066fa4f46c50"
     },
     "school/higher-studies.mjs": {
       "bytes": 105462,
@@ -2286,16 +2466,28 @@
       "sha256": "63dd17112e732103e0c00424ab21fb66ba124a0fa183baa63d02e56801203753"
     },
     "school/lectures.mjs": {
-      "bytes": 9745,
-      "sha256": "afe2f6c480f6ecb24b48f146869516bb3eec9ddb86f1e84e08b38770d0d7c915"
+      "bytes": 9747,
+      "sha256": "4209cf5607580b7b7d1f7e1038757c3d56205da9c692bdecf7c7ea23d3d4d38a"
+    },
+    "school/lexical-curation.mjs": {
+      "bytes": 1024,
+      "sha256": "556c242b742078f415a81d9693ff91b096bc71e1af8a6ad6297c90aabff75adb"
     },
     "school/margins.mjs": {
       "bytes": 17448,
       "sha256": "a144288bf53c53dbb674f2748c4c4eb27e8841fee023fdfc169887d24ad2590a"
     },
     "school/media.mjs": {
-      "bytes": 3286,
-      "sha256": "0b47cd7d73f1d5fd71edba1c7f818304dfa060c5662328e3a1b3c2957d72af3b"
+      "bytes": 3418,
+      "sha256": "da745ef9057f773ae6dbae82f68401c142b058f1a30baf94a261bac8dbff1206"
+    },
+    "school/music-tracks.mjs": {
+      "bytes": 6490,
+      "sha256": "282e6d6c7b1df2742a9226d82d4855157287f7086bc52c470a2b9b9746826ebe"
+    },
+    "school/music.mjs": {
+      "bytes": 5773,
+      "sha256": "71f010a59810d2f23bfef56292b973dfa9eb621097e8dad0713fb6e4a82a18c6"
     },
     "school/offline.mjs": {
       "bytes": 4575,
@@ -2306,28 +2498,32 @@
       "sha256": "f560eb1185efc0850a19286a5bb6efdd075f764432da92fdc58e528dc70e58ab"
     },
     "school/pages.mjs": {
-      "bytes": 59170,
-      "sha256": "680b0e46f0e5bc613bc46793a9bc95feff035a2cebb5d88a15fe60ac3d719460"
+      "bytes": 60566,
+      "sha256": "a7f5720b4093ed9f785139a13a78098e2625804df9b1cc3379b53bb7a72702e3"
     },
     "school/path.mjs": {
       "bytes": 29001,
       "sha256": "04eb3324187cebe9eed85a4bf3f27eb48b65c76694a08dd92e55776c105c5041"
     },
     "school/portal.mjs": {
-      "bytes": 4603,
-      "sha256": "f49373a4e2eee4bb48557840c9ab7e7e114dfa5c58ba309677a8f7381b28b2e8"
+      "bytes": 4839,
+      "sha256": "3810e8c976199d220f9751afb876034ab3c285485eb1a00a393af96448f8452a"
     },
     "school/progress.mjs": {
       "bytes": 12951,
       "sha256": "fb5b069aa86de89e2e737775d267b7d708e131e36f4c9a83990683777403281b"
     },
     "school/reading.mjs": {
-      "bytes": 14315,
-      "sha256": "6cb5fa0c4aa6a7e6bba479293f4df7c320d88e166db88f33f05e2278d2e8aae6"
+      "bytes": 14300,
+      "sha256": "1c855e23b5be5551ecdd538de776a217d0aadc9f6676078cbcaac7700b722551"
     },
     "school/record.mjs": {
       "bytes": 11756,
       "sha256": "f52563756ed6119adda74d608a65c2555766094ac0f091967810a8d03bd34569"
+    },
+    "school/review.mjs": {
+      "bytes": 5944,
+      "sha256": "9872e5656cd21a562fe1c9c50b94412f4111981b01413bc912e55730df7818d3"
     },
     "school/rigor-questions.mjs": {
       "bytes": 38112,
@@ -2341,6 +2537,10 @@
       "bytes": 6506,
       "sha256": "99043f3c0abed3b084785f4d8202c534b6b9d2f7132e1ee9e16045fdbf9cd752"
     },
+    "school/sermon-review.mjs": {
+      "bytes": 37712,
+      "sha256": "86438f88c7011956ad146ebce7a39cc6d728c8788b01a9fe2a7542bbe2bccda6"
+    },
     "school/sermons.mjs": {
       "bytes": 6835,
       "sha256": "dc182416135277b17968e4ad2149464f55c16d1f1f7dafba04fc188d377b478e"
@@ -2350,8 +2550,8 @@
       "sha256": "d0ab98b05a85d35f57487a5782dc54ee769f1b0719bb965187fdeea8b7b62e68"
     },
     "school/study.mjs": {
-      "bytes": 9929,
-      "sha256": "93ef409d376ff8e618f76482cc1fe9d1d2cf242a01988d03b6a439211a7a4da9"
+      "bytes": 9968,
+      "sha256": "82235f813bc19a7fec6696a6db92120369f64c49612d9f175b8783c7c8eb9dcb"
     },
     "school/subjects.mjs": {
       "bytes": 44770,
@@ -2366,8 +2566,8 @@
       "sha256": "554fa9874ff1ecb79c715a8d0742903f505a7e1bb654e085cefb64951e62a6c9"
     },
     "school/testament.mjs": {
-      "bytes": 31533,
-      "sha256": "17579fdd3cac953f7afa69745a9fb610beee8d51530177b902ce8634d93f7d4a"
+      "bytes": 31583,
+      "sha256": "87fd39917708564e1c667bfdcb306c8cb2bf54353d2443a3b54cfb73497e7ccb"
     },
     "school/topics.mjs": {
       "bytes": 32537,
@@ -2378,16 +2578,16 @@
       "sha256": "7ddf0a83200db7bb22ca436c47b80e55660f8c704904df8793aec3be204b5065"
     },
     "setup.mjs": {
-      "bytes": 4474,
-      "sha256": "d6b327469b473c1f8035b529246686af35fa946c159e8213fbfc688a6a5d63e2"
+      "bytes": 4844,
+      "sha256": "8d6801434ff0716f0cdc45ea9ac0cbeef428e3fb95393b09a70eeb31c8917569"
     },
     "start.mjs": {
       "bytes": 1511,
       "sha256": "068da3e21888c5440ea1dc635b39bc6e2d2fec18bf78d879bf08fa1b7a0fa796"
     },
     "static.json": {
-      "bytes": 2059,
-      "sha256": "2cf8a2bde4928a60c4f06adca3364f43632f7e94f4225dd7bfcf618bc23eb6dd"
+      "bytes": 2379,
+      "sha256": "2036618d9a931c72a3eb72be80d8179d8ec3c9f70cb0c730baf4369815efc28a"
     }
   }
 }

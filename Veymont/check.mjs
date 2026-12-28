@@ -8,6 +8,16 @@ import {testament,institute,books,courses,lectures,films,guides,passes,milestone
 const origin='http://127.0.0.1:8080'
 const request=(path,opts)=>respond(new Request(origin+path,opts))
 const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)))
+function checkPortableMarkup(route,html) {
+  // Music opens supported local study pages in this initially blank frame.
+  // Permit only this exact element on its two routes, never an arbitrary iframe.
+  const studyFrame='<iframe id="music-reading" title="Veymont study page" name="veymont-reading" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe>'
+  if (route==='/music'||route==='/music/study') {
+    assert.ok(html.includes(studyFrame),route+' needs the local study frame')
+    html=html.replace(studyFrame,'')
+  }
+  assert.doesNotMatch(html,/<iframe\b|sync\.js|sync-panel|src="undefined"|Audio Bible|Watch JESUS|\/preserve\/Veymont|\/my-account/i,route)
+}
 const sha=read('kjv-sha256.json')
 const furtherRoutes=new Set()
 const furtherStart=books.findIndex(b=>b.id==='titus')
@@ -53,9 +63,9 @@ assert.equal(furtherRoutes.size,60)
 assert.equal(furtherEntries,1209)
 assert.equal(testament.oldNotes['genesis/1'],31)
 assert.equal(new Set([...passes,...milestones]).size,1291)
-const routes=['/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+const routes=['/daily','/music','/music/study','/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
-  '/my-study','/my-stats','/notebook','/watch','/watch/ga-riplinger','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
+  '/my-study','/my-stats','/notebook','/watch','/watch/riplinger-study','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
   '/lesson/1','/lesson/36','/about','/help','/questions','/questions/sources','/questions/security','/questions/faith/guide','/privacy','/preserve','/standards',
   '/desk-tools',...films.map(f=>'/watch/'+f.slug),...furtherRoutes]
@@ -64,7 +74,7 @@ for (const route of routes) {
   assert.equal(r.status,200,route)
   const html=await r.text()
   assert.match(html,/<h1[ >]/,route)
-  assert.doesNotMatch(html,/<iframe|sync\.js|sync-panel|href="\/music"|src="undefined"|Audio Bible|Watch JESUS|\/preserve\/Veymont|\/my-account/,route)
+  checkPortableMarkup(route,html)
   if (route==='/bible/matthew/1') assert.match(html,/id="comment-25"/)
   if (route==='/new-testament/matthew/1/1') assert.match(html,/class="nt-exposition"/)
   if (furtherRoutes.has(route)) assert.match(html,/<details class="further-study">/,route)
@@ -89,17 +99,23 @@ for (const route of routes) {
     assert.ok(teacherLinks.length,route+' must retain the online teacher-directory link')
     assert.deepEqual([...new Set(teacherLinks)],['https://veymont.io/watch/teachers'],route+' must keep guest recordings on the online school')
   }
-  if (route==='/watch/ga-riplinger') {
+  if (route==='/watch/riplinger-study') {
     assert.match(html,/New Age Bible Versions/)
     assert.doesNotMatch(html,/youtube|guest-load|data-video/)
     assert.equal((html.match(/href="https:\/\/avpublications.com\/wp-content\//g)||[]).length,4)
   }
   if (route.startsWith('/watch/')) assert.equal(html.includes('<video '),!!films.find(f=>f.slug===route.slice(7))?.silent)
 }
+const daily=await request('/daily')
+assert.match(await daily.text(),/id="daily-data"/)
+assert.equal((await request('/daily?date=2026-02-30')).status,400)
+const music=await request('/music')
+assert.match(await music.text(),/Kimiko Ishizaka/)
+assert.doesNotMatch(await(await request('/bibliography/read/pg-53884')).text(),/class="ed-prose"/)
 const files=read('static.json')
 assert.equal(files.filter(f=>f.endsWith('.mp4')).length,6)
 for (const f of files) assert.equal((await request('/'+f,{method:'HEAD'})).status,200,f)
-for (const path of ['/bible-source/genesis.json','/preserve.mjs','/collect.mjs','/preservation.json','/recovered-books/130.txt','/.local/library/pg-130.us.txt','/school/pages.mjs','/.local/marks.json','/.local/data.mjs','/start.mjs','/sync.js','/films/hands.mp4','/music']) {
+for (const path of ['/bible-source/genesis.json','/preserve.mjs','/collect.mjs','/preservation.json','/recovered-books/130.txt','/.local/library/pg-130.us.txt','/school/pages.mjs','/.local/marks.json','/.local/data.mjs','/start.mjs','/sync.js','/films/hands.mp4']) {
   assert.equal((await request(path)).status,404,path)
 }
 const clip=await request('/films/mary.mp4',{headers:{Range:'bytes=0-15'}})

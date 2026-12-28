@@ -52,7 +52,7 @@
  }
  const filename=path=>'Veymont-'+path.slice(1).replaceAll('/','-')+'.html';
  function response(html,file){
-  const headers={'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':policy+"; frame-ancestors 'none'",
+  const headers={'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':policy+"; frame-ancestors 'self'",
    'X-Content-Type-Options':'nosniff','Cache-Control':'no-store','Referrer-Policy':'same-origin'};
   if(file)headers['Content-Disposition']='attachment; filename="'+filename(file)+'"';
   return new Response(html,{headers});

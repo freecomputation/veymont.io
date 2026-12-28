@@ -21,6 +21,7 @@ const keys = ['aramaic','books','closeReadings','courses','directory','films','g
   'guides','lamInitials','lectures','proverbPairs','psalter','red','shelves','stanzas',
   'testament','institute','themes','seminary','languageCourses','pulpitIndex','tutorials','voices']
 const data = Object.fromEntries(keys.map(k=>[k,load('curriculum/'+k+'.json')]))
+data.dailyCatalogue=load('curriculum/daily-readings.json')
 const {books, guides, courses} = data
 const ref = 'a9aa4e55afbb3e095f57e4b14cd1f22c5ee8d7c9'
 assert.equal(books.length,66)
@@ -60,6 +61,11 @@ const canon=[]
 for(let n=0;n<books.length;n+=4) canon.push(...await Promise.all(books.slice(n,n+4).map(acquire)))
 assert.equal(canon.flat().length,1189)
 assert.equal(canon.flat(2).length,31102)
+for(const entry of data.dailyCatalogue.selections){
+ const p=entry.passage,lines=canon[books.findIndex(b=>b.id===p.book)]?.[p.chapter-1]
+ assert(lines&&p.start>=1&&p.end>=p.start&&p.end<=lines.length,'Invalid daily passage')
+ entry.verses=lines.slice(p.start-1,p.end).map((text,i)=>({number:p.start+i,text}))
+}
 for(const g of guides) for(const study of g.studies) {
   study.parallel = study.refs.map(([,book,c,k,last])=>canon[book][c-1].slice(k-1,last))
 }
