@@ -171,8 +171,12 @@
  }
  for(let i=0;i<count;i++){
   const n=i+1,link=document.createElement('a');
-  if(builtIn)leaves[i].hidden=true;
-  link.className='f-pen';link.href='#comment-'+n;
+  // Without JavaScript a fragment lands on the full note. In the two-column
+  // reader the note can be sticky. Move the fragment to its verse so the
+  // browser's own jump after layout keeps Scripture in view as well.
+  if(builtIn){leaves[i].hidden=true;leaves[i].removeAttribute('id')}
+  link.id='comment-'+n;
+  link.className='f-pen';link.href='#'+link.id;
   link.setAttribute('aria-label','Read commentary on '+title+':'+n);
   link.title='Verse '+n+' commentary';
   link.setAttribute('aria-expanded','false');

@@ -377,6 +377,26 @@
       "bytes": 23452,
       "sha256": "5a4aff0f6c0239e994ef1ccbc8b5ab1c50ba0d933c1f8f3500f6546b99e83974"
     },
+    "curriculum/exposition/1-thessalonians/1.json": {
+      "bytes": 8693,
+      "sha256": "0b85774f861905635699533a96d17c83b440e52996ae7eff383625e8ccace735"
+    },
+    "curriculum/exposition/1-thessalonians/2.json": {
+      "bytes": 17318,
+      "sha256": "9acd08458a083068390fdb64aba73e9349759a13ad49daaf3b20f28f00d30a51"
+    },
+    "curriculum/exposition/1-thessalonians/3.json": {
+      "bytes": 11237,
+      "sha256": "ddaa97d9d7619df58a0e18102be7a4f8d8e0d87a44c93c1a00dac94a3fb7ff91"
+    },
+    "curriculum/exposition/1-thessalonians/4.json": {
+      "bytes": 15784,
+      "sha256": "bbccb26bb5d8a00d99d31bde13614c1978453e704e149eacb3c4a3490fc3e227"
+    },
+    "curriculum/exposition/1-thessalonians/5.json": {
+      "bytes": 24346,
+      "sha256": "c45e2a4b1f354f7c2dc19e59be1f554f4e9055390b861fa213577e796cd1f3c3"
+    },
     "curriculum/exposition/2-corinthians/1.json": {
       "bytes": 19551,
       "sha256": "f020dd570c547076f0390fd613513bce2fa6b1fd214ef1820dc3f37816bb8f1f"
@@ -428,6 +448,18 @@
     "curriculum/exposition/2-corinthians/9.json": {
       "bytes": 12170,
       "sha256": "076781f05a6eb14ca0e9c64d359c9bacb5bad3fd7b8a697e02b98a620a04a374"
+    },
+    "curriculum/exposition/2-thessalonians/1.json": {
+      "bytes": 9374,
+      "sha256": "b7e5b19c5226d78855a8402bf6aa76089ae689c442ae91321804fe3cfc86ce4c"
+    },
+    "curriculum/exposition/2-thessalonians/2.json": {
+      "bytes": 13596,
+      "sha256": "f908cca1ad8a69026e34bd48a9fc5e260be10258e11fc7a766282a39499208df"
+    },
+    "curriculum/exposition/2-thessalonians/3.json": {
+      "bytes": 13895,
+      "sha256": "f9433cdf9db1061b6e62caa13652a25ad0c5a0c9ac90dbcace75e76906bdadab"
     },
     "curriculum/exposition/acts/1.json": {
       "bytes": 21301,
@@ -1102,8 +1134,8 @@
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
     "curriculum/testament.json": {
-      "bytes": 290057,
-      "sha256": "a49277c29e88247f1a1f48700551a917d00ee17d502c1be02844c64fe85b1053"
+      "bytes": 290241,
+      "sha256": "7a16e5788e99537fb4c5ff2e5458a24a43cdd88b4019a8726abd096a3a61d6e3"
     },
     "curriculum/themes.json": {
       "bytes": 479416,
@@ -1266,16 +1298,16 @@
       "sha256": "26bc6728e1cc440199749f1ef6cb44aa1060b4d71c9c8a846cb14d487d71405a"
     },
     "public/folio.css": {
-      "bytes": 21544,
-      "sha256": "52080006a7ae7d2c0b3f31fc9f6e4be9afa25f4f2ee9732d9c0188697719c9a0"
+      "bytes": 21574,
+      "sha256": "29a4b982356def2deff2759c3487ee676b9c184bceb7d66a2fbce90293801eec"
     },
     "public/folio.jpg": {
       "bytes": 104944,
       "sha256": "81b5af3c42e3eab2f17fa341fa91093f4b43815796c858fb47acad2d005d5e74"
     },
     "public/folio.js": {
-      "bytes": 9846,
-      "sha256": "58a9d3ef2648881b6d1e346ed00fce352280156aea9ce8c8e8ca00d0072080c2"
+      "bytes": 10122,
+      "sha256": "621208777d740f00a820ef0e503a1fbe4a99b614c04886b446da463abcfc7a1c"
     },
     "public/grain.png": {
       "bytes": 1836,
