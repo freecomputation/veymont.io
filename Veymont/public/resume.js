@@ -43,7 +43,13 @@
   catch{return []}
  }
  function clear(key){
-  try{localStorage.removeItem(prefix+key);return true}catch{return false}
+  if(!validKey(key))return false;
+  try{
+   const existed=localStorage.getItem(prefix+key)!==null;
+   localStorage.removeItem(prefix+key);
+   if(existed)window.VeymontPositionChange?.(key);
+   return true
+  }catch{return false}
  }
  function save(key,time,duration=0,title,extra={}){
   if(!enabled(key)||!validKey(key)||!validTime(time))return false;
@@ -53,7 +59,7 @@
    title:String(title||document.title.split('|')[0]).replace(/\s*\| (?:Veymont|King James Version).*$/,'').trim().slice(0,160)};
   try{
    if(!localStorage.getItem(prefix+key)&&keys().length>=max){
-    for(const row of list().slice(max-1))clear(row.key);
+    for(const row of list().slice(max-1))localStorage.removeItem(prefix+row.key);
    }
    localStorage.setItem(prefix+key,JSON.stringify(data));return true;
   }catch{return false}
@@ -76,7 +82,8 @@
  function erase(kind){
   if(!kind)legacyScenes().forEach(k=>localStorage.removeItem(k));
   keys().filter(key=>!kind||group(key)===kind).forEach(key=>localStorage.removeItem(prefix+key));
-  for(const name of kind?[kind]:['audio','film'])localStorage.removeItem('veymont-'+name+'-places')
+  for(const name of kind?[kind]:['audio','film'])localStorage.removeItem('veymont-'+name+'-places');
+  window.VeymontPositionChange?.(null,kind)
  }
  function preference(kind,update){
   const input=by(kind+'-remember');
@@ -99,6 +106,7 @@
   };
   window.addEventListener('storage',show);
   window.addEventListener('pageshow',show);
+  window.addEventListener('veymont:places',show);
   show()
  }
  function forgetOld(kind,id){
@@ -127,7 +135,10 @@
   const section=by('continue-study');
   if(!section)return;
   const listNode=by('recent-places'),toggle=by('save-places'),remove=by('erase-places'),message=by('places-status');
+  const all=by('show-places');
+  let expanded=false,refreshPending=false;
   function draw(){
+   refreshPending=false;
    section.hidden=false;
    try{
     toggle.checked=!localStorage.getItem(off);
@@ -136,15 +147,34 @@
     const rows=list();
     remove.disabled=!rows.length&&!legacyScenes().length&&!localStorage.getItem('veymont-film-places')&&!localStorage.getItem('veymont-audio-places');
     listNode.replaceChildren();
+    const visible=available?rows.filter(x=>enabled(x.key)):[];
+    if(visible.length<=6)expanded=false;
+    all.hidden=visible.length<=6;
+    all.setAttribute('aria-expanded',String(expanded));
+    all.textContent=expanded?'Show only recent places':'Show all '+visible.length+' saved places';
     if(!available)return;
-    for(const {key,item} of rows.filter(x=>enabled(x.key)).slice(0,6)){
+    for(const {key,item} of visible.slice(0,expanded?max:6)){
      const li=document.createElement('li'),a=document.createElement('a'),label=document.createElement('span'),meta=document.createElement('span');
      a.href=item.href;label.textContent=item.title;meta.textContent=summary(key,item);
-     a.append(label,meta);li.append(a);listNode.append(li);
+     const forget=document.createElement('button');
+     forget.type='button';forget.className='forget-place';forget.textContent='Remove';
+     forget.setAttribute('aria-label','Remove '+item.title+' · '+summary(key,item));
+     forget.onclick=()=>{
+      if(!window.confirm('Remove this place? If position sync is on, linked devices will also forget it.'))return;
+      if(!clear(key)){message.textContent='Could not remove this place.';return}
+      if(key.startsWith('film:'))forgetOld('film',key.slice(5));
+      if(key.startsWith('bible:')&&item.track)forgetOld('audio',item.track);
+      const index=Array.from(listNode.children).indexOf(li);
+      draw();message.textContent='Place removed.';
+      const next=listNode.children[index]||listNode.lastElementChild;
+      (next?.querySelector('a')||by('continue-title')).focus();
+     };
+     a.append(label,meta);li.append(a,forget);listNode.append(li);
     }
     if(!listNode.childElementCount)message.textContent='Your recent readings and recordings will appear here.';
    }catch{toggle.disabled=remove.disabled=true;toggle.checked=false;message.textContent='This browser cannot save your places.'}
   }
+  all.onclick=()=>{expanded=!expanded;draw();if(expanded)listNode.children[6]?.querySelector('a')?.focus();else by('continue-title').focus()};
   toggle.onchange=()=>{
    try{
     if(toggle.checked)localStorage.removeItem(off);
@@ -153,11 +183,18 @@
    }catch{draw();message.textContent='This browser could not change the setting.'}
   };
   remove.onclick=()=>{
-   if(!window.confirm('Clear all saved reading and playback positions in this browser? Your notebook and completed work will stay.'))return;
+   if(!window.confirm('Clear all saved places? If position sync is on, linked devices will also forget them. Your notebook and completed work will stay.'))return;
    try{erase();draw();message.textContent='Saved places cleared.'}
    catch{message.textContent='This browser could not clear all places.'}
   };
-  window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(prefix)||e.key.startsWith(off)||e.key===record)draw()});
+  function refresh(){
+   // A playing tab changes its time frequently. Do not replace a focused control.
+   if(listNode.contains(document.activeElement)){refreshPending=true;return}
+   draw();
+  }
+  listNode.addEventListener('focusout',()=>{if(refreshPending)queueMicrotask(refresh)});
+  window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(prefix)||e.key.startsWith(off)||e.key===record)refresh()});
+  window.addEventListener('veymont:places',refresh);
   window.addEventListener('pageshow',draw);
   draw()
  }
@@ -238,6 +275,9 @@
   });
   player.addEventListener('timeupdate',()=>{if(Math.abs(player.currentTime-savedAt)>=2)flush()});
   player.addEventListener('pause',()=>{flush();playing=false;show()});
+  player.addEventListener('webkitendfullscreen',flush);
+  player.addEventListener('leavepictureinpicture',flush);
+  player.addEventListener('waiting',flush);
   player.addEventListener('ended',()=>{
    if(key===identify()&&enabled(key)){
     clear(key);
@@ -267,6 +307,8 @@
   const flush=()=>players.forEach(row=>row.flush()),refresh=()=>players.forEach(row=>row.show());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else refresh()});
   window.addEventListener('pagehide',flush);
+  document.addEventListener('freeze',flush);
+  window.addEventListener('veymont:places',refresh);
   window.addEventListener('pageshow',refresh);
   window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(prefix)||e.key.startsWith(off)||e.key===record)refresh()});
  }

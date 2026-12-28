@@ -1,7 +1,7 @@
 import 'server-only';
 import { InputError } from './http';
 import type { SchoolDB } from './database';
-import { unpack } from '../../school/progress.mjs';
+import { unpack, mergePositions, publicPosition, type ResumePositions } from '../../school/progress.mjs';
 import books from '../../public/scripture/index.json';
 import chapterMarks from '../../school/milestones.json';
 import seminarMarks from '../../school/places.json';
@@ -41,6 +41,18 @@ function location(o:unknown, kind:'courses'|'bible'|'close-reading') {
     && (!('verse' in loc) || number(loc.verse,1,999))
     && (!('last' in loc) || number(loc.last,Number(loc.verse),999));
 }
+function resumePositions(o:unknown):o is ResumePositions {
+  const stamp=(v:unknown)=>number(v,1,4102444800000);
+  return fields(o,['items','removed','clear']) && object(o.items) && object(o.removed)
+    && fields(o.clear,['all','film','audio']) && Object.values(o.clear).every(stamp)
+    && Object.keys(o.items).length<=100 && Object.keys(o.removed).length<=100
+    && Object.entries(o.removed).every(([k,v])=>publicPosition(k,null)===true && stamp(v))
+    && Object.entries(o.items).every(([k,v])=>{
+      const safe=publicPosition(k,v);
+      return object(v) && object(safe) && Object.keys(v).length===Object.keys(safe).length
+        && Object.entries(v).every(([key,value])=>(safe as Fields)[key]===value);
+    });
+}
 function validField(key:string, o:unknown) {
   switch (key) {
     // Subjects 1–11 have 16 lessons. Seminary s1–s6 uses cases 1–6 and practicum 7.
@@ -70,6 +82,7 @@ function validField(key:string, o:unknown) {
     case 'study-location': return location(o,'courses');
     case 'close-location': return location(o,'close-reading');
     case 'bookmarks': return bookmarks(o);
+    case 'resume': return resumePositions(o);
     case 'receipts':
       return object(o) && Object.keys(o).length <= 128 && Object.entries(o).every(
         ([k,n])=>/^[0-9a-f]{32}$/.test(k) && number(n,1,Number.MAX_SAFE_INTEGER));
@@ -105,6 +118,11 @@ export async function saveProgress(db:SchoolDB,userId:string,body:Fields) {
   // A cookie may contain a prefix token or a sparse selection. Always keep
   // both sets of verified milestones even when the arriving device is empty.
   const merged = {...data};
+  // A client that does not sync playback positions must leave them alone.
+  const oldPlaces=prior.data?.resume;
+  if(resumePositions(oldPlaces)||resumePositions(data.resume)){
+    merged.resume=mergePositions(oldPlaces as ResumePositions|undefined,data.resume as ResumePositions|undefined);
+  }
   // Older clients omit the subject ledger. They cannot erase work done elsewhere.
   if (object(prior.data?.academics)) {
     const marks: Fields = object(data.academics) ? {...data.academics} : {};

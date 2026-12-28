@@ -33,15 +33,17 @@ export function myStudy(gb=false){
  <a id="ms-bible" href="/bible">Open the Bible</a>
  </div></header>
  <section id="continue-study" aria-labelledby="continue-title" hidden>
- <h2 id="continue-title">Continue where you left off</h2>
+ <h2 id="continue-title" tabindex="-1">Continue where you left off</h2>
  <ul id="recent-places"></ul>
+ <button type="button" class="text-button" id="show-places" aria-expanded="false" aria-controls="recent-places" hidden>Show all saved places</button>
  <p class="small" id="places-status" role="status"></p>
  <details><summary>Saved places on this device</summary>
- <p class="small">Keep up to 200 reading and playback positions in this browser. Only the six most recent appear here. Other people using this browser profile can see them. These places stay out of notebook backups and account sync.</p>
+ <p class="small">Keep up to 200 reading and playback positions in this browser. The six most recent appear first. Anyone using this browser profile can see them. Position sync is optional and separate from your notebook backup.</p>
  <label><input type="checkbox" id="save-places"> Remember my place automatically</label>
  <button type="button" id="erase-places" class="text-button">Clear saved places</button>
  <a href="/my-stats#record-page">Study record</a>
  </details></section>
+ <nav class="vm-tools-row" aria-label="Study tools"><a href="/offline">Offline shelf</a><a href="/my-stats">Study record</a></nav>
  <section id="daybook" hidden aria-labelledby="today-heading" data-subjects="${data(subjects)}">
  <header><div><p id="today-date" class="eyebrow"></p><h2 id="today-heading">Today’s study</h2></div><a href="/my-stats#transcript">My transcript</a></header>
  <p id="today-total" role="status"></p>

@@ -1,5 +1,6 @@
 import {readingWeek,readerPractice} from './guided.mjs';
 
+import {offlinePack} from './offline.mjs';
 import {writingDesk} from './writing.mjs';
 import {bibliography,libraryView,writingSources,requestEdition} from './bibliography.mjs';
 import {metadata,privateStudy} from './discovery.mjs';
@@ -323,6 +324,7 @@ function about(done,help){
  <h2>Where should I begin?</h2><p>Choose any <a href="/courses">book of the Bible</a> or <a href="/seminars">seminar</a>. Every chapter and lesson is open. Read the passage in full, record the verse that best supports your answer and explain why. You can switch subjects at any time. The notebook records your book studies and seminar lessons separately.</p>
  <h2>Can I study the whole Bible a little each day?</h2><p>Open <a href="/guided/plan">your daily reading</a>. Choose one year, two years or one chapter a day. Read the chapter and answer its question. A walkthrough counts too. If you started in the Bible reader, the link at the end of each chapter takes you straight to its daily question. Each finished reading gets a date in this browser. When the last reading is done, the day is complete. If you miss a day, your next reading waits for you. You can change pace, work ahead or revisit any chapter.</p>
  <h2>Can I study without a connection?</h2><p>Open <a href="/guided/plan#schedule">My schedule</a>, choose the days you want and download the week. Open the saved file in a browser. Read each chapter, try its question and use the verse hint or the two related passages. Your choices last while the file stays open. Choose “Print only the question sheet” to keep a paper record. When you’re back online, use “Check your answer online” and answer there to record the chapter. The completion date is the day you finish the online question.</p>
+ <h2>How can I study offline?</h2><p>Choose Save offline on a lesson or book course, then visit your <a href="/offline">offline shelf</a>. For a separate, complete school installation on a computer, see <a href="/preserve">Preserve Veymont</a>.</p>
  <h2>Where can I revisit a reading?</h2><p>Open <a href="/my-stats#rec-calendar">My study calendar</a> in your study record. Select a marked day to see your active time and revisit its chapters. A reading keeps its original completion date when you review it.</p>
  <h2>Can I print my study record?</h2><p>In your <a href="/my-stats#transcript">study transcript</a>, choose Open PDF to view your record. On an iPhone, tap Share and choose Save to Files. You can also print or download an HTML copy. You can include reading dates and practice totals. Your notes and individual answers stay out of the transcript. Finish any book in the daily plan for a personal certificate, or all 66 for a whole-Bible certificate. The optional name appears on your copy. Veymont does not save it. These are records of independent study and carry no academic credit.</p>
  <h2>Where is my progress?</h2><p>This copy keeps work in the current browser. Use the <a href="/notebook">notebook backup</a> to save a private copy.</p>
@@ -403,6 +405,11 @@ export async function school(request,asset,store,bookAsset=asset){
  }
  if(!['GET','HEAD'].includes(request.method))return null;
  if(url.searchParams.get('reader')==='passages'&&/^\/(?:bible|bibliography)\//.test(path))return readingPassages(path,asset,bookAsset,gb,url.searchParams);
+ if(path.startsWith('/offline-pack/')){
+  const pack=await offlinePack(path.slice('/offline-pack/'.length),asset);
+  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, noarchive'};
+  return new Response(pack&&request.method!=='HEAD'?JSON.stringify(pack):null,{status:pack?200:404,headers})
+ }
  if(path.startsWith('/listening/'))return audioPage(path,gb,asset,request.method);
  if(path.startsWith('/teaching/'))return teachingCopy(path,asset,gb,request.method);
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);
@@ -419,6 +426,14 @@ export async function school(request,asset,store,bookAsset=asset){
     '<p class="return-day"><a href="/my-study#daybook">Return to today’s study</a></p>':'';
   html=page(v.section,v.title,v.body+back+(refs?citationTray:''),done,v.cls);
  }
+ else if(path==='/offline')html=page('My Study','Offline shelf',`<article class="offline-page">
+ <p class="crumb"><a href="/my-study">My Study</a> &nbsp; / &nbsp; On this device</p><h1>Offline shelf</h1>
+ <p>Open a <a href="/courses">book course</a> or <a href="/guided">guided study</a> while connected. Choose <b>Save offline</b> for the material you want to take with you.</p>
+ <div id="offline-shelf"></div>
+ <noscript>Enable JavaScript to use your offline shelf.</noscript>
+ <details><summary>Reading without a connection</summary>
+ <p>Bookmark this page and open it once while connected. The shelf belongs to this browser. If you clear site data, you may lose these copies. Keep a downloaded copy for longer trips.</p>
+ <p>Bring your King James Bible for the passages. The shelf keeps Veymont’s own study notes and references on this device. Recordings, linked editions and online assessments need a connection.</p></details></article>`,done,'narrow');
  else if(path==='/seminars')html=seminars(marks);
  else if(path==='/library'&&!['catalogue','q','subject','offset'].some(k=>url.searchParams.has(k)))html=library(done);
  else if(path==='/writing')html=page('Notebook','Pastoral writing desk',writingDesk()+writingSources(),done,'medium writing');
@@ -431,6 +446,9 @@ export async function school(request,asset,store,bookAsset=asset){
  else return null;
  if(request.cf?.country==='US'&&html)html=html.replace('id="term-wordbook"','id="term-wordbook" data-excerpts');
  if(!html)return new Response('Page not found',{status:404});
+ if(/^\/(?:offline$|courses\/[a-z0-9-]+(?:\/\d+)?$|bible\/[a-z0-9-]+\/\d+$|(?:lesson|guided(?:\/plan)?)\/\d+$|(?:topics|seminary|languages)\/[a-z0-9-]+\/\d+$|(?:close-reading|new-testament)\/[a-z0-9-]+\/\d+\/[1-5]$)/.test(path)&&(!gb||!path.startsWith('/bible/'))){
+  html=html.replace('</body>','<script src="'+assets['offline.js']+'" defer></script></body>');
+ }
  const hidden=privateStudy(path)||path.startsWith('/bibliography/edition/')&&v?.body.includes('Request a book ·')||gb&&(/^\/bible\/[^/]+\/\d+$/.test(path)||films.some(f=>path==='/watch/'+f.slug));
  // Never forward notebook state, search terms, day numbers or a private writing path.
  const sharePage=!hidden&&/^\/(?:bible|courses|lesson|topics|close-reading|guided|questions|library|bibliography|watch|seminars)(?:\/[a-z0-9_-]+)*$/.test(path);

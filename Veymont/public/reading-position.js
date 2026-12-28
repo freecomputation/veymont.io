@@ -164,6 +164,20 @@
   on(window,'storage',e=>{
    if(e.key===null||e.key==='vm-position:'+key){dirty=false;hide();stopAdjusting()}
   });
+  on(window,'veymont:places',()=>{
+   // An incoming bookmark may be newer than the point on screen. Offer it
+   // without moving the reader during an active lesson.
+   const item=read(key);
+   if(item&&!dirty&&!location.hash&&!singleScene()&&samePage()&&Math.abs(window.scrollY-item.time)>80){
+    offer('Continue reading',openFromSync);
+   }
+   function openFromSync(){
+    hide();const place=read(key);
+    if(!place)return;
+    if((book||leaf)&&place.href!==href&&place.href.startsWith(path+'?'))location.assign(place.href);
+    else resume(place);
+   }
+  });
   if(restore)frame=requestAnimationFrame(open);
   if(changed)moved();
   return ()=>{stopAdjusting();hide();flush();controller.abort()};

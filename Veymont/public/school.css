@@ -1979,3 +1979,46 @@ body.with-reading button.reading-start{display:none}
 .vm button.reading-start:hover,button.resume-media:hover{color:#fff8e7;background:#623120}
 button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{display:none!important}
 @media print{button.reading-start,button.resume-media,#continue-study{display:none!important}}
+
+/* Shared reading controls and phone-sized study tools */
+.vm .vm-tools-row,.vm .offline-actions{display:flex;align-items:center;gap:.2rem 1.25rem;flex-wrap:wrap;font-size:1.04rem;padding:.3rem 0;margin:.35rem 0 1rem}
+.vm :is(.offline-actions,.vm-tools-row) :is(a,button),.vm #offline-shelf :is(button,a),.vm #continue-study summary,.vm #sync-panel :is(label,button),.vm #publisher-player summary{display:inline-flex;align-items:center;min-height:44px;white-space:normal;line-height:1.35;max-width:100%;padding-block:.45rem}
+.vm :is(#publisher-player,#continue-study) summary{display:list-item}
+.vm #publisher-player summary small{font-weight:400}
+.vm .offline-actions{border-block:1px solid #b18d574f}
+.vm :is(.offline-actions,#offline-shelf) [role=status]:empty{display:none}
+.vm :is(.offline-actions,#offline-shelf) [role=status]:not(:empty){flex:1 1 16rem;line-height:1.4}
+.vm :is(.offline-actions,#offline-shelf) button{cursor:pointer;max-width:100%;text-align:left}
+.vm #offline-shelf{margin:1rem 0 1.6rem;overflow-wrap:anywhere}
+.vm #offline-shelf :is(ul,ol){padding-left:1.1rem}
+.vm #offline-shelf li{border-top:1px solid #b18d5766;padding:.35rem 0}
+.vm #offline-shelf :is(button,a){margin-right:.8rem}
+.vm #continue-study #recent-places li{display:flex;align-items:center;gap:.45rem;justify-content:space-between}
+.vm #continue-study #recent-places li>a{flex:1;min-width:0}
+.vm #continue-study .forget-place{margin:0 0 0 auto;border:none;background:none;color:#77442b;padding:.55rem .35rem;min-width:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}
+.vm #continue-study .forget-place:hover,.vm #continue-study .forget-place:focus-visible{background:#612b1d;color:#fff8e9}
+.vm #continue-title:focus{outline:none}
+.vm #sync-panel :is(input[type=checkbox],label){cursor:pointer}
+.vm #sync-panel input[type=checkbox]{flex:none;margin-inline-end:.5rem;width:1.15rem;height:1.15rem;accent-color:#703822}
+.vm #sync-panel :is(label,p){overflow-wrap:anywhere}
+.vm :is(#continue-study,#offline-shelf,#sync-panel,.offline-actions,.guest-film,.chapter-listening,.listening,.reading-dock,.vm-tools-row) :focus-visible{outline:3px solid #88471f;outline-offset:3px;box-shadow:0 0 0 3px #fff7d9}
+.vm .reading-dock button{min-height:44px}
+.vm .chapter-listening input[placeholder]{font-size:1rem;min-height:44px}
+.vm .chapter-listening #mark-status{overflow-wrap:anywhere}
+.vm .chapter-listening:has(#mark-status) button{margin-inline:.5rem;min-height:44px}
+.vm.night-view .offline-actions :is(a,button){color:#f3d49e}
+.vm.night-view .offline-actions{border-color:#c9ac79}
+.vm.quiet-view .offline-actions{display:none}
+@media(max-width:600px){
+ .vm #continue-study #recent-places li>a{display:grid;justify-content:stretch;gap:.25rem}
+ .vm #continue-study #recent-places li>a span{min-width:0}
+ .vm .reading-dock{max-height:45dvh;overflow:auto;overscroll-behavior:contain;bottom:calc(.35rem + env(safe-area-inset-bottom))}
+ .vm .reading-dock #next-line{max-height:21dvh}
+ .vm.with-reading :is(#scripture p,.folio-verse){scroll-margin-bottom:42dvh}
+ .vm .reading-actions :is(#listen-0-resume,summary){min-height:44px;white-space:normal}
+ .vm .chapter-listening input{max-width:100%}
+ .vm .listening audio{width:100%;min-width:0}
+ .vm :is(.offline-actions,#sync-panel) :is(a,button,summary){touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){html:has(body.vm){scroll-behavior:auto!important}.vm *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.vm-tools-row,.offline-actions,.vm #sync-panel,#offline-shelf button{display:none!important}}

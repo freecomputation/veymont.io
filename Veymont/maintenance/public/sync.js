@@ -2,6 +2,75 @@
 // The server authenticates every read/write and compares the account and revision.
 (function(){
  'use strict';
+// The same allowlist runs before upload in the classic browser script. Keep it
+// self-contained so an independent copy needs no module loader or eval.
+function publicPosition(key,row){
+ if(typeof key!=='string'||key.length>190)return null;
+ const [kind,...rest]=key.split(':'),id=rest.join(':');
+ const slug=/^[a-z0-9][a-z0-9-]{0,79}$/,watch=/^\/watch\/[a-z0-9][a-z0-9-]{0,79}$/;
+ const reading=/^\/(?:watch\/[a-z0-9-]+|library\/pg-\d+|(?:study|encyclopedia|resources|institute)\/[a-z0-9-]+\/[a-z0-9-]+|(?:language|atlas|dictionary\/historical|collections)\/[a-z0-9-]+|scripture\/[a-z0-9-]+\/\d+\/\d+|scripture\/index\?book=[a-z0-9-]+&chapter=\d{1,3}|(?:bible|courses)\/[a-z0-9-]+\/\d+|(?:lesson|guided(?:\/plan)?)\/\d+|close-reading\/[a-z0-9-]+\/\d+(?:\/[1-3])?|new-testament\/[a-z0-9-]+\/\d+(?:\/[1-5])?|(?:topics|languages|seminary)\/[a-z0-9-]+\/(?:\d+|exam)|questions\/[a-z0-9-]+(?:\/guide)?|bibliography\/(?:read\/pg-\d+|volume\/[a-z0-9-]+|homiletic\/[a-z0-9-]+\/\d+|treasury\/(?:\d+|indexes)|luther))$/;
+ const desk=/^\/desk-tools#(?:read\/\d{1,2}\/\d{1,3}|(?:academy|lectures|archive)\/\d{1,7})$/;
+ const href=row?.href,clearing=row===null;
+ if(!clearing&&(typeof href!=='string'||href.length>210))return null;
+ let valid=false;
+ switch(kind){
+  case 'reading':valid=(reading.test(id)||desk.test(id))&&(clearing||href===id||
+   /^(?:\/bibliography\/read|\/library)\/pg-\d+$/.test(id)&&href.startsWith(id)&&/^\?offset=\d{1,6}$/.test(href.slice(id.length))||
+   id.startsWith('/collections/')&&href.startsWith(id)&&/^\?leaf=\d{1,6}$/.test(href.slice(id.length)));break;
+  case 'media':valid=/^\/(?:lectures\/readings\/\d{3}|resources\/[a-z0-9-]{1,50}\/[a-z0-9-]{1,85})$/.test(id)&&(clearing||href===id);break;
+  case 'film':valid=slug.test(id)&&(clearing||href==='/watch/'+id);break;
+  case 'sermon':valid=/^\d{8,22}$/.test(id)&&(clearing||watch.test(href));break;
+  case 'publisher':valid=/^\d{8,22}$/.test(id)&&(clearing||href.endsWith('#publisher-player')&&watch.test(href.split('#')[0])&&href.split('#').length===2);break;
+  case 'youtube':valid=/^[a-zA-Z0-9_-]{11}$/.test(id)&&(clearing||watch.test(href)||href==='/desk-tools#lectures');break;
+  case 'music':valid=slug.test(id)&&(clearing||href==='/music#'+id);break;
+  case 'desk-audio':valid=/^\d{3}$/.test(id)&&(clearing||/^\/desk-tools#read\/\d{1,2}\/\d{1,3}\/0\/\d{3}$/.test(href)&&href.endsWith('/'+id));break;
+  case 'desk-voice':valid=desk.test(id)&&!id.includes('#archive/')&&(clearing||href===id);break;
+  case 'bible':valid=/^[a-z0-9-]{1,30}\/\d{1,3}$/.test(id)&&(clearing||href==='/bible/'+id+'#reading-actions');break;
+  case 'lecture':valid=watch.test(id)&&(clearing||Number.isInteger(row.time)&&row.time>=1&&row.time<=6&&href===id+'#scene-'+row.time);break;
+  case 'nt':valid=/^\/new-testament\/[a-z0-9-]{1,30}\/\d{1,3}\/[1-5]:\d{1,3}(?:-\d{1,3})?$/.test(id)&&
+   (clearing||href===rest[0]+(rest[1].includes('-')?'#nt-listening':'#v'+rest[1]));break;
+  case 'clip':valid=/^\/watch\/[a-z0-9-]{1,80}:[a-z0-9-]{1,30}\/\d{1,3}\/\d{1,3}(?:-\d{1,3})?$/.test(id)&&
+   (clearing||href.startsWith(rest[0])&&/^#(?:scene-[1-6]|kjv-reading)$/.test(href.slice(rest[0].length)));break;
+ }
+ if(!valid||clearing)return valid?true:null;
+ const {time,duration,updated}=row;
+ const bounded=n=>Number.isFinite(n)&&n>=0&&n<=1e8;
+ if(!bounded(time)||!bounded(duration)||!Number.isSafeInteger(updated)||updated<=0||updated>4102444800000)return null;
+ const out={time,duration,updated,href};
+ if(kind==='reading'){
+  if(Number.isFinite(row.ratio)&&row.ratio>=0&&row.ratio<=1)out.ratio=row.ratio;
+  if(typeof row.anchor==='string'&&/^(?:v\d{1,3}|(?:p|entry|section|leaf|scene|case)-\d{1,7}|reading|teaching|discussion|study|transcript|archivetext|guided-work|lessontext|unitlecture|check)$/.test(row.anchor))out.anchor=row.anchor;
+  if(Number.isInteger(row.offset)&&Math.abs(row.offset)<=1e8)out.offset=row.offset;
+  for(const field of ['pin','segment'])if(bounded(row[field]))out[field]=row[field];
+  if(Number.isInteger(row.verse)&&row.verse>0&&row.verse<=999)out.verse=row.verse;
+ }
+ if(kind==='bible'){
+  if(typeof row.track!=='string'||!/^lv-kjv-[a-z0-9-]{1,72}$/.test(row.track)||!Number.isInteger(row.verse)||row.verse<1||row.verse>999||!['chapter','verse','endless'].includes(row.mode))return null;
+  out.track=row.track;out.verse=row.verse;out.mode=row.mode;
+ }
+ return out;
+}
+
+// A newer explicit clear beats an old offline copy. Group clear dates also
+// cover forgotten devices and do not retain a list of the erased references.
+function mergePositions(left,right){
+ const items={},removed={},clear={};
+ const group=k=>/^(bible|nt|clip|desk-audio):/.test(k)?'audio':k.startsWith('film:')?'film':'';
+ for(const source of [left,right]){
+  for(const [k,t] of Object.entries(source?.clear||{}))clear[k]=Math.max(clear[k]||0,t);
+  for(const [k,t] of Object.entries(source?.removed||{}))removed[k]=Math.max(removed[k]||0,t);
+  for(const [k,item] of Object.entries(source?.items||{}))if(!items[k]||item.updated>items[k].updated)items[k]=item;
+ }
+ for(const k of new Set([...Object.keys(items),...Object.keys(removed)])){
+  const cut=Math.max(clear.all||0,clear[group(k)]||0);
+  if((removed[k]||0)<=cut)delete removed[k];
+  if((items[k]?.updated||0)<=Math.max(cut,removed[k]||0))delete items[k];
+  else delete removed[k];
+ }
+ const recent=(rows,date)=>Object.fromEntries(Object.entries(rows).sort(([a,x],[b,y])=>date(y)-date(x)||(a<b?-1:1)).slice(0,100));
+ return {items:recent(items,x=>x.updated),removed:recent(removed,x=>x),clear};
+}
+
  const get=id=>document.getElementById(id),panel=get('sync-panel'),key='veymont-sync-v1';
  const json=JSON.stringify,read=k=>JSON.parse(localStorage.getItem(k)||'null');
  const local=k=>read('veymont-'+k),raw=()=>localStorage.getItem(key);
@@ -18,9 +87,41 @@
  function state(){return read(key)}
  function save(s){localStorage.setItem(key,json(s))}
  let account=null,busy=false,timer,next=false;
+ let option,positionToggle;
+ function positionControls(){
+  if(!window.VeymontResume||!document.createElement)return;
+  const label=document.createElement('label');
+  option=document.createElement('div');option.hidden=true;
+  positionToggle=document.createElement('input');
+  positionToggle.type='checkbox';positionToggle.id='sync-places';positionToggle.autocomplete='off';
+  positionToggle.setAttribute('aria-describedby','sync-places-help');
+  label.append(positionToggle,' Sync reading and playback positions');
+  const help=document.createElement('p');
+  help.className='small';help.id='sync-places-help';
+  help.textContent='Share up to 100 recent public readings, scenes and recordings with this account. References, playback times, reading offsets and save or clear dates sync across devices you enable. Finishing or clearing a place removes it on those devices. Notes, searches and files stay here. Turning this off keeps both copies.';
+  option.append(label,help);get('sync-status').parentNode.append(option);
+  positionToggle.onchange=()=>{
+   try{
+    const s=state();
+    if(!s?.active||s.owner!==account?.userId||busy){controls(s);return}
+    if(positionToggle.checked){
+     s.places=true;s.placeSession=localStorage.getItem('veymont.account-change');delete s.undo;
+     save(s);return run('manual');
+    }
+    disconnectPositions(s);
+    status('Position sync is off on this device. Your study progress still syncs.');
+    controls(s);
+   }catch{status(blocked)}
+  };
+ }
  function controls(s){
   if(!panel)return;
   const other=s&&account&&s.owner!==account.userId;
+  if(option){
+   option.hidden=!account||!!other||!s?.active;
+   positionToggle.checked=!!s?.places&&!other;
+   positionToggle.disabled=busy||(!s?.places&&!window.VeymontResume.enabled());
+  }
   for(const name of ['login','join'])get('sync-'+name).hidden=!!account;
   get('sync-enable').hidden=!account||!!other||!!s?.active;
   get('sync-now').hidden=!account||!!other||!s?.active;
@@ -38,6 +139,120 @@
   if(!isMap(rows))throw Error('storage');
   return rows;
  }
+ // Local recordings, free-form titles, filenames and search terms never
+ // enter a request. Convert public catalogue filenames to stable numbers/IDs.
+ const positionPrefix='vm-position:';
+ function publicKey(k){
+  if(k.startsWith('desk-audio:'))return k.replace(/^desk-audio:bible_(\d{3})_kjv_128kb\.mp3$/,'desk-audio:$1');
+  if(k.startsWith('music:'))return k.replace(/^music:\/listen\/([a-z0-9-]+)\.mp3$/,'music:$1');
+  return k;
+ }
+ const localKey=k=>positionPrefix+k.replace(/^desk-audio:(\d{3})$/,'desk-audio:bible_$1_kjv_128kb.mp3')
+  .replace(/^music:([a-z0-9-]+)$/,'music:/listen/$1.mp3');
+ function sharing(s){
+  return s?.active&&s.places===true&&window.VeymontResume?.enabled()?s.owner:null;
+ }
+ function safePositions(input){
+  const items={},removed={},clear={};
+  for(const [k,v] of Object.entries(input?.items||{})){
+   const row=v&&publicPosition(k,v);
+   if(isMap(row))items[k]=row;
+  }
+  const stamp=n=>Number.isSafeInteger(n)&&n>0&&n<=4102444800000;
+  for(const [k,v] of Object.entries(input?.removed||{}))if(stamp(v)&&publicPosition(k,null))removed[k]=v;
+  for(const k of ['all','audio','film'])if(stamp(input?.clear?.[k]))clear[k]=input.clear[k];
+  return {items,removed,clear};
+ }
+ function localPositions(s){
+  const rows=safePositions(s.erased);
+  for(let i=0;i<localStorage.length;i++){
+   const name=localStorage.key(i);
+   if(!name?.startsWith(positionPrefix))continue;
+   const k=publicKey(name.slice(positionPrefix.length));
+   if(!publicPosition(k,null)||!window.VeymontResume.enabled(k))continue;
+   try{
+    const row=publicPosition(k,read(name));
+    if(isMap(row))rows.items[k]=row;
+   }catch{/* Ignore an individual unreadable position. */}
+  }
+  // Missing rows can mean a capacity eviction. Only a real clear or finish
+  // deletes another device's copy, even after an interrupted connection.
+  return mergePositions(rows,safePositions(s.base?.resume));
+ }
+ function titleFor(k,row){
+  const [kind,id]=k.split(':');
+  if(kind==='desk-audio')return 'KJV recording · Part '+Number(id);
+  const path=row.href.split(/[?#]/)[0],label=path.split('/').slice(2).join(' ')||'Study Desk';
+  const readable=label.replaceAll('-',' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+  if(kind==='bible')return readable+' · KJV';
+  if(kind==='music')return 'Study music · '+id.replaceAll('-',' ');
+  if(kind==='nt'||kind==='clip')return readable+' · '+k.split(':').at(-1);
+  return readable;
+ }
+ function positionWrites(writes,s,incoming){
+  const positions=safePositions(incoming),imported={};
+  let slots=200;
+  for(let i=0;i<localStorage.length;i++){
+   const name=localStorage.key(i);
+   if(!name?.startsWith(positionPrefix))continue;
+   slots--;
+   const k=publicKey(name.slice(positionPrefix.length));
+   if(!publicPosition(k,null))continue;
+   const group=/^(bible|nt|clip|desk-audio):/.test(k)?'audio':k.startsWith('film:')?'film':'';
+   const cut=Math.max(positions.clear.all||0,positions.clear[group]||0,positions.removed[k]||0);
+   try{
+    const t=read(name)?.updated;
+    if(cut&&t<=cut&&!positions.items[k]){writes.push([name,null]);slots++}
+    else if(t&&s.imported?.[k]===t)imported[k]=t;
+   }catch{/* Ignore damaged rows. */}
+  }
+  for(const [k,row] of Object.entries(positions.items)){
+   if(!window.VeymontResume.enabled(k))continue;
+   const name=localKey(k);
+   let old;
+   try{old=read(name)}catch{/* A valid position can replace a damaged one. */}
+   if(old?.updated>=row.updated)continue;
+   // An import should never displace a local file or an unsynced bookmark.
+   if(!old){
+    if(slots<=0){status('Progress synced. This browser has room for 200 places. Additional positions stay on your account.');continue}
+    slots--;
+   }
+   writes.push([name,json({...row,title:titleFor(k,row)})]);imported[k]=row.updated;
+  }
+  s.imported=imported;delete s.erased;
+ }
+ function disconnectPositions(s,changedAccount=false){
+  if(changedAccount){
+   // Remove copies imported solely from this account. Keep local work made
+   // since import and never reconnect it to another account automatically.
+   for(const [k,t] of Object.entries(s.imported||{})){
+    if(!publicPosition(k,null))continue;
+    const name=localKey(k);
+    try{if(read(name)?.updated===t)localStorage.removeItem(name)}catch{/* An unreadable bookmark cannot be resumed. */}
+   }
+   delete s.imported;
+  }
+  delete s.places;delete s.placeSession;delete s.erased;
+  for(const x of [s.base,s.pending?.here,s.undo,s.before])if(x)delete x.resume;
+  save(s);
+  if(changedAccount)window.dispatchEvent(new Event('veymont:places'));
+ }
+ window.VeymontPositionChange=(item,group)=>{
+  try{
+   const s=state();if(!s?.active||!s.places||account&&account.userId!==s.owner)return;
+   const changes=safePositions(s.erased);
+   if(item===null){
+    const kind=group||'all';
+    if(!['all','audio','film'].includes(kind))return;
+    changes.clear[kind]=Date.now();
+   }else{
+    const k=publicKey(item);
+    if(!publicPosition(k,null))return;
+    changes.removed[k]=Date.now();
+   }
+   s.erased=mergePositions(changes);save(s);schedule(350);
+  }catch{status(blocked)}
+ };
  function snapshot(){
   // Project a strict allowlist. Never JSON-encode the whole notebook, verse
   // records (which also hold notes), private answers, or the recent answer trail.
@@ -83,6 +298,8 @@
    if(/^(?:[0-9]|[1-5][0-9]|6[0-5]):[1-9]\d{0,2}:[1-9]\d{0,2}$/.test(id)&&row?.bookmark===true)marks[id]=1;
   }
   if(Object.keys(marks).length)out.bookmarks=marks;
+  const s=state();
+  if(sharing(s))out.resume=localPositions(s);
   return out;
  }
 
@@ -90,6 +307,7 @@
  // historical count for each overlap. From then on add only new local activity.
  function combine(here,there,base){
   const previous=base||{},out={};
+  if(here.resume)out.resume=mergePositions(safePositions(there.resume),here.resume);
   const prefer=(a,b,was)=>b==null||base&&a!=null&&!same(a,was)?a:b;
   if(here.academics||there.academics){
    const scores={...there.academics};
@@ -160,6 +378,8 @@
    }
    writes.push(['veymont-entries',json(data)]);
   }
+  const beforePlaces=writes.length;
+  if(sharing(s)&&merged.resume)positionWrites(writes,s,merged.resume);
   // All mutation is synchronous, after a fresh snapshot and account check.
   // Retain the original state if the browser hits a quota during the merge.
   const put=(k,v)=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
@@ -174,6 +394,7 @@
    throw Error('storage');
   }
   if(writes.length)window.dispatchEvent(new StorageEvent('storage',{key:null}));
+  if(writes.length>beforePlaces)window.dispatchEvent(new Event('veymont:places'));
   // Only refresh server-rendered totals on the dashboard. A student may
   // have an unsaved answer, sermon or transcript name on another page.
   if(marks.length&&panel){
@@ -186,17 +407,24 @@
  function refreshable(){
   return !get('restore-preview')||get('restore-preview').hidden;
  }
- async function request(body){
+ async function request(body,owner){
+  const login=localStorage.getItem('veymont.account-change');
   const opts={method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',redirect:'error'};
   if(body){
    opts.headers={'Content-Type':'application/json'};opts.body=json(body);
    opts.keepalive=opts.body.length<48000;
   }
+  if(owner)opts.headers={...opts.headers,'X-Veymont-Positions':owner};
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   try{
    const r=await fetch('/api/progress',{...opts,signal:controller.signal});
    if(!r.ok&&r.status!==409)throw Error(String(r.status));
    const result=await r.json();
+   if(localStorage.getItem('veymont.account-change')!==login)throw Error('403');
+   if(result.data?.resume){
+    if(owner&&owner===result.userId)result.data.resume=safePositions(result.data.resume);
+    else delete result.data.resume;
+   }
    if(!result?.userId||typeof result.username!=='string'||!Number.isInteger(result.revision))throw Error('network');
    return {result,conflict:r.status===409};
   }finally{clearTimeout(timeout)}
@@ -223,19 +451,22 @@
   // save, POST against the last authenticated revision without first waiting
   // for another GET. If it is stale, the server supplies the newer revision.
   let result;
+  const owner=sharing(s);
   if(intent==='flush'){
    if(!s?.active||!s.base||s.pending||s.owner!==account?.userId)return;
    result={...account,revision:s.revision,data:{...s.base,receipts:s.receipts}};
-  }else result=(await request()).result;
+  }else result=(await request(null,owner)).result;
   if(raw()!==expected||!refreshable())return;
   account={userId:result.userId,username:result.username};
   if(s&&s.owner!==account.userId||consent&&consent!==account.userId){
+   if(s?.places||s?.imported)disconnectPositions(s,true);
    status('This browser belongs to another study account. Sign in to the original account or use a separate browser profile.');return;
   }
   if(consent){
    s=connect(s);expected=raw();
   }
   if(!s?.active){status(ready({active:false}));return}
+  if(owner!==sharing(s)){next=true;return}
   const here=snapshot();
   for(let tries=0;tries<4;tries++){
    if(result.userId!==s.owner)throw Error('403');
@@ -251,7 +482,7 @@
    s.pending={seq:seen+1,here};
    save(s);expected=raw();
    const update=await request({userId:s.owner,revision:result.revision,
-    data:{...merged,receipts:{...receipts,[s.device]:s.pending.seq}}});
+    data:{...merged,receipts:{...receipts,[s.device]:s.pending.seq}}},owner);
    if(raw()!==expected||!refreshable())return;
    if(!same(here,snapshot())){next=true;return}
    result=update.result;
@@ -275,6 +506,8 @@
   const code=error.message;
   if(code==='401'||code==='403'){
    account=null;
+   const s=state();
+   if(s?.places||s?.imported)disconnectPositions(s,true);
    status('Sign in to your Veymont account to sync progress across devices. You can always study here without signing in.');
   }else if(code==='storage'||error instanceof SyntaxError||error.name==='QuotaExceededError')status(blocked);
   else if(code==='older')status('Your account copy is older than the copy here. Sync paused to keep both safe.');
@@ -312,15 +545,19 @@
     apply(s.base,before,s);
     status('First sync undone on this device. Your account copy is unchanged.');
    }else{
-    s.active=false;delete s.undo;save(s);
+    s.active=false;delete s.undo;disconnectPositions(s);
     status('Sync stopped on this device. Its progress and your account copy have been kept.');
    }
    controls(s);
   }catch{status(blocked)}
  }
  try{
+  const linked=state();
+  // The browser does not deliver a storage event to the tab that changed
+  // accounts. Check that tab's last login before its first request too.
+  if(linked?.places&&linked.placeSession!==localStorage.getItem('veymont.account-change'))disconnectPositions(linked,true);
   if(panel){
-   panel.hidden=false;
+   panel.hidden=false;positionControls();
    get('sync-enable').onclick=()=>run('enable');
    get('sync-now').onclick=()=>run('manual');
    get('sync-disable').onclick=()=>turnOff(false);
@@ -335,6 +572,14 @@
  window.addEventListener('focus',()=>schedule(200));
  window.addEventListener('pageshow',()=>schedule(0));
  window.addEventListener('storage',e=>{
+  if(e.key==='veymont.account-change'){
+   account=null;
+   try{
+    const s=state();
+    if(s?.places||s?.imported)disconnectPositions(s,true);
+    controls(s);schedule(0);
+   }catch{status(blocked)}
+  }
   if(e.key===key){
    try{controls(state());if(!state()?.active)status('Sync is off on this device.')}catch{status(blocked)}
   }
