@@ -65,7 +65,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 549 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 152 (source `9d55ea31a95cbffe440827dbb98fba0f53c8db04`). The SHA-256 of the separately packaged Veymont.zip is `3586958a22e01807c79d4a4109c3e506f171215da995bc33555bb24d464ef1e8`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 549 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 153 (source `ba51a8ecac1c380d67125157717c9e6ed162e725`). The SHA-256 of the separately packaged Veymont.zip is `f4af82d42b6e81fa90cba016d45f52c3c10785e9266f307f4b17c6d10bc033d7`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 

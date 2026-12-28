@@ -1766,8 +1766,8 @@
       "sha256": "9463c16f9df0d27026c8a717be84f0fd9bb4f077eab6bba048be084bc76b05a8"
     },
     "public/favicon.svg": {
-      "bytes": 824,
-      "sha256": "7d5da9838c9eac2234e2b9a9290d6e763316ab36d222cc17b222f773e75edfd3"
+      "bytes": 97239,
+      "sha256": "5906f6ba77e82b79d3b9f460c0ff9ea460a1a02f25aa5119f481c46f10612d30"
     },
     "public/films/gleaning.jpg": {
       "bytes": 45285,
@@ -1990,8 +1990,8 @@
       "sha256": "70dccb10edcb5f8314db8c133c8a0634bf31fd2797400661ce65d04a86754422"
     },
     "public/mark.svg": {
-      "bytes": 824,
-      "sha256": "7d5da9838c9eac2234e2b9a9290d6e763316ab36d222cc17b222f773e75edfd3"
+      "bytes": 97239,
+      "sha256": "5906f6ba77e82b79d3b9f460c0ff9ea460a1a02f25aa5119f481c46f10612d30"
     },
     "public/notebook.js": {
       "bytes": 26919,
