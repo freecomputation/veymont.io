@@ -172,3 +172,5 @@ Open /curriculum to study the entire King James Bible, then continue to Biblical
 Visit /curriculum/awards for remaining requirements, transcript printing and earned PDF diplomas. Export a private notebook backup before moving to another computer or clearing browser data. Keep backups and optional manuscripts out of the public recovery kit. The hosted Scholars’ Reading Room handles publication separately. It is never required for these diplomas.
 
 Keep school/independent.mjs, school/foundations-checks.mjs and school/higher-studies.mjs with the four-year syllabus, examinations and curriculum. The portable server marks the assessments locally. The browser runs public/awards.js and public/four-years.js.
+
+Keep the three marked specimens in public/diplomas with Pinyon Script and its SIL Open Font License. After a level is complete, the browser uses its artwork to prepare the named preview, one-page Letter PDF and print copy on the student’s device. The personal name is never added to the school archive.

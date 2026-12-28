@@ -2106,8 +2106,9 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .ia-refs{font-size:1.05rem;color:#68432c}
 .vm .ia-paper,.vm .ia-sheet{padding:.9rem 0;border-block:1px solid #bda378;margin:1.2rem 0}
 .vm .ia-paper summary,.vm .ia-sheet summary{color:#74272a;cursor:pointer;font-weight:bold}
-.vm .ia-actions label{display:grid;grid-template-columns:1fr;gap:.35rem}
-.vm .ia-actions input,.vm .ia-paper textarea{font:inherit;font-size:1.1rem;line-height:1.5;max-width:100%;width:100%;box-sizing:border-box;border:1px solid #a68964;padding:.65rem .9rem;color:#352015;background:#fffaf0}
+.vm .four-year .ia-actions label{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem;padding:.35rem 0;cursor:text}
+.vm .four-year .ia-actions input{height:auto;min-width:0;min-height:44px;margin:0}
+.vm .four-year .ia-actions input,.vm .ia-paper textarea{font:inherit;font-size:1.1rem;line-height:1.5;max-width:100%;width:100%;box-sizing:border-box;border:1px solid #a68964;padding:.65rem .9rem;color:#352015;background:#fffaf0}
 .vm .ia-lines li{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;padding:.6rem 0;border-bottom:1px dotted #b79b72;flex-wrap:wrap;font-size:1.03rem;line-height:1.5}
 .vm .ia-lines span{font-size:.96rem}.vm .ia-passed span{color:#34542d}
 .vm .ia-tools,.vm .ia-outline{border-block:1px solid #b99e79;padding:.7rem 0;margin:1rem 0}
@@ -2119,6 +2120,11 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm #ia-message:not(:empty){padding:.9rem 1.1rem;position:sticky;bottom:1rem;color:#7c2324;background:#fff4db;border:1px solid #813031}
 .vm .four-year [hidden]{display:none!important}
 .vm .four-year :is(fieldset,article,legend,h1,h2,h3,a,button,details){overflow-wrap:anywhere}
+@font-face{font-family:VeymontDiploma;src:url('/diplomas/pinyon.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+.vm .ia-diploma-preview{margin:.5rem auto 1.5rem}
+.vm .ia-diploma-preview canvas{display:block;width:100%;height:auto;box-shadow:0 3px 18px #4d311929}
+.vm .ia-actions button:disabled{opacity:.64;cursor:wait}
+.vm .ia-actions [role=status]:empty{display:none}
 .vm #ia-certificate{display:none}
 @media(max-width:600px){
  .vm .ia-steps>li{display:block;padding-block:1.25rem}.vm .ia-numeral{display:none}
@@ -2131,7 +2137,7 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
  .vm .ia-lines li{font-size:10pt;padding:.21rem 0;break-inside:avoid}
  .vm .ia-lines{margin:.25rem 0}.vm .ia-lines span{font-size:9pt}
  .vm.ia-printing>:not(#ia-certificate){display:none!important}
- .vm.ia-printing #ia-certificate{display:block!important;width:100%;height:auto;max-height:96vh;object-fit:contain}
- .vm.ia-printing{page:diploma;margin:0!important;padding:0!important}
- @page diploma{size:landscape;margin:8mm}
+ .vm.ia-printing #ia-certificate{display:block!important;width:100%;height:auto;max-height:95vh;object-fit:contain;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .vm.ia-printing{page:diploma;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;background:white!important}
+ @page diploma{size:letter landscape;margin:8mm}
 }

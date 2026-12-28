@@ -83,7 +83,8 @@ function unit(s){
 }
 function record(){
  return `<p class="eyebrow">Veymont &nbsp; · &nbsp; Independent study</p><h1>My diplomas & transcript</h1>
- <p>Every assessment is open-book. A pass means at least 90% on that examination. You can retake any paper from the beginning. The highest score counts. You never have to upload or write anything.</p>
+ <p>Every assessment is open-book. A pass means at least 90% on that examination. You can retake any paper from the beginning. The highest score counts. All writing and uploads are optional.</p>
+ <p>When you finish a level, enter the name you want on your diploma. Preview it here, download the PDF or print another copy at any time. Your name stays on this device.</p>
  <div class="ia-actions actions"><button class="primary" type="button" id="ia-transcript">Print transcript</button>${href('/notebook#backup','Back up my record')}</div>
  <p class="small">This record belongs to this browser. A notebook backup carries it to another device. Do not share a backup or leave your record on a shared computer.</p>
  ${[1,2,3].map(n=>`<section class="ia-award" id="level-${n}"><p class="eyebrow">Level ${roman[n]}</p><h2>${href(levelPath(n),awards[n])}</h2>

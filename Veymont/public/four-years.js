@@ -149,7 +149,7 @@
   box.onchange=()=>{
    state.term=Math.ceil(+id.slice(1)/12);
    if(box.checked)state.marks[id]=true;else delete state.marks[id];
-   if(save())refresh();else{box.checked=!box.checked;if(box.checked)state.marks[id]=true;else delete state.marks[id]}
+   if(save()){refresh();window.dispatchEvent?.(new Event('veymont-four-updated'))}else{box.checked=!box.checked;if(box.checked)state.marks[id]=true;else delete state.marks[id]}
   };
  }
  for(const panel of all('[data-work]')){
@@ -242,6 +242,7 @@
    state.results[y]={count:(previous?.count||0)+1,last:r.score,best,date:Date.now(),form:f};
    delete state.drafts[k];
    const saved=save();
+   if(saved)window.dispatchEvent?.(new Event('veymont-four-updated'));
    submit.hidden=true;result.hidden=false;
    result.replaceChildren(text('h2',r.score+' of '+r.total+' · '+(r.passed?'Passed':'Review needed')),
     text('p',saved?'Best score '+best+' of '+r.total+'. Your result was recorded in this browser.':'Your score could not be saved. Print or copy it now.'));

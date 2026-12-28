@@ -72,11 +72,32 @@
   }catch{blocked=true;s=clean();f={marks:{},results:{}};tell('This device’s record is unavailable. Keep a separate copy. You can still study and use the exam feedback.')}
  }
  read();
+ // Record the first day of eligibility at the last reading or examination,
+ // even if the student waits until a later day to visit the transcript.
+ function dateNewAwards(before,after,previous,updated){
+  if(typeof window.validFourYears!=='function')return updated;
+  let stamped=updated;
+  for(const n of [1,2,3]){
+   if(stamped.awarded[n]||!complete(n,after,updated)||complete(n,before,previous))continue;
+   stamped={...stamped,awarded:{...stamped.awarded,[n]:Date.now()}};
+  }
+  return stamped;
+ }
+ window.addEventListener('veymont-four-updated',()=>{
+   const before=f;
+   read();
+   if(blocked||!raw)return;
+   const updated=dateNewAwards(before,f,s,s);
+   if(updated!==s)persist(updated);
+ });
  function persist(updated){
    if(blocked)return false;
    try{
     if(localStorage.getItem(key)!==raw){blocked=true;tell('This record changed in another tab. Save any writing as text and reload.');return false}
     if(!validate(updated))throw Error();
+    if((updated.read!==s.read||updated.results!==s.results)&&localStorage.getItem(main)===baseRaw){
+     updated=dateNewAwards(f,f,s,updated);
+    }
     const value=JSON.stringify(updated);localStorage.setItem(key,value);s=updated;raw=value;tell('');return true;
    }catch{tell('Could not save. Check browser storage and download a separate copy of your work.');return false}
  }
@@ -114,13 +135,14 @@
  }
  const dateLabel=d=>new Date(d).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'});
  function award(box,n,checks){
-   const earned=complete(n,f,s),outstanding=checks.filter(x=>!x.ok);
+   const earned=typeof window.validFourYears==='function'&&complete(n,f,s),outstanding=checks.filter(x=>!x.ok);
    const lines=document.querySelector('[data-ia-lines="'+n+'"]');
    lines.replaceChildren(...checks.map(x=>{
     const line=document.createElement('li');line.append(el('a',x.title,x.url),el('span',x.text));
     if(x.ok)line.className='ia-passed';return line;
    }));
    box.replaceChildren();
+   if(typeof window.validFourYears!=='function'){box.append(el('p','The school record could not load. Reload the page to check your diploma.'));return}
    if(!earned){
      box.append(el('p',outstanding.length+' remaining at this level.'+(n>1&&!complete(n-1,f,s)?' Earn Level '+numbers[n-1]+' first.':'')));
      const item=outstanding[0];
@@ -133,15 +155,42 @@
    const label=el('label','Name to print (optional)'),input=el('input','');
    input.maxLength=76;input.type='text';input.autocomplete='off';input.placeholder='Independent scholar';
    label.append(input);controls.append(label);
+   const stamp=s.awarded[n];
    const options=el('div','');options.className='actions';
-   const issue=async(type)=>{
-    if(!window.veymontEligible(n)){tell('Requirements changed. Reopen your transcript to check.');return}
+   const preview=el('div','');preview.className='ia-diploma-preview';preview.hidden=true;
+   const status=el('p','');status.className='small';status.setAttribute('role','status');
+   const name=()=>input.value.normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim()||'Independent scholar';
+   const eligible=()=>{
     try{
-     await drawAward(type,n,input.value.trim()||'Independent scholar',dateLabel(s.awarded[n]));
-    }catch{tell('The diploma could not be prepared. Keep your record and try again.')}
+     return typeof window.validFourYears==='function'&&window.veymontEligible(n)&&
+      JSON.parse(localStorage.getItem(key))?.awarded?.[n]===stamp;
+    }catch{return false}
    };
-   options.append(action('Download diploma PDF',()=>issue('pdf'),'primary'),action('Print diploma',()=>issue('print')));
-   controls.append(options);
+   let busy=false;
+   const issue=async type=>{
+    if(!eligible()){tell('Requirements changed. Reopen your transcript to check.');return}
+    if(busy)return;
+    if(type==='preview'&&!preview.hidden){hide();return}
+    const chosen=name();
+    busy=true;status.textContent='Preparing your diploma…';
+    for(const button of options.children)button.disabled=true;
+    try{
+     await drawAward(type,n,chosen,stamp,preview,()=>eligible()&&chosen===name());
+     status.textContent='';
+     if(type==='preview')show.textContent='Hide preview';
+    }catch{
+     status.textContent=eligible()?'Could not prepare the diploma. Check your name and connection, then retry.':'Your record changed. Reopen your transcript to check.';
+    }finally{
+     busy=false;
+     for(const button of options.children)button.disabled=false;
+    }
+   };
+   function hide(){preview.hidden=true;preview.replaceChildren();show.textContent='Preview diploma'}
+   const show=action('Preview diploma',()=>issue('preview'));
+   input.oninput=hide;
+   input.onfocus=()=>{if(eligible())plate(n).catch(()=>{})};
+   options.append(action('Download diploma PDF',()=>issue('pdf'),'primary'),action('Print diploma',()=>issue('print')),show);
+   controls.append(options,status,preview);
    if(location.hostname==='veymont.io'||location.hostname.endsWith('.veymont.io')||location.hostname.endsWith('.site')||location.protocol==='https:'){
      controls.append(el('a','Offer a paper for publication', '/reading-room/submit?level='+n));
    }else{
@@ -213,56 +262,96 @@
    };
  }
 
- // Canvas preserves the reader's chosen script and the Veymont mark in the print and PDF editions.
- async function drawAward(kind,n,name,dateText){
-  const canvas=document.createElement('canvas');canvas.width=2400;canvas.height=1800;
-  const g=canvas.getContext('2d'),wine='#701e29',ink='#322520',gold='#9a723c';
-  g.fillStyle='#fffdf5';g.fillRect(0,0,2400,1800);g.textAlign='center';
-  for(const [d,w,c] of [[72,7,wine],[94,2,gold],[110,3,gold]]){
-   g.strokeStyle=c;g.lineWidth=w;g.strokeRect(d,d,2400-2*d,1800-2*d);
+ // Only marked specimens are static files. Personalize a fresh sheet in memory,
+ // using the original ivory stock to replace the example's name, date and legend.
+ const loadedPlates=new Map();
+ function plate(n){
+  if(!loadedPlates.has(n)){
+   const image=new Image();
+   image.src='/diplomas/level-'+n+'.jpg';
+   const font=document.fonts?.load('110px VeymontDiploma').catch(()=>[]);
+   loadedPlates.set(n,Promise.all([image.decode(),font]).then(()=>{
+    if(image.naturalWidth!==1427||image.naturalHeight!==1102)throw Error('Incorrect diploma edition');
+    return image;
+   }).catch(error=>{loadedPlates.delete(n);throw error}));
   }
-  function center(text,y,px,style='normal',color=ink,max=1970){
-    function set(){g.font=style+' '+px+'px Georgia, "Times New Roman", serif'}
-    set();while(px>28&&g.measureText(text).width>max){px-=2;set()}
-    g.fillStyle=color;g.fillText(text,1200,y,max);
+  return loadedPlates.get(n);
+ }
+ function renderDiploma(image,n,name,dateText,scale){
+  const canvas=document.createElement('canvas');
+  canvas.width=1427*scale;canvas.height=1102*scale;
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',titles[n]+' · '+name+' · '+dateText+' · Veymont independent study');
+  const g=canvas.getContext('2d',{alpha:false});
+  g.scale(scale,scale);
+  g.imageSmoothingQuality='high';
+  g.drawImage(image,0,0);
+  function paper(x,y,w,h){
+   for(let left=0;left<w;left+=100)for(let top=0;top<h;top+=174){
+    const width=Math.min(100,w-left),height=Math.min(174,h-top);
+    g.drawImage(image,560,835,width,height,x+left,y+top,width,height);
+   }
   }
-  const icon=new Image();icon.src='/mark.svg';
-  try{await icon.decode();g.drawImage(icon,1100,146,200,200)}catch{
-   g.fillStyle=gold;g.fillRect(1190,170,20,148);g.fillRect(1150,212,100,18);
+  // Preserve the descenders on “This certifies that” between the calligraphic capitals.
+  paper(140,328,403,192);paper(543,344,334,176);paper(877,328,410,192);
+  paper(213,914,322,45);
+  paper(304,1029,812,31);
+  // Recenter the original curriculum and nondegree legend without the specimen label.
+  g.drawImage(image,509,1030,597,28,415,1030,597,28);
+
+  // Size by ink extents, including swashes, diacritics and script-specific overhang.
+  function centered(value,cx,cy,maxW,maxH,px,face){
+   g.font=face(px);
+   const m=g.measureText(value);
+   const left=m.actualBoundingBoxLeft||0,right=m.actualBoundingBoxRight||m.width;
+   const top=m.actualBoundingBoxAscent||px*.78,bottom=m.actualBoundingBoxDescent||0;
+   const factor=Math.min(1,maxW/(left+right),maxH/(top+bottom));
+   g.save();g.translate(cx,cy);g.scale(factor,factor);
+   g.fillText(value,(left-right)/2,(top-bottom)/2);
+   g.restore();
   }
-  center('V E Y M O N T',452,108,'bold',wine);
-  center('S C H O O L    O F    S C R I P T U R E',528,34,'normal',ink);
-  center('This record of independent study recognizes',680,51,'italic');
-  center(name,841,108,'normal',wine);
-  g.strokeStyle=gold;g.lineWidth=2;g.beginPath();g.moveTo(545,890);g.lineTo(1855,890);g.stroke();
-  center('for completing the requirements of the',997,51,'italic');
-  center(titles[n],1137,82,'bold',ink);
-  center('Level '+numbers[n]+'    ·    King James Bible    ·    '+dateText,1281,48,'normal',wine);
-  center('Open-book examinations passed with a minimum of 90% on each.',1410,40);
-  center('Independent study   ·   Nondegree diploma   ·   No credit or ordination conferred',1530,34);
-  center('Based on a personal study record. Identity and written work are not independently verified.',1589,32,'italic');
-  if(!window.veymontEligible(n))throw Error();
-  if(kind==='print'){
-    canvas.id='ia-certificate';document.body.append(canvas);document.body.classList.add('ia-printing');
-    window.addEventListener('afterprint',()=>{canvas.remove();document.body.classList.remove('ia-printing')},{once:true});
-    window.print();return;
+  g.fillStyle='#28140f';
+  centered(name,713.5,431,1110,158,143,px=>px+'px VeymontDiploma, "Apple Chancery", Georgia, serif');
+  centered(dateText,374,935,316,34,33,px=>'italic '+px+'px Georgia, "Times New Roman", serif');
+  return canvas;
+ }
+ let removeSheet;
+ function printSheet(canvas){
+  removeSheet?.();
+  canvas.id='ia-certificate';
+  document.body.append(canvas);document.body.classList.add('ia-printing');
+  function cleanup(){
+   canvas.remove();document.body.classList.remove('ia-printing');
+   window.removeEventListener('afterprint',cleanup);removeSheet=null;
   }
+  removeSheet=cleanup;
+  window.addEventListener('afterprint',cleanup);
+  try{window.print()}catch(error){cleanup();throw error}
+ }
+ async function drawAward(kind,n,name,stamp,preview,current){
+  const image=await plate(n);
+  if(!current())throw Error('Record changed');
+  const canvas=renderDiploma(image,n,name,dateLabel(stamp),kind==='preview'?1:2);
+  if(kind==='preview'){
+   preview.replaceChildren(canvas);preview.hidden=false;return;
+  }
+  if(kind==='print'){printSheet(canvas);return}
   const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.96));
-  if(!jpeg)throw Error();
+  if(!jpeg||!current())throw Error('PDF unavailable');
   const parts=[],offsets=[0];let offset=0;
   function add(chunk){const data=typeof chunk==='string'?new TextEncoder().encode(chunk):chunk;parts.push(data);offset+=data.size??data.length}
   function object(line){offsets.push(offset);add((offsets.length-1)+' 0 obj\n'+line)}
   add('%PDF-1.4\n');
   object('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
   object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
-  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 594] /Resources << /XObject << /Sheet 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
-  object('<< /Type /XObject /Subtype /Image /Width 2400 /Height 1800 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.size+' >>\nstream\n');add(jpeg);add('\nendstream\nendobj\n');
-  const draw='q 792 0 0 594 0 0 cm /Sheet Do Q\n';
+  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /XObject << /Sheet 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+  object('<< /Type /XObject /Subtype /Image /Width ' +canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.size+' >>\nstream\n');add(jpeg);add('\nendstream\nendobj\n');
+  const draw='q 774 0 0 597.54 9 7.23 cm /Sheet Do Q\n';
   object('<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream\nendobj\n');
   const start=offset;add('xref\n0 6\n0000000000 65535 f \n');
   offsets.slice(1).forEach(v=>add(String(v).padStart(10,'0')+' 00000 n \n'));
   add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
-  download(new Blob(parts,{type:'application/pdf'}),'Veymont-Level-'+n+'-Diploma.pdf');
+  download(new Blob(parts,{type:'application/pdf'}),'Veymont-Level-'+numbers[n]+'-Diploma.pdf');
  }
  const exam=by('ia-exam');
  if(!exam)return;
