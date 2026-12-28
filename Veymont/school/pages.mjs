@@ -271,12 +271,11 @@ function sourceSelect(id,hasVerse){
  ${id==='galatians'?'<option value="luther">Martin Luther · Galatians</option>':''}</select>
  <small class="f-feedback" role="status"></small></label>`;
 }
-function notesBeside(title,id,k,companion){
+function notesBeside(title,id,k,companion,previous,following){
  const rows=companion?.exposition,nt=books.findIndex(g=>g.id===id)>=39;
  // Use the companion that supplied the notes to locate the relevant reading.
  const ends=rows?companion.sessions.map(s=>Number(s.range.split('-').at(-1))):[];
- const previous=annotatedChapters[id+'/'+(+k-1)],following=annotatedChapters[id+'/'+(+k+1)];
- const move=(ch,v,name)=>'<a class="f-link-chapter" href="/bible/'+id+'/'+ch+'#comment-'+v+'">'+name+'</a>';
+ const move=(path,v,name)=>annotatedChapters[path]?'<a class="f-link-chapter" href="/bible/'+path+'#comment-'+v+'">'+name+'</a>':'';
  return `<aside class="f-comment" id="commentary" data-volume="${id}" data-number="${k}" aria-label="Commentary"${rows?'':' hidden'}><div class="f-pin">
  <div class="f-note-top"><h2>${rows?'Verse commentary':'Commentary'}</h2><button type="button" data-done-notes hidden>Close</button></div>
  ${sourceSelect(id,!!rows)}
@@ -288,8 +287,8 @@ function notesBeside(title,id,k,companion){
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
  ${furtherStudy(companion.further?.[i])}
  <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="${lesson}">Study the passage</a></div>
- ${i===0&&previous?move(+k-1,previous,'Previous chapter’s commentary'):''}
- ${i===rows.length-1&&following?move(+k+1,1,'Next chapter’s commentary'):''}
+ ${i===0&&previous?move(previous,annotatedChapters[previous],'Previous chapter’s commentary'):''}
+ ${i===rows.length-1&&following?move(following,1,'Next chapter’s commentary'):''}
  </section>`;
  }).join('')}</div><nav class="f-turn" hidden aria-label="Browse the verse commentary"><button type="button" data-step="-1">Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next</button></nav>
  </div></aside>${citationTray}`;
@@ -311,11 +310,13 @@ async function biblePage(path,done,asset,gb){
  <p hidden id="missing-verse" role="status">That verse is beyond the end of the chapter.</p>
  <div class="f-compass"><details><summary>Chapters</summary>${chapterGrid(b,+k)}</details>
  ${notes?'<a href="#comment-1" class="f-open" aria-controls="commentary">Verse commentary</a>':`<a class="f-open f-collection" href="/courses/${id}/${k}" aria-controls="commentary">Commentary</a>`}
+ ${notes?`<details class="f-outline"><summary>Find a verse note</summary>
+ <nav aria-label="${title} commentary index">${notes.map(([name],i)=>`<a href="#comment-${i+1}"><span>${i+1}</span>${esc(name)}</a>`).join('')}</nav></details>`:''}
  <details><summary>Study tools</summary><div class="actions annotations"><a href="/desk-tools#read/${b}/${k}">Study Desk</a><a href="/courses/${id}/${k}">Chapter study</a>${b>=39?`<a href="/new-testament/${id}/${k}">New Testament studies</a>`:`<a href="/old-testament/${id}/${k}">Old Testament studies</a>`}${closeLink(id,+k)}<a href="/desk-tools#research/${encodeURIComponent(compare)}">Compare passages</a><a href="/sermons#text-${id}-${k}">Prepare a sermon</a>${watchBeside(id+'/'+k)}</div></details></div>
  ${chapterPlayer(id,+k,data,!gb)}
  ${psalmHeading(id,+k)}${inReader(b,k,1,data[+k-1].length,true)}
  <div class="f-spread"><article class="verses" id="scripture">${verses(data[+k-1],1,id,+k)}</article>
- ${notesBeside(title,id,k,companion)}</div>
+ ${notesBeside(title,id,k,companion,prev,next)}</div>
  ${ornament()}
  ${readerPractice(id,+k)}
  <div class="actions chapter-end">${prev?`<a href="/bible/${prev}">Previous chapter</a>`:''}<a href="/bible/${id}">All chapters</a>${next?`<a class="primary" href="/bible/${next}">Next chapter</a>`:''}</div></div>
@@ -433,7 +434,7 @@ export async function school(request,asset,store,bookAsset=asset){
  if(path==='/study'&&!url.searchParams.has('archive'))return Response.redirect(new URL('/courses',url),308);
  if(path==='/verse-of-the-day'||path==='/daily/')return Response.redirect(new URL('/daily'+url.search,url),308);
  if(path==='/support'||path==='/membership')return Response.redirect(new URL('/',url),302);
- const v=path==='/daily'?dailyView(url):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
+ const v=path==='/daily'?dailyView(url, new Date(), annotatedChapters, ornament()):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   if(path==='/daily'&&gb&&v.status===200){v.status=451;v.body='<p class="eyebrow">Veymont · King James Bible</p><h1>Verse of the Day</h1><p>The displayed KJV passage is unavailable in this territory. Use your own King James Bible for study.</p><p><a href="/standards#rights">Scripture delivery and sources</a> · <a href="/courses">Open the courses</a></p>'}
   if(path==='/'&&!gb)v.body=v.body.replace('<div class="vm-wrap home-columns">','<div class="vm-wrap daily-home">'+dailyCard()+'</div><div class="vm-wrap home-columns">');

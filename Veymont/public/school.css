@@ -2217,3 +2217,13 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .teacher-series li{padding:.45rem 0}
 .vm .teacher-series [aria-current=page]{font-weight:bold}
 @media(max-width:620px){.vm .teacher-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* A short course through the opening chapters of Exodus. */
+.vm .ot-journey ol{padding:0;margin:1.6rem 0;list-style:none;counter-reset:reading;border-bottom:1px solid #b8a17b}
+.vm .ot-journey li{counter-increment:reading;display:flex;gap:clamp(.8rem,4vw,2.6rem);align-items:baseline;padding:1.6rem 0;margin:0;border-top:1px solid #b8a17b}
+.vm .ot-journey li::before{content:counter(reading,upper-roman);width:1.7em;flex-shrink:0;color:#925c30;font:normal clamp(1.3rem,4vw,1.8rem)/1.2 Georgia,serif;text-align:right}
+.vm .ot-journey .ot-chapter{font-size:.9rem;letter-spacing:.09em;text-transform:uppercase}
+.vm .ot-journey li h3{margin:.55rem 0;font-size:clamp(1.5rem,4vw,2rem);color:#722f23}
+.vm .ot-journey li p{margin:.5rem 0;max-width:57ch}
+.vm .ot-journey .ot-pair{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1rem 0 0;font-size:1rem}
+@media print{.vm .ot-journey li{break-inside:avoid}}

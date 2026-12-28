@@ -144,6 +144,7 @@
   links[n].setAttribute('aria-expanded','false');
   by('v'+n).classList.remove('f-chosen');
   if(builtIn)leaves[n-1].hidden=true;
+  if(indexLinks[n-1])indexLinks[n-1].removeAttribute('aria-current');
   revision++;current=0;book.hidden=true;main.classList.remove('f-study');place();
   open.setAttribute('aria-expanded','false');
   if(focus){links[n].focus({preventScroll:true});by('v'+n).scrollIntoView({block:'nearest'})}
@@ -155,6 +156,8 @@
    by('v'+current).classList.remove('f-chosen');
    if(builtIn)leaves[current-1].hidden=true;
   }
+  if(indexLinks[current-1])indexLinks[current-1].removeAttribute('aria-current');
+  if(indexLinks[n-1])indexLinks[n-1].setAttribute('aria-current','true');
   current=n;
   panels.forEach(p=>p.open=false);
   if(save)linkTo(n);
@@ -201,6 +204,15 @@
   };
   by('v'+n).querySelector('sup').appendChild(link);links.push(link);
  }
+ // A direct choice also works when the fragment already points to this note.
+ const indexLinks=Array.from(main.querySelectorAll('.f-outline nav a'));
+ indexLinks.forEach((anchor,i)=>{
+  anchor.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();
+   show(i+1);
+  });
+ });
  function verseFromHash(){return +(location.hash.match(/^#(?:v|note-v)(\d+)/)?.[1]||1)}
  function hash(){
   const n=+(location.hash.match(/^#comment-(\d+)$/)?.[1]||0);

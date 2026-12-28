@@ -3,9 +3,11 @@
 .vm .lecture-welcome{padding-bottom:.5rem}
 .vm .lecture-welcome h1{font-size:clamp(3.1rem,7vw,4.65rem);margin-bottom:.27em}
 .vm .lecture-hall .lecture-intro{max-width:42rem;margin:0;font-size:1.22rem;line-height:1.6}
-.vm .lecture-hall .lecture-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:2rem 0 1.7rem;padding:0;border:0}
-.vm .lecture-paths a{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.35rem .8rem;align-content:start;min-width:0;min-height:11rem;padding:1.3rem 1.4rem;border:1px solid #c5ae8a;border-top:3px double #94744e;background:#fffaf15e;text-decoration:none;color:#42291b;transition:background-color .15s ease,border-color .15s ease}
-.vm .lecture-paths a:hover{background:#fffaf1b8;border-color:#8e6740}
+/* These collections share folio navigation markup. Keep the global tab row
+   from flattening each card's title, description and count into one line. */
+.vm .lecture-hall .lecture-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:1rem;margin:2rem 0 1.7rem;padding:0;border:0}
+.vm .theatre.lecture-hall .lecture-paths>a{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.35rem .8rem;align-content:start;align-items:start;min-width:0;min-height:11rem;padding:1.3rem 1.4rem;border:1px solid #c5ae8a;border-top:3px double #94744e;background:#fffaf15e;text-decoration:none;color:#42291b;transition:background-color .15s ease,border-color .15s ease}
+.vm .theatre.lecture-hall .lecture-paths>a:hover{background:#fffaf1b8;border-color:#8e6740}
 .vm .lecture-paths a:focus-visible{outline:3px solid #8a412a;outline-offset:3px}
 .vm .lecture-paths .lecture-path-number{grid-column:1;grid-row:1/4;font:italic 1.1rem/1.65 Georgia,serif;color:#8a5836}
 .vm .lecture-paths strong{grid-column:2;font:700 1.8rem/1.15 Veymont,Georgia,serif;letter-spacing:-.02em}
@@ -73,7 +75,7 @@
  .vm .lecture-catalogues{border-left:0;border-top:1px solid #d3bf9c;padding:1rem 0 0}
  .vm .lecture-hall .lecture-section{margin-top:2.8rem;padding-top:1.4rem}
  .vm .lecture-section-head h2{font-size:2.2rem}
- .vm .lecture-paths a{padding:1.15rem 1rem;gap:.35rem .55rem}
+ .vm .theatre.lecture-hall .lecture-paths>a{padding:1.15rem 1rem;gap:.35rem .55rem}
  .vm .lecture-paths strong{font-size:1.6rem}
  .vm .lecture-feature{padding:1.15rem;gap:1rem}
  .vm .lecture-hall #programme .screen-row{gap:.25rem;flex-wrap:wrap;padding:.8rem .25rem}
@@ -83,7 +85,7 @@
 }
 @media(max-width:520px){
  .vm .lecture-hall .lecture-paths{grid-template-columns:1fr;gap:.65rem;margin:1.5rem 0}
- .vm .lecture-paths a{min-height:0;grid-template-columns:1.45rem minmax(0,1fr);padding:1rem 1.05rem}
+ .vm .theatre.lecture-hall .lecture-paths>a{min-height:0;grid-template-columns:1.45rem minmax(0,1fr);padding:1rem 1.05rem}
  .vm .lecture-paths strong{font-size:1.6rem}
  .vm .lecture-paths .lecture-path-description{font-size:1rem}
  .vm .lecture-hall .lecture-intro{font-size:1.13rem}
@@ -94,7 +96,7 @@
  .vm .lecture-shelf>summary small{font-size:.88rem}
  .vm .illustrated-studies .hall-list>.hall-entry{padding:1.15rem 1rem}
 }
-@media(prefers-reduced-motion:reduce){.vm .lecture-paths a{transition:none}}
+@media(prefers-reduced-motion:reduce){.vm .theatre.lecture-hall .lecture-paths>a{transition:none}}
 @media print{
  .vm .lecture-paths,.vm .lecture-finding,.vm .lecture-closing{display:none!important}
  .vm .lecture-hall .lecture-section{margin-top:1.5rem;padding-top:1rem}
@@ -106,3 +108,12 @@
 
 .vm .lecture-hall .lecture-selection{border-left:2px solid #a98452;padding:.7rem 1rem;background:rgba(205,183,144,.12);font-size:1rem;line-height:1.6}
 .vm .lecture-hall .lecture-selection>span{scroll-margin-top:2rem}
+
+/* A time reminder remains available without mounting the external player. */
+.vm .teacher-library #publisher-player{margin-bottom:0}
+.vm .teacher-library .publisher-reminder{margin-top:0;border-top:0}
+.vm .teacher-library .publisher-reminder summary{font-weight:normal;min-height:44px}
+.vm .teacher-library .publisher-reminder #mark-help{margin-bottom:.7rem;max-width:43rem}
+.vm .teacher-library .publisher-reminder input{margin-inline-start:.4rem;padding:.5rem .75rem;border:1px solid #a58c66;border-radius:2px;background:#fffbf3;color:#42291b;font-variant-numeric:tabular-nums}
+.vm .teacher-library .publisher-reminder input[aria-invalid=true]{border:2px solid #8a412a}
+.vm .teacher-library #publisher-place{font-variant-numeric:tabular-nums}

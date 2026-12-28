@@ -4,41 +4,34 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 163 preservation record
+## Release 164 preservation record
 
-**Published school release: 163.** Native deployment `appgdep_6b32534fcd888191a8b1e8011442f678` reported **SUCCEEDED** on **December 28, 2026, at 06:17:32 CST (12:17:32 UTC)**. The source commit and portable archive below identify that release. Its packaged checks, fresh offline US recovery and public-file comparison completed successfully.
+Veymont published release 164 on **December 28, 2026 at 06:55:09 CST** (2026-12-28 12:55:09 UTC). Deployment `appgdep_6b325c20fd2081919781cc27dfee8ab4` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| Originating school source commit | `03f225157d48b93b5fd7d1841100509504adc28a` |
-| SHA-256 of `Veymont.zip` | `3db1383ff331574e202f8b2d2c2ae97f69708450ffd53deb5744a3a3b32ce32c` |
-| Public files in the ZIP and root `SHA256SUMS` inventory | `648` |
-| Library recovery groups declared for this release | `40` |
-| Supplementary recovery groups declared for this release | `3` |
+| School source commit | `016dfda5d9686d79b890bc29eb63ee1e9dca811a` |
+| SHA-256 of `Veymont.zip` | `db6a1f700f816f8754bdae68f73268c570596a1661afdc63facd6c1235fc2c01` |
+| Public files in the ZIP and root inventory | **652**, including `preservation.json` |
+| Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-The originating source commit identifies the school checkout used to prepare the kit; it need not be the GitHub mirror commit. Recovery groups are packaging units, not counts of books or readings. Use this release's `Veymont/book-manifest.json` for the exact part names and checksums.
+All 652 public files in the kit match [SHA256SUMS](SHA256SUMS). The archive digest matches [Veymont.zip.sha256](Veymont.zip.sha256). The separate GitHub commit preserves the portable school and this record. Its history also retains the [release 163 snapshot](https://github.com/freecomputation/veymont.io/tree/9dbbfb9ce902aa9004453660f4d01bc894208a0b).
 
-The release workflow recorded these results:
+A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, their source records and 22 supplementary files, along with a repeat installation and handling of conflicting files.
 
-| Validation | Recorded result |
-| --- | --- |
-| Packaged school runtime | Passed, including the daily reading, its geographic gate, the local music study frame, music manifest, all six music byte ranges, study tools and account/privacy checks. |
-| Portable file integrity | **647 core files** verified by byte count and SHA-256; the public tree contains **648 files including `preservation.json`**, all compared with the packaged ZIP. |
-| Fresh offline US recovery | **1,275 files restored**; all **395 editions**, their source records, first and last paragraphs, and **22 supplemental payloads** verified. The supplements comprise 21 admitted volumes and the separate Luther reading. |
-| Restored school checks | All **66 KJV books, 1,189 chapters and 31,102 verses**, plus 298 checked pages, local progress, private-path exclusions and silent-film seeking passed. |
-| Repeat and conflict handling | A repeat restore preserved matching files; the rehearsal rejected corrupt inputs and conflicting existing files without replacing the existing work. |
+### Changes for readers
 
-Live checks confirmed playback on all four Ruckman recording pages, working Daily context and dated navigation, continued study-room music at 18% across a date change, eight Shumate search results and 20 Lecture Hall recordings.
-
-Keep both [SHA256SUMS](SHA256SUMS) and [Veymont.zip.sha256](Veymont.zip.sha256) with this record. The root inventory identifies the same 648-file `Veymont/` tree. Recovery groups comprise **40 library parts and three supplementary parts**; these are packaging units, not numbers of titles. The Git bundle commands below are operator backup instructions, outside the validation recorded for this release.
+- **Stage 28** adds 100 individual KJV verse notes across [Exodus 1–4](https://veymont.io/bible/exodus/1#comment-1). Choose **Find a verse note** to browse a chapter by heading. The final Genesis note links to the first Exodus note, and readers can follow commentary links between adjoining chapters with notes.
+- **Stage 29** gathers the 84 [daily readings](https://veymont.io/daily#daily-themes) under twelve themes. **Context & reflection** includes the companion passage for reading and printing. A verse commentary link appears when notes are available.
+- **Stage 30** improves the collection layout in the online [Lecture Hall](https://veymont.io/watch). The four [Peter S. Ruckman recordings](https://veymont.io/watch/teachers/peter-ruckman) support manual time reminders even with the player closed. Set the publisher’s timeline to the saved time when resuming. These external players remain online only.
 
 ## What this edition preserves
 
 | Area | Scope |
 | --- | --- |
 | Scripture study | Courses and chapter studies across all 66 books. Permitted setup verifies the KJV's 1,189 chapters and 31,102 verses. |
-| Individual verse commentary | **Genesis 1–50: 1,533 original entries**, plus **all 7,957 New Testament verses**. The remaining Old Testament books have chapter studies; their complete individual verse exposition remains future work. |
-| Verse of the Day | **84 curated readings** in a repeating cycle using America/Chicago dates, with complete KJV verses or short passages, optional context and reflection, a question and an explained cross-reference. |
+| Individual verse commentary | **1,533 notes for Genesis 1–50**, **100 for Exodus 1–4** and **7,957 for the entire New Testament**. Chapter studies cover the remaining Old Testament passages. |
+| Verse of the Day | **84 curated readings** in twelve themes, with dated links, context, reflection, a question and a companion KJV passage. The cycle follows America/Chicago dates. |
 | Optional sustained review | **Review and remember** uses the existing study bank, weak-subject priority and one-, seven- and thirty-day intervals. It creates no new diploma requirement and cannot change examination marks or awards. |
 | Study tools | The student portal, notebook tools, writing and sermon preparation, guided study, examinations, maps, illustrated studies and their editable materials. Private student records are separate. |
 | Music | **Six complete Bach piano recordings performed by Kimiko Ishizaka under CC0 1.0**, included with credits, licence information and the optional music room. |
@@ -73,7 +66,7 @@ The current editorial holds cover **198 Gutenberg editions, 24 supplementary vol
 
 The retained New Park Street Pulpit selection is **volume six**. Volumes one through five are held. Original volume and sermon numbers remain intact, and incomplete sets must remain visibly incomplete.
 
-The source review used phrase screening and contextual inspection of relevant matches. It is not a line-by-line doctrinal endorsement of every retained work. An independent sample examined twelve consequential New Testament commentary entries; it did not certify the entire commentary. For the eleven transcript-screened recordings, selected Scripture readings were checked in the publishers’ transcripts for KJV wording. Publisher transcripts can contain errors; those checks do not certify every spoken word. The nine additional recordings have the separate evidence scope described above. Future live programming has not been reviewed in advance.
+The source review used phrase screening and contextual inspection of relevant matches. It is not a line-by-line doctrinal endorsement of every retained work. A separate assistant review examined twelve New Testament entries. That sample covered only those entries. For the eleven transcript-screened recordings, selected Scripture readings were checked in the publishers’ transcripts for KJV wording. Publisher transcripts can contain errors; those checks do not certify every spoken word. The nine additional recordings have the separate evidence scope described above. Future live programming has not been reviewed in advance.
 
 Older inventories and release descriptions remain historical records. They must not be presented as the current public book, recording or sermon selection. The current admitted catalogue and matching recovery manifest determine what this edition can restore.
 

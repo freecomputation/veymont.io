@@ -134,3 +134,39 @@
  .vm .daily-page a{color:#222;text-decoration:none}
  .vm .daily-page a:after{content:none!important}
 }
+
+/* The printer's device matches the Bible reader. Keep Scripture above the index. */
+.vm .daily-leaf .f-orn{display:block;width:min(13rem,72%);height:auto;margin:1.4rem auto .8rem;color:#916329}
+.vm .daily-leaf .f-orn+.daily-reading-title{margin-top:0}
+.vm .daily-leaf-footer{flex-wrap:wrap}
+.vm .daily-leaf-footer a{display:inline-flex;align-items:center;gap:.3em;min-height:44px;box-sizing:border-box}
+.vm .daily-cross-reference .daily-scripture{border-left:2px solid #af8c51;padding-left:1rem;margin:.85rem 0}
+.vm .daily-cross-reference .daily-scripture p{font-size:1.1rem;line-height:1.6}
+.vm .daily-archive{display:flex;justify-content:center;align-items:start;flex-wrap:wrap;column-gap:1.2rem}
+.vm .daily-archive>.daily-browse[open]{flex:1 0 100%;min-width:0}
+.vm .daily-archive summary:focus-visible,.vm .daily-theme a:focus-visible{outline:2px solid #782e21;outline-offset:2px}
+.vm .daily-index>p{font-size:1rem;color:#604933;margin:.3rem auto 1.2rem;text-align:center}
+.vm .daily-theme{border-top:1px solid #cbbb99}
+.vm .daily-theme:last-child{border-bottom:1px solid #cbbb99}
+.vm .daily-theme summary{cursor:pointer;padding:.88rem .45rem;font-size:1.2rem;color:#522f20;line-height:1.4}
+.vm .daily-theme summary span{display:inline-block;font-size:.93rem;margin:0 .8rem 0 .3rem;color:#815b2c;font-variant-numeric:tabular-nums}
+.vm .daily-theme[open] summary{color:#782e21;font-weight:600}
+.vm .daily-theme ol{list-style:none;padding:0;margin:0 0 .9rem}
+.vm .daily-theme li{padding:0;margin:0}
+.vm .daily-theme a{display:grid;grid-template-columns:4.2rem 1fr auto;align-items:baseline;gap:.7rem;padding:.8rem 1rem;border-top:1px solid #e0d2b6;line-height:1.4;text-decoration:none;background:#fffcf380;color:#422b1e;font-size:1.05rem}
+.vm .daily-theme strong,.vm .daily-theme time{font-size:.92rem;font-weight:400;color:#705137}
+.vm .daily-theme a[aria-current]{box-shadow:inset 3px 0 #884022;background:#efe2c8}
+.vm .daily-theme a[aria-current] span{font-weight:bold}
+.vm .daily-theme a:hover span,.vm .daily-theme a:focus span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){
+ .vm .daily-theme a{grid-template-columns:auto 1fr;gap:.2rem .8rem;padding:.7rem}
+ .vm .daily-theme a span{grid-area:1/1/2/3}
+ .vm .daily-theme a strong{grid-area:2/1}
+ .vm .daily-theme a time{grid-area:2/2;text-align:right}
+ .vm .daily-archive{column-gap:.3rem}
+ .vm .daily-leaf-footer{align-items:stretch}
+}
+@media print{
+ .vm .daily-archive,.vm .daily-leaf .f-orn{display:none!important}
+ .vm .daily-cross-reference .daily-scripture p{font-size:10pt}
+}

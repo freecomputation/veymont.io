@@ -62,9 +62,12 @@ for(let n=0;n<books.length;n+=4) canon.push(...await Promise.all(books.slice(n,n
 assert.equal(canon.flat().length,1189)
 assert.equal(canon.flat(2).length,31102)
 for(const entry of data.dailyCatalogue.selections){
- const p=entry.passage,lines=canon[books.findIndex(b=>b.id===p.book)]?.[p.chapter-1]
- assert(lines&&p.start>=1&&p.end>=p.start&&p.end<=lines.length,'Invalid daily passage')
- entry.verses=lines.slice(p.start-1,p.end).map((text,i)=>({number:p.start+i,text}))
+ for(const p of [entry.passage,entry.crossReference]){
+  const lines=canon[books.findIndex(b=>b.id===p.book)]?.[p.chapter-1]
+  assert(lines&&p.start>=1&&p.end>=p.start&&p.end<=lines.length,'Invalid daily passage')
+  const target=p===entry.passage?entry:p
+  target.verses=lines.slice(p.start-1,p.end).map((text,i)=>({number:p.start+i,text}))
+ }
 }
 for(const g of guides) for(const study of g.studies) {
   study.parallel = study.refs.map(([,book,c,k,last])=>canon[book][c-1].slice(k-1,last))

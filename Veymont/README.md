@@ -2,17 +2,21 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
-## Current release candidate — stages 25–27
+## Find a verse note or a daily reading
 
-These source notes describe the prepared release candidate. They do not claim that this candidate has been published or that its final recovery checks have passed. Keep the actual release record and checksums supplied by the release owner with the eventual archive.
+Open /old-testament/exodus#first-readings for four readings that follow Joseph’s last request into Exodus. The 100 new notes on Exodus 1–4 bring the total to 1,633 Old Testament notes. In any chapter with individual notes, choose Find a verse note and select a heading. The first and last notes connect to the adjoining chapter when it has commentary.
+
+Open /daily and choose Browse by theme to find any of the 84 readings. After setup, Context & reflection includes the paired KJV passage. Save text file keeps both passages together. The online Lecture Hall’s guest players and their manual time reminders stay on the hosted school.
+
+## School features
 
 - **Stage 25 — Genesis verse-by-verse continuation and NT sample review:** Genesis 26–50 completes all 50 chapters and **1,533 individual Genesis notes**, alongside the complete 7,957-entry NT series. An independent review sampled twelve consequential NT entries; it did not certify the whole commentary.
 - **Stage 26 — Optional sustained review:** The Student portal adds opt-in practice with weak-subject priority and one-, seven- and thirty-day intervals. It introduces no diploma gate and cannot change examination marks or awards.
-- **Stage 27 — School quality, presentation and preservation:** The candidate includes presentation and KJV curation work, Lecture Hall, the music study room, **84 curated daily readings**, and their release and recovery requirements.
+- **Stage 27 — School quality, presentation and preservation:** The edition includes presentation and KJV curation work, Lecture Hall, the music study room, **84 curated daily readings**, and their release and recovery requirements.
 
 The hosted Lecture Hall selection contains **20 public recordings, including eight by Jared Shumate and nine additional guest-teaching recordings presented through their publishers’ players**. The nine additional recordings come from four teacher collections. Guest recordings and live players are not in this portable copy; links to the [online teacher directory](https://veymont.io/watch/teachers) require an internet connection. The **six complete Bach piano recordings by Kimiko Ishizaka, released under CC0 1.0, are included**, with their credits and the music room. The daily-reading catalogue is also included; its KJV passages are hydrated from verified canonical files during permitted **outside-UK setup**.
 
-The candidate's public library selection comprises **395 Project Gutenberg editions, 21 supplementary volumes and 1,084 indexed historical readings**. Indexed readings are not additional complete books. Holds cover **198 Gutenberg editions, 24 supplementary volumes, PHC, The Treasury of David, the Bible Wordbook and 45 Strong's entries**. Retained historical source archives are separate from the public kit and its admitted library recovery files.
+The edition's public library selection comprises **395 Project Gutenberg editions, 21 supplementary volumes and 1,084 indexed historical readings**. Indexed readings are not additional complete books. Holds cover **198 Gutenberg editions, 24 supplementary volumes, PHC, The Treasury of David, the Bible Wordbook and 45 Strong's entries**. Retained historical source archives are separate from the public kit and its admitted library recovery files.
 
 The selection used full-text phrase screening and contextual inspection of matches. It is not a line-by-line doctrinal endorsement, and the twelve-entry independent NT sample is not a comprehensive review. Publisher metadata and available transcripts support the hosted media selection; they do not establish that every second of audio or future live programming was reviewed. This portable edition omits production accounts, private manuscripts, notebooks and other reader data. Preserve private work separately.
 
@@ -22,7 +26,7 @@ Open /my-study and select Choose my study plan. Pick a reading track, a time all
 
 ## Verse commentary
 
-In the [Bible](https://veymont.io/bible), a gold diamond marks each chapter with individual commentary. Open the small book beside a verse or choose Verse commentary at the top of the chapter. On a wide page the entry sits beside the KJV. On a phone it opens below the verse. Select a reference to check its context. The matching daily-study lesson also includes the same entry. Commentary and personal notes are separate. Complete coverage in this candidate comprises Genesis 1–50 and all 260 NT chapters. The separate Verse of the Day supplies its own concise context and reflection.
+In the [Bible](https://veymont.io/bible), a gold diamond marks each chapter with individual commentary. Open the small book beside a verse or choose Verse commentary at the top of the chapter. On a wide page the entry sits beside the KJV. On a phone it opens below the verse. Select a reference to check its context. The matching daily-study lesson also includes the same entry. Commentary and personal notes are separate. Complete coverage includes Genesis 1–50, Exodus 1–4 and all 260 NT chapters. The separate Verse of the Day supplies its own concise context and reflection.
 
 For Galatians, the optional Martin Luther commentary uses the installed Project Gutenberg edition 1549, translated by Theodore Graebner. This historical work has its own paragraph references. A private copy of that book must be installed to read it alongside the KJV.
 
@@ -87,7 +91,7 @@ Annotations, saved studies and the active research paper stay in the browser. Do
 
 ## Curated historical sermon index
 
-The candidate offers 21 supplementary volumes and 1,084 indexed historical readings alongside the admitted Gutenberg editions. It does not carry the former whole-source selection. The retained early-church transcriptions include selected series on Ephesians, Colossians, 1 and 2 Thessalonians, Philemon and John. Original attribution, paragraph references and source notices remain with each admitted volume. Historical quotations belong to their source author; Veymont's Scripture reader continues to use the KJV alone.
+The edition offers 21 supplementary volumes and 1,084 indexed historical readings alongside the admitted Gutenberg editions. It does not carry the former whole-source selection. The retained early-church transcriptions include selected series on Ephesians, Colossians, 1 and 2 Thessalonians, Philemon and John. Original attribution, paragraph references and source notices remain with each admitted volume. Historical quotations belong to their source author; Veymont's Scripture reader continues to use the KJV alone.
 
 Within The New Park Street Pulpit, **volume six** is admitted and volumes one through five are held for further review. Keep the retained volume's original printed sermon numbers and stable paragraph links. Do not reconstruct missing volumes or present an incomplete set as complete. `curriculum/directory.json` identifies the source, checksums and current selection. Restore only the matching admitted supplemental files supplied for this release.
 
@@ -150,7 +154,7 @@ Keep the resulting book-parts folder with the public school files on an independ
 
     node recover-library.mjs --extract
 
-The folder contains public catalogue material only. Check each edition’s rights and keep every original notice. The supplementary files restore the admitted historical transcriptions for direct local reading. PHC, The Treasury of David and other held sources are not part of this candidate's public recovery collection. Guest recordings and on-demand acquisitions are outside the book set; the six CC0 music performances travel with the school kit instead. Keep the extracted book files separate from public hosting. This does not back up personal writing or accounts.
+The folder contains public catalogue material only. Check each edition’s rights and keep every original notice. The supplementary files restore the admitted historical transcriptions for direct local reading. PHC, The Treasury of David and other held sources are not part of this edition's public recovery collection. Guest recordings and on-demand acquisitions are outside the book set; the six CC0 music performances travel with the school kit instead. Keep the extracted book files separate from public hosting. This does not back up personal writing or accounts.
 
 ## Optional local library for US readers
 
@@ -203,6 +207,6 @@ Keep the three marked specimens in public/diplomas with Pinyon Script and its SI
 
 Open /my-study/portal to schedule diploma work, review marks or print a transcript. It uses public/student.js and public/portal.js. The portable edition keeps these records in this browser. Use a notebook backup to transfer work. Keep school/rigor.mjs, school/rigor-questions.mjs and the original papers so a saved form still opens. The 34 assessments draw from subject-specific pools across 2,908 questions. An individual retake can include earlier questions.
 
-Open /old-testament to study 39 books in five divisions. Each book has a paired-passage seminar. Each of the 929 chapters has a reading check. Keep school/old.mjs, public/old.js and the close readings together. The longer verse commentary is a separate editorial project: this candidate completes **Genesis 1–50, with 1,533 individual notes**, alongside the complete New Testament series. Original verse exposition for the rest of the Old Testament remains future work.
+Open /old-testament to study 39 books in five divisions. Each book has a paired-passage seminar. Each of the 929 chapters has a reading check. Keep school/old.mjs, public/old.js and the close readings together. The longer verse commentary is a separate editorial project: this edition covers **Genesis 1–50 and Exodus 1–4, with 1,633 individual notes**, alongside the complete New Testament series. Original verse exposition for the rest of the Old Testament remains future work.
 
 The portal's optional **Review and remember** schedule uses the existing question bank and bounded local records. Keep its renderer and browser client with the portal and notebook-transfer code. Practice and explanations remain available when recording is paused. A restored schedule on a fresh browser requires the reader's explicit choice to use it. These review records do not enter diploma sync or change awards.

@@ -122,7 +122,7 @@ export function bookOpening(b){
  <a class="primary" href="/bible/${id}/1">Begin reading</a>
  <h2>Choose a chapter</h2>${chapterGrid(b)}
  ${count?`<p class="f-key"><span aria-hidden="true">◆</span> Verse commentary &nbsp; · &nbsp; ${count.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} verses</p>`:''}
- ${b>=39?`<a class="f-course" href="/new-testament/${id}">${name} &nbsp; · &nbsp; School of New Testament Studies</a>`:''}</section>`;
+ ${b>=39?`<a class="f-course" href="/new-testament/${id}">${name} &nbsp; · &nbsp; School of New Testament Studies</a>`:`<a class="f-course" href="/old-testament/${id}">${name} &nbsp; · &nbsp; School of Old Testament Studies</a>`}</section>`;
 }
 export function chapterCrown(b,k,title,prev,next){
  const jump=(to,dir)=>to?`<a aria-label="${dir} chapter" href="/bible/${to}"><span aria-hidden="true" class="f-turn-page"></span></a>`:'<span></span>';

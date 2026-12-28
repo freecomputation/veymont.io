@@ -81,7 +81,24 @@ function index(){
  <section id="commentaries"><p class="eyebrow">Original verse commentary</p><h2>Read beside the KJV</h2>
  <p>All 929 chapters have lessons. Veymont’s verse-by-verse commentary currently covers ${covered.toLocaleString('en-US')} of the 23,145 Old Testament verses. Each link below opens the notes at the first verse.</p>
  ${old.filter(g=>commentary(g,1)).map(g=>'<h3>'+g.name+'</h3><nav class="chapters">'+g.studies.map((_,i)=>commentary(g,i+1)?link('/bible/'+g.id+'/'+(i+1)+'#comment-1',i+1):'').join('')+'</nav>').join('')}
+ <p><a href="/old-testament/exodus#first-readings">Four readings in Exodus 1–4</a></p>
  <p><a href="/new-testament">Continue to New Testament studies</a></p></section>`);
+}
+function exodusReadings(){
+ const readings=[
+  ['The midwives and the king',17,'Whom did Shiphrah and Puah fear? Compare their decision with the choice Moses’ parents made.','hebrews/11/23'],
+  ['A cry from Egypt',24,'What covenant did God remember when he heard Israel groan? Find the promise he had made to Abram.','genesis/15/13-16'],
+  ['The call at the bush',12,'How does the LORD answer Moses’ question about his fitness to go to Pharaoh? How does Stephen describe the man God sent?','acts/7/30-35'],
+  ['When the people heard',31,'What moved the people to bow their heads and worship? What burden would later keep them from hearkening to Moses?','exodus/6/9']
+ ];
+ return `<section class="ot-journey" id="first-readings" aria-labelledby="ot-journey-title">
+ <p class="eyebrow">Four readings &nbsp; · &nbsp; Exodus 1–4</p>
+ <h2 id="ot-journey-title">From bondage to the burning bush</h2>
+ <p>Begin with Joseph’s last words in ${ref('genesis/50/24-26')}. As you read, watch for the promise that God would visit his people.</p>
+ <ol>${readings.map(([name,v,question,paired],i)=>`<li><div><a class="ot-chapter" href="/bible/exodus/${i+1}">Exodus ${i+1}</a>
+ <h3>${escape(name)}</h3><p>${escape(question)}</p>
+ <p class="ot-pair">${link('/bible/exodus/'+(i+1)+'#comment-'+v,'Note on verse '+v)} <span>Compare ${ref(paired)}</span></p></div></li>`).join('')}</ol>
+ <p>Follow Joseph’s request to ${ref('exodus/13/19')}. What did Moses take with him when Israel left Egypt?</p></section>`;
 }
 function book(g){
  const [a,b,topic,prompt,...context]=seminars[g.number-1];
@@ -90,6 +107,7 @@ function book(g){
  <p class="eyebrow">Book ${g.number} of 39</p><h1>${g.name}</h1><h2>${escape(g.theme)}</h2><p class="lead">${escape(g.intro)}</p>
  <div class="ot-continue" data-books="${listData}" data-range="${start(g)+1},${g.chapters}"><p id="ot-status" role="status">Choose a chapter or begin with the seminar.</p>
  <div class="actions"><a class="primary" id="ot-next" href="${route(g,1)}">Begin ${title(g,1)}</a><a href="#seminar">Book seminar</a><a href="/watch/sermon-${g.id}">Read the sermon</a></div></div>
+ ${g.id==='exodus'?exodusReadings():''}
  <section id="seminar"><p class="eyebrow">Book seminar</p><h2>${escape(topic)}</h2><p>${[a,...context,b].map(ref).join(' &nbsp; · &nbsp; ')}</p><p>${escape(prompt)}</p>
  <p class="small">Read each passage in its own chapter before comparing. Try to explain which words support the connection and where the comparison ends. Any writing is optional.</p></section>
  ${g.units.map(([first,name,note],i)=>{
@@ -112,7 +130,7 @@ async function chapter(g,c,asset,gb){
  <div class="actions"><a class="primary" href="${bible}">Read ${title(g,c)}</a>${commentary(g,c)?link(bible+'#comment-1','Verse commentary'):''}${link(route(g)+'#seminar','Book seminar')}</div>
  <section><h2>Read the chapter closely</h2><p>${escape(study.question)}</p>
  ${companion.sessions.map((s,i)=>`<details class="ot-reading"><summary><small>Verses ${s.range.replace('-','–')}</small> ${escape(s.title)}</summary>
- <p>${link(bible+'#v'+s.range,title(g,c)+':'+s.range.replace('-','–'))} &nbsp; · &nbsp; ${ref(s.paired)}</p>
+ <p>${link(bible+'#v'+s.range,title(g,c)+':'+s.range.replace('-','–'))} &nbsp; · &nbsp; ${ref(s.paired)}${!gb&&commentary(g,c)?' &nbsp; · &nbsp; '+link(bible+'#comment-'+s.range.split('-')[0],'Verse notes'):''}</p>
  ${s.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join('')}
  <p>Compare ${ref(s.further)}. ${link(close+'/'+(i+1),'Open the full reading')}</p></details>`).join('')}
  </section><section><h2>Check your reading</h2><p>${escape(study.note)}</p>
