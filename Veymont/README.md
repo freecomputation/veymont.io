@@ -2,6 +2,10 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Read the Gospel
+
+After setup, open /gospel to study the Philippian jailer’s question in Acts 16. Six readings take you from the need for a Saviour to assurance in Christ. Each passage uses the same local King James Bible as the chapter reader. Open /declaration to read the nine affirmations and their references. There is no form or public count in the independent edition.
+
 ## Find a verse note or a daily reading
 
 Open /old-testament/exodus#first-readings for four readings that follow Joseph’s last request into Exodus. The 100 new notes on Exodus 1–4 bring the total to 1,633 Old Testament notes. In any chapter with individual notes, choose Find a verse note and select a heading. The first and last notes connect to the adjoining chapter when it has commentary.

@@ -1,0 +1,70 @@
+/* A single reading column, with a reference margin on the declaration. */
+.vm .faith-leaf{max-width:44rem;margin:auto;font:1.2rem/1.68 Georgia,serif;color:#36291e}
+.vm .faith-heading{text-align:center;margin:0 auto 1.45rem}
+.vm .faith-heading h1{font-size:clamp(2.5rem,6.5vw,4.2rem);margin:0 auto .35em;line-height:1.06;text-wrap:balance}
+.vm .faith-heading .eyebrow{font-size:.9rem;letter-spacing:.15em;color:#833725;margin-bottom:.8rem}
+.vm .faith-heading .f-orn{display:block;max-width:60%;height:auto;margin:auto;color:#996532}
+.vm .faith-leaf h2{font-size:clamp(1.85rem,4.3vw,2.52rem);line-height:1.12;margin-bottom:.65em}
+.vm .faith-region{text-align:center}
+.vm .faith-passage{margin:1.55rem 0;padding:.2rem 0 .2rem 1.45rem;border-left:3px double #ac7b48}
+.vm .faith-passage blockquote{font:1.29rem/1.58 Georgia,serif;color:#412617;margin:0;padding:0;background:none;border:none}
+.vm .faith-passage p{margin:0 0 .4rem}
+.vm .faith-passage sup{font:normal .83rem/1 Georgia,serif;color:#864129}
+.vm .faith-cite,.vm .faith-next{color:#755236;font-size:1.01rem;line-height:1.65}
+.vm .faith-cite{margin:.6rem 0 0}
+.vm .faith-leaf .christ{color:#932b22;font-weight:normal}
+.vm .declaration-leaf .faith-passage{margin:0 auto 2rem;text-align:center;max-width:35rem;padding:0;border:none}
+.vm .declaration-leaf blockquote{font-style:italic;text-wrap:pretty}
+.vm .faith-intro{color:#6b3521;font-weight:bold;margin:2.1rem 0 .45rem}
+.vm .faith-beliefs{margin:0;padding:0;list-style:none}
+.vm .faith-beliefs li{display:grid;grid-template-columns:1fr 10.2rem;align-items:baseline;gap:1.5rem;padding:.88rem 0;border-top:1px solid #b498695b}
+.vm .faith-beliefs small{text-align:right;font-size:.96rem;line-height:1.85}
+.vm .faith-beliefs a{white-space:nowrap}
+.vm .faith-beliefs small span{display:none}
+.vm .faith-beliefs small a{display:block}
+.vm .faith-action{border-top:3px double #af8555;margin:1rem 0 1.35rem;padding:1.35rem 0 0}
+.vm .faith-action>p:first-child{font-size:1.07rem}
+.vm #faith-form{padding:1.4rem 1.65rem;background:#fffbef8c;box-shadow:inset 0 0 0 1px #b69b74}
+.vm #faith-form label{font-weight:bold;display:flex;align-items:flex-start;gap:.82rem;cursor:pointer;line-height:1.46;min-height:2.8rem}
+.vm #faith-form input{margin:.17rem 0 0;flex:none;accent-color:#7c281e;width:1.4rem;height:1.4rem}
+.vm #faith-privacy{margin:.35rem 0 1rem}
+.vm #faith-submit{background:#72291f;border-color:#632319;min-height:3.1rem}
+.vm #faith-submit:hover:enabled{background:#581b14}
+.vm #faith-submit:disabled{background:#6d594a;opacity:1;color:#fffaf0;border-color:#6d594a}
+.vm #faith-status:not(:empty){padding:1rem 0;margin:0;color:#6a271d;font-weight:bold}
+.vm .faith-question{text-align:center;margin:2rem auto}
+.vm .faith-question a{font:700 1.65rem/1.25 Veymont,Georgia,serif}
+.vm .faith-question span{display:block;margin:.48rem 0 0;font-size:1rem;color:#644e3a}
+.vm #testimony{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:1.7rem;padding:1.6rem 0;border-block:3px double #ae8858;margin:2.2rem 0;scroll-margin-top:1.5rem}
+.vm #testimony h2{font-size:1.78rem;line-height:1.16;margin:0 0 .33rem}
+.vm #testimony p{margin:0}
+.vm #testimony .faith-number{text-align:center;color:#693226;font-size:1.15rem;line-height:1.4;overflow-wrap:anywhere}
+.vm #faith-total{display:block;color:#732b20;font:700 3.65rem/1.1 Veymont,Georgia,serif;font-variant-numeric:tabular-nums}
+.vm #testimony .faith-more,.vm #faith-refresh{font-size:1rem;margin-top:.5rem}
+.vm .faith-contents{margin:2rem 0 0;display:grid;gap:.2rem 1.5rem;grid-template-columns:1fr 1fr;border-top:3px double #ae8858;padding:1.5rem 0}
+.vm .faith-contents h2{grid-column:1/-1;font-size:1.55rem}
+.vm .faith-contents a{display:flex;align-items:center;font-size:1.07rem;padding:.35rem 0;min-height:2.75rem;line-height:1.43}
+.vm .faith-lesson,.vm .faith-end{padding:2.15rem 0;border-top:1px solid #b69969;scroll-margin-top:1rem}
+.vm .faith-end{border-top:3px double #ae8858}
+@media(max-width:650px){
+ .vm .faith-leaf{font-size:1.1rem;line-height:1.6}
+ .vm .faith-passage{padding-left:1rem}
+ .vm .faith-passage blockquote{font-size:1.15rem}
+ .vm .faith-beliefs li{display:block}
+ .vm .faith-beliefs small{display:block;text-align:left;margin:.25rem 0 0}
+ .vm .faith-beliefs small a,.vm .faith-beliefs small span{display:inline}
+ .vm #faith-form{padding:1.2rem}
+ .vm #faith-submit{width:100%;padding-inline:.75rem}
+ .vm #testimony{display:block;text-align:center;padding:1.1rem 0 1.35rem}
+ .vm #testimony .faith-number{margin-bottom:1rem}
+ .vm .faith-contents{grid-template-columns:1fr;gap:0}
+ .vm .faith-lesson{padding:1.55rem 0}
+}
+@media print{
+ .vm #faith-form,.vm #faith-status,.vm #testimony,.vm .faith-question,.vm .faith-contents,.vm .faith-end>a{display:none!important}
+ .vm .faith-leaf{font-size:11pt;color:black}
+ .vm .faith-heading h1{font-size:24pt}
+ .vm .faith-beliefs li{padding:.35rem 0;break-inside:avoid}
+ .vm .faith-passage{break-inside:avoid}
+ .vm .faith-leaf h2{break-after:avoid}
+}

@@ -1,3 +1,4 @@
+import {declarationPage,gospelPage,testimony} from './faith.mjs';
 import {editorialResponse} from './curation.mjs';
 import {dailyView,dailyCard} from './daily.mjs';
 import {portalPage} from './portal.mjs';
@@ -28,8 +29,13 @@ const book=icon('M12 6Q7 3 1.5 4.5V19Q7 17.5 12 20q5-2.5 10.5-1V4.5Q17 3 12 6Zm0
 export function header(section){
  return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${(parentSection[section]||section)===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}My Notebook</a></div></header>`
 }
-export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-directory"><div><strong>Daily study</strong><a href="/daily">Verse of the Day</a><a href="/curriculum">Independent diplomas</a><a href="/my-study">My Study</a><a href="/guided">Guided Study</a><a href="/old-testament">Old Testament studies</a><a href="/new-testament">New Testament studies</a><a href="/topics">Topical courses</a><a href="/seminars">Seminars</a><a href="/questions">Questions of faith</a></div><div><strong>Reading room</strong><a href="https://veymont.io/reading-room">Scholars’ Reading Room</a><a href="/watch">Lecture Hall</a><a href="/watch/hall">Illustrated studies</a><a href="/watch/pulpit">Sermon library</a><a href="/institute">Historical Research Institute</a><a href="/music">Study music</a></div><div><strong>Community</strong><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a><span>Veymont · Independent edition</span><a href="/help">Help</a></div><div><strong>About Veymont</strong><a href="/about">About the school</a><a href="/standards">Sources</a><a href="/preserve">Preserve Veymont</a><a href="/privacy">Privacy</a></div></div></footer>`;
+export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-directory"><div><strong>Daily study</strong><a href="/daily">Verse of the Day</a><a href="/curriculum">Independent diplomas</a><a href="/my-study">My Study</a><a href="/guided">Guided Study</a><a href="/old-testament">Old Testament studies</a><a href="/new-testament">New Testament studies</a><a href="/topics">Topical courses</a><a href="/seminars">Seminars</a><a href="/questions">Questions of faith</a></div><div><strong>Reading room</strong><a href="https://veymont.io/reading-room">Scholars’ Reading Room</a><a href="/watch">Lecture Hall</a><a href="/watch/hall">Illustrated studies</a><a href="/watch/pulpit">Sermon library</a><a href="/institute">Historical Research Institute</a><a href="/music">Study music</a></div><div><strong>Community</strong><a href="/gospel">The Gospel</a><a href="/declaration">Declaration of Faith</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a><span>Veymont · Independent edition</span><a href="/help">Help</a></div><div><strong>About Veymont</strong><a href="/about">About the school</a><a href="/standards">Sources</a><a href="/preserve">Preserve Veymont</a><a href="/privacy">Privacy</a></div></div></footer>`;
 const progressPanel='';
+// The two reading pages have no progress, account or activity scripts.
+function faithPage(body,form){
+ const client='';
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#26140e"><title>Veymont</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="${assets['school.css']}"><link rel="stylesheet" href="${assets['refinement.css']}"><link rel="stylesheet" href="${assets['faith.css']}">${client}</head><body class="vm">${header('About')}<main id="main" class="vm-wrap narrow">${body}</main>${footer}</body></html>`;
+}
 function page(section,title,html,done,cls=''){
  if(html.includes('id="my-study"'))html=html.replace('<div class="study-spread">',progressPanel+'<div class="study-spread">');
  if(html.includes('id="daily-record"'))html=html.replace('<div class="rec-spread">',progressPanel+'<div class="rec-spread">');
@@ -434,7 +440,8 @@ export async function school(request,asset,store,bookAsset=asset){
  if(path==='/study'&&!url.searchParams.has('archive'))return Response.redirect(new URL('/courses',url),308);
  if(path==='/verse-of-the-day'||path==='/daily/')return Response.redirect(new URL('/daily'+url.search,url),308);
  if(path==='/support'||path==='/membership')return Response.redirect(new URL('/',url),302);
- const v=path==='/daily'?dailyView(url, new Date(), annotatedChapters, ornament()):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
+ const quiet=path==='/declaration'||path==='/gospel';
+ const v=quiet?null:path==='/daily'?dailyView(url, new Date(), annotatedChapters, ornament()):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   if(path==='/daily'&&gb&&v.status===200){v.status=451;v.body='<p class="eyebrow">Veymont · King James Bible</p><h1>Verse of the Day</h1><p>The displayed KJV passage is unavailable in this territory. Use your own King James Bible for study.</p><p><a href="/standards#rights">Scripture delivery and sources</a> · <a href="/courses">Open the courses</a></p>'}
   if(path==='/'&&!gb)v.body=v.body.replace('<div class="vm-wrap home-columns">','<div class="vm-wrap daily-home">'+dailyCard()+'</div><div class="vm-wrap home-columns">');
@@ -451,6 +458,8 @@ export async function school(request,asset,store,bookAsset=asset){
  <details><summary>Reading without a connection</summary>
  <p>Bookmark this page and open it once while connected. The shelf belongs to this browser. If you clear site data, you may lose these copies. Keep a downloaded copy for longer trips.</p>
  <p>Bring your King James Bible for the passages. The shelf keeps Veymont’s own study notes and references on this device. Linked editions and online assessments need a connection. You can separately save the <a href="/music">study music collection</a> for offline listening.</p></details></article>`,done,'narrow');
+ else if(path==='/declaration')html=faithPage(await declarationPage(asset,gb),true);
+ else if(path==='/gospel')html=faithPage(await gospelPage(asset,gb),false);
  else if(path==='/seminars')html=seminars(marks);
  else if(path==='/library'&&!['catalogue','q','subject','offset'].some(k=>url.searchParams.has(k)))html=library(done);
  else if(path==='/writing')html=page('Notebook','Pastoral writing desk',writingDesk()+writingSources(),done,'medium writing');
@@ -476,9 +485,9 @@ export async function school(request,asset,store,bookAsset=asset){
  html=html.replace('<a href="/standards">Sources</a>',match=>match+'<a href="'+correctionLink+'">Corrections</a>');
  const head=metadata(path,v?.title,v?.description,hidden);
  html=html.replace(/<title>[^<]*<\/title>/,()=>head);
- html=html.replace('<body class="vm"','<body class="vm" data-progress="'+progress.done+'"');
+ if(!quiet)html=html.replace('<body class="vm"','<body class="vm" data-progress="'+progress.done+'"');
  return new Response(request.method==='HEAD'?null:html,{status:v?.status||200,headers:{
-  'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin',
+  'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':quiet?'no-referrer':'strict-origin-when-cross-origin',
   'Content-Security-Policy':"default-src 'self'; base-uri 'none'; frame-ancestors 'self'; object-src 'none'; frame-src 'self'; media-src 'self' blob:; form-action 'self'",
   ...(hidden?{'X-Robots-Tag':'noindex, noarchive'}:{})
  }})

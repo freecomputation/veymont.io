@@ -15,6 +15,8 @@ function excerpt(value){
 const indexes={
  '/daily':['Verse of the Day | King James Bible','Read a carefully selected KJV passage with its context, a reflection, a cross-reference and a question for study.'],
  '/watch/teachers':['Preachers and teachers | KJV Bible teaching','Explore guest sermons and Bible teaching by Peter S. Ruckman, Gene Kim, Bryan Denlinger and other teachers. Study each message alongside the King James Bible.'],
+ '/declaration':['Declaration of Faith','Read a personal declaration of faith in the Lord Jesus Christ, with King James Bible references for each affirmation.'],
+ '/gospel':['What must I do to be saved? | KJV Gospel study','Follow the Philippian jailer’s question through six readings in the King James Bible on Christ, grace, faith and assurance.'],
  '/curriculum':['Independent KJV Bible curriculum','Study twelve terms, six advanced seminars and independent research. Earn three nondegree diplomas with open-book examinations.'],
  '/offline':['Offline shelf','Open saved Veymont studies on this device.'],
  '/old-testament':['School of Old Testament Studies | Free KJV courses','Explore the Law, history, poetry, wisdom and prophets in 39 books, 929 chapter studies and 2,787 close readings.'],

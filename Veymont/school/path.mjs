@@ -73,7 +73,7 @@ function home(marks){
  <a class="resource" href="/my-study">${icon('M3 15 16 4l13 11M6 13v15h20V13M12 28V17h8v11')}<span>My Study<small>Resume your reading and see your progress</small></span></a>
  ${[['/bible','Holy Bible','Read the KJV',openBook],['/courses','Academy','Book courses, languages and seminary',badge],['/library','Library','Historical works and reference books',shelf],['/desk-tools','Study Desk','Search for words and phrases',pen]].map(([u,t,s,i])=>`<a class="resource" href="${u}">${i}<span>${t}<small>${s}</small></span></a>`).join('')}</aside></div>
  <div class="vm-wrap fm-home"><a href="/curriculum">Independent diplomas</a><span>Study the whole Bible in twelve terms and continue into exposition and research.</span></div>
- <section class="vm-wrap home-extra"><div><h2>Questions of faith</h2><p>Read the promises in John alongside the warnings in Hebrews. Then make the strongest case you can for each reading.</p></div><div>${link('/questions/security','Can a believer fall away?')}${link('/questions/calling','Who can come to Christ?')}${link('/questions','All seven tutorials')}${link('/topics','Topical courses')}</div></section>`,'home','Home')
+ <section class="vm-wrap home-extra"><div><h2>Questions of faith</h2><p>Read the promises in John alongside the warnings in Hebrews. Then make the strongest case you can for each reading.</p></div><div>${link('/gospel','What must I do to be saved?')}${link('/declaration','Declaration of Faith')}${link('/questions/security','Can a believer fall away?')}${link('/questions/calling','Who can come to Christ?')}${link('/questions','All seven tutorials')}${link('/topics','Topical courses')}</div></section>`,'home','Home')
 }
 function catalogue(marks){
  const {url,title,g}=position(marks.first-1);

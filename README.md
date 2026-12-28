@@ -4,26 +4,26 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 164 preservation record
+## Release 165 preservation record
 
-Veymont published release 164 on **December 28, 2026 at 06:55:09 CST** (2026-12-28 12:55:09 UTC). Deployment `appgdep_6b325c20fd2081919781cc27dfee8ab4` succeeded.
+Veymont published release 165 on **December 28, 2026 at 08:43:36 CST** (2026-12-28 14:43:36 UTC). Deployment `appgdep_6b32758aab548191a4fa91d11ba3b550` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `016dfda5d9686d79b890bc29eb63ee1e9dca811a` |
-| SHA-256 of `Veymont.zip` | `db6a1f700f816f8754bdae68f73268c570596a1661afdc63facd6c1235fc2c01` |
-| Public files in the ZIP and root inventory | **652**, including `preservation.json` |
+| School source commit | `067ba727bc5b3ebf3bdf81403009d6e5de8a7083` |
+| SHA-256 of `Veymont.zip` | `8ca6b41e27297342401a00f777732c05be0ab57ffc3bb7229971f3755f8d039b` |
+| Public files in the ZIP and root inventory | **654**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-All 652 public files in the kit match [SHA256SUMS](SHA256SUMS). The archive digest matches [Veymont.zip.sha256](Veymont.zip.sha256). The separate GitHub commit preserves the portable school and this record. Its history also retains the [release 163 snapshot](https://github.com/freecomputation/veymont.io/tree/9dbbfb9ce902aa9004453660f4d01bc894208a0b).
+All 654 files match the [public inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous release record](https://github.com/freecomputation/veymont.io/blob/067403e303f4ae277e0d800fb6f7b68e73969325/README.md) and [release 164 files](https://github.com/freecomputation/veymont.io/tree/067403e303f4ae277e0d800fb6f7b68e73969325).
 
 A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, their source records and 22 supplementary files, along with a repeat installation and handling of conflicting files.
 
 ### Changes for readers
 
-- **Stage 28** adds 100 individual KJV verse notes across [Exodus 1–4](https://veymont.io/bible/exodus/1#comment-1). Choose **Find a verse note** to browse a chapter by heading. The final Genesis note links to the first Exodus note, and readers can follow commentary links between adjoining chapters with notes.
-- **Stage 29** gathers the 84 [daily readings](https://veymont.io/daily#daily-themes) under twelve themes. **Context & reflection** includes the companion passage for reading and printing. A verse commentary link appears when notes are available.
-- **Stage 30** improves the collection layout in the online [Lecture Hall](https://veymont.io/watch). The four [Peter S. Ruckman recordings](https://veymont.io/watch/teachers/peter-ruckman) support manual time reminders even with the player closed. Set the publisher’s timeline to the saved time when resuming. These external players remain online only.
+- [What must I do to be saved?](https://veymont.io/gospel) is a King James Bible study. In the independent edition, open `/gospel` after completing the permitted local Scripture setup.
+- [The Declaration of Faith](https://veymont.io/declaration) is voluntary. The independent edition provides the text at `/declaration` for personal reading. You can study and earn diplomas without making a declaration.
+- The online [Observatory](https://veymont.io/observatory) displays a cumulative count of declarations. One person may use more than one browser, so the total cannot establish how many different people have responded. The independent copy has no submission service, live counter or personal declaration records.
 
 ## What this edition preserves
 
@@ -32,6 +32,7 @@ A fresh offline US recovery restored **1,275 files**. The checks covered 395 edi
 | Scripture study | Courses and chapter studies across all 66 books. Permitted setup verifies the KJV's 1,189 chapters and 31,102 verses. |
 | Individual verse commentary | **1,533 notes for Genesis 1–50**, **100 for Exodus 1–4** and **7,957 for the entire New Testament**. Chapter studies cover the remaining Old Testament passages. |
 | Verse of the Day | **84 curated readings** in twelve themes, with dated links, context, reflection, a question and a companion KJV passage. The cycle follows America/Chicago dates. |
+| Gospel study and personal declaration | The KJV Gospel study and the text of the declaration are available offline. Submission and counting are available only at the online school. |
 | Optional sustained review | **Review and remember** uses the existing study bank, weak-subject priority and one-, seven- and thirty-day intervals. It creates no new diploma requirement and cannot change examination marks or awards. |
 | Study tools | The student portal, notebook tools, writing and sermon preparation, guided study, examinations, maps, illustrated studies and their editable materials. Private student records are separate. |
 | Music | **Six complete Bach piano recordings performed by Kimiko Ishizaka under CC0 1.0**, included with credits, licence information and the optional music room. |

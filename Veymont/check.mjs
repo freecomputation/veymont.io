@@ -63,7 +63,7 @@ assert.equal(furtherRoutes.size,60)
 assert.equal(furtherEntries,1209)
 assert.equal(testament.oldNotes['genesis/1'],31)
 assert.equal(new Set([...passes,...milestones]).size,1291)
-const routes=['/daily','/music','/music/study','/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/exodus','/bible/exodus/4','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+const routes=['/gospel','/declaration','/daily','/music','/music/study','/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/exodus','/bible/exodus/4','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/riplinger-study','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
@@ -75,6 +75,11 @@ for (const route of routes) {
   const html=await r.text()
   assert.match(html,/<h1[ >]/,route)
   checkPortableMarkup(route,html)
+  if (route==='/gospel'||route==='/declaration') {
+    assert.doesNotMatch(html,/faith\.js|faith-form|faith-total|api\/declaration|observatory\.js/)
+    assert.match(html,/faith\.css/)
+    assert.match(html,route==='/gospel'?/Believe on the Lord Jesus Christ/:/For with the heart man believeth/)
+  }
   if (route==='/bible/matthew/1') assert.match(html,/id="comment-25"/)
   if (route==='/new-testament/matthew/1/1') assert.match(html,/class="nt-exposition"/)
   if (furtherRoutes.has(route)) assert.match(html,/<details class="further-study">/,route)
