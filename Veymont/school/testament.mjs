@@ -50,7 +50,8 @@ function finder(){
  <label>Book<select name="book">${nt.map((g,i)=>'<option value="'+i+'">'+g.name+'</option>').join('')}</select></label>
  <label>Chapter<select name="chapter"></select></label>
  <label>Verse<select name="verse"></select></label>
- <a class="primary" href="/new-testament/matthew/1/1#v1">Open study</a></form>`;
+ <div class="nt-find-actions"><a class="primary" href="/new-testament/matthew/1/1#v1">Open study</a>
+ <a class="nt-to-comment" data-commentary hidden>Read commentary</a></div></form>`;
 }
 function commentaryIndex(){
  const notes=testament.notes,total=Object.values(notes).reduce((a,b)=>a+b,0);
@@ -58,9 +59,10 @@ function commentaryIndex(){
  const groups=nt.map(g=>{
   const chapters=Array.from({length:g.chapters},(_,i)=>i+1).filter(n=>notes[g.id+'/'+n]);
   if(!chapters.length)return '';
-  return `<div><strong>${g.name}</strong> ${chapters.map(n=>`<a href="/bible/${g.id}/${n}#comment-1" aria-label="${g.name} ${n} commentary">${n}</a>`).join(' ')}</div>`;
+  const link=n=>`<a id="nt-note-${g.id}-${n}" href="/bible/${g.id}/${n}#comment-1" aria-label="${g.name} ${n} commentary">${n}</a>`;
+  return `<details class="nt-volume"><summary>${g.name}</summary><div>${chapters.map(link).join(' ')}</div></details>`;
  });
- return `<details class="nt-library"><summary>Verse commentary <small>${total.toLocaleString('en-US')} of 7,957 verses</small></summary><p>Choose a chapter to read the commentary beside the KJV. Open a verse in a daily reading to find its commentary there as well.</p>${groups.join('')}</details>`;
+ return `<details class="nt-library"><summary>Verse commentary <small>${total.toLocaleString('en-US')} of 7,957 verses</small></summary><p>Choose a book and chapter to read Veymont’s commentary beside the KJV.</p><section class="nt-volumes" aria-label="Books with verse commentary">${groups.join('')}</section></details>`;
 }
 function landing(){
  const title='School of New Testament Studies';

@@ -23,7 +23,12 @@
   function destination(){
    const i=+book.value,c=+chapter.value,v=+verse.value;
    const d=ranges[i][c-1].findIndex(z=>v<=z)+1;
-   finder.querySelector('a').href=root+catalog[i][0]+'/'+c+'/'+d+'#v'+v;
+   const id=catalog[i][0],note=finder.querySelector('[data-commentary]');
+   finder.querySelector('a').href=root+id+'/'+c+'/'+d+'#v'+v;
+   const available=!!$('#nt-note-'+id+'-'+c);
+   note.href='/bible/'+id+'/'+c+(available?'#comment-':'#v')+v;
+   note.textContent=available?'Read commentary':'Read in Bible';
+   note.hidden=false;
   }
   destination();
  }

@@ -541,6 +541,46 @@
       "bytes": 33177,
       "sha256": "b8dcbdb4cd0b3b2b249c5db6f4c0661de1c4a83fec2a19776e468d9fb499554c"
     },
+    "curriculum/exposition/colossians/1.json": {
+      "bytes": 25046,
+      "sha256": "e89046f7c98a71aed803c4d44b2f26fb57feab7f28481ee34fff4392925a3106"
+    },
+    "curriculum/exposition/colossians/2.json": {
+      "bytes": 20136,
+      "sha256": "92e6186eec68f8e192039502d02e1a790238c987c50ef59e1ddf93e95d14ccb7"
+    },
+    "curriculum/exposition/colossians/3.json": {
+      "bytes": 21599,
+      "sha256": "c4f989a592502884dc42879abd6775384c2cfca0808466ae850e63fe70cea1fd"
+    },
+    "curriculum/exposition/colossians/4.json": {
+      "bytes": 15509,
+      "sha256": "42ae8092ebf1c8a7ccb0cad3a120bc68519a2a6a4de205f88aff26978e66e47c"
+    },
+    "curriculum/exposition/ephesians/1.json": {
+      "bytes": 18270,
+      "sha256": "a18c485a226b13d7ecdbd89a468a3f93cbe41e503dfb5e16d568915121270474"
+    },
+    "curriculum/exposition/ephesians/2.json": {
+      "bytes": 17608,
+      "sha256": "488ad169e8a48f36ef92fc4fe6c03f5edce4b62a59a52fd0a5b69274fb3cfdfd"
+    },
+    "curriculum/exposition/ephesians/3.json": {
+      "bytes": 16975,
+      "sha256": "99cfe8fc55a01accfee543627c5299d5c667443ee3cb2f8c8c773c199f19a679"
+    },
+    "curriculum/exposition/ephesians/4.json": {
+      "bytes": 25563,
+      "sha256": "7b30bfca318623582b9f49e56743a5b8a5aa329162b40d19ffc36dbe6d129915"
+    },
+    "curriculum/exposition/ephesians/5.json": {
+      "bytes": 26610,
+      "sha256": "4441759ca3dea45caef65641f6a7cb3bf188c9c5e68c05afebfcd0a428a8da66"
+    },
+    "curriculum/exposition/ephesians/6.json": {
+      "bytes": 19328,
+      "sha256": "90b7b1ea851bc309f405d3308d3dda85699586dce63cc513cb85b2d21737640b"
+    },
     "curriculum/exposition/galatians/1.json": {
       "bytes": 19276,
       "sha256": "2abd0e47aeb505f91768aff1cb190723f767f24bdd448080f65cba63a0c2aac5"
@@ -921,6 +961,22 @@
       "bytes": 32696,
       "sha256": "267994af860e60c91d41c070ad6d42c125eb9af8348ad46f54000f1d3cfa5617"
     },
+    "curriculum/exposition/philippians/1.json": {
+      "bytes": 25832,
+      "sha256": "25a728011443a6f1058a9339421af5f67b24a318a6814f397679b7a64aaab35c"
+    },
+    "curriculum/exposition/philippians/2.json": {
+      "bytes": 25780,
+      "sha256": "aab4e7223957c9f77a62c8c0af0c6a0101c63e8095bae781979f475bc712b8f7"
+    },
+    "curriculum/exposition/philippians/3.json": {
+      "bytes": 18608,
+      "sha256": "aa5090b57dc6782ae732bde970fdf5253e7686eb1d13ea4811ea89f972bd6d0d"
+    },
+    "curriculum/exposition/philippians/4.json": {
+      "bytes": 19789,
+      "sha256": "4d08f03010747bdcddd56c13327fb69df219b52b3b2696e12e0df51232b43744"
+    },
     "curriculum/exposition/romans/1.json": {
       "bytes": 25832,
       "sha256": "61cde1f655c3a746a4a4942532069dc20167320c00ecb40afe862ced0fb41f01"
@@ -1046,8 +1102,8 @@
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
     "curriculum/testament.json": {
-      "bytes": 289807,
-      "sha256": "72b1d3f2b2b489047e9a6865eaf0eb999ccef596268892a373d4ce825f2c6f90"
+      "bytes": 290057,
+      "sha256": "a49277c29e88247f1a1f48700551a917d00ee17d502c1be02844c64fe85b1053"
     },
     "curriculum/themes.json": {
       "bytes": 479416,
@@ -1454,12 +1510,12 @@
       "sha256": "2c192e512d7113d13fae63d58a563dd148dadd25b6cde8312f920b49e6b04238"
     },
     "public/testament.css": {
-      "bytes": 8155,
-      "sha256": "a15b4f8cb9cf3c023463a649695f1185af69c52a06f7ce68d5a458b71723e253"
+      "bytes": 9537,
+      "sha256": "9ba0bfca12ad7e72f8374c938e0b034c49f24d5a25cbab277db9597e2094cc2b"
     },
     "public/testament.js": {
-      "bytes": 10057,
-      "sha256": "b1bcd5476ac39e094e3af29dc04822ca3a2a6f1c9b65c45d3388ceb5c5ef80b2"
+      "bytes": 10317,
+      "sha256": "5e8cda8bd462bcf69ef15a0c1c38c6fed56f83f9879692d21eec5e8e4030f34d"
     },
     "public/walnut.jpg": {
       "bytes": 14240,
@@ -1554,8 +1610,8 @@
       "sha256": "8c0a3f0fb0cce762bc5fe1903487d66f29482b86b8ab07315f6527cbdfa31e01"
     },
     "school/testament.mjs": {
-      "bytes": 31257,
-      "sha256": "ebcf1a3a572c1373777213e30c3557275b33b4f4c672ea70b0404f32660b260c"
+      "bytes": 31470,
+      "sha256": "53656810a8f059d7bf0657eaf09d011b4f5089979714bf22d3f02c2dd133d361"
     },
     "school/topics.mjs": {
       "bytes": 32537,
