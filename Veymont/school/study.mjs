@@ -4,6 +4,7 @@ import {citationText,citationTray} from './margins.mjs';
 
 // The study page never needs to receive a reader's saved text or preferences.
 const canon=guides.map(g=>[g.id,g.name,g.studies.map(s=>s.length),closeReadings[g.id]?.rows.length||0]);
+const subjects=themes.filter(t=>t.term).map(t=>[t.term.id,t.slug,t.subject,t.lessons.map(l=>l.title)]);
 const titles=guided.flatMap(unit=>unit.lessons.map(lesson=>lesson.title));
 const data=value=>JSON.stringify(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const pairs=[
@@ -31,8 +32,27 @@ export function myStudy(gb=false){
  <p id="ms-intro">Take a little time with a passage. You can pick up here when you return.</p>
  <a id="ms-bible" href="/bible">Open the Bible</a>
  </div></header>
+ <section id="daybook" hidden aria-labelledby="today-heading" data-subjects="${data(subjects)}">
+ <header><div><p id="today-date" class="eyebrow"></p><h2 id="today-heading">Today’s study</h2></div><a href="/my-stats#transcript">My transcript</a></header>
+ <p id="today-total" role="status"></p>
+ <ol id="today-list"></ol>
+ <div class="today-actions"><a id="today-go" class="primary" href="/guided/plan">Begin today’s study</a>
+ <a href="/guided/plan#schedule">Bible schedule</a><a href="/guided/plan#school">Curriculum</a></div>
+ <p id="today-next" class="small"></p>
+ <details id="today-settings"><summary>Choose my study plan</summary>
+ <form id="today-form">
+ <label>Daily reading<select name="track"><option value="bible">Through the Bible</option><option value="nt">New Testament studies</option><option value="guided">Guided Study</option></select></label>
+ <label>Time available<select name="minutes"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+ <label>Study intensity<select name="level"><option value="1">One reading session</option><option value="2">Reading and coursework</option><option value="3">In-depth study and practice</option></select></label>
+ <label>Preferred subject<select name="subject"><option value="0">Curriculum or next course</option>${subjects.map(([id,,title])=>'<option value="'+id+'">'+title+'</option>').join('')}</select></label>
+ <p class="small">The time is a guide. Your reading comes first. A longer assignment can take more than one sitting. A subject choice changes the suggested lessons here, leaving your course calendars intact. These preferences stay in this browser.</p>
+ <div><button class="primary" type="submit">Save plan</button> <button type="button" id="today-reset">Use default plan</button></div></form>
+ </details><p role="status" class="small" id="today-notice"></p>
+ </section>
+ <div id="ms-other"><details id="ms-plans" open><summary>Other reading plans</summary>
  ${dailyCard()}
  <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p data-nt-report>Five days a week, from Matthew to Revelation.</p><a href="/new-testament/plan">See my plan</a></section>
+ </details></div>
  <nav class="study-shortcuts" aria-label="My study shortcuts">
  <a href="/my-stats">Study record <small>Progress and time</small></a>
  <a href="/notebook">My Notebook</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a>
@@ -65,5 +85,5 @@ export function myStudy(gb=false){
  </section>
  <nav class="study-explore" aria-label="Explore Veymont"><h2>Explore</h2><a href="/bible">Bible</a><a href="/atlas">Biblical atlas</a><a href="/library">Library</a><a href="/desk-tools">Study Desk</a><a href="/watch">Watch</a></nav>
  </div>${gb?'':citationTray}<script src="${assets['study.js']}" defer></script>`;
- return {title:'My Study',section:'Home',body,cls:'medium my-study'};
+ return {title:'My Study',section:'My Study',body,cls:'medium my-study'};
 }

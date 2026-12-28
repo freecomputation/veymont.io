@@ -2,11 +2,15 @@
 
 [Free KJV Bible courses](https://veymont.io) · [Offline recovery guide](https://veymont.io/preserve) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
 
-Veymont is a free online school for studying the King James Bible. Start with [daily reading](https://veymont.io/guided/plan), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary), the [School of New Testament Studies](https://veymont.io/new-testament) or the [Historical Research Institute](https://veymont.io/institute).
+Veymont is a free online school for studying the King James Bible. Start with [My Study](https://veymont.io/my-study), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary), the [School of New Testament Studies](https://veymont.io/new-testament) or the [Historical Research Institute](https://veymont.io/institute).
 
 Anyone can reproduce the school. No recovery key, personal account, database, original server or domain is required. Save the public edition in more than one place. You can use the copy here if veymont.io ever disappears.
 
 **Keep the name Veymont. Use the King James Version alone for Scripture. Keep every part free. Never seek or accept donations, profit, advertising income, payments or fundraising of any kind through Veymont.** Identify independent operators separately. Keep the [license](LICENSE) and credits with each copy and make the editable materials available under the same terms.
+
+## Today’s study
+
+Choose a reading plan, a time allowance, the intensity and a preferred course. The list uses your saved work on this browser. Completing a lesson updates the list. On the hosted site the Bible reader can also open Luther’s commentary beside [Galatians](https://veymont.io/bible/galatians/2#comment-16) where the source edition is available.
 
 ## Reproduce the school
 
@@ -45,7 +49,7 @@ Choose any of the 27 books or use the [five-year plan](https://veymont.io/new-te
 
 ## Verse commentary
 
-The [Bible reader](https://veymont.io/bible) includes individual entries on 6,748 of 7,957 New Testament verses. Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
+The [Bible reader](https://veymont.io/bible) includes individual commentary on all 7,957 New Testament verses and the 31 verses of [Genesis 1](https://veymont.io/bible/genesis/1#comment-1). Open a book and choose a chapter marked with a gold diamond. The book symbol beside a verse opens its commentary. [Matthew 1:1](https://veymont.io/bible/matthew/1#comment-1) demonstrates the reading view. Each completed chapter is preserved as an editable file in [curriculum/exposition](Veymont/curriculum/exposition). Scripture, exposition and the reader’s own private notes are separate.
 
 ## Sermon archive
 
@@ -59,7 +63,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 427 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 149 (source `58c91db350f23ac004836c43bae2e1fc66b2827e`). The SHA-256 of the separately packaged Veymont.zip is `3dfd76ca9436f04c2511b85059372151c0f5f573048202901096c277b246a238`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 489 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 150 (source `3b8c5262a4c010cfc866c62f17eb1d1ac880e308`). The SHA-256 of the separately packaged Veymont.zip is `2f5e0cf87d71e3743a157a953a6bd0a54eb7165940f5c2fdb3ba77ffd2f779cb`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 

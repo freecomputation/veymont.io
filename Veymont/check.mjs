@@ -22,10 +22,10 @@ for (const [i,b] of books.entries()) {
   for (const [n,entry] of essays.entries()) {
     assert.equal(entry.chapter,n+1)
     const key=b.id+'/'+(n+1)
-    if (testament.notes[key]) {
+    if ((testament.notes[key]||testament.oldNotes?.[key])) {
       const annotations=read('curriculum/exposition/'+key+'.json')
       assert.equal(annotations.length,text[n].length,key)
-      assert.equal(annotations.length,testament.notes[key])
+      assert.equal(annotations.length,(testament.notes[key]||testament.oldNotes?.[key]))
       assert(annotations.every(a=>a.length>=3&&a.every(Boolean)))
     }
     assert(entry.title&&entry.sessions.length)
@@ -33,6 +33,9 @@ for (const [i,b] of books.entries()) {
 }
 assert.equal(chapters,1189)
 assert.equal(verses,31102)
+assert.equal(Object.keys(testament.notes).length,260)
+assert.equal(Object.values(testament.notes).reduce((a,b)=>a+b,0),7957)
+assert.equal(testament.oldNotes['genesis/1'],31)
 assert.equal(new Set([...passes,...milestones]).size,1291)
 const routes=['/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
@@ -48,7 +51,15 @@ for (const route of routes) {
   assert.doesNotMatch(html,/<iframe|sync\.js|sync-panel|href="\/music"|src="undefined"|Audio Bible|Watch JESUS|\/preserve\/Veymont|\/my-account/,route)
   if (route==='/bible/matthew/1') assert.match(html,/id="comment-25"/)
   if (route==='/new-testament/matthew/1/1') assert.match(html,/class="nt-exposition"/)
-  if (route==='/bible/genesis/1') assert.match(html,/In the beginning God created/)
+  if (route==='/bible/genesis/1') {
+    assert.match(html,/In the beginning God created/)
+    assert.match(html,/id="comment-31"/)
+  }
+  if (route==='/bible/revelation/22') assert.match(html,/id="comment-21"/)
+  if (route==='/my-study') {
+    assert.match(html,/id="today-form"/)
+    assert.doesNotMatch(html,/href="\/fellowship"/)
+  }
   if (route==='/my-stats') assert.match(html,/id="transcript"/)
   if (route==='/watch/ga-riplinger') {
     assert.match(html,/New Age Bible Versions/)

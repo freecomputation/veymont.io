@@ -27,22 +27,23 @@
  const urls={
   veymont:'/bible/'+volume+'/'+number,
   preacher:'/bibliography/homiletic/'+volume+'/'+number,
+  luther:'/bibliography/read/pg-1549',
   spurgeon:'/bibliography/treasury/'+number
  };
  const cache=new Map();
  let current=0,source='veymont',revision=0;
- const psalm=volume==='psalms';
+ const psalm=volume==='psalms',gal=volume==='galatians';
+ const preference=psalm?'vm-commentary-psalms':gal?'vm-commentary-galatians':'vm-commentary';
  try{
-  const saved=(psalm&&localStorage.getItem('vm-commentary-psalms'))||localStorage.getItem('vm-commentary');
-  if(saved==='preacher'||(psalm&&saved==='spurgeon'))source=saved;
+  const saved=localStorage.getItem(preference)||localStorage.getItem('vm-commentary');
+  if(saved==='preacher'||(gal&&saved==='luther')||(psalm&&saved==='spurgeon'))source=saved;
  }catch{}
  function pick(value,write){
   source=value;
   let status='';
   if(write)try{
-   if(psalm)localStorage.setItem('vm-commentary-psalms',value);
-   else localStorage.setItem('vm-commentary',value);
-   status=psalm?'Saved for Psalms in this browser.':'Saved in this browser.';
+   localStorage.setItem(preference,value);
+   status=gal?'Saved for Galatians in this browser.':psalm?'Saved for Psalms in this browser.':'Saved in this browser.';
   }catch{status='For this page only. Browser storage is unavailable.'}
   choices.forEach(s=>{
    s.value=source;s.parentElement.hidden=false;
@@ -55,7 +56,7 @@
  }
  choices.forEach(s=>s.onchange=()=>pick(s.value,true));
  by('reset-view').addEventListener('click',()=>{
-  try{localStorage.removeItem('vm-commentary-psalms');localStorage.removeItem('vm-commentary')}catch{}
+  try{localStorage.removeItem('vm-commentary-galatians');localStorage.removeItem('vm-commentary-psalms');localStorage.removeItem('vm-commentary')}catch{}
   pick('veymont',false);
  });
  pick(source,false);
@@ -93,15 +94,15 @@
   if(focus)entry.focus({preventScroll:true});
   book.querySelector('.f-note-top h2').textContent=entry===other?'Commentary':'Verse commentary';
   if(entry!==other)return;
-  const key=source,url=urls[key],psalms=key==='spurgeon';
+  const key=source,url=urls[key],psalms=key==='spurgeon',luther=key==='luther';
   other.replaceChildren();
   add(other,'a',title+':'+n,'f-reference').href='#v'+n;
-  add(other,'h3',local?'Veymont passage study':psalms?'The Treasury of David':'The Preacher’s Complete Homiletical Commentary');
-  if(!local)add(other,'p',(psalms?'C. H. Spurgeon · Marshall Brothers edition':'SermonIndex edition · Various authors')+'. Historical commentary. Check quotations against the KJV.','f-origin');
+  add(other,'h3',local?'Veymont passage study':luther?'Commentary on Galatians':psalms?'The Treasury of David':'The Preacher’s Complete Homiletical Commentary');
+  if(!local)add(other,'p',(luther?'Martin Luther · Translated by Theodore Graebner · Project Gutenberg #1549':psalms?'C. H. Spurgeon · Marshall Brothers edition':'SermonIndex edition · Various authors')+'. Historical commentary. Check quotations against the KJV.','f-origin');
   const status=add(other,'p','Opening the reading…','f-origin');status.setAttribute('role','status');
   try{
    if(!cache.has(key)){
-    const task=fetch(url+'?reader=passages',{credentials:'same-origin'}).then(res=>{
+    const task=fetch(url+'?reader=passages'+(luther?'&chapter='+number:''),{credentials:'same-origin'}).then(res=>{
      if(!res.ok)throw Error('unavailable');
      return res.json();
     }).catch(err=>{cache.delete(key);throw err});
@@ -117,7 +118,7 @@
     const section=add(other,'div','','f-passage');
     add(section,'h4',ref+(row.title?' · '+row.title:''),'f-range');
     textRows(section,row.paragraphs);
-    if(row.anchor)contextLink('Open the full edition at '+ref,url+'#'+row.anchor);
+    if(row.anchor)contextLink('Open the full edition at '+ref,url+(luther?'?paragraph='+row.anchor:'')+'#'+row.anchor);
    }
    if(local)contextLink('Open the chapter study','/courses/'+volume+'/'+number);
    else if(!hits.length)contextLink('Check the chapter in the library',url);

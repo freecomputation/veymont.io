@@ -257,3 +257,7 @@
 .vm .f-source select:focus-visible,.vm .f-reading :focus-visible{outline:2px solid var(--f-gilt);outline-offset:2px}
 @media(max-width:720px){.vm #style-options .f-source{grid-template-columns:minmax(0,1fr);gap:.25rem}.vm .f-reader .f-pin .f-source{padding:.6rem .85rem}}
 @media print{.vm .f-pin .f-source,.vm #style-options .f-source,.vm .f-more{display:none!important}}
+
+.vm .f-reader .chapter-title>a{display:grid;place-items:center}
+.vm .f-turn-page{width:.68rem;height:.68rem;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-12%) rotate(45deg)}
+.vm .chapter-title>a:first-child .f-turn-page{transform:translateX(12%) rotate(-135deg)}

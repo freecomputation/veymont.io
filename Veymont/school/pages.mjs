@@ -6,27 +6,28 @@ import {metadata,privateStudy} from './discovery.mjs';
 import {sermonChapter} from './sermons.mjs';
 import {closeLink,volumeSizes,teachingCopy} from './close.mjs';
 import {margin,marginText,inReader,verseIndex,citationTray,citationText} from './margins.mjs';
-import {ornament,bookOpening,chapterCrown,chapterGrid,settings,words,stacks,bookList,psalmHeading,stanza,chapterPlayer,audioPage} from './reading.mjs';
+import {annotatedChapters,ornament,bookOpening,chapterCrown,chapterGrid,settings,words,stacks,bookList,psalmHeading,stanza,chapterPlayer,audioPage} from './reading.mjs';
 import {theatre,watchBeside} from './media.mjs';
 import {view,readingProgress,record,journeyNotebook} from './path.mjs';
 import {requestState,unpack} from './progress.mjs';
-import {assets,testament,courses,books,passes,guides,films,directory} from '../.local/data.mjs';
+import {assets,courses,books,passes,guides,films,directory} from '../.local/data.mjs';
 const lessons=courses.flatMap(c=>c.lessons);
 const N=lessons.length, numerals='I II III IV V VI VII VIII IX X XI XII'.split(' ');
 const esc=x=>String(x).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
-const nav=[['/','Home'],['/courses','Courses'],['/bible','Bible'],['/library','Library'],['/watch','Watch'],['/desk-tools','Study Desk']];
+const nav=[['/my-study','My Study'],['/bible','Holy Bible'],['/courses','Academy'],['/library','Library'],['/desk-tools','Study Desk']];
+const parentSection={Bible:'Holy Bible',Courses:'Academy',Watch:'Library',Notebook:'Study Desk'};
 const icon=(path,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 const notebook=icon('M5 3h14a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V5q0-2 1-2M5 18h15M8 3v15m8-15v9l-2-2-2 2V3',20);
 const book=icon('M12 6Q7 3 1.5 4.5V19Q7 17.5 12 20q5-2.5 10.5-1V4.5Q17 3 12 6Zm0 0v14',21);
 export function header(section){
- return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${section===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}My Notebook</a></div></header>`
+ return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${(parentSection[section]||section)===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}My Notebook</a></div></header>`
 }
-export const footer=`<footer class="vm-foot"><div class="vm-wrap"><a href="/my-study">My Study</a><a href="/guided">Guided Study</a><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a><a href="/new-testament">New Testament studies</a><a href="/institute">Historical Research Institute</a><a href="/topics">Topical courses</a><a href="/seminars">Seminars</a><a href="/questions">Questions of faith</a><a href="/about">About the school</a><a href="/help">Help</a><a href="/standards">Sources</a><a href="/preserve">Preserve Veymont</a><a href="/privacy">Privacy</a><span>Veymont · Independent edition</span></div></footer>`;
+export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-directory"><div><strong>Daily study</strong><a href="/my-study">My Study</a><a href="/guided">Guided Study</a><a href="/new-testament">New Testament studies</a><a href="/topics">Topical courses</a><a href="/seminars">Seminars</a><a href="/questions">Questions of faith</a></div><div><strong>Reading room</strong><a href="/watch">Watch</a><a href="/watch/hall">Lecture hall</a><a href="/watch/pulpit">Sermon library</a><a href="/institute">Historical Research Institute</a></div><div><strong>Community</strong><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a><span>Veymont · Independent edition</span><a href="/help">Help</a></div><div><strong>About Veymont</strong><a href="/about">About the school</a><a href="/standards">Sources</a><a href="/preserve">Preserve Veymont</a><a href="/privacy">Privacy</a></div></div></footer>`;
 const progressPanel='';
 function page(section,title,html,done,cls=''){
  if(html.includes('id="my-study"'))html=html.replace('<div class="study-spread">',progressPanel+'<div class="study-spread">');
  if(html.includes('id="daily-record"'))html=html.replace('<div class="rec-spread">',progressPanel+'<div class="rec-spread">');
- return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#26140e"><title>${esc(title)} | Veymont</title>${cls==="home"?'<link rel="preload" href="/jerusalem.jpg" as="image">':""}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="${assets['school.css']}">${section==='Bible'?'<link rel="stylesheet" href="'+assets['folio.css']+'">':''}${html.includes('data-academic')||html.includes('id="daily-record"')?'<script src="'+assets['academic.js']+'" defer></script>':''}${cls.startsWith('nt')?'<link rel="stylesheet" href="'+assets['testament.css']+'">':''}${cls.startsWith('nt')||html.includes('data-nt-report')?'<script src="'+assets['testament.js']+'" defer></script>':''}${cls==='institute'?'<link rel="stylesheet" href="'+assets['institute.css']+'">'+(html.includes('data-map-record')?'<link rel="stylesheet" href="'+assets['atlas-map.css']+'"><script src="'+assets['atlas-map.js']+'" defer></script>':'')+'<script src="'+assets['institute.js']+'" defer></script>':''}<script src="${assets['record.js']}" defer></script><script src="${assets['room.js']}" defer></script>${cls==='home'||html.includes('id="daily-record"')||html.includes('id="my-study"')?'<script src="'+assets['guided.js']+'" defer></script>':''}<script src="${assets['journal.js']}" defer></script><script src="${assets['notebook.js']}" defer></script>${html.includes('id="writing-desk"')?'<script src="'+assets['writing.js']+'" defer></script>':''}${cls.includes('hall')||cls==='narrow lecture'?'<script src="'+assets['hall.js']+'" defer></script>':''}${cls==='narrow lecture'?'<script src="'+assets['lecture.js']+'" defer></script>':''}${cls==='narrow bibliography'?'<script src="'+assets['bibliography.js']+'" defer></script>':''}${html.includes('id="margin"')||cls.startsWith('nt')||section==="Notebook" ?'<script src="'+assets['margins.js']+'" defer></script>':""}${cls.includes('f-reader')?'<script src="'+assets['folio.js']+'" defer></script>':''}</head><body class="vm" data-done="${done}" data-count="${N}" data-volumes="${volumeSizes}">${header(section)}<main class="vm-wrap ${cls}" id="main"><p hidden id="storage" role="status"></p>${html}</main>${footer}</body></html>`
+ return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#26140e"><title>${esc(title)} | Veymont</title>${cls==="home"?'<link rel="preload" href="/jerusalem.jpg" as="image">':""}<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="${assets['school.css']}">${section==='Bible'?'<link rel="stylesheet" href="'+assets['folio.css']+'">':''}${html.includes('data-academic')||html.includes('id="daily-record"')?'<script src="'+assets['academic.js']+'" defer></script>':''}${cls.startsWith('nt')?'<link rel="stylesheet" href="'+assets['testament.css']+'">':''}${cls.startsWith('nt')||html.includes('data-nt-report')?'<script src="'+assets['testament.js']+'" defer></script>':''}${cls==='institute'?'<link rel="stylesheet" href="'+assets['institute.css']+'">'+(html.includes('data-map-record')?'<link rel="stylesheet" href="'+assets['atlas-map.css']+'"><script src="'+assets['atlas-map.js']+'" defer></script>':'')+'<script src="'+assets['institute.js']+'" defer></script>':''}<script src="${assets['record.js']}" defer></script><script src="${assets['room.js']}" defer></script>${cls==='home'||html.includes('id="daily-record"')||html.includes('id="my-study"')?'<script src="'+assets['guided.js']+'" defer></script>':''}<script src="${assets['journal.js']}" defer></script><script src="${assets['notebook.js']}" defer></script>${html.includes('id="writing-desk"')?'<script src="'+assets['writing.js']+'" defer></script>':''}${cls.includes('hall')||cls==='narrow lecture'?'<script src="'+assets['hall.js']+'" defer></script>':''}${cls==='narrow lecture'?'<script src="'+assets['lecture.js']+'" defer></script>':''}${cls==='narrow bibliography'?'<script src="'+assets['bibliography.js']+'" defer></script>':''}${html.includes('id="margin"')||cls.startsWith('nt')||section==="Notebook" ?'<script src="'+assets['margins.js']+'" defer></script>':""}${cls.includes('f-reader')?'<script src="'+assets['folio.js']+'" defer></script>':''}</head><body class="vm" data-done="${done}" data-count="${N}" data-volumes="${volumeSizes}">${header(html.includes('id="my-study"')||html.includes('id="daily-record"')?'My Study':section)}<main class="vm-wrap ${cls}" id="main"><p hidden id="storage" role="status"></p>${html}</main>${footer}</body></html>`
 }
 function start(marks){
  const all=marks.done===N;
@@ -156,7 +157,7 @@ function notebookPage(marks,progress){
  <h2>Historical research</h2><p><a href="/institute/desk">Open my research paper and annotations</a>. Your full notebook backup includes the research desk.</p><h2>Other records</h2>
  <p>Keep a separate, private backup of your notebook. This independent edition saves your work in this browser.</p>`,done,'narrow notebook')
 }
-const links=groups=>`<div class="shelves">${groups.map(([title,items])=>`<section><h2>${title}</h2>${items.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</section>`).join('')}</div>`
+const links=groups=>`<div class="shelves vm-shelves">${groups.map(([title,items])=>`<details><summary>${title}</summary>${items.map(([t,u])=>`<a href="${u}">${t}</a>`).join('')}</details>`).join('')}</div>`
 function library(done){
  return page('Library','Library',`${stacks()}
  ${links([
@@ -174,7 +175,40 @@ function library(done){
 function bibleIndex(done){return page('Bible','The Holy Bible',bookList(),done,'library f-library')}
 // Reuse the catalogue's paths and asset gate. The independent edition can
 // serve a historical book here only after its supplement has been restored.
-async function readingPassages(path,asset,bookAsset,gb){
+// Bound each excerpt to the indexed edition. Only explicit VERSE headings
+// identify coverage. Translation and editorial material stay in the library.
+async function galatiansReadings(chapter,load){
+ const limits=[37,214,453,763,968,1182,1261],start=limits[chapter-1],end=limits[chapter];
+ const first=Math.floor(start/320),pages=[];
+ for(let i=first;i<=Math.floor((end-1)/320);i++){
+  pages.push(...await load('/research/library/editions/pg-1549/'+i+'.json'));
+ }
+ const lines=pages.slice(start-first*320,end-first*320);
+ if(lines[0]!=='CHAPTER '+chapter||lines.length!==end-start)throw Error('Edition changed');
+ const rows=[];
+ let row;
+ for(let i=1;i<lines.length;i++){
+  const text=lines[i].trim();
+  const heading=/^VERSES? (\d+(?:(?:,\s*| and )\d+)*)\./.exec(text);
+  if(heading){
+   const verses=heading[1].split(/,\s*| and /).map(Number);
+   // Two adjacent headings introduce one exposition at 4:1–2 and 5:7–8.
+   if(row&&!row.paragraphs.length&&row.z+1===verses[0]){row.z=verses.at(-1);continue}
+   row={a:verses[0],z:verses.at(-1),anchor:'p-'+String(start+i+1).padStart(5,'0'),paragraphs:[]};
+   rows.push(row);
+  }else if(row&&text)row.paragraphs.push(text);
+ }
+ return rows.filter(row=>row.paragraphs.length);
+}
+async function readingPassages(path,asset,bookAsset,gb,params){
+ if(path==='/bibliography/read/pg-1549'){
+  const c=params.get('chapter');
+  const result=(value,status)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex'}});
+  if(!/^[1-6]$/.test(c)||!bookAsset)return result([],404);
+  if(gb)return result([],451);
+  try{return result(await galatiansReadings(Number(c),bookAsset),200)}
+  catch{return result([],503)}
+ }
  const group=/^\/(bible|bibliography\/homiletic)\/([a-z0-9-]+)\/([1-9]\d{0,2})$/.exec(path);
  const psalm=/^\/bibliography\/treasury\/([1-9]\d{0,2})$/.exec(path);
  const id=psalm?'psalms':group?.[2],k=+(psalm?.[1]||group?.[3]);
@@ -228,25 +262,29 @@ async function readingPassages(path,asset,bookAsset,gb){
 function sourceSelect(id,hasVerse){
  return `<label class="f-source" hidden><span>Commentary</span>
  <select data-source-choice><option value="veymont">Veymont · ${hasVerse?'verse by verse':'passage study'}</option>
- <option value="preacher">Preacher’s Homiletical · passages</option>${id==='psalms'?'<option value="spurgeon">C. H. Spurgeon · Psalms</option>':''}</select>
+ <option value="preacher">Preacher’s Homiletical · passages</option>${id==='galatians'?'<option value="luther">Martin Luther · Galatians</option>':''}${id==='psalms'?'<option value="spurgeon">C. H. Spurgeon · Psalms</option>':''}</select>
  <small class="f-feedback" role="status"></small></label>`;
 }
-function notesBeside(title,id,k,rows){
- const previous=testament.notes[id+'/'+(+k-1)],following=testament.notes[id+'/'+(+k+1)];
+function notesBeside(title,id,k,companion){
+ const rows=companion?.exposition,nt=books.findIndex(g=>g.id===id)>=39;
+ // Use the companion that supplied the notes to locate the relevant reading.
+ const ends=rows?companion.sessions.map(s=>Number(s.range.split('-').at(-1))):[];
+ const previous=annotatedChapters[id+'/'+(+k-1)],following=annotatedChapters[id+'/'+(+k+1)];
  const move=(ch,v,name)=>'<a class="f-link-chapter" href="/bible/'+id+'/'+ch+'#comment-'+v+'">'+name+'</a>';
  return `<aside class="f-comment" id="commentary" data-volume="${id}" data-number="${k}" aria-label="Commentary"${rows?'':' hidden'}><div class="f-pin">
  <div class="f-note-top"><h2>${rows?'Verse commentary':'Commentary'}</h2><button type="button" data-done-notes hidden>Close</button></div>
  ${sourceSelect(id,!!rows)}
  <section id="reading-source" class="f-reading" hidden tabindex="-1"></section>
  <div class="f-leaves">${(rows||[]).map(([heading,...paragraphs],i)=>{
- const ref=title+':'+(i+1),day=testament.ranges[books.findIndex(g=>g.id===id)-39][+k-1].findIndex(x=>x>=i+1)+1;
+ const ref=title+':'+(i+1),day=ends.findIndex(x=>x>=i+1)+1;
+ const lesson=nt?'/new-testament/'+id+'/'+k+'/'+day+'#v'+(i+1):'/close-reading/'+id+'/'+k+'/'+day;
  return `<section class="f-leaf" id="comment-${i+1}" tabindex="-1"><header><a class="f-reference" href="#v${i+1}">${ref}</a><h3>${esc(heading)}</h3></header>
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
- <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="/new-testament/${id}/${k}/${day}#v${i+1}">Study the passage</a></div>
- ${i===0&&previous?move(+k-1,previous,'‹ Previous chapter’s commentary'):''}
- ${i===rows.length-1&&following?move(+k+1,1,'Next chapter’s commentary ›'):''}
+ <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="${lesson}">Study the passage</a></div>
+ ${i===0&&previous?move(+k-1,previous,'Previous chapter’s commentary'):''}
+ ${i===rows.length-1&&following?move(+k+1,1,'Next chapter’s commentary'):''}
  </section>`;
- }).join('')}</div><nav class="f-turn" hidden aria-label="Browse the verse commentary"><button type="button" data-step="-1">‹ Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next ›</button></nav>
+ }).join('')}</div><nav class="f-turn" hidden aria-label="Browse the verse commentary"><button type="button" data-step="-1">Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next</button></nav>
  </div></aside>${citationTray}`;
 }
 async function biblePage(path,done,asset,gb){
@@ -256,7 +294,7 @@ async function biblePage(path,done,asset,gb){
  const crumb=`<p class="crumb"><a href="/bible">Bible</a> &nbsp; · &nbsp; <a href="/bible/${id}">${info.name}</a></p>`;
  if(!k)return page('Bible',title,bookOpening(b),done,'narrow f-volume');
  if(gb)return page('Bible',title,`${crumb}<h1>${title}</h1><p>For this reading, use your own Bible. See <a href="/standards#rights">source and access details</a>.</p>`,done,'narrow');
- const [data,companion]=await Promise.all([asset('/scripture/'+id+'.json'),testament.notes[id+'/'+k]?asset('/companions/'+id+'-'+k+'.json'):null]);
+ const [data,companion]=await Promise.all([asset('/scripture/'+id+'.json'),annotatedChapters[id+'/'+k]?asset('/companions/'+id+'-'+k+'.json'):null]);
  const notes=companion?.exposition;
  const prev=+k>1?id+'/'+(+k-1):b?books[b-1].id+'/'+books[b-1].chapters:'';
  const next=+k<info.chapters?id+'/'+(+k+1):b<65?books[b+1].id+'/1':'';
@@ -270,7 +308,7 @@ async function biblePage(path,done,asset,gb){
  ${chapterPlayer(id,+k,data,!gb)}
  ${psalmHeading(id,+k)}${inReader(b,k,1,data[+k-1].length,true)}
  <div class="f-spread"><article class="verses" id="scripture">${verses(data[+k-1],1,id,+k)}</article>
- ${notesBeside(title,id,k,notes)}</div>
+ ${notesBeside(title,id,k,companion)}</div>
  ${ornament()}
  ${readerPractice(id,+k)}
  <div class="actions chapter-end">${prev?`<a href="/bible/${prev}">Previous chapter</a>`:''}<a href="/bible/${id}">All chapters</a>${next?`<a class="primary" href="/bible/${next}">Next chapter</a>`:''}</div></div>
@@ -278,6 +316,9 @@ async function biblePage(path,done,asset,gb){
 }
 function about(done,help){
  return page('',help?'Help':'About',help?`<p class="eyebrow">A reader’s guide</p><h1>Help with your studies</h1>
+ <h2>How do I plan today’s study?</h2>
+ <p>Open <a href="/my-study">My Study</a> and choose your study plan. Pick a reading, the time you have and a subject. Reading times are estimates. Use the completion control in each lesson, then return to today’s study. Opening a page alone earns no credit. The list stays in this browser for the day and refreshes after midnight. You can change the plan at any time without losing marks.</p>
+ <p>To follow a course calendar, choose <a href="/guided/plan#school">My curriculum</a> and set a start date. With no calendar, the first unfinished course is suggested. You can still open any course from the <a href="/courses">Academy</a>.</p>
  <h2>Where should I begin?</h2><p>Choose any <a href="/courses">book of the Bible</a> or <a href="/seminars">seminar</a>. Every chapter and lesson is open. Read the passage in full, record the verse that best supports your answer and explain why. You can switch subjects at any time. The notebook records your book studies and seminar lessons separately.</p>
  <h2>Can I study the whole Bible a little each day?</h2><p>Open <a href="/guided/plan">your daily reading</a>. Choose one year, two years or one chapter a day. Read the chapter and answer its question. A walkthrough counts too. If you started in the Bible reader, the link at the end of each chapter takes you straight to its daily question. Each finished reading gets a date in this browser. When the last reading is done, the day is complete. If you miss a day, your next reading waits for you. You can change pace, work ahead or revisit any chapter.</p>
  <h2>Can I study without a connection?</h2><p>Open <a href="/guided/plan#schedule">My schedule</a>, choose the days you want and download the week. Open the saved file in a browser. Read each chapter, try its question and use the verse hint or the two related passages. Your choices last while the file stays open. Choose “Print only the question sheet” to keep a paper record. When you’re back online, use “Check your answer online” and answer there to record the chapter. The completion date is the day you finish the online question.</p>
@@ -316,6 +357,7 @@ function about(done,help){
  <p>When two readers disagree, try putting the strongest case for each in your notebook. Which words does each reader linger over? What does each find difficult to explain? The reading checks ask you to understand an argument. Your convictions are your own.</p>
  <p>Anyone may study here, free of charge. There are no enrolment forms, deadlines or degrees. The <a href="/library">library</a> is open from your first visit. Historical books and older lectures speak for their authors.</p><a class="primary" href="/courses">Course of study</a>
  <section id="art" class="unit"><h2>Art in the school</h2>
+ <p>The Academy opens with Rembrandt van Rijn’s <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Scholar_at_his_Study_-_Google_Art_Project.jpg"><i>Scholar at his Study</i></a> (1634), National Gallery Prague. Public domain image via Google Art Project and Wikimedia Commons.</p>
  <p>Frederic Edwin Church painted <a href="https://commons.wikimedia.org/wiki/File:Church_Frederick_Edwin_Jerusalem_from_the_Mount_of_Olives.jpg"><i>Jerusalem from the Mount of Olives</i></a> in 1870. A band of sunlight picks out the city in the distance. The original belongs to the Nelson-Atkins Museum of Art.</p>
  <p>The home page introduces Genesis with a detail of Thomas Cole’s <a href="https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Garden_of_Eden_-_1828.jpg"><i>The Garden of Eden</i></a> (1828), in the Amon Carter Museum of American Art. </p>
  <p>The library shows Jan Davidsz. de Heem’s <a href="https://commons.wikimedia.org/wiki/File:Jan_Davidsz_de_Heem_-_Books_and_Pamplets_-_1628.jpg"><i>Books and Pamphlets</i></a> (1628). The Bible opens with Vincent van Gogh’s <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Stillleben_mit_Bibel.jpeg"><i>Still Life with Bible</i></a> (1885). Follow each title to see the entire painting.</p>
@@ -359,7 +401,7 @@ export async function school(request,asset,store,bookAsset=asset){
   return reply({ok:true,why:l.why,pass:updated.pass,done:updated.done},200,updated.pass);
  }
  if(!['GET','HEAD'].includes(request.method))return null;
- if(url.searchParams.get('reader')==='passages'&&/^\/(?:bible|bibliography)\//.test(path))return readingPassages(path,asset,bookAsset,gb);
+ if(url.searchParams.get('reader')==='passages'&&/^\/(?:bible|bibliography)\//.test(path))return readingPassages(path,asset,bookAsset,gb,url.searchParams);
  if(path.startsWith('/listening/'))return audioPage(path,gb,asset,request.method);
  if(path.startsWith('/teaching/'))return teachingCopy(path,asset,gb,request.method);
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);
@@ -372,7 +414,9 @@ export async function school(request,asset,store,bookAsset=asset){
  const v=path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   const refs=!gb&&(v.cls?.startsWith('nt')||v.guest||v.section==='Courses'&&v.body.includes('data-writing="'));
-  html=page(v.section,v.title,v.body+(refs?citationTray:''),done,v.cls);
+  const back=/^\/(?:guided\/(?:plan\/)?\d+|new-testament\/[a-z0-9-]+\/\d+\/[1-5]|topics\/[a-z0-9-]+\/(?:\d+|exam|paper))$/.test(path)?
+    '<p class="return-day"><a href="/my-study#daybook">Return to today’s study</a></p>':'';
+  html=page(v.section,v.title,v.body+back+(refs?citationTray:''),done,v.cls);
  }
  else if(path==='/seminars')html=seminars(marks);
  else if(path==='/library'&&!['catalogue','q','subject','offset'].some(k=>url.searchParams.has(k)))html=library(done);

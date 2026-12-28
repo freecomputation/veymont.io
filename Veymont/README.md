@@ -2,9 +2,15 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## My Study
+
+Open /my-study and select Choose my study plan. Pick a reading track, a time allowance, a level of study, and a subject. The daily list uses the marks already kept by readings and examinations. The plan refreshes on the next local day. The current list and its settings are specific to this browser. Export your notebook separately to preserve your work.
+
 ## Verse commentary
 
 In the [Bible](https://veymont.io/bible), a gold diamond marks each chapter with individual commentary. Open the small book beside a verse or choose Verse commentary at the top of the chapter. On a wide page the entry sits beside the KJV. On a phone it opens below the verse. Select a reference to check its context. The matching daily reading also includes the same entry. Commentary and personal notes are separate. The New Testament school lists the chapters available in this edition and counts only complete chapters.
+
+For Galatians, the optional Martin Luther commentary uses the installed Project Gutenberg edition 1549, translated by Theodore Graebner. This historical work has its own paragraph references. A private copy of that book must be installed to read it alongside the KJV.
 
 The editable entries are in curriculum/exposition by book and chapter. The first element of each verse row is the heading, followed by its paragraphs. The numbered KJV text stays in the separate Bible source.
 

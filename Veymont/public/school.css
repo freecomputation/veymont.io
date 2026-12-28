@@ -1833,3 +1833,121 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
  .vm .reading-hall .stack summary{font-size:1.24rem;gap:.53rem;padding:1rem .15rem}
  .vm .reading-hall .stack summary small{font-size:.92rem}
 }
+
+/* Six destinations, shared by the school, the desk and the account pages. */
+@media screen {
+ .vm-head .vm-wrap{width:min(94%,1230px);gap:1rem}
+ .vm-head nav{gap:clamp(1rem,2vw,2rem);font-size:1.1rem}
+ .vm-head nav a{line-height:1.4;padding:.68rem 0}
+ .vm-head .vm-book{min-height:44px;justify-content:center}
+ .vm-head .vm-brand:focus-visible,.vm-head .vm-book:focus-visible,.vm-foot a:focus-visible{outline:2px solid #ffe5aa;outline-offset:3px}
+ .vm-foot .vm-wrap.vm-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:1.5rem 5%;padding:2.25rem 0 2.75rem}
+ .vm-directory strong{display:block;padding-bottom:.6rem;margin-bottom:.5rem;border-bottom:1px solid #c7985e70;color:#f4cf8e;font:normal 1.25rem Veymont,Georgia,serif}
+ .vm-directory a{display:block;padding:.26rem 0;width:fit-content;line-height:1.42;text-wrap:pretty}
+ .vm .home-columns .resource{padding-block:1.05rem}
+ .vm .frontis.academy-plate{background:linear-gradient(90deg,#21150e 22%,#21150ede 40%,#21150e00 73%),url('/scholar.jpg') right 32%/66% auto no-repeat,#21150e;min-height:15rem}
+ .vm .academy-plate a{color:#f6dfb7;font-style:italic;font-size:1rem}
+ .vm .academy-ways,.vm .academy-related{display:flex;flex-wrap:wrap;gap:0 1.6rem;font-size:1.06rem}
+ .vm .academy-ways{padding:.5rem 0;border-bottom:3px double #ac9a78;margin-bottom:2rem}
+ .vm .academy-ways a,.vm .academy-related a{padding:.6rem 0}
+ .vm .academy-departments{margin:3rem 0 2rem}
+ .vm .academy-departments>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.2rem}
+ .vm .academy-departments>div>a{display:block;min-width:0;padding:1.2rem 0;border-bottom:1px solid #c7b28f;font:700 1.55rem/1.2 Veymont,Georgia,serif;text-decoration:none;text-wrap:balance}
+ .vm .academy-departments>div>a:hover{text-decoration:underline}
+ .vm .academy-departments small{display:block;margin-top:.4rem;font-size:1.05rem;text-wrap:pretty}
+ .vm .academy-related{margin-top:.7rem}
+ .vm .shelves.vm-shelves{display:grid;gap:.5rem 2.2rem;align-items:start}
+ .vm-shelves details{border-bottom:1px solid #baaa89;min-width:0}
+ .vm .vm-shelves summary{cursor:pointer;padding:1rem 0;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;font:700 1.45rem/1.15 Veymont,Georgia,serif;color:#613820}
+ .vm-shelves summary::-webkit-details-marker{display:none}
+ .vm-shelves summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 .4rem .25rem 0;width:.5rem;height:.5rem;flex-shrink:0}
+ .vm-shelves details[open] summary:after{transform:rotate(225deg);margin-bottom:-.25rem}
+ .vm-shelves details a:last-child{border:none;padding-bottom:1.2rem}
+ .vm .course-index :is(section,h2,div)[id]{scroll-margin-top:1.4rem}
+ .vm .course-index .actions,.vm .home-extra,.vm .study-shortcuts{row-gap:.8rem}
+ .vm h1,.vm h2,.vm h3,.vm summary,.vm .lead{overflow-wrap:break-word}
+ .vm .vm-directory a,.vm-head a,.vm button,.vm summary{touch-action:manipulation}
+}
+@media screen and (max-width:1160px){
+ .vm-head .vm-wrap{flex-wrap:wrap;padding:1rem 0 .65rem;gap:.4rem;width:90%}
+ .vm-head nav{order:3;width:100%;justify-content:space-between;gap:.5rem;font-size:1.08rem}
+ .vm-head .vm-brand{font-size:1.8rem}
+ .vm-head .vm-brand img{width:42px}
+}
+@media screen and (max-width:810px){
+ .vm-foot .vm-wrap.vm-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vm-directory a{padding-block:.6rem}
+ .vm .shelves.vm-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vm .academy-ways,.vm .academy-related{gap:0 1rem}
+}
+@media screen and (max-width:700px){
+ .vm-head .vm-wrap{max-width:100%;width:94%;padding:.7rem 0 .55rem;gap:.5rem 0}
+ .vm-head nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;text-align:center;gap:0;border-top:1px solid #be9a5c60;font-size:1rem}
+ .vm-head nav a{min-height:44px;display:grid;place-items:center;white-space:normal;padding:.5rem .1rem}
+ .vm-head nav a[aria-current=page]{background:#ffe3a40c}
+ .vm-head .vm-brand{font-size:1.4rem;gap:.35rem}
+ .vm-head .vm-brand img{width:36px}
+ .vm-head .vm-book{padding:.5rem;font-size:.96rem}
+ .vm .shelves.vm-shelves,.vm .academy-departments>div{grid-template-columns:1fr;gap:0}
+ .vm .academy-departments{margin-top:2rem}
+ .vm .frontis.academy-plate{min-height:13rem;background-size:cover,82% auto;background-position:center,right 25%}
+ .vm .frontis.academy-plate>div{isolation:isolate;text-shadow:0 1px 5px #150e08}
+ .vm .academy-ways,.vm .academy-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:1rem;line-height:1.45}
+ .vm .academy-ways a,.vm .academy-related a{display:flex;align-items:center;min-height:44px}
+ .vm input:not([type=checkbox],[type=radio]),.vm select,.vm textarea{font-size:max(16px,1rem)}
+ .vm .home-columns .resource{padding:.85rem 0}
+}
+@media screen and (max-width:390px){
+ .vm-head nav{font-size:.95rem}
+ .vm-head .vm-brand{font-size:1.2rem;letter-spacing:.04em}
+ .vm-head .vm-book svg{display:none}
+ .vm-head .vm-brand img{width:32px}
+ .vm-directory strong{font-size:1.1rem}
+}
+@media print{.vm-shelves details>*{display:block}.vm .academy-plate a,.vm .academy-ways{display:none}}
+
+/* My Study reads the same chapter, lesson and examination marks as the transcript. */
+.vm #daybook{margin:1.7rem 0 1rem;border-block:3px double #a99369;padding:1.55rem 0 1rem}
+.vm #daybook>header{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.vm #today-date{color:#80381e;margin:0 0 .35rem;font-size:.875rem;letter-spacing:.12em}
+.vm #today-heading{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:.3rem}
+.vm #today-total{color:#6c5036;margin:.4rem 0 1rem}
+.vm #today-list{padding:0;margin:0;list-style:none;counter-reset:study}
+.vm #today-list li{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;border-top:1px solid #c6af876e;padding:1rem .35rem;counter-increment:study}
+.vm #today-list li:before{content:counter(study,upper-roman);color:#88522b;font:italic 1.1rem Georgia,serif;min-width:1.8rem;text-align:center}
+.vm #today-list a{display:block;font:700 1.5rem/1.2 Veymont,Georgia,serif;text-decoration:none;color:#422516}
+.vm #today-list a:hover{text-decoration:underline}
+.vm #today-list small{display:block;color:#795337;margin-bottom:.15rem;font-size:1rem}
+.vm #today-list li>span{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.vm #today-list .finished>span,.vm #today-list .finished:before{color:#375b37}
+.vm #today-list .finished:before{content:'✓';font-style:normal}
+.vm .today-actions{display:flex;align-items:center;gap:.75rem 1.5rem;flex-wrap:wrap;margin:1rem 0}
+.vm #today-settings{margin-top:1.25rem;border-top:1px solid #c5b28f}
+.vm #today-settings summary,.vm #ms-plans>summary{padding:.8rem 0;color:#73351f;cursor:pointer;min-height:44px;font-size:1.1rem}
+.vm #today-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.6rem;padding:.9rem 0}
+.vm #today-form label{display:grid;gap:.45rem;color:#562a17;font-weight:bold}
+.vm #today-form select{width:100%;max-width:100%;padding:.65rem .75rem;border:1px solid #a89270;color:#352619;background:#fffbf0;font:1.08rem/1.45 Georgia,serif;min-height:46px;border-radius:2px}
+.vm #today-form>div,.vm #today-form p{grid-column:1/-1;margin:0}
+.vm #today-reset{border:none;text-decoration:underline;text-underline-offset:.22em;background:transparent;color:#813e2a;min-height:44px;padding:.55rem}
+.vm #today-notice:empty{display:none}
+.vm #ms-plans{margin-bottom:1.5rem}
+.vm #ms-plans>summary{font-size:1.35rem}
+.vm .my-study #sync-panel{margin:1rem 0}
+@media screen and (max-width:650px){
+ .vm #today-form{grid-template-columns:minmax(0,1fr)}
+ .vm #today-list li{gap:.6rem;padding:.95rem 0}
+ .vm #today-list li:before{min-width:1rem;font-size:.95rem}
+ .vm #today-list a{font-size:1.28rem;overflow-wrap:anywhere}
+ .vm #today-list li>span{font-size:.94rem}
+ .vm #daybook>header>a{display:none}
+ .vm #today-go{width:100%}
+ .vm .today-actions{justify-content:space-around;gap:.45rem;font-size:1rem}
+ .vm .today-actions a{padding-block:.75rem}
+ .vm .my-study{padding-top:1.2rem}
+ .vm #daybook{margin-top:1.25rem;padding-top:1.15rem}
+}
+@media print{.vm #today-settings,.vm .today-actions,.vm #daybook>header>a{display:none}}
+
+.vm .return-day{padding-top:1.15rem;margin:2rem 0;border-top:3px double #b7a782;text-align:center}
+.vm .return-day a{display:inline-block;padding:.75rem}
+@media print{.vm .return-day{display:none}}

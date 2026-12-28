@@ -56,7 +56,7 @@ function home(marks){
  return result('School of Scripture',`<section class="hall"><div class="vm-wrap">
  <p class="eyebrow">Genesis to Revelation</p><h1>School <em>of</em><br>Scripture</h1>
  <p class="lead">Study the King James Bible in its entirety, with a free course for every book and a lesson for every chapter.</p>
- <div class="actions"><a id="home-study" class="primary" href="${mark}">${openBook}${cta}</a><a class="ghost" href="/guided/plan" id="daily-home">Today’s reading</a><a href="/courses" class="all-home">All courses</a></div>
+ <div class="actions"><a id="home-study" class="primary" href="${mark}">${openBook}${cta}</a><a class="ghost" href="/my-study" id="daily-home">Today’s study</a><a href="/courses" class="all-home">All courses</a></div>
  </div><p class="plate"><a href="/about#art">Jerusalem from the Mount of Olives, 1870</a></p></section>
  <div class="vm-wrap home-columns"><section>
  <h2 class="section-title">${d?(done?'Your studies':'Next in order'):'Start here'}</h2>
@@ -68,9 +68,9 @@ function home(marks){
  ${link(slug(g),'Course outline','textlink')}</div></article>
  <p class="guided-start"><a href="/new-testament">School of New Testament Studies</a><span>Study every verse from Matthew to Revelation, with a dedicated course in Paul’s letters.</span></p>
  <p class="guided-start"><a href="/guided">Guided Study</a><span>Follow the daily Bible plan or choose a short lesson with a little help along the way.</span></p></section>
- <aside><h2 class="section-title">Study resources</h2>
+ <aside><h2 class="section-title">Around the school</h2>
  <a class="resource" href="/my-study">${icon('M3 15 16 4l13 11M6 13v15h20V13M12 28V17h8v11')}<span>My Study<small>Resume your reading and see your progress</small></span></a>
- ${[['/bible','Holy Bible','Read the KJV',openBook],['/institute','Historical Research Institute','Manuscripts, church history and maps',shelf],['/watch/hall','Interactive Lecture Hall','Maps, historical sources and Scripture',shelf],['/watch/pulpit','Sermon library','Explore sermons by passage or topic',openBook],['/sermons','Sermon preparation','Gather notes and prepare a handout',icon('M6 26h20M11 26l2-13m8 13-2-13M5 5h22l2 8H3zM16 5v8')],['/library','Library','Historical works and reference books',shelf],['/desk-tools','Study Desk','Search for words and phrases',pen]].map(([u,t,s,i])=>`<a class="resource" href="${u}">${i}<span>${t}<small>${s}</small></span></a>`).join('')}</aside></div>
+ ${[['/bible','Holy Bible','Read the KJV',openBook],['/courses','Academy','Book courses, languages and seminary',badge],['/library','Library','Historical works and reference books',shelf],['/desk-tools','Study Desk','Search for words and phrases',pen]].map(([u,t,s,i])=>`<a class="resource" href="${u}">${i}<span>${t}<small>${s}</small></span></a>`).join('')}</aside></div>
  <section class="vm-wrap home-extra"><div><h2>Questions of faith</h2><p>Read the promises in John alongside the warnings in Hebrews. Then make the strongest case you can for each reading.</p></div><div>${link('/questions/security','Can a believer fall away?')}${link('/questions/calling','Who can come to Christ?')}${link('/questions','All seven tutorials')}${link('/topics','Topical courses')}</div></section>`,'home','Home')
 }
 function catalogue(marks){
@@ -78,16 +78,20 @@ function catalogue(marks){
  const d=marks.done;
  const groups=groupNames.map(([heading,a,z])=>`${a===0||a===39?`<h2 id="${a?'new':'old'}" class="part">${a?'New':'Old'} Testament</h2>`:''}
   <section class="collection"><h3>${heading}</h3><div>${guides.slice(a,z).map(x=>`<a href="${slug(x)}" class="bookrow ${x===g?'current':''}"><span class="no">${roman(x.number)}</span><span>${x.name}<small>${safe(x.theme)}</small></span><span class="bookstatus">${status(x,marks)}</span></a>`).join('')}</div></section>`).join('');
- return result('Courses',`<p class="eyebrow">66 books &nbsp; · &nbsp; 1,189 chapters</p><h1>Course of study</h1>
- <p class="lead">Choose any book and chapter, or follow the readings from Genesis to Revelation. Each study and final paper is open from the start.</p>
+ return result('Courses',`<header class="frontis academy-plate"><div><p class="eyebrow">66 books &nbsp; · &nbsp; 1,189 chapters</p><h1>Academy</h1><a href="/about#art">Rembrandt, 1634</a></div></header>
+ <nav class="academy-ways" aria-label="Find a course"><a href="#book-courses">Book courses</a><a href="#schools">Schools &amp; subjects</a><a href="#subjects">Passage index</a><a href="/guided">Guided Study</a></nav>
+ <h2 id="book-courses">Course of study</h2><p>Begin with any book or chapter. All studies and final papers are open from the start.</p>
  ${resumeLink}
  <form id="course-picker" class="course-picker" hidden><label>Book<select id="course-book">${guides.map(x=>'<option value="'+x.id+'" data-count="'+x.chapters+'">'+x.name+'</option>').join('')}</select></label><label>Chapter<select id="course-chapter"></select></label><button class="primary">Open study</button></form>
  <div class="actions">${link(d?url:slug(g),d?'In order · '+title:'Begin Genesis','primary')}${link('#old','Old Testament')}${link('#new','New Testament')}${link('#subjects','By subject')}${link('/close-reading','Close readings')}${link('/guided','Guided Study')}</div>
- <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p>Study all 27 books in six divisions. Follow a five-year plan or begin with <a href="/new-testament/pauline">Pauline studies</a> and <a href="/new-testament/doctrine">advanced doctrine</a>.</p></section>
- <section class="term-resume"><h2><a href="/institute">Historical Research Institute</a></h2><p>Follow church history through letters, councils and early printed books. Trace journeys on the map and write a paper from the evidence.</p></section>
- <section class="term-resume"><h2><a href="/languages">School of Biblical Languages</a></h2><p>Learn to read Biblical Hebrew, New Testament Greek and Biblical Aramaic alongside the KJV. Start with the letters and work through a passage one word at a time.</p></section>
- <section class="term-resume"><h2><a href="/seminary">Pastoral Seminary</a></h2><p>Work through six courses in preaching, doctrine, pastoral care, church order, teaching and ministry research. Each includes an examination, a research paper and a written practicum.</p></section>
- <section class="three electives"><article><h3><a href="/topics#subjects">Academic subjects</a></h3><p>Study one of eleven subjects in sixteen lessons or choose a <a href="/topics#themes">short Bible theme</a>.</p></article><article><h3><a href="/seminars">Seminars</a></h3><p>Work through 36 short lessons on interpretation and theology.</p></article><article><h3><a href="/questions">Questions of faith</a></h3><p>Consider two readings of a disputed passage and defend your conclusion.</p></article></section>
+ <div id="schools" class="academy-departments"><h2 class="section-title">Schools and subjects</h2><div>
+ <a href="/new-testament">School of New Testament Studies<small>Study all 27 books, verse by verse.</small></a>
+ <a href="/topics#subjects">Academic subjects<small>Eleven subjects with examinations and papers.</small></a>
+ <a href="/institute">Historical Research Institute<small>Read manuscripts, letters and early editions.</small></a>
+ <a href="/languages">School of Biblical Languages<small>Hebrew, Greek and Aramaic with the KJV.</small></a>
+ <a href="/seminary">Pastoral Seminary<small>Practise preaching, teaching and pastoral care.</small></a>
+ <a href="/seminars">Seminars<small>Short lessons in interpretation and theology.</small></a>
+ </div><p class="academy-related"><a href="/new-testament/pauline">Pauline studies</a><a href="/new-testament/doctrine">Advanced doctrine</a><a href="/topics#themes">Short Bible themes</a><a href="/questions">Questions of faith</a></p></div>
  ${groups}${subjects}<p>${link('/study?archive=1','Earlier coursework and account records')}</p>`,'medium course-index')
 }
 function bookCourse(g,marks){

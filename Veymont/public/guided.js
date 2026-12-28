@@ -475,8 +475,7 @@ ${table(['Reading date','Chapters'],days)}</main>
   const s=read(),o=plan.overview(s),g=o.active;
   today=o.today;
   if(home){
-   if(enrolled()){target(home,'Today’s study',root+'#school');return}
-   target(home,o.complete?'Bible plan complete':o.last?'Today complete':'Today’s reading',o.last||o.complete?root:base+g.next);
+   target(home,'Today’s study','/my-study');
    return;
   }
   if(record){history(s,o);return}

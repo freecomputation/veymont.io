@@ -107,16 +107,17 @@ export function bookList(){
  <nav aria-label="Go to a testament" class="f-jump"><a href="#old">Old Testament</a><a href="#new">New Testament</a></nav>
  <div class="testaments">${division(0,39)}${division(39,66)}</div>`;
 }
+export const annotatedChapters={...testament.oldNotes,...testament.notes};
 export function chapterGrid(b,current=0){
  const id=atlas(b);
- return `<nav class="chapters" aria-label="Chapters">${Array.from({length:books[b].chapters},(_,i)=>`<a href="/bible/${id}/${i+1}"${current===i+1?' aria-current="page"':''}${testament.notes[id+'/'+(i+1)]?' class="f-annotated" title="Includes verse commentary"':''}>${i+1}</a>`).join('')}</nav>`;
+ return `<nav class="chapters" aria-label="Chapters">${Array.from({length:books[b].chapters},(_,i)=>`<a href="/bible/${id}/${i+1}"${current===i+1?' aria-current="page"':''}${annotatedChapters[id+'/'+(i+1)]?' class="f-annotated" title="Includes verse commentary"':''}>${i+1}</a>`).join('')}</nav>`;
 }
 export function bookOpening(b){
  const {id,name,chapters}=books[b];
- const notes=Array.from({length:chapters},(_,i)=>testament.notes[id+'/'+(i+1)]||0);
+ const notes=Array.from({length:chapters},(_,i)=>annotatedChapters[id+'/'+(i+1)]||0);
  const count=notes.reduce((a,v)=>a+v,0);
  const total=guides[b].studies.reduce((a,s)=>a+s.length,0);
- return `<nav class="f-breadcrumb"><a href="/bible">‹ All books</a><a href="/courses/${id}">Study this book ›</a></nav>
+ return `<nav class="f-breadcrumb"><a href="/bible">All books</a><a href="/courses/${id}">Study this book</a></nav>
  <section class="f-book"><header>${heading(b)}<h1>${name}</h1>${ornament()}<p>${chapters} chapter${chapters===1?'':'s'} &nbsp; · &nbsp; ${total.toLocaleString('en-US')} verses</p></header>
  <a class="primary" href="/bible/${id}/1">Begin reading</a>
  <h2>Choose a chapter</h2>${chapterGrid(b)}
@@ -124,13 +125,13 @@ export function bookOpening(b){
  ${b>=39?`<a class="f-course" href="/new-testament/${id}">${name} &nbsp; · &nbsp; School of New Testament Studies</a>`:''}</section>`;
 }
 export function chapterCrown(b,k,title,prev,next){
- const jump=(to,dir)=>to?`<a aria-label="${dir} chapter" href="/bible/${to}">${dir==='Previous'?'‹':'›'}</a>`:'<span></span>';
+ const jump=(to,dir)=>to?`<a aria-label="${dir} chapter" href="/bible/${to}"><span aria-hidden="true" class="f-turn-page"></span></a>`:'<span></span>';
  return `<header class="chapter-title">${jump(prev,'Previous')}<div><p class="eyebrow">King James Version</p><h1 id="chapter">${title}</h1>${ornament()}</div>${jump(next,'Next')}</header>`;
 }
 export function stacks(){
  const count=shelves.reduce((n,s)=>n+s[2].length,0);
  return `${plate('books','Historical collection','The Library','Commentaries, sermons and works of devotion')}
- <nav class="folio-tabs stacks-nav" aria-label="Library shortcuts"><a href="/bibliography">Search the full library</a><a href="/bibliography#saved">My shelves</a><a href="#volumes">Selected volumes</a><a href="#tools">Reference desk</a></nav>
+ <nav class="folio-tabs stacks-nav" aria-label="Library shortcuts"><a href="/bibliography">Search the full library</a><a href="/bibliography#saved">My shelves</a><a href="#volumes">Selected volumes</a><a href="/watch">Watch</a><a href="/watch/pulpit">Sermons</a><a href="#tools">Reference desk</a></nav>
  <section class="reading-cases" aria-labelledby="open-volume"><h2 class="section-title" id="open-volume">Scripture and commentary</h2>
  <div class="reading-options">
  <article><small>King James Version</small><h3><a href="/bible">The Holy Bible</a></h3><p>Choose a chapter. Open the book beside a verse to read a study or switch commentaries.</p></article>
