@@ -36,7 +36,7 @@ assert.equal(verses,31102)
 assert.equal(new Set([...passes,...milestones]).size,1291)
 const routes=['/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
-  '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
+  '/my-study','/my-stats','/notebook','/watch','/watch/ga-riplinger','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
   '/lesson/1','/lesson/36','/about','/help','/questions','/questions/sources','/questions/security','/questions/faith/guide','/privacy','/preserve','/standards',
   '/desk-tools',...films.map(f=>'/watch/'+f.slug)]
@@ -50,6 +50,11 @@ for (const route of routes) {
   if (route==='/new-testament/matthew/1/1') assert.match(html,/class="nt-exposition"/)
   if (route==='/bible/genesis/1') assert.match(html,/In the beginning God created/)
   if (route==='/my-stats') assert.match(html,/id="transcript"/)
+  if (route==='/watch/ga-riplinger') {
+    assert.match(html,/New Age Bible Versions/)
+    assert.doesNotMatch(html,/youtube|guest-load|data-video/)
+    assert.equal((html.match(/href="https:\/\/avpublications.com\/wp-content\//g)||[]).length,4)
+  }
   if (route.startsWith('/watch/')) assert.equal(html.includes('<video '),!!films.find(f=>f.slug===route.slice(7))?.silent)
 }
 const files=read('static.json')

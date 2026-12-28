@@ -1,3 +1,4 @@
+import {riplingerGuide} from './riplinger.mjs'
 import {films,lectures} from '../.local/data.mjs'
 import {directoryPage,watchRows,historyRows,companions} from './hall.mjs';
 import {lecturePage} from './lectures.mjs'
@@ -13,8 +14,10 @@ export function watchBeside(key) {
 export function theatre(path,gb=false) {
   const view=(title,body,cls='medium theatre')=>({title,body,cls,section:'Watch'})
   const rows=(items,label)=>items.map(f=>`<a class="screen-row" href="/watch/${f.slug}"><span>${esc(f.title)}<small>${esc(f.ref)}</small></span><span>${label}</span></a>`).join('')
+  if(path==='/watch/ga-riplinger') return view('G. A. Riplinger · New Age Bible Versions',`<p class="crumb"><a href="/library">Library</a> · Independent edition</p><h1>G. A. Riplinger</h1>${riplingerGuide(gb,true)}`)
   if(path==='/watch') return view('Watch',`<h1>Watch</h1><p><a href="/watch/hall">Interactive Lecture Hall</a> · <a href="/watch/pulpit">Sermon library</a></p>
     <p>Keep the passage open as you watch. Each silent film includes a reading copy below the player.</p>
+    <p><a href="/watch/ga-riplinger#study">G. A. Riplinger · New Age Bible Versions study guide</a></p>
     <h2 class="part" id="films">Silent films</h2>${rows(films.filter(f=>f.silent),'Watch')}
     <h2 class="part" id="lectures">Illustrated lectures</h2>${historyRows()}${rows(lectures.lessons,'Explore')}${watchRows()}
     <h2 class="part">More short studies</h2>${rows(films.filter(f=>!f.silent),'Read')}`)
