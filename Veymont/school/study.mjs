@@ -61,7 +61,7 @@ export function myStudy(gb=false){
  <div><button class="primary" type="submit">Save plan</button> <button type="button" id="today-reset">Use default plan</button></div></form>
  </details><p role="status" class="small" id="today-notice"></p>
  </section>
- <section class="term-resume fm-study"><h2><a href="/curriculum">Four-year curriculum</a></h2><p data-four-next>Twelve terms of Bible reading, writing and examinations.</p><a id="fm-start" href="/curriculum/1/1">Begin Year 1</a> &nbsp; · &nbsp; <a href="/curriculum/record">My four-year record</a></section>
+ <section class="term-resume fm-study"><h2><a href="/curriculum">Independent diplomas</a></h2><p>Follow three levels, beginning with the four-year curriculum. All exams are open-book.</p><a data-ia-next href="/curriculum/1/1">Begin Year 1</a> &nbsp; · &nbsp; <a href="/curriculum/awards">My diplomas</a></section>
  <div id="ms-other"><details id="ms-plans" open><summary>Other reading plans</summary>
  ${dailyCard()}
  <section class="term-resume"><h2><a href="/new-testament">School of New Testament Studies</a></h2><p data-nt-report>Five days a week, from Matthew to Revelation.</p><a href="/new-testament/plan">See my plan</a></section>

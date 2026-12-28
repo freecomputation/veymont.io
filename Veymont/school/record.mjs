@@ -98,7 +98,7 @@ export function recordPage(progress){
  ${meter('Chapter studies','/courses','chapters',chapters,1189)}
  ${meter('Final papers','/courses','papers',papers,guides.length)}
  ${meter('Seminar lessons','/seminars','seminars',0,36)}
- <div id="term-record"><a href="/curriculum/record">Four-year record and examinations</a> <a href="/topics#subjects">Academic subjects</a><p class="small" id="term-tally"></p><a href="/seminary">Pastoral Seminary</a><p class="small" id="sem-tally"></p><a href="/languages">Biblical languages</a><p class="small" id="lang-tally"></p></div>
+ <div id="term-record"><a href="/curriculum/awards">My independent diplomas</a> <a href="/curriculum/record">Four-year record and examinations</a> <a href="/topics#subjects">Academic subjects</a><p class="small" id="term-tally"></p><a href="/seminary">Pastoral Seminary</a><p class="small" id="sem-tally"></p><a href="/languages">Biblical languages</a><p class="small" id="lang-tally"></p></div>
  <p class="small">Chapter studies, papers and seminars count the work you marked complete. Guided lessons count after the third question.</p></section>
  <section><h2>Last seven days</h2><div id="rec-weekdays"></div>
  <p id="rec-change" class="small"></p></section></div>

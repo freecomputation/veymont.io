@@ -13,7 +13,7 @@ function excerpt(value){
  return end>82?line.slice(0,end+1):line.slice(0,161).replace(/\s+\S*$/,'').replace(/[,:;–]$/,'')+'…';
 }
 const indexes={
- '/curriculum':['Four-year Bible curriculum','Read the King James Bible in twelve terms. Explore the weekly studies, written projects and examinations for all four years.'],
+ '/curriculum':['Independent KJV Bible curriculum','Study twelve terms, six advanced seminars and independent research. Earn three nondegree diplomas with open-book examinations.'],
  '/offline':['Offline shelf','Open saved Veymont studies on this device.'],
  '/new-testament':['School of New Testament Studies | Free KJV courses','Study all 27 books and 7,957 verses through six divisions, including Pauline studies, fourteen doctrine seminars and a five-year plan.'],
  '/preserve':['Download the free KJV Bible school for offline study','Save Veymont’s Bible courses and study tools. Follow the recovery guide to collect the KJV and books separately and restore the school without an account or key.'],
@@ -48,7 +48,7 @@ const art={
  scripture:['folio.jpg','Still Life with Bible by Vincent van Gogh',740,626],
  books:['books.jpg','Books and Pamphlets by Jan Davidsz. de Heem',740,576]
 };
-export const privateStudy=path=>/^\/curriculum\/(?:[1-4]\/exam|final|record)$/.test(path)||path==='/offline'||/^\/new-testament\/[a-z0-9-]+\/paper$/.test(path)||path==='/institute/desk'||/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
+export const privateStudy=path=>/^\/curriculum\/(?:check\/|awards$)/.test(path)||/^\/curriculum\/(?:[1-4]\/exam|final|record)$/.test(path)||path==='/offline'||/^\/new-testament\/[a-z0-9-]+\/paper$/.test(path)||path==='/institute/desk'||/^\/seminary\/[a-z-]+\/(?:practice|paper)$/.test(path)||path==='/writing'||path.startsWith('/bibliography/read/')||path.startsWith('/guided/plan/')||['/notebook','/sermons','/my-study','/my-stats'].includes(path)||/^\/(?:courses|topics)\/[^/]+\/paper$|^\/close-reading\/[^/]+\/\d+\/4$/.test(path);
 export function metadata(path,publicTitle='',summary='',hide=false){
  const [,section,id,n,k]=path.split('/'),book=guides.find(x=>x.id===id);
  let [title,description]=indexes[path]||[publicTitle,summary];
@@ -130,7 +130,7 @@ export function metadata(path,publicTitle='',summary='',hide=false){
   if(id.startsWith('sermon-'))entity='Article';
  }
  if(section==='curriculum'){
-  if(n)add('Year '+id,root+'/'+id);
+  if(n&&/^[1-4]$/.test(id))add('Year '+id,root+'/'+id);
   if(id)entity='Course';else collection=true;
  }
  if(section==='new-testament'){

@@ -164,3 +164,11 @@ Before serving publicly, enforce the territorial rights in the source notices, i
 ## School of Biblical Languages
 
 Open /languages to study Biblical Hebrew, New Testament Greek and Biblical Aramaic. All 36 lessons, their passage exercises, quizzes and course reviews are in the copy. The KJV comes from the local setup. Lesson marks stay in this browser. The selections in curriculum/languageCourses.json include unaccented Robinson Textus Receptus word forms (https://github.com/byztxt/greektext-textus-receptus) and Westminster Leningrad Codex forms with morphology from the Open Scriptures Hebrew Bible (https://github.com/openscriptures/morphhb). OSHB morphology is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Veymont selects verses, formats the forms and codes, and adds highlights and instruction. The full online language reference desk is separate.
+
+## The three independent diplomas
+
+Open /curriculum to study the entire King James Bible, then continue to Biblical Exposition and Independent Biblical Research. All courses are open immediately. Each diploma requires the previous level and at least 90% on each of its open-book examinations. Students can restart at question one as many times as needed. Their best mark counts. Writing, publication and supervision are optional. These personal records carry no academic credit or ordination.
+
+Visit /curriculum/awards for remaining requirements, transcript printing and earned PDF diplomas. Export a private notebook backup before moving to another computer or clearing browser data. Keep backups and optional manuscripts out of the public recovery kit. The hosted Scholars’ Reading Room handles publication separately. It is never required for these diplomas.
+
+Keep school/independent.mjs, school/foundations-checks.mjs and school/higher-studies.mjs with the four-year syllabus, examinations and curriculum. The portable server marks the assessments locally. The browser runs public/awards.js and public/four-years.js.

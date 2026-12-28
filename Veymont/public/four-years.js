@@ -62,9 +62,9 @@
  const range=n=>Array.from({length:n},(_,i)=>i);
  const weeks=t=>range(12).filter(i=>state.marks['w'+((t-1)*12+i+1)]).length;
  const units=t=>range(3).filter(i=>state.marks['u'+((t-1)*3+i+1)]).length;
- const done=t=>weeks(t)===12&&units(t)===3&&state.marks['p'+t];
- const passed=y=>(state.results[y]?.best||0)*4>=length(y)*3;
- const standing=y=>range(3).every(i=>done((y-1)*3+i+1))&&state.marks['y'+y]&&passed(y);
+ const done=t=>weeks(t)===12;
+ const passed=y=>(state.results[y]?.best||0)*10>=length(y)*9;
+ const standing=y=>range(3).every(i=>done((y-1)*3+i+1))&&passed(y);
  const target=y=>base+(+y===5?'/final':'/'+y+'/exam');
  function examUrl(y){
   const open=Object.keys(state.drafts).find(id=>+id[0]===y);
@@ -79,9 +79,9 @@
     const w=(u-1)*4+j;
     if(!state.marks['w'+w])return [url+'#week-'+w,lead+'Week '+(i*4+j)];
    }
-   if(!state.marks['u'+u])return [url+'#work-u'+u,lead+'Exercise '+(i+1)];
+
   }
-  if(!state.marks['p'+t])return [url+'#work-p'+t,lead+'Term paper'];
+
  }
  function next(){
   const t=state.term;
@@ -91,17 +91,17 @@
     const pending=nextTerm((y-1)*3+i);
     if(pending)return pending;
    }
-   if(!state.marks['y'+y])return [base+'/'+y+'#work-y'+y,'Year '+y+' project'];
+
    if(!passed(y))return [examUrl(y),'Year '+y+' examination'];
   }
-  return passed(5)?[base+'/record','Review my completed record']:[examUrl(5),'Comprehensive examination'];
+  return passed(5)?[base+'/level/1','Review diploma progress']:[examUrl(5),'Comprehensive examination'];
  }
  function refresh(){
   for(const el of all('[data-mark]'))el.hidden=!state.marks[el.dataset.mark];
   for(const el of all('[data-exam-link]'))el.href=examUrl(+el.dataset.examLink);
   for(const el of all('[data-term]')){
    const t=+el.dataset.term;
-   el.textContent=done(t)?'· Complete':'· '+weeks(t)+'/12 weeks · '+units(t)+'/3 exercises · Paper '+(state.marks['p'+t]?'reviewed':'due');
+   el.textContent=done(t)?'· Complete':'· '+weeks(t)+'/12 weeks · '+units(t)+' optional exercises reviewed';
   }
   for(const el of all('[data-standing]')){
    const y=+el.dataset.standing,n=range(3).filter(i=>done((y-1)*3+i+1)).length;
@@ -113,10 +113,11 @@
   }
   const count=range(4).filter(i=>standing(i+1)).length;
   if(by('fm-standing'))by('fm-standing').textContent=count===4&&passed(5)?'Four-year course of study complete.':count+' of 4 years complete. '+(count===4?'The comprehensive examination remains.':'');
+  window.veymontFourNext=()=>!raw||locked?[base+'/1/1','Begin your studies']:next();
   if(start&&(!raw||locked)){
    start.href=base+'/1/1';start.textContent='Begin Year 1';
    const line=document.querySelector('[data-four-next]');
-   if(line)line.textContent='Twelve terms of Bible reading, writing and examinations.';
+   if(line)line.textContent='Twelve terms of Bible reading and open-book examinations.';
   }
   if(start&&raw&&!locked){
    const [url,text]=next();start.href=url;start.textContent=text;
@@ -196,6 +197,13 @@
  if(!form)return;
  const y=+form.dataset.year,f=+form.dataset.form,k=y+'-'+f;
  const fields=all('fieldset',form),submit=form.querySelector('button'),result=by('fm-result');
+ function retry(){
+  if(Object.keys(state.drafts).some(id=>id.startsWith(y+'-'))&&!window.confirm('Discard any unfinished answers to this exam and return to question one? Your scores are safe.'))return;
+  for(const id in state.drafts)if(id.startsWith(y+'-'))delete state.drafts[id];
+  if(!save())return;
+  location.assign(target(y)+'?form='+((f+1)%6)+'#fm-exam');
+ }
+ by('fm-restart').onclick=retry;
  const answers=state.drafts[k]||fields.map(()=>-1);
  function count(){by('fm-count').textContent=answers.filter(a=>a>=0).length+' of '+fields.length+' answered'}
  fields.forEach((field,n)=>{
@@ -237,9 +245,10 @@
    submit.hidden=true;result.hidden=false;
    result.replaceChildren(text('h2',r.score+' of '+r.total+' · '+(r.passed?'Passed':'Review needed')),
     text('p',saved?'Best score '+best+' of '+r.total+'. Your result was recorded in this browser.':'Your score could not be saved. Print or copy it now.'));
+   const retake=text('button','Retake from the beginning');retake.onclick=retry;
    result.append(text('a',first?'Review first missed question':'Review answers','#'+(first||'item-1')),' · ',
-    text('a','Try another paper',target(y)+'?form='+((f+1)%6)),' · ',text('a','View record',base+'/record'));
-   result.focus();
+    retake,' · ',text('a','View record',base+'/record'));
+   refresh();result.append(' · ',text('a','Diplomas',base+'/awards'));result.focus();
   }catch{
    submit.disabled=false;submit.textContent='Try marking again';fields.forEach(field=>{field.disabled=false});
    result.hidden=false;result.textContent='Marking is unavailable. Your choices are still here. Reconnect and try again.';result.focus();

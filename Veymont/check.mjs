@@ -96,10 +96,17 @@ assert.equal(clip.status,206)
 assert.equal((await clip.arrayBuffer()).byteLength,16)
 const post={method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},
   body:JSON.stringify({lesson:1,choice:courses[0].lessons[0].correct})}
-for(const path of ['/curriculum','/curriculum/4/3','/curriculum/record','/curriculum/1/exam','/curriculum/final']){
+for(const path of ['/curriculum','/curriculum/4/3','/curriculum/record','/curriculum/1/exam','/curriculum/final','/curriculum/awards','/curriculum/level/1','/curriculum/level/2','/curriculum/level/3','/curriculum/study/case-6','/curriculum/check/final-2','/curriculum/check/final-3']){
  const study=await request(path)
  assert.equal(study.status,200,path)
- assert.match(await study.text(),/four-years\.js/)
+ const markup=await study.text();assert.match(markup,/four-years\.js/);assert.match(markup,/awards\.js/)
+}
+for(const [study,total] of [['dept-1',10],['case-6',10],['seminar-2',20],['research-1',20],['final-2',30],['final-3',30]]){
+ const result=await request('/school/examination',{...post,body:JSON.stringify({study,form:2,answers:Array(total).fill(0)})})
+ assert.equal(result.status,200,study)
+ const data=await result.json()
+ assert.equal(data.review.length,total)
+ assert.equal(data.passed,data.score*10>=total*9)
 }
 const finalPaper=await request('/school/examination',{...post,body:JSON.stringify({year:5,form:5,answers:Array(24).fill(0)})})
 assert.equal(finalPaper.status,200)

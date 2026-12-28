@@ -32,6 +32,8 @@ Keep the reading server local. Never publish `.local`, Bible or library files co
 
 ## What travels with the school
 
+The [independent curriculum](https://veymont.io/curriculum) covers Biblical Studies and Ministry, Biblical Exposition and Independent Biblical Research. The three nondegree diplomas require at least 90% on each open-book examination. Retakes are unlimited. Students can complete everything on their own and download their diplomas from [their record](https://veymont.io/curriculum/awards). All writing is optional. The [Scholars’ Reading Room](https://veymont.io/reading-room) hosts papers only after separate consent and editorial review. Personal records, accounts and submissions stay out of this public edition.
+
 The independent school includes the editable curriculum for all 66 books, 1,189 chapter studies, 11 academic subjects with 176 lessons, examinations, guided study, seven debates with group guides, seminars, a pastoral writing desk with printing and downloads, a library catalogue, ten illustrated lectures, six silent films, 66 written sermons, transcripts and local progress. A [separate guide](Veymont/README.md) explains how to keep the courses, illustrations, indexes and credit lines together.
 
 Online accounts, private notes, cloud sync, editorial queues, uploads, request-only volumes, specialist collections and external recordings are separate. The maintenance folder includes sync examples. Export personal writing and progress from My Notebook and keep them private.
@@ -65,7 +67,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 567 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 156 (source `5e0e476a0f39285b326c1258e76d4353259b977d`). The SHA-256 of the separately packaged Veymont.zip is `10317da60605b23914ae6526c480275809b4cf17576a4cb89c4274322711061e`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 571 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 157 (source `e9e8d76bd06d073d4d9d664223569c89a7fb0b7a`). The SHA-256 of the separately packaged Veymont.zip is `01f643caa28901e35fcc5e0ad5b31fed53b1933b32f38660959c79ec1a6fcd03`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 
