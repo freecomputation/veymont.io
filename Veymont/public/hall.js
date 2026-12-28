@@ -2,6 +2,7 @@
 (() => {
  'use strict';
  const one=(q,p=document)=>p.querySelector(q),all=(q,p=document)=>Array.from(p.querySelectorAll(q));
+ const places=window.VeymontResume;
  const finder=one('[data-finder]');
  if(finder?.hasAttribute('data-pulpit'))pulpitSearch(finder,one,all);
  else if(finder){
@@ -41,7 +42,8 @@
     if(!row.dataset.lecture)continue;
     const link=one('[data-resume]',row);
     try{
-     const n=localStorage.getItem('veymont-lecture-'+row.dataset.lecture);
+     const key='lecture:/watch/'+row.dataset.lecture;
+     const n=places?.enabled(key)===false?null:places?.read(key)?.time??localStorage.getItem('veymont-lecture-'+row.dataset.lecture);
      link.hidden=!/^[1-6]$/.test(n);
      if(!link.hidden){link.href='/watch/'+row.dataset.lecture+'#scene-'+n;link.textContent='Resume at scene '+n}
     }catch{link.hidden=true}
@@ -162,52 +164,108 @@
  }
  // Reuse a single user-activated player across source boundaries.
  let active=null,timer,player=null;
- function stop(){
-  const old=active;active=null;clearTimeout(timer);
+ function position(clip){
+  const time=places?.read(clip.key)?.time;
+  return Number.isFinite(time)&&time>0&&time<clip.duration-.06?time:0;
+ }
+ function refreshClip(clip){
+  const time=position(clip);
+  clip.button.textContent=time?'Resume KJV · '+places.clock(time):'Listen to KJV';
+  if(clip.restart)clip.restart.hidden=!time;
+ }
+ function checkpoint(force){
+  if(!places||!active||player.seeking)return;
+  const {clip,part,start}=active,now=player.currentTime;
+  if(!Number.isFinite(now)||now<=start||now>=part.end)return;
+  const time=part.offset+(now-part.start);
+  if(time===active.saved||(!force&&time-active.saved<2))return;
+  places.save(clip.key,time,clip.duration,clip.title,{href:clip.href});
+  active.saved=time;
+ }
+ function stop(finished=false){
+  const old=active;
   if(!old)return;
+  if(!finished)checkpoint(true);
+  else if(places?.enabled(old.clip.key))places.clear(old.clip.key);
+  active=null;clearTimeout(timer);
   player.onloadedmetadata=player.ontimeupdate=player.onended=player.onerror=player.onpause=null;
-  player.pause();old.button.textContent='Listen to KJV';old.button.setAttribute('aria-pressed','false');old.status.textContent='';
+  player.pause();old.clip.button.setAttribute('aria-pressed','false');old.clip.status.textContent='';
+  refreshClip(old.clip);
  }
  function fail(s){
   if(active!==s)return;
-  stop();s.status.textContent='Recording unavailable. Try again or open the chapter to read.';
+  stop();s.clip.status.textContent='Recording unavailable. Try again or open the chapter to read.';
  }
  function tick(s){
-  if(active!==s||player.paused)return;
+  if(active!==s||player.paused||player.seeking)return;
   clearTimeout(timer);
   if(player.currentTime>=s.part.end-.045){advance(s);return}
+  checkpoint(false);
   timer=setTimeout(()=>tick(s),Math.min(250,Math.max(35,(s.part.end-player.currentTime)*950)));
  }
  function advance(s){
   if(active!==s)return;
-  if(s.index+1>=s.parts.length)stop();
-  else play({...s,index:s.index+1});
+  if(s.index+1>=s.clip.parts.length)stop(true);
+  else play(s.clip,s.index+1,0);
  }
- function play(s){
-  const part=s.parts[s.index];active=s;s.part=part;
-  s.button.textContent='Stop reading';s.button.setAttribute('aria-pressed','true');
-  s.status.textContent=part.reader+' · LibriVox';
-  player.onloadedmetadata=()=>{if(active===s&&Math.abs(player.currentTime-part.start)>.15)player.currentTime=part.start};
+ function play(clip,index,elapsed){
+  const part=clip.parts[index],start=part.start+elapsed;
+  const s={clip,index,part,start,saved:part.offset+elapsed};active=s;
+  clip.button.textContent='Stop reading';clip.button.setAttribute('aria-pressed','true');
+  if(clip.restart)clip.restart.hidden=true;
+  clip.status.textContent=part.reader+' · LibriVox';
+  player.onloadedmetadata=()=>{if(active===s&&Math.abs(player.currentTime-start)>.15)player.currentTime=start};
   player.ontimeupdate=()=>tick(s);
   player.onended=()=>{if(active===s){if(player.currentTime<part.end-.75)fail(s);else advance(s)}};
-  player.onpause=()=>{if(active===s&&player.paused&&!player.ended&&player.currentTime>=part.end-.1)advance(s)};
+  player.onpause=()=>{
+   if(active!==s||!player.paused||player.ended)return;
+   if(player.currentTime>=part.end-.1)advance(s);
+   else stop();
+  };
   player.onerror=()=>fail(s);
   try{
-   player.src=part.url+'#t='+part.start+','+part.end;
-   try{player.currentTime=part.start}catch{/* Seek again on metadata. */}
+   player.src=part.url+'#t='+start+','+part.end;
+   try{player.currentTime=start}catch{/* Seek again on metadata. */}
    player.play()?.then(()=>tick(s)).catch(()=>fail(s));
   }catch{fail(s)}
  }
- all('[data-listen]').forEach(button=>{
+ function begin(clip,restart){
+  const same=active?.clip===clip;
+  stop();if(same&&!restart)return;
+  music?.pause();const halt=one('#lecture-stop');if(halt&&!halt.disabled)halt.click();
+  if(restart)places.clear(clip.key);
+  const time=restart?0:position(clip);
+  let index=0;
+  while(index+1<clip.parts.length&&clip.parts[index+1].offset<=time)index++;
+  player??=new Audio();
+  play(clip,index,time-clip.parts[index].offset);
+ }
+ const clips=all('[data-listen]').map(button=>{
+  const box=button.closest('[data-ref]'),scene=button.closest('.lecture-scene');
+  const ref=one('[data-verses]',box).dataset.verses;
+  const parts=JSON.parse(button.dataset.listen);
+  let duration=0;
+  for(const part of parts){part.offset=duration;duration+=part.end-part.start}
+  const clip={button,parts,duration,status:one('[role=status]',box),title:title+' · '+box.dataset.ref,
+   key:'clip:'+location.pathname+':'+ref,href:location.pathname+(scene?'#'+scene.id:'#kjv-reading')};
   button.hidden=false;
-  button.onclick=()=>{
-   const same=active?.button===button;
-   stop();if(same)return;
-   music?.pause();const halt=one('#lecture-stop');if(halt&&!halt.disabled)halt.click();
-   player??=new Audio();
-   play({button,status:one('[role=status]',button.closest('[data-ref]')),parts:JSON.parse(button.dataset.listen),index:0});
-  };
+  button.onclick=()=>begin(clip,false);
+  if(places){
+   if(!scene)box.id='kjv-reading';
+   const restart=document.createElement('button');
+   restart.type='button';restart.textContent='Start over';restart.hidden=true;
+   restart.onclick=()=>begin(clip,true);
+   button.after(restart);clip.restart=restart;
+   refreshClip(clip);
+  }
+  return clip;
  });
+ if(places){
+  const refresh=()=>{for(const clip of clips)if(active?.clip!==clip)refreshClip(clip)};
+  window.addEventListener('storage',refresh);
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint(true);else refresh()});
+ }
  window.addEventListener('hallscene',e=>{locate(e.detail);stop()});
  window.addEventListener('pagehide',()=>{stop();music?.pause()});
 })();

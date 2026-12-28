@@ -180,38 +180,105 @@
  if(!audio)return;
  const {tracks,verses}=JSON.parse(audio.dataset.program);
  const stop=$('[data-stop]'),status=$('.nt-audio [role=status]');
+ const places=window.VeymontResume;
+ // Use time within the selected passage. A passage may span several files
+ // whose timestamps restart or skip a gap between two readers.
+ const readings=all('[data-play]').map(button=>{
+  const [first,last=first]=button.dataset.play.split('-').map(Number);
+  const parts=[];
+  let duration=0;
+  for(let v=first;v<=last;){
+   const [start,,i]=verses[v-1];
+   let endVerse=v;
+   while(endVerse<last&&verses[endVerse][2]===i&&verses[endVerse][0]-verses[endVerse-1][1]<2)endVerse++;
+   const end=verses[endVerse-1][1];
+   parts.push({first:v,endVerse,start,end,url:tracks[i].url,offset:duration});
+   duration+=end-start;
+   v=endVerse+1;
+  }
+  const single=!button.dataset.play.includes('-');
+  const item={button,parts,duration,single,first,label:button.textContent,key:'nt:'+location.pathname+':'+button.dataset.play};
+  button.onclick=()=>begin(item,false);
+  if(places){
+   const restart=document.createElement('button');
+   restart.type='button';restart.textContent='Start over';restart.hidden=true;
+   restart.onclick=()=>begin(item,true);
+   button.after(restart);item.restart=restart;
+  }
+  return item;
+ });
  let active=null,timer;
+ function saved(item){
+  const time=places?.read(item.key)?.time;
+  return Number.isFinite(time)&&time>0&&time<item.duration-.06?time:0;
+ }
+ function refreshButton(item){
+  if(!places)return;
+  const time=saved(item);
+  item.restart.hidden=!time;
+  item.button.textContent=time?(item.single?'Resume verse '+item.first:'Resume passage')+' · '+places.clock(time):item.label;
+ }
+ function refreshButtons(){
+  for(const item of readings)if(active?.item!==item)refreshButton(item);
+ }
+ function checkpoint(force){
+  if(!places||!active||audio.seeking)return;
+  const {item,part,start}=active,now=audio.currentTime;
+  if(!Number.isFinite(now)||now<=start||now>=part.end)return;
+  const time=part.offset+(now-part.start);
+  if(time===active.saved||(!force&&time-active.saved<2))return;
+  const href=location.pathname+(item.single?'#v'+item.first:'#nt-listening');
+  places.save(item.key,time,item.duration,document.title.split('|')[0].trim()+' · '+item.label,{href});
+  active.saved=time;
+ }
  function highlight(v){
   all('.nt-speaking').forEach(el=>el.classList.remove('nt-speaking'));
   if(v){$('#v'+v).classList.add('nt-speaking');status.textContent='Verse '+v}
  }
- function halt(text=''){
+ function halt(text='',finished=false){
+  const item=active?.item;
+  if(item){
+   if(!finished)checkpoint(true);
+   else if(places?.enabled(item.key))places.clear(item.key);
+  }
   clearTimeout(timer);active=null;audio.pause();stop.hidden=true;
   status.textContent=text;highlight(0);
+  if(item)refreshButton(item);
  }
  function failed(){halt('Recording unavailable. Try again, or use the full chapter reader.')}
  function advance(){
   if(!active)return;
-  if(active.endVerse<active.last)play(active.endVerse+1,active.last);
-  else halt('Finished.');
+  const {item,index}=active;
+  if(index+1<item.parts.length)play(item,index+1,0);
+  else halt('Finished.',true);
  }
  function tick(){
   clearTimeout(timer);
   if(!active||audio.seeking||!audio.readyState)return;
   const now=audio.currentTime;
-  if(now>=active.end-.018)return advance();
+  if(now>=active.part.end-.018)return advance();
   if(audio.paused)return;
-  while(active.v<active.endVerse&&now>=verses[active.v][0])highlight(++active.v);
-  timer=setTimeout(tick,Math.max(12,Math.min(150,(active.end-now)*1000)));
+  while(active.v<active.part.endVerse&&now>=verses[active.v][0])highlight(++active.v);
+  checkpoint(false);
+  timer=setTimeout(tick,Math.max(12,Math.min(150,(active.part.end-now)*1000)));
  }
- function play(v,last){
+ function begin(item,restart){
   halt();
-  const [start,,i]=verses[v-1];
-  let endVerse=v;
-  while(endVerse<last&&verses[endVerse][2]===i&&verses[endVerse][0]-verses[endVerse-1][1]<2)endVerse++;
-  const end=verses[endVerse-1][1],run={v,start,endVerse,end,last};
+  if(restart)places.clear(item.key);
+  const time=restart?0:saved(item);
+  let index=0;
+  while(index+1<item.parts.length&&item.parts[index+1].offset<=time)index++;
+  item.button.textContent=item.label;
+  if(item.restart)item.restart.hidden=true;
+  play(item,index,time-item.parts[index].offset);
+ }
+ function play(item,index,elapsed){
+  const part=item.parts[index],start=part.start+elapsed;
+  let v=part.first;
+  while(v<part.endVerse&&start>=verses[v][0])v++;
+  const run={item,index,part,v,start,saved:part.offset+elapsed};
   active=run;stop.hidden=false;highlight(v);
-  const src=tracks[i].url+'#t='+start+','+end;
+  const src=part.url+'#t='+start+','+part.end;
   if(audio.src!==src||audio.error)audio.src=src;
   try{audio.currentTime=start}catch{/* Retry on metadata for mobile playback. */}
   try{audio.play()?.catch(()=>{if(run===active)failed()})}catch{failed()}
@@ -221,12 +288,20 @@
   try{if(Math.abs(audio.currentTime-active.start)>.2)audio.currentTime=active.start}catch{failed()}
  };
  audio.onplaying=audio.ontimeupdate=audio.onseeked=tick;
- audio.onpause=()=>{if(active&&audio.paused&&audio.currentTime>=active.end-.06)advance()};
+ audio.onpause=()=>{
+  if(!active||!audio.paused||audio.ended)return;
+  if(audio.currentTime>=active.part.end-.06)advance();
+  else halt('Paused.');
+ };
  audio.onended=()=>{if(active&&audio.ended)advance()};
  audio.onerror=()=>{if(active)failed()};
  stop.onclick=()=>halt('Stopped.');
  window.addEventListener('pagehide',()=>halt());
- for(const b of all('[data-play]'))b.onclick=()=>{
-  const [v,z=v]=b.dataset.play.split('-').map(Number);play(v,z);
- };
+ if(places){
+  $('.nt-audio').id='nt-listening';
+  refreshButtons();
+  window.addEventListener('pageshow',refreshButtons);
+  window.addEventListener('storage',refreshButtons);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)checkpoint(true);else refreshButtons()});
+ }
 })();

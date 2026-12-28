@@ -20,6 +20,7 @@
  var status=control('status');
  var remember=control('remember'),forget=control('forget'),memory=control('memory');
  var key='veymont-lecture-'+root.dataset.slug;
+ var places=window.VeymontResume,place='lecture:'+location.pathname;
  var index=0,single=false,mode='',timer=null,run=0;
  lessons.forEach(function(s,i){
   var option=document.createElement('option');
@@ -30,14 +31,23 @@
   return match&&+match[1]<=scenes.length?+match[1]-1:-1
  }
 
- // The presence of this lecture's one scene number is the opt-in.
+ // Older copies use the scene number as an opt-in. The shared player
+ // remembers by default and honours a per-lecture opt-out across tabs.
+ function allowed(){return !places||places.enabled(place)}
+ function automatic(){
+  try{return places&&allowed()&&localStorage.getItem(key)!=='off'}catch(e){return false}
+ }
  function memoryState(value,message){
-  remember.checked=!!value;forget.disabled=!value;
-  memory.textContent=message||(value?'Scene '+value+' is saved in this browser.':'')
+  remember.disabled=!allowed();
+  remember.checked=!!value||!!automatic();forget.disabled=!value;
+  memory.textContent=message||(value?'Scene '+value+' is saved in this browser.':remember.disabled?'Saving is paused in your study settings.':'')
  }
  function savedScene(){
   try{
-   var value=localStorage.getItem(key);
+   if(!allowed())return null;
+   var legacy=localStorage.getItem(key);
+   if(legacy==='off')return null;
+   var value=(places&&places.read(place)?.time)||legacy;
    return sceneNumber('#scene-'+value)>=0?value:null
   }catch(e){return null}
  }
@@ -45,10 +55,16 @@
   if(!explicit&&!remember.checked)return;
   var value=String(index+1);
   try{
-   if(!explicit&&localStorage.getItem(key)===null){
-    memoryState(null,'The saved scene was cleared in another tab.');return
+   if(places){
+    if(!allowed()||(!explicit&&!automatic())){memoryState(savedScene());return}
+    if(!places.save(place,index+1,scenes.length,document.title.split('|')[0].trim(),{index:index,href:location.pathname+'#scene-'+value}))throw Error();
+    if(localStorage.getItem(key)!==null)localStorage.removeItem(key);
+   }else{
+    if(!explicit&&localStorage.getItem(key)===null){
+     memoryState(null,'The saved scene was cleared in another tab.');return
+    }
+    localStorage.setItem(key,value);
    }
-   localStorage.setItem(key,value);
    memoryState(value)
   }catch(e){
    memoryState(savedScene(),'This browser could not save your place. The lecture is still available.')
@@ -56,16 +72,19 @@
  }
  function forgetScene(){
   try{
-   localStorage.removeItem(key);
+   if(places){
+    if(!places.clear(place))throw Error();
+    localStorage.setItem(key,'off');
+   }else localStorage.removeItem(key);
    memoryState(null,'This lecture’s saved scene was cleared.')
   }catch(e){
-   memoryState(true,'This browser could not clear the saved scene. Please try again.')
+   memoryState(savedScene(),'This browser could not clear the saved scene. Please try again.')
   }
  }
  remember.onchange=function(){if(remember.checked)saveScene(true);else forgetScene()};
  forget.onclick=forgetScene;
  window.addEventListener('storage',function(event){
-  if(event.key===key||event.key===null)memoryState(savedScene())
+  if(places||event.key===key||event.key===null)memoryState(savedScene())
  });
 
  function show(message){

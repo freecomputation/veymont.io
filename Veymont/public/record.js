@@ -150,8 +150,9 @@
   show();
  }
  const film=get('film-player');
- if(film?.dataset?.film)mediaPlaces('film',[film]);
- if(get('listen-0-player')?.dataset?.reading)mediaPlaces('audio',[get('listen-0-player'),get('listen-1-player')].filter(Boolean));
+ // Standalone readers without the shared position service retain the older controls.
+ if(!window.VeymontResume&&film?.dataset?.film)mediaPlaces('film',[film]);
+ if(!window.VeymontResume&&get('listen-0-player')?.dataset?.reading)mediaPlaces('audio',[get('listen-0-player'),get('listen-1-player')].filter(Boolean));
  // Date each chapter once. A change of pace groups the same completed chapters.
  const planKey='veymont-daily',size=1189;
  const newPlan=()=>({pace:365,done:{}});

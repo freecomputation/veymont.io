@@ -30,13 +30,13 @@ export function chapterPlayer(id,n,chapters,permitted){
  <div class="reading-actions" id="reading-actions" hidden>
  <button class="hear-chapter" type="button" id="play-chapter"><span class="hear-icon" aria-hidden="true"></span>Play chapter</button>
  <button class="hear-all" type="button" id="play-endless" aria-describedby="endless-help"><span aria-hidden="true">∞</span> Endless</button>
+ <button id="listen-0-resume" type="button" hidden class="text-button"></button>
  <details><summary>Options</summary>
  <div class="listening-tools" id="listen-0-places" hidden>
- <button id="listen-0-resume" type="button" hidden class="text-button"></button>
  <p class="small" id="listen-0-status" role="status"></p></div>
  <div id="audio-controls" class="small" hidden>
  <label><input type="checkbox" id="audio-remember" aria-describedby="audio-help"> Remember my place on this browser</label>
- <p id="audio-help">The reader and daily plan share LibriVox listening times. Reopen a device recording when you return. Turn this off to clear them. Times stay out of notebook backups.</p>
+ <p id="audio-help">Use Resume to continue. Play chapter and verse buttons always start at the selected passage. Reopen a device recording when you return. Turn this off to clear Bible listening times on this device. Times stay out of notebook backups.</p>
  </div>
  <p class="small">LibriVox recordings stream from the Internet Archive. Verse boundaries are timed automatically. <a href="/errata">Report a timing error</a>.</p>
  <p class="small">Public domain in the United States. Elsewhere, check local terms before listening.</p>

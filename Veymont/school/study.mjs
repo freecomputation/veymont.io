@@ -32,6 +32,16 @@ export function myStudy(gb=false){
  <p id="ms-intro">Take a little time with a passage. You can pick up here when you return.</p>
  <a id="ms-bible" href="/bible">Open the Bible</a>
  </div></header>
+ <section id="continue-study" aria-labelledby="continue-title" hidden>
+ <h2 id="continue-title">Continue where you left off</h2>
+ <ul id="recent-places"></ul>
+ <p class="small" id="places-status" role="status"></p>
+ <details><summary>Saved places on this device</summary>
+ <p class="small">Keep up to 200 reading and playback positions in this browser. Only the six most recent appear here. Other people using this browser profile can see them. These places stay out of notebook backups and account sync.</p>
+ <label><input type="checkbox" id="save-places"> Remember my place automatically</label>
+ <button type="button" id="erase-places" class="text-button">Clear saved places</button>
+ <a href="/my-stats#record-page">Study record</a>
+ </details></section>
  <section id="daybook" hidden aria-labelledby="today-heading" data-subjects="${data(subjects)}">
  <header><div><p id="today-date" class="eyebrow"></p><h2 id="today-heading">Today’s study</h2></div><a href="/my-stats#transcript">My transcript</a></header>
  <p id="today-total" role="status"></p>

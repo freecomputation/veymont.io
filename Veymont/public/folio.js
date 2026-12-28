@@ -231,5 +231,6 @@
   };
  }
  window.addEventListener('hashchange',hash);
+ book.addEventListener('readingopen',event=>show(event.detail,false,false));
  hash();
 })();

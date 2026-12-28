@@ -1959,3 +1959,23 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .further-study>summary:hover{background:var(--f-wash,#a27e3617)}
 .vm .further-study>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .vm .further-study[open]>summary{border-bottom:1px solid var(--f-light,#bda575)}
+
+/* Local reading and playback bookmarks */
+.vm #continue-study{margin:1.45rem 0;padding:1.15rem 0 1rem;border-block:3px double #aa8956;scroll-margin-top:1rem}
+.vm #continue-title{margin:0;font-size:clamp(1.45rem,4vw,1.9rem)}
+.vm #recent-places{padding:0;list-style:none;margin:.35rem 0}
+.vm #recent-places li{margin:0;padding:0}
+.vm #recent-places li+li{border-top:1px solid #bda57a80}
+.vm #recent-places a{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.48rem 0;min-height:44px;line-height:1.35;text-decoration:none}
+.vm #recent-places a span:first-child{flex:1 1 14rem;overflow-wrap:anywhere;color:#482718;font-weight:bold}
+.vm #recent-places a span+span{font-size:1rem;text-decoration:underline;text-underline-offset:.18rem}
+.vm #recent-places a:hover span:first-child{text-decoration:underline}
+.vm #continue-study summary,.vm #continue-study label,.vm #continue-study button{min-height:44px;cursor:pointer;font:1rem/1.4 Georgia,serif;padding:.55rem 0;margin-right:1rem}
+.vm #continue-study label{display:block}
+.vm #places-status:empty{display:none}
+button.resume-media{display:block;cursor:pointer;margin:.55rem 0;min-height:44px;padding:.5rem 1rem;color:#6e321d;border:1px solid #98683e;background:#fff6e0;border-radius:3px;font:1.03rem/1.35 Georgia,serif}
+button.reading-start{position:fixed;z-index:15;bottom:calc(1rem + env(safe-area-inset-bottom));right:max(1rem,env(safe-area-inset-right));min-height:44px;max-width:calc(100vw - 2rem);padding:.6rem 1rem;border:1px solid #a77e4e;background:#fff6e0;color:#582a1e;cursor:pointer;box-shadow:0 2px 12px #291a1444;border-radius:3px;font:1rem/1.25 Georgia,serif}
+body.with-reading button.reading-start{display:none}
+.vm button.reading-start:hover,button.resume-media:hover{color:#fff8e7;background:#623120}
+button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{display:none!important}
+@media print{button.reading-start,button.resume-media,#continue-study{display:none!important}}
