@@ -325,9 +325,77 @@
       "bytes": 25827,
       "sha256": "49e25e56eec6943fff3d3fc63bbb8b9ef94518fb3839f0e827340762722259c4"
     },
+    "curriculum/exposition/matthew/12.json": {
+      "bytes": 40947,
+      "sha256": "21aa709cb876b3ff34845655790513293be0e3aa4e29567cdb00b2d8ecf3ea85"
+    },
+    "curriculum/exposition/matthew/13.json": {
+      "bytes": 47085,
+      "sha256": "7c74e5507d7f63b40fd84261afc9108bf09cb41183f4270afa283007dc1ffba7"
+    },
+    "curriculum/exposition/matthew/14.json": {
+      "bytes": 28510,
+      "sha256": "817edd3da4b72f55d9ab4cbf62433999da78c7e1269b00562e873f6e08ccb2f2"
+    },
+    "curriculum/exposition/matthew/15.json": {
+      "bytes": 33809,
+      "sha256": "cc408fee4c32214856dfad5a1d6ee24f13be909b5b760c5d77eff368f56b11c2"
+    },
+    "curriculum/exposition/matthew/16.json": {
+      "bytes": 24402,
+      "sha256": "1278e9d058b2715f0060e51fd749eb407518f0565da60d1153c38f419c12835a"
+    },
+    "curriculum/exposition/matthew/17.json": {
+      "bytes": 23113,
+      "sha256": "90c5a07236b04b98f64f6608e5d583676da75b8231a5841c9358b68550ce3b70"
+    },
+    "curriculum/exposition/matthew/18.json": {
+      "bytes": 30147,
+      "sha256": "357d624f7ce4521370f1a5db7b4028d2c9e7fb836176abcfa96970d5dedbdb75"
+    },
+    "curriculum/exposition/matthew/19.json": {
+      "bytes": 26499,
+      "sha256": "add35d31c8d0745325d8f5e313e193cbd451c7c132befeced43f6ec87f681c0c"
+    },
     "curriculum/exposition/matthew/2.json": {
       "bytes": 19352,
       "sha256": "62538b36657ffd0de23aa9ba80ec7b163fbbb0e75300970712738c228800c7f0"
+    },
+    "curriculum/exposition/matthew/20.json": {
+      "bytes": 29135,
+      "sha256": "d5a6042e0ede1e50a3579ded31fd669941d96936e8fd841dcd8b9ac58974e8bf"
+    },
+    "curriculum/exposition/matthew/21.json": {
+      "bytes": 37078,
+      "sha256": "ffca0f23f046260c83d86f81c18bfa6da8123a3b2f6ee749ee99756778403605"
+    },
+    "curriculum/exposition/matthew/22.json": {
+      "bytes": 37355,
+      "sha256": "1e0ed63038b5c53c250aacc65b50e2a2571f660c5a1b4b6b50f4d7d8e803d11f"
+    },
+    "curriculum/exposition/matthew/23.json": {
+      "bytes": 33090,
+      "sha256": "5556f13531fe05f17fe14696059367f86c8911b1084d2f1242b6705efa9e9f5c"
+    },
+    "curriculum/exposition/matthew/24.json": {
+      "bytes": 44374,
+      "sha256": "f58013199cb8f1440d3073cf2b2a0cee6ab8e49c88fef70a8d052d32ebef8bb8"
+    },
+    "curriculum/exposition/matthew/25.json": {
+      "bytes": 38717,
+      "sha256": "68760aaac1388618bec732e1fb6fdb5c53cda2f13edb5bd7aecd584d3e96b82a"
+    },
+    "curriculum/exposition/matthew/26.json": {
+      "bytes": 61302,
+      "sha256": "48bac22c55288dfeb39db1d23a957ef5c78cd3fcdd8dbbaae5d09bb10d428b14"
+    },
+    "curriculum/exposition/matthew/27.json": {
+      "bytes": 57637,
+      "sha256": "5aa3d91c7ca096452ab94fa727d69c252bf16e940fca67ee7a596048c6e3718d"
+    },
+    "curriculum/exposition/matthew/28.json": {
+      "bytes": 16601,
+      "sha256": "f156675d5ed48c1792308a619b9979bd9860049965644f4d60012c5d764cd2ba"
     },
     "curriculum/exposition/matthew/3.json": {
       "bytes": 14472,
@@ -418,8 +486,8 @@
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
     "curriculum/testament.json": {
-      "bytes": 287461,
-      "sha256": "0e6444066a7729113d62d5c036b5216709b7c63695c497e0d7306e603c6c5cd1"
+      "bytes": 287733,
+      "sha256": "f0de61fd09ba417b01ce0a6e9e3d6cf8dd0bb004e1ff910ae14736ccbfad7945"
     },
     "curriculum/themes.json": {
       "bytes": 479416,
@@ -582,8 +650,8 @@
       "sha256": "26bc6728e1cc440199749f1ef6cb44aa1060b4d71c9c8a846cb14d487d71405a"
     },
     "public/folio.css": {
-      "bytes": 19169,
-      "sha256": "8d3e24d1336bb139c4c0d3000dde97775f9a24e8af52296e85f8c76491979fed"
+      "bytes": 19374,
+      "sha256": "18286f050b06e814a903012cbca69ace91b66950de4eb77ed031c76a4bc26853"
     },
     "public/folio.jpg": {
       "bytes": 104944,
@@ -886,8 +954,8 @@
       "sha256": "e6d9bc5741a2bd350dc5d96e2f7b32d8dba2507a8c09675068a85369e36bdb76"
     },
     "school/pages.mjs": {
-      "bytes": 47398,
-      "sha256": "a6bfcda7bc65d786ab575793f9d1e8edfda5501f484a8c4708759ce2ba94d0b2"
+      "bytes": 47760,
+      "sha256": "024ce337461fe95ec3c0cc5b72ecb16a1b5bedd9a58e42aef403571c17c2d754"
     },
     "school/path.mjs": {
       "bytes": 28998,

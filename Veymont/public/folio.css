@@ -237,3 +237,5 @@
  .vm:not(.simple-view) .f-reader #scripture .f-initial{float:none;display:inline;font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;box-shadow:none}
  .vm .f-reader .f-initial:before,.vm .f-reader .f-initial:after{display:none}
 }
+.vm .f-reader .f-link-chapter{display:block;text-align:center;padding-top:.7rem;margin-top:1rem;border-top:1px solid var(--f-rule);font-size:1rem}
+@media print{.vm .f-link-chapter{display:none!important}}

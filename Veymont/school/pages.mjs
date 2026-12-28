@@ -173,6 +173,8 @@ function library(done){
 function bibleIndex(done){return page('Bible','The Holy Bible',bookList(),done,'library f-library')}
 function notesBeside(title,id,k,rows){
  if(!rows)return '';
+ const previous=testament.notes[id+'/'+(+k-1)],following=testament.notes[id+'/'+(+k+1)];
+ const move=(ch,v,name)=>'<a class="f-link-chapter" href="/bible/'+id+'/'+ch+'#comment-'+v+'">'+name+'</a>';
  return `<aside class="f-comment" id="commentary" aria-label="Verse commentary"><div class="f-pin">
  <div class="f-note-top"><h2>Verse commentary</h2><button type="button" data-done-notes hidden>Close</button></div>
  <div class="f-leaves">${rows.map(([heading,...paragraphs],i)=>{
@@ -180,6 +182,8 @@ function notesBeside(title,id,k,rows){
  return `<section class="f-leaf" id="comment-${i+1}" tabindex="-1"><header><a class="f-reference" href="#v${i+1}">${ref}</a><h3>${esc(heading)}</h3></header>
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
  <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="/new-testament/${id}/${k}/${day}#v${i+1}">Study the passage</a></div>
+ ${i===0&&previous?move(+k-1,previous,'‹ Previous chapter’s commentary'):''}
+ ${i===rows.length-1&&following?move(+k+1,1,'Next chapter’s commentary ›'):''}
  </section>`;
  }).join('')}</div><nav class="f-turn" hidden aria-label="Browse the verse commentary"><button type="button" data-step="-1">‹ Previous</button><span aria-live="polite"></span><button type="button" data-step="1">Next ›</button></nav>
  </div></aside>${citationTray}`;
