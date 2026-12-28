@@ -5,7 +5,7 @@ import {gunzipSync,brotliDecompressSync} from 'node:zlib'
 import {existsSync} from 'node:fs'
 import {digest} from './book-format.mjs'
 import {installedEdition} from './install-library.mjs'
-import {books,red,directory} from './.local/data.mjs'
+import {books,red,directory,testament} from './.local/data.mjs'
 
 const read = path=>readFileSync(new URL(path,import.meta.url))
 const load = path=>JSON.parse(read(path))
@@ -45,7 +45,11 @@ async function asset(path) {
   const match=/^\/companions\/([a-z0-9-]+)-(\d+)\.json$/.exec(path)
   if (match && lessons.has(match[1])) {
     const id=match[1]
-    load(lessons.get(id)).forEach((chapter,i)=>assets.set('/companions/'+id+'-'+(i+1)+'.json',chapter))
+    load(lessons.get(id)).forEach((chapter,i)=>{
+      const key=id+'/'+(i+1)
+      if (testament.notes[key]) chapter.exposition=load('curriculum/exposition/'+key+'.json')
+      assets.set('/companions/'+id+'-'+(i+1)+'.json',chapter)
+    })
     if (assets.has(path)) return assets.get(path)
   }
   throw Error('Missing curriculum file '+path)

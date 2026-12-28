@@ -52,6 +52,16 @@ function finder(){
  <label>Verse<select name="verse"></select></label>
  <a class="primary" href="/new-testament/matthew/1/1#v1">Open study</a></form>`;
 }
+function commentaryIndex(){
+ const notes=testament.notes,total=Object.values(notes).reduce((a,b)=>a+b,0);
+ if(!total)return '';
+ const groups=nt.map(g=>{
+  const chapters=Array.from({length:g.chapters},(_,i)=>i+1).filter(n=>notes[g.id+'/'+n]);
+  if(!chapters.length)return '';
+  return `<div><strong>${g.name}</strong> ${chapters.map(n=>`<a href="/bible/${g.id}/${n}#comment-1" aria-label="${g.name} ${n} commentary">${n}</a>`).join(' ')}</div>`;
+ });
+ return `<details class="nt-library"><summary>Verse commentary <small>${total.toLocaleString('en-US')} of 7,957 verses</small></summary><p>Choose a chapter to read the commentary beside the KJV. Open a verse in a daily reading to find its commentary there as well.</p>${groups.join('')}</details>`;
+}
 function landing(){
  const title='School of New Testament Studies';
  return page(title,'Study every verse of the New Testament in the KJV, from Matthew through Revelation. Follow a five-year plan or begin with any book.',`
@@ -59,7 +69,7 @@ function landing(){
  <p class="nt-intro">Why does Jesus send the twelve to Israel in Matthew 10, yet command them to teach all nations in Matthew 28? Follow the change through Acts and into Paul’s letters.</p>
  <p>${anchor('/method','Learn to rightly divide the word of truth','textlink')}</p></div>
  ${resume(1,260,'Your next lesson')}</div>
- ${routeMap()}${finder()}<div class="nt-shelf"><h2>Six divisions</h2><p>All 27 books are open. Choose a book for its seminar, chapter studies and research paper. The ${anchor('/plan','daily plan')} covers all 7,957 verses in five readings and exercises a week.</p></div>
+ ${routeMap()}${finder()}${commentaryIndex()}<div class="nt-shelf"><h2>Six divisions</h2><p>All 27 books are open. Choose a book for its seminar, chapter studies and research paper. The ${anchor('/plan','daily plan')} covers all 7,957 verses in five readings and exercises a week.</p></div>
  <div class="nt-divisions">${divisions.map(([a,z,title,summary],j)=>`<section id="division-${j+1}"><p class="eyebrow">${['I','II','III','IV','V','VI'][j]} &nbsp; · &nbsp; ${nt[a].name}${z-a>1?' – '+nt[z-1].name:''}</p>
  <h3>${a===5?anchor('/pauline',title):title}</h3><p>${summary}</p>
  ${a===5?`<p>${anchor('/pauline','Open the thirteen letters','textlink')}</p>`:bookList(a,z)}</section>`).join('')}</div>
@@ -247,7 +257,7 @@ function recurring(lines,v){
   if(best)return best;
  }
 }
-function closeText(w,range,lines,margin,program){
+function closeText(w,range,lines,margin,program,notes){
  const {g,c}=w,ref=display(w),base='/bible/'+g.id+'/'+c;
  const [a,z=a]=range.split('-').map(Number);
  return `<section class="nt-text"><h2>${ref}:${range.replace('-','–')} <small>KJV</small></h2>
@@ -258,10 +268,11 @@ function closeText(w,range,lines,margin,program){
  ${lines.slice(a-1,z).map((line,i)=>{
  const v=a+i,tag=ref+':'+v,pair=recurring(lines,v);
  const related=margin[v-1][0].map(([index,ch,b,end])=>cite(books[index].name+' '+ch+':'+b+(end!==b?'–'+end:''))).join(' ');
- const handle=base+'#v'+v;
+ const handle=base+'#v'+v,note=notes?.[v-1];
  return `<details id="v${v}" class="nt-verse"><summary><sup>${v}</sup><span>${words(g.id,c,v,line)}</span></summary>
  <div class="nt-tools"><div class="nt-actions">${program?`<button type="button" data-play="${v}">Hear verse ${v}</button>`:''}
  <button type="button" data-ref="${tag}">Add to notes</button><a href="${handle}">Full chapter</a>${portable?'':`<a href="/scripture/${g.id}/${c}/${v}">Research verse</a>`}</div>
+ ${note?`<section class="nt-exposition"><p class="eyebrow">Verse commentary &nbsp; · &nbsp; ${tag}</p><h3>${safe(note[0])}</h3>${note.slice(1).map(t=>'<p>'+cite(t)+'</p>').join('')}<a href="${base}#comment-${v}">Read beside the chapter</a></section>`:''}
  ${pair?`<p>Trace <b>“${safe(pair.phrase)}”</b> in ${pair.other.slice(0,4).map(k=>cite(ref+':'+k)).join(', ')}. What changes with the speaker or the subject?</p>`:`<p>Read ${cite(ref+':'+Math.max(1,v-1)+'–'+Math.min(lines.length,v+1))}. What does verse ${v} add to the thought?</p>`}
  ${related?'Compare <span class="nt-refs">'+related+'</span>':''}</div></details>`;
  }).join('')}
@@ -269,7 +280,7 @@ function closeText(w,range,lines,margin,program){
 }
 function reading(w,d,ch,lines,margin,program){
  const r=ch.sessions[d-1],v=ch.discussion.sessions[d-1];
- const body=lines?closeText(w,r.range,lines,margin,program):'<p>The KJV text and recordings are unavailable in this region. Follow the references in your own King James Bible.</p>';
+ const body=lines?closeText(w,r.range,lines,margin,program,ch.exposition):'<p>The KJV text and recordings are unavailable in this region. Follow the references in your own King James Bible.</p>';
 
  return [r.title,r.prompt,body+`<h2>Follow the passage</h2>${r.paragraphs.map(t=>'<p>'+cite(t)+'</p>').join('')}
  <aside class="nt-note"><h3>Compare the witnesses</h3><p>${passage(r.paired)} &nbsp; · &nbsp; ${passage(r.further)}</p><p>${cite(r.prompt)}</p></aside>

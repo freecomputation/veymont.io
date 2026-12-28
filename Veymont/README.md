@@ -2,6 +2,12 @@
 
 This independent edition preserves Veymont’s school, curriculum and study tools. Anyone may reproduce it under the included [license](LICENSE). Keep the name Veymont, use the King James Version alone for Scripture and make the school and its editable materials freely available. No monetary profit, advertising, donations, fundraising, fees or compensation. Keep third-party credits with the materials.
 
+## Verse commentary
+
+In the [Bible](https://veymont.io/bible), a gold diamond marks each chapter with individual commentary. Open the small book beside a verse or choose Verse commentary at the top of the chapter. On a wide page the entry sits beside the KJV. On a phone it opens below the verse. Select a reference to check its context. The matching daily reading also includes the same entry. Commentary and personal notes are separate. The New Testament school lists the chapters available in this edition and counts only complete chapters.
+
+The editable entries are in curriculum/exposition by book and chapter. The first element of each verse row is the heading, followed by its paragraphs. The numbered KJV text stays in the separate Bible source.
+
 ## School of New Testament Studies
 
 Open /new-testament to choose a book or verse. The optional plan at /new-testament/plan covers one chapter a week for 260 weeks. Each week pairs three close readings with a study in right division and a five-question examination. Four correct answers pass. Students can revisit any passage, prepare a paper for each of the 27 books and compare related passages in 14 doctrine seminars. The Pauline sequence starts at /new-testament/pauline. Papers and seminars include guidance for self-review.

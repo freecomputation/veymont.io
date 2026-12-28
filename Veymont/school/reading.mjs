@@ -1,4 +1,4 @@
-import {books,red,shelves,psalter,listening} from '../.local/data.mjs';
+import {books,testament,guides,red,shelves,psalter,listening} from '../.local/data.mjs';
 const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Only the open chapter travels with the page. Continuous reading requests
 // one successor at a time and retains the original user-activated element.
@@ -42,9 +42,9 @@ export function chapterPlayer(id,n,chapters,permitted){
  <p class="small">Public domain in the United States. Elsewhere, check local terms before listening.</p>
  <div class="local-recording"><label>Optional recording of ${label} from this device<input type="file" accept="audio/*" id="listen-file"></label>
  <p class="small">Your file stays here. The verse buttons always use the school recording.</p></div>
- </details></div>
  <p class="small" id="endless-help">Endless starts here and returns to Genesis after Revelation.</p>
  <p class="small listen-credit">Read by ${program.tracks.map(t=>`<a href="${safe(t.source)}" rel="noreferrer">${safe(t.reader)}</a>`).join(' and ')} · LibriVox</p>
+ </details></div>
  <noscript>Enable JavaScript to hear a verse, a chapter or the whole Bible.</noscript>
  <div class="reading-dock" id="reading-dock" hidden>
  <div class="reading-now"><strong id="reading-reference"></strong><span id="reading-status" role="status"></span></div>
@@ -78,14 +78,54 @@ export const settings=`<div class="type-controls"><div hidden id="reader-prefs">
  <button type="button" class="text-button" id="done-view">Done</button>
  </div>`;
 const plate=(image,label,title,detail)=>`<div class="frontis ${image}"><div><p class="eyebrow">${label}</p><h1>${title}</h1><p>${detail}</p></div></div>`;
+// A small printer's ornament. The path is mirrored, so it can be scaled for the
+// chapter heading, title page and smaller running heads without another image.
+export function ornament(){
+ const sprig='<path d="M9 0C21 6 26 1 35-4S53-5 60 0C66 5 77 4 80 0M15 2Q28-11 31-5M37-4Q42 5 54 4M55-2Q67-10 71-4M80 0H117"/><path fill="currentColor" d="M15 2Q19-8 26-6Q25-2 15 2M33-3Q29 7 19 7Q24 2 33-3M48 3Q49 9 59 8L48 3M60-5Q65-10 76-7L60-5M99 0L103-2L107 0L103 2Z"/><circle cx="120" r="1.25"/>';
+ return `<svg class="f-orn" aria-hidden="true" viewBox="-125 -13 250 26" width="250" height="26" fill="none" stroke="currentColor" stroke-width=".8">${sprig}<g transform="scale(-1 1)">${sprig}</g><path d="M0-11Q2-2 9 0Q2 2 0 11Q-2 2-9 0Q-2-2 0-11Z"/><path d="M0-5L3 0L0 5L-3 0Z" fill="currentColor"/></svg>`;
+}
+const sections=[
+ [0,5,'The Law'],[5,17,'History'],[17,22,'Poetry & wisdom'],[22,27,'Major prophets'],[27,39,'Minor prophets'],
+ [39,43,'The four Gospels'],[43,44,'The early Church'],[44,57,'Pauline epistles'],[57,58,'Hebrews'],[58,65,'General epistles'],[65,66,'Prophecy']
+];
+const shelf=b=>sections.find(([a,z])=>a<=b&&b<z)[2];
+const heading=b=>`<p class="eyebrow">${b<39?'Old':'New'} Testament &nbsp;·&nbsp; ${safe(shelf(b))}</p>`;
+const atlas=(b)=>books[b].id;
+const paintedCorner='<svg viewBox="0 0 70 70" aria-hidden="true" width="70" height="70" fill="none" stroke="currentColor"><path d="M4 64V4H64M10 47V10H47M11 28Q28 28 28 11Q11 11 11 28ZM4 19L19 4M18 18L36 36M4 47L9 52L4 57M47 4L52 9L57 4"/><path fill="currentColor" d="M14 13Q26 14 24 21Q18 24 14 13M10 34Q24 33 23 41Q15 40 10 34M34 10Q33 24 41 23Q40 15 34 10M30 30L30 24L35 32L32 35L24 30Z"/></svg>';
 export function bookList(){
- const division=(start,end)=>`<section class="testament"><h2>${start?'New':'Old'} Testament</h2>${books.slice(start,end).map(b=>`<a href="/bible/${b.id}" data-chapters="${b.chapters}"><span>${b.name}</span><small>${b.chapters}</small></a>`).join('')}</section>`;
- return `${plate('folio','King James Version','The Holy Bible','Old and New Testaments')}
- <div class="opening-tools"><form id="passage" hidden><label for="reference">Find a passage</label><div><input type="text" id="reference" autocomplete="off" required placeholder="John 3:14–17"><button type="submit">Read</button></div><span id="ref-error" role="status"></span></form>
- <div class="actions"><a href="/desk-tools#search">Search Scripture</a><a href="/desk-tools#readingpath">Reading plan</a>${musicLink}</div></div>
- 
+ function division(start,end){
+  const nt=start===39,id=nt?'new':'old';
+  return `<section class="testament" id="${id}"><header><p class="eyebrow">${nt?'27 books &nbsp; · &nbsp; 260 chapters':'39 books &nbsp; · &nbsp; 929 chapters'}</p><h2>${nt?'New':'Old'} Testament</h2>${ornament()}</header>
+   <div class="f-index">${sections.filter(([a])=>a>=start&&a<end).map(([a,z,name])=>`<div class="f-section"><h3>${safe(name)}</h3>${books.slice(a,z).map(b=>`<a href="/bible/${b.id}" data-chapters="${b.chapters}"><span>${b.name}</span><i aria-hidden="true"></i><small>${b.chapters}</small></a>`).join('')}</div>`).join('')}</div></section>`;
+ }
+ return `<header class="f-cover">${paintedCorner.repeat(4)}<div>
+ <p class="eyebrow">King James Version</p>
+ <h1>The Holy Bible</h1>${ornament()}<p>Old and New Testaments</p></div></header>
+ <div class="opening-tools f-shelf"><form id="passage" hidden><label for="reference">Find a passage</label><div><input type="text" id="reference" autocomplete="off" required placeholder="John 3:14–17"><button type="submit">Read</button></div><span id="ref-error" role="status"></span></form>
+ <nav aria-label="Bible tools"><a href="/desk-tools#search">Search Scripture</a><a href="/desk-tools#readingpath">Reading plan</a>${musicLink}</nav></div>
  <a hidden class="return-to" id="lastchapter"></a>
+ <nav aria-label="Go to a testament" class="f-jump"><a href="#old">Old Testament</a><a href="#new">New Testament</a></nav>
  <div class="testaments">${division(0,39)}${division(39,66)}</div>`;
+}
+export function chapterGrid(b,current=0){
+ const id=atlas(b);
+ return `<nav class="chapters" aria-label="Chapters">${Array.from({length:books[b].chapters},(_,i)=>`<a href="/bible/${id}/${i+1}"${current===i+1?' aria-current="page"':''}${testament.notes[id+'/'+(i+1)]?' class="f-annotated" title="Includes verse commentary"':''}>${i+1}</a>`).join('')}</nav>`;
+}
+export function bookOpening(b){
+ const {id,name,chapters}=books[b];
+ const notes=Array.from({length:chapters},(_,i)=>testament.notes[id+'/'+(i+1)]||0);
+ const count=notes.reduce((a,v)=>a+v,0);
+ const total=guides[b].studies.reduce((a,s)=>a+s.length,0);
+ return `<nav class="f-breadcrumb"><a href="/bible">‹ All books</a><a href="/courses/${id}">Study this book ›</a></nav>
+ <section class="f-book"><header>${heading(b)}<h1>${name}</h1>${ornament()}<p>${chapters} chapter${chapters===1?'':'s'} &nbsp; · &nbsp; ${total.toLocaleString('en-US')} verses</p></header>
+ <a class="primary" href="/bible/${id}/1">Begin reading</a>
+ <h2>Choose a chapter</h2>${chapterGrid(b)}
+ ${count?`<p class="f-key"><span aria-hidden="true">◆</span> Verse commentary &nbsp; · &nbsp; ${count.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} verses</p>`:''}
+ ${b>=39?`<a class="f-course" href="/new-testament/${id}">${name} &nbsp; · &nbsp; School of New Testament Studies</a>`:''}</section>`;
+}
+export function chapterCrown(b,k,title,prev,next){
+ const jump=(to,dir)=>to?`<a aria-label="${dir} chapter" href="/bible/${to}">${dir==='Previous'?'‹':'›'}</a>`:'<span></span>';
+ return `<header class="chapter-title">${jump(prev,'Previous')}<div><p class="eyebrow">King James Version</p><h1 id="chapter">${title}</h1>${ornament()}</div>${jump(next,'Next')}</header>`;
 }
 export function stacks(){
  const count=shelves.reduce((n,s)=>n+s[2].length,0);

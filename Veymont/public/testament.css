@@ -108,3 +108,12 @@
  .nt .nt-find{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
  .nt .nt-find h2,.nt .nt-find label:first-of-type,.nt .nt-find .primary{grid-column:1/-1}
 }
+.vm .nt .nt-exposition{padding:1.2rem 0;border-block:3px double #bba478;margin:1.35rem 0;max-width:40em}
+.vm .nt .nt-exposition h3{font-size:1.85rem;margin:.3em auto .65em}
+.vm .nt .nt-exposition p:not(.eyebrow){margin:.85em 0;font:1.12rem/1.65 Georgia,serif}
+.vm .nt .nt-library{margin:1.3rem 0;padding:1rem 0;border-block:1px solid #bcac88}
+.vm .nt .nt-library summary{cursor:pointer;font:700 1.45rem Veymont,Georgia,serif}
+.vm .nt .nt-library small{display:inline-block;font:normal 1rem Georgia,serif;color:#735433;margin-left:.8em}
+.vm .nt .nt-library div{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;margin-top:1em}
+.vm .nt .nt-library a{border:1px solid #c2ab80;display:inline-block;min-width:44px;padding:.36rem;text-align:center;text-decoration:none}
+.vm .nt .nt-library a:hover{background:#f3e1bf}

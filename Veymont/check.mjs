@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {respond} from './portable.mjs'
-import {institute,books,courses,lectures,films,guides,passes,milestones} from './.local/data.mjs'
+import {testament,institute,books,courses,lectures,films,guides,passes,milestones} from './.local/data.mjs'
 
 const origin='http://127.0.0.1:8080'
 const request=(path,opts)=>respond(new Request(origin+path,opts))
@@ -21,13 +21,20 @@ for (const [i,b] of books.entries()) {
   assert.equal(essays.length,b.chapters)
   for (const [n,entry] of essays.entries()) {
     assert.equal(entry.chapter,n+1)
+    const key=b.id+'/'+(n+1)
+    if (testament.notes[key]) {
+      const annotations=read('curriculum/exposition/'+key+'.json')
+      assert.equal(annotations.length,text[n].length,key)
+      assert.equal(annotations.length,testament.notes[key])
+      assert(annotations.every(a=>a.length>=3&&a.every(Boolean)))
+    }
     assert(entry.title&&entry.sessions.length)
   }
 }
 assert.equal(chapters,1189)
 assert.equal(verses,31102)
 assert.equal(new Set([...passes,...milestones]).size,1291)
-const routes=['/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+const routes=['/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
@@ -39,6 +46,8 @@ for (const route of routes) {
   const html=await r.text()
   assert.match(html,/<h1[ >]/,route)
   assert.doesNotMatch(html,/<iframe|sync\.js|sync-panel|href="\/music"|src="undefined"|Audio Bible|Watch JESUS|\/preserve\/Veymont|\/my-account/,route)
+  if (route==='/bible/matthew/1') assert.match(html,/id="comment-25"/)
+  if (route==='/new-testament/matthew/1/1') assert.match(html,/class="nt-exposition"/)
   if (route==='/bible/genesis/1') assert.match(html,/In the beginning God created/)
   if (route==='/my-stats') assert.match(html,/id="transcript"/)
   if (route.startsWith('/watch/')) assert.equal(html.includes('<video '),!!films.find(f=>f.slug===route.slice(7))?.silent)
