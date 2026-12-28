@@ -781,6 +781,70 @@
       "bytes": 32696,
       "sha256": "267994af860e60c91d41c070ad6d42c125eb9af8348ad46f54000f1d3cfa5617"
     },
+    "curriculum/exposition/romans/1.json": {
+      "bytes": 25832,
+      "sha256": "61cde1f655c3a746a4a4942532069dc20167320c00ecb40afe862ced0fb41f01"
+    },
+    "curriculum/exposition/romans/10.json": {
+      "bytes": 16959,
+      "sha256": "ad9655673f676b0fa4001d7b0cc0fac394d17a90968339376fe7b0870d63e2e2"
+    },
+    "curriculum/exposition/romans/11.json": {
+      "bytes": 29774,
+      "sha256": "450e26101d83aa9440f6c48ce30db0c90ba9074d5cdc2931feb9e7d9c5e0b389"
+    },
+    "curriculum/exposition/romans/12.json": {
+      "bytes": 17226,
+      "sha256": "15749e67e78b2c7e65fb5b3da29e7b9500344dd2a1759ad546f657dbd3a64b2f"
+    },
+    "curriculum/exposition/romans/13.json": {
+      "bytes": 11515,
+      "sha256": "7bb0694c8abb23968f5be928d8fc430d43391a2b05a4a6176ca41bcb3447f7e9"
+    },
+    "curriculum/exposition/romans/14.json": {
+      "bytes": 18532,
+      "sha256": "afdd043e1d4270326fa268fb2b5cfd1c11ea8a6277a299278877603275c5110a"
+    },
+    "curriculum/exposition/romans/15.json": {
+      "bytes": 26612,
+      "sha256": "0a459c11a903a6da370ae3478969cd36132c9203db91db8e83e88e247b0bba8c"
+    },
+    "curriculum/exposition/romans/16.json": {
+      "bytes": 22049,
+      "sha256": "fdf939f0c7ee299d7dd4330da88eec2a4e56c798383b3091f48d92a41daddf28"
+    },
+    "curriculum/exposition/romans/2.json": {
+      "bytes": 23235,
+      "sha256": "dfcb75a7e1d3fe73f305342bf3f725a40fe7c052c70557d985d397980cbc6bff"
+    },
+    "curriculum/exposition/romans/3.json": {
+      "bytes": 25048,
+      "sha256": "70cd9a814e9575510187a188850731c14679e48f2b20077c4a6cd20ac42a8eca"
+    },
+    "curriculum/exposition/romans/4.json": {
+      "bytes": 19969,
+      "sha256": "55c5a6c44c07a263e17ef06138dd2068a139f86944b2343e1ff1f45b86e6ac21"
+    },
+    "curriculum/exposition/romans/5.json": {
+      "bytes": 17182,
+      "sha256": "f17601142ee09d8b12b0f545c33e846de8ec4cae6b68313d5f7d63147745c9cf"
+    },
+    "curriculum/exposition/romans/6.json": {
+      "bytes": 18027,
+      "sha256": "8dfc262e8bc4fae4e0701d7f582044a705b51d4d335d48a580570b889f1253a2"
+    },
+    "curriculum/exposition/romans/7.json": {
+      "bytes": 19466,
+      "sha256": "12bd8368074f7d2dea2a62ca546bab91ddb32ddc562d414d605bc80b9c71fc58"
+    },
+    "curriculum/exposition/romans/8.json": {
+      "bytes": 31281,
+      "sha256": "0bcf9a078a51e89890b295fc553239a48d5c0b8823788a0424081b70e2955953"
+    },
+    "curriculum/exposition/romans/9.json": {
+      "bytes": 27181,
+      "sha256": "2a420ede27c1c5212d55f060d39961fd266af221926c49271eadde0e41e41c59"
+    },
     "curriculum/films.json": {
       "bytes": 14158,
       "sha256": "f558b8ee08750dbeaf9380cb0c4190bac1a390edaa54c8a4b28643c13ce22c09"
@@ -842,8 +906,8 @@
       "sha256": "2ba0660e93c91f7ea1bba0483329785a539ed698d0c39815c1a12f3c9b6005bb"
     },
     "curriculum/testament.json": {
-      "bytes": 288854,
-      "sha256": "f09a7201be68706e5dc70a93cf8d5abbc834a23f72d6de92dfebbd165c81f3be"
+      "bytes": 289085,
+      "sha256": "90c273014fb92dd57d9a0138f9b50106420d944df23f0e20ab3fed83e7823884"
     },
     "curriculum/themes.json": {
       "bytes": 479416,
