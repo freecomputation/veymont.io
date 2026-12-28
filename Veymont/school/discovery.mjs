@@ -13,23 +13,23 @@ function excerpt(value){
  return end>82?line.slice(0,end+1):line.slice(0,161).replace(/\s+\S*$/,'').replace(/[,:;–]$/,'')+'…';
 }
 const indexes={
- '/preserve':['Preserve Veymont','Download an independent copy of Veymont with editable KJV lessons, instructions and the public preservation license.'],
- '/':['Free KJV Bible Study | School of Scripture','Study the King James Bible with free courses for all 66 books. Read chapter commentary, compare passages and turn your notes into sermons and teaching outlines.'],
+ '/preserve':['Download the free KJV Bible school for offline study','Save Veymont’s Bible courses and study tools. Follow the recovery guide to collect the KJV and books separately and restore the school without an account or key.'],
+ '/':['Free KJV Bible Study and Courses','Study the King James Bible at Veymont, a free online school with courses for all 66 books, daily readings, chapter commentary and a theological library.'],
  '/courses':['Free Bible courses from Genesis to Revelation','Choose any book of the Bible. Work through 1,189 chapter studies, compare related passages and write a final paper at your own pace.'],
  '/bible':['King James Bible online | Red-letter KJV','Read all 66 books of the King James Bible. Select a word, phrase or verse for study notes, cross-references, language tools and a private margin.'],
  '/close-reading':['KJV Bible commentary and close readings','Study a chapter in three parts with a second passage beside each reading. Bring the evidence together in a written exercise for teaching or personal study.'],
  '/bibliography':['Search the Christian library | Books and sermons','Find historical books, homilies and sermons by author or subject. Follow annotated Bible reading guides and prepare a bibliography for preaching or study.'],
  '/library':['Theological library and Bible reference works','Browse historical Christian books, dictionaries, commentaries and reference tools. Follow a passage from Scripture to the authors who discussed it.'],
  '/desk-tools':['Bible Study Desk | KJV study tools','Compare KJV passages, search a concordance, practise verses and look up Bible words. Save your reading notes and research in this browser.'],
- '/institute':['Historical Research Institute','Read manuscript studies, examine primary sources, explore biblical maps and follow the history of the King James Bible.'],
- '/languages':['School of Biblical Languages','Learn Biblical Hebrew, New Testament Greek and Biblical Aramaic through 36 lessons, guided KJV readings and independent passage exercises.'],
- '/seminary':['Pastoral Seminary','Study six advanced pastoral courses with KJV case readings, examinations, research papers and written ministry practice.'],
+ '/institute':['Historical Research Institute | Bible and church history','Explore the history of the King James Bible, manuscripts and the early church through 82 studies, primary sources and eight interactive maps.'],
+ '/languages':['Biblical Hebrew, Greek and Aramaic courses','Learn Biblical Hebrew, New Testament Greek and Biblical Aramaic in 36 free lessons with KJV readings, passage exercises and course reviews.'],
+ '/seminary':['Pastoral Seminary | Free KJV ministry courses','Study preaching, doctrine, pastoral care and church life through six free courses with KJV readings, case studies, exams and written ministry practice.'],
  '/topics':['Topical Bible studies','Explore Scripture, theology and ministry in short studies and full courses. Read paired KJV passages and test an interpretation against a worked example or objection.'],
  '/seminars':['Free Bible and theology seminars','Choose from twelve seminars in biblical reading, doctrine and interpretation. Each includes three lessons with Scripture, discussion and a self-check.'],
  '/questions':['Questions of faith and Christian doctrine','Enter the debate hall to compare interpretations of Scripture. Read objections, replies and historical sources on faith, election, perseverance and more.'],
  '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and the interactive lecture hall.'],
  
- '/about':['About the School of Scripture','Learn how Veymont teaches the King James Bible, why every course is free and how the school selects its art and red-letter readings.'],
+ '/about':['About the School of Scripture','Veymont is a free, KJV-only Bible school. Learn how the courses work and how the school selects its sources, artwork and red-letter readings.'],
  '/help':['Help with Bible study and the notebook','Learn how to follow a Bible course, compare Scripture, prepare a sermon, print a study collection and keep a backup of your notebook.'],
  '/guided':['Guided Study | Daily KJV Bible lessons','Follow a whole-Bible reading plan or try a short multiple-choice study. Get hints and explanations, with no required writing.'],
  '/guided/plan':['Read the whole KJV Bible in one year or at your own pace','Read Genesis through Revelation in 365 or 730 studies, or take one chapter a day. Each chapter includes a question, a hint and a study note.'],
@@ -136,6 +136,16 @@ export function metadata(path,publicTitle='',summary='',hide=false){
  const page={'@type':collection?'CollectionPage':'WebPage','@id':url+'#page',url,name:pageTitle,description,inLanguage:'en',isAccessibleForFree:true,isPartOf:{'@id':siteId}};
  const graph=[{'@type':'EducationalOrganization','@id':orgId,name:'Veymont School of Scripture',url:base+'/'},
   {'@type':'WebSite','@id':siteId,name:brand,alternateName:'Veymont School of Scripture',url:base+'/',publisher:{'@id':orgId}},page];
+ if(path==='/'){
+  graph[0].description=description;
+  graph[0].logo=base+'/mark.svg';
+  page.about={'@id':orgId};
+ }
+ if(path==='/preserve')page.mainEntity={
+  '@type':'SoftwareSourceCode',name:'Veymont independent school',description,
+  codeRepository:'https://github.com/freecomputation/veymont.io/tree/main/Veymont',
+  license:base+'/preserve/LICENSE.txt',isAccessibleForFree:true,creator:{'@id':orgId}
+ };
  if(entity)page.mainEntity={'@type':entity,name:title,url,description,isAccessibleForFree:true,inLanguage:'en',provider:{'@id':orgId}};
  if(path!=='/'){
   add(title,path);

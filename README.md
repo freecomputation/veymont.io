@@ -1,6 +1,8 @@
 # Veymont
 
-[Visit Veymont](https://veymont.io) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
+[Free KJV Bible courses](https://veymont.io) · [Offline recovery guide](https://veymont.io/preserve) · [Download the independent school](https://veymont.io/preserve/Veymont.zip) · [Preservation license](LICENSE)
+
+Veymont is a free online school for studying the King James Bible. Start with [daily reading](https://veymont.io/guided/plan), [all 66 book courses](https://veymont.io/courses), [biblical languages](https://veymont.io/languages), the [Pastoral Seminary](https://veymont.io/seminary) or the [Historical Research Institute](https://veymont.io/institute).
 
 Anyone can reproduce the school. No recovery key, personal account, database, original server or domain is required. Save the public edition in more than one place. You can use the copy here if veymont.io ever disappears.
 
@@ -49,7 +51,7 @@ The [Historical Research Institute](https://veymont.io/institute) adds 82 studie
 
 ## Check and renew the archive
 
-The [file checksums](SHA256SUMS) cover all 220 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 134 (source `22dd1b2fff4faeab0c5d181f8fd9ff735e82485e`). The SHA-256 of the separately packaged Veymont.zip is `df860d0a4187ca8230114a833ef2806ddb0ce23bf379c709d3c8a02504f3446c`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
+The [file checksums](SHA256SUMS) cover all 220 files in the Veymont folder. From the root of this repository, run `sha256sum -c SHA256SUMS` to verify them. This snapshot corresponds to hosted release 135 (source `b24abc37fba4950c762aacd8f5afe5fb167ec3c7`). The SHA-256 of the separately packaged Veymont.zip is `abaefceefb6946b7d629eef1f853899754d9de8058f9281e7af78be5f8faca05`. Compare it with [the checksum](Veymont.zip.sha256) before extraction. The hosted school rebuilds its public ZIP on each release. This repository is a separately verified snapshot. When updating it, test setup and checks in an empty folder, inspect the contents for private or restricted materials, refresh the Veymont folder and both checksums together and leave the earlier commit history intact.
 
 ### Back up the Git history
 
