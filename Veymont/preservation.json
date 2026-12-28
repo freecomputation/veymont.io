@@ -1822,16 +1822,16 @@
       "sha256": "26bc6728e1cc440199749f1ef6cb44aa1060b4d71c9c8a846cb14d487d71405a"
     },
     "public/folio.css": {
-      "bytes": 21884,
-      "sha256": "add15661ee3a2496760003b966d85745d4157aeb4b94ad8e990ddd569678dc24"
+      "bytes": 22017,
+      "sha256": "e87233f7ce383ac6b7adf6c10bb4ccef8d32bd1989676ecdc20ab80c3326a9d8"
     },
     "public/folio.jpg": {
       "bytes": 104944,
       "sha256": "81b5af3c42e3eab2f17fa341fa91093f4b43815796c858fb47acad2d005d5e74"
     },
     "public/folio.js": {
-      "bytes": 10512,
-      "sha256": "bdd4dbb3dcaeabdae2e7f426fc870e1ed613b2df6ac047d1d237fb873e367562"
+      "bytes": 11109,
+      "sha256": "7e9932250744c80da8381ae5aa09b3fc3d74ee750be89ee53119ff445b473a84"
     },
     "public/grain.png": {
       "bytes": 1836,

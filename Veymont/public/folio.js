@@ -51,7 +51,7 @@
   });
   if(current){
    display(current,false);
-   if(!narrow.matches&&book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'});
+   if(!narrow.matches)align(current);
   }
  }
  choices.forEach(s=>s.onchange=()=>pick(s.value,true));
@@ -120,6 +120,7 @@
     textRows(section,row.paragraphs);
     if(row.anchor)contextLink('Open the full edition at '+ref,url+(luther?'?paragraph='+row.anchor:'')+'#'+row.anchor);
    }
+   if(!narrow.matches&&book.getBoundingClientRect().top<0)align(n);
    if(local)contextLink('Open the chapter study','/courses/'+volume+'/'+number);
    else if(!hits.length)contextLink('Check the chapter in the library',url);
   }catch{
@@ -165,9 +166,20 @@
   turn.querySelector('span').textContent=n+' of '+count;
   prev.disabled=n===1;next.disabled=n===count;
   display(n,focus);
-  const pos=v.getBoundingClientRect();
-  if(narrow.matches||pos.top<12||pos.bottom>innerHeight-50||(!narrow.matches&&book.getBoundingClientRect().top>innerHeight*.39)){
-   v.scrollIntoView({block:'start'});
+  align(n);
+ }
+ // A sticky column stops at the bottom of its spread. For the last few
+ // verses leave enough of the spread in view to show the commentary title.
+ // Set the same inset on the hash target for the browser's own anchor jump.
+ function align(n){
+  const v=by('v'+n),link=links[n];
+  if(narrow.matches){v.scrollIntoView({block:'start'});return}
+  const panel=book.getBoundingClientRect(),pos=link.getBoundingClientRect();
+  const remaining=spread.getBoundingClientRect().bottom-pos.top;
+  const inset=panel.height+parseFloat(getComputedStyle(book).marginBottom)+16-remaining;
+  link.style.setProperty('--f-inset',Math.max(0,inset)+'px');
+  if(pos.top<12||pos.bottom>innerHeight-12||panel.top<0||panel.top>innerHeight*.39){
+   link.scrollIntoView({block:'start',inline:'nearest'});
   }
  }
  for(let i=0;i<count;i++){
