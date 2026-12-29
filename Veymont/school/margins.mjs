@@ -96,7 +96,7 @@ export function inReader(index,chapter,first=1,last=176,reader=false){
  <div class="watch-browse"><label for="watch-topic">Browse by subject</label><select id="watch-topic"></select></div>
  <p class="small" id="watch-status" role="status"></p><div id="watch-selections"></div>
  <p class="small">Guest speakers and films may use other translations. Veymont uses the King James Bible. Companion readings are connections selected by the school.</p>
- <a href="/watch">Explore the Lecture Hall</a></div>
+ ${viewingGuide.people&&Object.keys(viewingGuide.people).length?'<a id="watch-compare" href="/watch/passages">Compare recordings</a> · ':''}<a href="/watch">Explore the Lecture Hall</a></div>
  <div id="hear-verse" class="verse-sound" hidden></div>
  ${spans?'<aside id="verse-voice" class="voice-note" data-voices="'+safe(JSON.stringify(spans))+'" hidden></aside>':''}
  <div id="tray-study">

@@ -510,7 +510,8 @@
  }
  function viewingEntry(row,guide){
   var who=guide.people[row.teacher],item=make('article',''),title=make('h4','');
-  var primary=link(row.title,row.scene?row.scene.url:'/watch/'+row.slug);
+  var origin=who&&selected&&matchesVerse(row,selected)?'#reading/'+id+'/'+c+'/'+selected:'';
+  var primary=link(row.title,row.scene?row.scene.url:'/watch/'+row.slug+origin);
   if(row.scene){primary.target='_blank';primary.rel='noreferrer';primary.setAttribute('aria-label',row.title+' · Watch at Jesus Film Project in a new tab')}
   title.appendChild(primary);
   var kind=row.kind+(row.duration?' · '+row.duration:'');
@@ -541,6 +542,8 @@
   var seen=new Set(),topics=new Set(),here=[],near=[];
   listing.textContent='';
   var catalogue=viewingRows(guide);
+  var compare=by('watch-compare');
+  if(compare)compare.href='/watch/passages#'+id+'/'+c+'/'+selected;
   catalogue.forEach(function(row){
    row.subjects.forEach(function(t){topics.add(t)});
    if(matchesVerse(row,selected))here.push(row);

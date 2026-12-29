@@ -1,5 +1,15 @@
 // Open-access works, each assigned to one landing page. Keep rights and credit links with the source.
 export const artworks={
+  "/watch/passages": {
+    "id": "abraham",
+    "alt": "An angel stops Abraham’s hand as Isaac kneels beside him.",
+    "w": 751,
+    "h": 893,
+    "artist": "Rembrandt van Rijn",
+    "title": "Abraham’s Sacrifice",
+    "date": "1655",
+    "url": "https://www.clevelandart.org/art/2007.156"
+  },
   "/watch": {
     "id": "mount",
     "alt": "Christ teaching the crowd on a hillside.",

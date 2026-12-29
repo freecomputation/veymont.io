@@ -4,32 +4,38 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 171 preservation record
+## Release 172 preservation record
 
-Veymont published release 171 on December 29, 2026 at 05:58:37 CST (11:58:37 UTC). Deployment `appgdep_6b33a061aef081918fa4994f838eecd9` succeeded.
+Veymont published release 172 on December 29, 2026 at 06:26:39 CST (12:26:39 UTC). Deployment `appgdep_6b33a6f465148191ac9c6ac1afae5c3b` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `22212b33a2c76522c10a42b5b6ccb7e280ef3856` |
-| SHA-256 of `Veymont.zip` | `71a4db19097c7f07f56be2ff9f68c06522caac646b3d7ed917330b005529cdc1` |
+| School source commit | `2b2d2c9712bc99bc49d2d38774e0eee457121d86` |
+| SHA-256 of `Veymont.zip` | `817988a5ad048cedc5516535ca26f490cf09ec191dab96453ee26ce842e503ad` |
 | Public files in the ZIP and root inventory | **672**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-The 672 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/a530ba55ba8f95f9cc933d491f2b79258e6590c0/README.md) and [release 170 files](https://github.com/freecomputation/veymont.io/tree/a530ba55ba8f95f9cc933d491f2b79258e6590c0).
+The 672 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/285cddc0de171ede3a59283f31d971e4e715ff2c/README.md) and [release 171 files](https://github.com/freecomputation/veymont.io/tree/285cddc0de171ede3a59283f31d971e4e715ff2c).
 
 A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, source records and 22 supplementary files, a repeat installation and conflict handling.
 
 ### Changes for readers
 
+- [Watch by passage](https://veymont.io/watch/passages) finds lessons, sermons and films by reference, teacher or subject. Compare the teachers on [James 2:21](https://veymont.io/watch/passages#james/2/21) or [Romans 4:3](https://veymont.io/watch/passages#romans/4/3). The guide distinguishes a teacher’s tradition from a publisher’s affiliation. Readers can exclude companion readings and return from the player to the selected KJV verse.
+- The hosted school added 94 guest videos. Every verse in Genesis, Matthew 5–7, Romans and James now falls within a lesson’s indexed passage. The guide marks the scope of the recording. Speakers may cover a passage as a whole. Guest players require internet access.
+- Release 172 revises 654 individual notes in Genesis 12, 15, 17 and 22, Matthew 5–7, Romans 1–8 and 12–16 and all five chapters of James. The revision of Romans 9–11 appeared in the preceding releases. These notes are in the portable copy.
+
+### Release 171
+
 - [Guided Study](https://veymont.io/guided) opens with the daily reading, a passage search and ten short lessons. Browse all 360 lessons or go straight to a book, chapter or verse.
 - The [JESUS scene guide](https://veymont.io/watch/jesus#scenes) pairs 61 scenes with KJV readings. Search a reference such as [Luke 10:33](https://veymont.io/bible/luke/10#watch-v33) or a topic such as mercy. Individual scenes open at Jesus Film Project. The full guest film plays on Veymont.
-- Release 171 revises all 381 verse notes in Genesis 24, Matthew 12, Mark 6, Luke 1, John 6 and Romans 10–11. Each of the 314 chapters with individual notes now has an explanation for its daily reading question. The school added 106 explanations and linked the answers to available commentary and video.
+- Release 171 revised all 381 verse notes in Genesis 24, Matthew 12, Mark 6, Luke 1, John 6 and Romans 10–11. Each of the 314 chapters with individual notes now has an explanation for its daily reading question. The school added 106 explanations and linked the answers to available commentary and video.
 - Verse, audio and commentary controls have separate touch targets on narrow screens. Heading levels have been corrected across 716 pages.
 
 ### Earlier improvements
 
 - Select a verse and choose **Watch** to browse teaching, films and illustrated studies. [Romans 9:16](https://veymont.io/bible/romans/9#watch-v16) illustrates the distinction between a lecture on a passage and a companion reading that the school selected for comparison. Each teacher profile links to the source for its description.
-- The hosted guide indexes 164 selections under 121 subjects. The portable guide includes 20 local studies and omits guest media and profiles.
+- The hosted guide indexes 258 selections under 167 subjects. The portable guide includes 20 local studies and omits guest media and profiles.
 - All 29 books with individual verse commentary now have historical introductions. Release 170 revised 200 main explanations and six further studies, including every verse of Genesis 1, John 3, Romans 9 and Ephesians 2. It also revised headings throughout both collections.
 - The New Testament course now explains each chapter check. The independent examinations include corrected feedback on Genesis 2:15, Psalm 41:1 and Revelation 21:4.
 - The footer now centers the navigation links. The school name and cross remain in the header.
@@ -57,7 +63,7 @@ The public kit contains the daily-reading catalogue and its original study mater
 
 ## Guest teaching
 
-The [teacher directory](https://veymont.io/watch/teachers) lists 35 teachers and ministries with 94 distinct recorded messages. Readers can search by name, ministry, message or passage. Collection headings describe selected teaching or a publisher’s tradition. Listing a guest does not imply endorsement of all the guest’s views.
+The [teacher directory](https://veymont.io/watch/teachers) lists 37 teachers and ministries with 188 distinct recorded messages. Readers can search by name, ministry, message or passage. Collection headings describe selected teaching or a publisher’s tradition. Listing a guest does not imply endorsement of all the guest’s views.
 
 [The Pulpit](https://veymont.io/watch/pulpit) includes eight messages by Jared Shumate. The [comparative theology section](https://veymont.io/watch#comparison) pairs R. C. Sproul and Ben Witherington III on election. [Sacred Cinema](https://veymont.io/watch#film-collections) includes 24 guest productions and 26 KJV Gospel passages. Four congregations share live services.
 
@@ -71,7 +77,7 @@ The current editorial holds cover **198 Gutenberg editions, 24 supplementary vol
 
 The retained New Park Street Pulpit selection is **volume six**. Volumes one through five are held. Original volume and sermon numbers remain intact, and incomplete sets must remain visibly incomplete.
 
-The library review used phrase screening and contextual inspection. A prior New Testament commentary review sampled twelve entries. In release 171, all 412 quoted phrases across the 381 revised notes matched a verse under study or a passage cited in that note, ignoring case and punctuation. In release 170, automated checks compared 703 quotation spans of four or more words in the main verse notes with the school’s KJV text, ignoring case and punctuation. That check addresses wording only. In the Lecture Hall, eleven messages have evidence for particular readings in the publishers’ transcripts. The other messages have publisher or availability checks. These checks cover neither every spoken word nor future live services.
+The library review used phrase screening and contextual inspection. A prior New Testament commentary review sampled twelve entries. In release 172, all 579 quotations in 654 revised notes matched the local KJV text for the verse or a reference in the note, ignoring case and punctuation. In release 171, all 412 quoted phrases across the 381 revised notes matched a verse under study or a passage cited in that note, ignoring case and punctuation. In release 170, automated checks compared 703 quotation spans of four or more words in the main verse notes with the school’s KJV text, ignoring case and punctuation. That check addresses wording only. In the Lecture Hall, eleven messages have evidence for particular readings in the publishers’ transcripts. The other messages have publisher or availability checks. These checks cover neither every spoken word nor future live services.
 
 Older inventories and release descriptions remain historical records. They must not be presented as the current public book, recording or sermon selection. The current admitted catalogue and matching recovery manifest determine what this edition can restore.
 

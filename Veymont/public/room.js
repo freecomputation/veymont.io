@@ -72,6 +72,21 @@
   };
   sceneQuery.oninput();
  }
+ var returnLinks=by('vm-recording-return');
+ if(returnLinks){
+  var readingFromLink=function(){
+   var ref=location.hash.match(/^#reading\/((?:[1-3]-)?[a-z]+(?:-[a-z]+)*)\/([1-9]\d{0,2})\/([1-9]\d{0,2}(?:-[1-9]\d{0,2})?)$/);
+   returnLinks.hidden=!ref;
+   if(!ref)return;
+   var verse=ref[3],path=ref[1]+'/'+ref[2],back=returnLinks.querySelector('[data-back-text]');
+   var name=(ref[1]==='psalms'?'psalm':ref[1]).split('-').map(function(s){return s==='of'?s:s[0].toUpperCase()+s.slice(1)}).join(' ');
+   back.href='/bible/'+path+'#v'+verse;
+   back.textContent='Return to '+name+' '+ref[2]+':'+verse.replace('-','–');
+   returnLinks.querySelector('[data-back-guide]').href='/watch/passages#'+path+'/'+verse;
+  };
+  window.addEventListener('hashchange',readingFromLink);
+  readingFromLink();
+ }
  function get(key){try{return localStorage.getItem('vm-'+key)}catch(e){return null}}
  function save(key,value){try{localStorage.setItem('vm-'+key,value)}catch(e){/* preferences are optional */}}
  var prefs=by('reader-prefs'),size=Number(get('type'))||21,red=get('red')!=='no';

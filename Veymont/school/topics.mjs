@@ -162,7 +162,7 @@ export async function topics(path,writing,asset,gb,paperLibrary){
   const verses=gb?[]:(await asset('/scripture/'+id+'.json'))[+c-1].slice(a-1,b);
   return `<section class="topic-note"><h2>${link(url,ref)}</h2><div class="verses">${verses.map((s,i)=>`<p><sup>${a+i}</sup>${words(id,c,a+i,s)}</p>`).join('')}</div></section>`;
  }));
- const clips=[...new Set(refs.map(r=>watchBeside(r.id+'/'+r.c)))].join('');
+ const clips=[...new Set(refs.map(r=>watchBeside(r.id+'/'+r.c,r.a,r.b,r.ref)))].join('');
  return render(lesson.title,`<p class="crumb">${trail} &nbsp; / &nbsp; ${link(route(t),t.subject||t.title)}</p>
  <p class="eyebrow">${t.term?levels[Math.floor((+k-1)/4)]+' &nbsp; · &nbsp; ':''}Lesson ${k} of ${t.lessons.length} &nbsp; · &nbsp; King James Version</p><h1>${safe(lesson.title)}</h1>
  ${gb?'<p>Use your own Bible for the following readings.</p>':''}${readings.join('')}

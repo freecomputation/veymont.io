@@ -2487,3 +2487,64 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 @media print{
  .vm #guided-shelf :is(.lesson-list-tools,.lesson-pager,.lesson-reading,#guided-storage){display:none!important}
 }
+
+/* Lecture Hall · search by passage */
+.vm .passage-guide .vm-front{grid-template-columns:minmax(0,1fr) minmax(145px,26%);gap:1.5rem;margin-bottom:1.2rem}
+.vm .passage-guide .vm-plate img{height:auto;aspect-ratio:751/893}
+.vm .passage-guide .lead{margin:.35rem 0 0;max-width:37rem}
+.vm .pg-search{padding:1.1rem 1.3rem;border:1px solid #c4a677;box-shadow:inset 0 0 0 4px #f6ebd6;background:#f1e5cc}
+.vm .pg-search label{display:block;color:#5e311b;font-size:1rem;font-weight:700;line-height:1.38}
+.vm .pg-query-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;margin-top:.3rem}
+.vm .pg-search input[type=search],.vm .pg-search select{display:block;box-sizing:border-box;font:inherit;font-size:1.04rem;font-weight:400;background:#fffbf1;color:#36231a;width:100%;min-width:0;min-height:46px;padding:.5rem .63rem;border:1px solid #a98b60;border-radius:.17rem}
+.vm .pg-filters{display:grid;grid-template-columns:1fr 1.35fr;gap:.62rem 1rem;margin-top:.8rem}
+.vm .pg-filters>label{min-width:0}
+.vm .pg-filters select{margin-top:.28rem;text-overflow:ellipsis}
+.vm .pg-filters .pg-direct{display:flex;grid-column:1/-1;align-items:center;gap:.55rem;font-size:1rem;font-weight:400;min-height:40px;cursor:pointer}
+.vm .pg-direct input{height:1.15rem;width:1.15rem;margin:0;accent-color:#733f25}
+.vm .pg-search button,.vm .pg-pages button{border:1px solid #755132;border-radius:.15rem;color:#fff6e1;background:#5b321d;padding:.4rem .97rem;font:inherit;font-size:1rem;min-height:44px;cursor:pointer}
+.vm .pg-search button:hover,.vm .pg-pages button:not(:disabled):hover{background:#3f2214}
+.vm .pg-pages button:disabled{color:#66513f;background:#eee5d1;border-color:#aa9779;cursor:default}
+.vm .pg-starts,.vm .pg-refs,.vm .vm-recording-return,.vm .pg-pages,.vm .pg-bar,.vm .pg-source{display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem}
+.vm .pg-starts{border-top:1px solid #c4a677;margin-top:.15rem;padding-top:.25rem}
+.vm .pg-starts a,.vm .pg-refs a,.vm .vm-recording-return a,.vm .pg-bar a,.vm .pg-source a,.vm .recording-readings a{display:inline-flex;align-items:center;min-height:44px;font-size:1.02rem;line-height:1.34;color:#743718;text-decoration:underline;text-underline-offset:.19em}
+.vm .pg-starts a[aria-current]{text-decoration-thickness:2px;font-weight:700;color:#482816}
+.vm .pg-bar{margin:1.7rem 0 .45rem;justify-content:space-between}
+.vm .pg-bar h2{margin:0;scroll-margin-top:5rem;font-size:clamp(1.65rem,3vw,2.25rem)}
+.vm .pg-bar h2:focus{outline:none}
+.vm #pg-count{margin:0 0 .8rem;color:#664d33}
+.vm #pg-list article{padding:1.3rem 0 .7rem;border-top:1px solid #b49a71}
+.vm #pg-list article:last-child{border-bottom:3px double #b49a71}
+.vm #pg-list article h3{font-size:clamp(1.35rem,2.4vw,1.68rem);margin:.3rem 0 .09rem;line-height:1.24;overflow-wrap:anywhere}
+.vm #pg-list h3 a{color:#512912;text-decoration:underline;text-decoration-color:#b99569;text-underline-offset:.2em;text-decoration-thickness:1px}
+.vm #pg-list h3 a:hover{color:#872d14}
+.vm #pg-list p{margin:0 0 .23rem;line-height:1.5;max-width:65ch}
+.vm #pg-list .pg-type{font-size:.94rem;letter-spacing:.03em;font-weight:bold;color:#805023}
+.vm #pg-list .pg-source{font-size:1rem;color:#61432c;column-gap:.85rem;margin:.12rem 0 .46rem}
+.vm .pg-source a{font-weight:bold}
+.vm .pg-source span{font-style:italic}
+.vm .pg-pages{margin:1.15rem auto 1.7rem;justify-content:space-between;gap:.45rem;font-size:.98rem}
+.vm .pg-key{font-size:1rem;line-height:1.5;margin:1.4rem 0;color:#5d442f}
+.vm .vm-recording-return{padding:.1rem 0;margin:0 0 .9rem;border-block:1px solid #b99e73;justify-content:space-between}
+.vm .recording-readings{margin:1rem 0;padding:.45rem 0;border-block:1px solid #b99e73;font-size:1.02rem}
+.vm .recording-readings p{margin:.23rem 0}
+.vm .teacher-series details>summary{min-height:44px;padding:.65rem .25rem;cursor:pointer}
+.vm .passage-guide :is(input,a,select,button):focus-visible{outline:3px solid #763617;outline-offset:3px}
+.vm .passage-guide [hidden],.vm .vm-recording-return[hidden]{display:none!important}
+@media(max-width:600px){
+ .vm .passage-guide .vm-front{grid-template-columns:minmax(0,1fr) 27%;gap:.75rem;margin:0 0 1rem;padding-bottom:.9rem}
+ .vm .passage-guide .vm-front h1{font-size:clamp(1.96rem,8vw,2.68rem);max-width:11ch}
+ .vm .passage-guide .vm-front .lead{font-size:1rem;line-height:1.4}
+ .vm .passage-guide .vm-front .vm-plate{width:100%;margin:0}
+ .vm .passage-guide .vm-front .vm-plate>a>span{display:none}
+ .vm .pg-search{padding:.85rem .85rem .45rem}
+ .vm .pg-filters{grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:.65rem}
+ .vm .pg-filters label:not(.pg-direct){display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;gap:.42rem;font-size:.95rem}
+ .vm .pg-filters select{margin:0;font-size:1rem}
+ .vm .pg-query-line button,.vm .pg-pages button{padding:.4rem .6rem}
+ .vm .pg-starts{column-gap:.8rem}
+ .vm .pg-starts a{font-size:.98rem}
+ .vm .pg-bar{margin-top:1.25rem}
+ .vm .pg-query-line input::placeholder{font-size:.96rem}
+ .vm .pg-pages{flex-wrap:nowrap}
+ .vm .pg-pages button{font-size:.98rem}
+}
