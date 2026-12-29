@@ -4,26 +4,31 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 172 preservation record
+## Release 173 preservation record
 
-Veymont published release 172 on December 29, 2026 at 06:26:39 CST (12:26:39 UTC). Deployment `appgdep_6b33a6f465148191ac9c6ac1afae5c3b` succeeded.
+Veymont published release 173 on December 29, 2026 at 06:35:51 CST (12:35:51 UTC). Deployment `appgdep_6b33a91c3e648191bf700521998c2cf1` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `2b2d2c9712bc99bc49d2d38774e0eee457121d86` |
-| SHA-256 of `Veymont.zip` | `817988a5ad048cedc5516535ca26f490cf09ec191dab96453ee26ce842e503ad` |
+| School source commit | `448446896b8d571d47e18779114f37ec77c99edd` |
+| SHA-256 of `Veymont.zip` | `144666c7075658a0c13147073f15e3623dcee98a131e4f1a5812d07dbe4cb9a5` |
 | Public files in the ZIP and root inventory | **672**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-The 672 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/285cddc0de171ede3a59283f31d971e4e715ff2c/README.md) and [release 171 files](https://github.com/freecomputation/veymont.io/tree/285cddc0de171ede3a59283f31d971e4e715ff2c).
+The 672 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/9618b4431124e6d1c30c7ac5bba11d3f6bb33665/README.md) and [release 172 files](https://github.com/freecomputation/veymont.io/tree/9618b4431124e6d1c30c7ac5bba11d3f6bb33665).
 
 A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, source records and 22 supplementary files, a repeat installation and conflict handling.
 
 ### Changes for readers
 
+- Release 173 adds links to 85 transcripts at the publishing ministries. On [the lesson for James 2:14–26](https://veymont.io/watch/lbm-james-2-2#reading/james/2/21), open the transcript directly or choose the ministry’s Listen option. Publishers control these materials and may use their own translations.
+- A viewer can reload an embedded teaching video without leaving the page. The player offers help during sustained buffering or after a reported error. Transcripts and guest recordings require an internet connection.
+
+### Release 172
+
 - [Watch by passage](https://veymont.io/watch/passages) finds lessons, sermons and films by reference, teacher or subject. Compare the teachers on [James 2:21](https://veymont.io/watch/passages#james/2/21) or [Romans 4:3](https://veymont.io/watch/passages#romans/4/3). The guide distinguishes a teacher’s tradition from a publisher’s affiliation. Readers can exclude companion readings and return from the player to the selected KJV verse.
 - The hosted school added 94 guest videos. Every verse in Genesis, Matthew 5–7, Romans and James now falls within a lesson’s indexed passage. The guide marks the scope of the recording. Speakers may cover a passage as a whole. Guest players require internet access.
-- Release 172 revises 654 individual notes in Genesis 12, 15, 17 and 22, Matthew 5–7, Romans 1–8 and 12–16 and all five chapters of James. The revision of Romans 9–11 appeared in the preceding releases. These notes are in the portable copy.
+- Release 172 revised 654 individual notes in Genesis 12, 15, 17 and 22, Matthew 5–7, Romans 1–8 and 12–16 and all five chapters of James. The revision of Romans 9–11 appeared in the preceding releases. These notes are in the portable copy.
 
 ### Release 171
 

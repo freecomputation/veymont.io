@@ -2527,6 +2527,12 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .vm-recording-return{padding:.1rem 0;margin:0 0 .9rem;border-block:1px solid #b99e73;justify-content:space-between}
 .vm .recording-readings{margin:1rem 0;padding:.45rem 0;border-block:1px solid #b99e73;font-size:1.02rem}
 .vm .recording-readings p{margin:.23rem 0}
+.vm .guest-options{display:flex;align-items:center;gap:.15rem 1.2rem;flex-wrap:wrap;margin:.5rem 0 1.1rem}
+.vm .guest-options :is(a,button:not([hidden])){min-height:44px;font:inherit;font-size:1rem;display:inline-flex;align-items:center;text-underline-offset:4px}
+.vm .guest-options [hidden]{display:none}
+.vm .teacher-library #guest-health{border-inline-start:3px solid #ad7a40;padding:.5rem .85rem;margin:.85rem 0 0}
+.vm.night-view .guest-options .text-button{color:#f3d39b}
+@media print{.vm .guest-options,#guest-health{display:none}}
 .vm .teacher-series details>summary{min-height:44px;padding:.65rem .25rem;cursor:pointer}
 .vm .passage-guide :is(input,a,select,button):focus-visible{outline:3px solid #763617;outline-offset:3px}
 .vm .passage-guide [hidden],.vm .vm-recording-return[hidden]{display:none!important}
