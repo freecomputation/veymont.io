@@ -17,7 +17,7 @@ export function theatre(path,gb=false) {
   const view=(title,body,cls='medium theatre')=>({title,body,cls,section:'Watch'})
   const rows=(items,label)=>items.map(f=>`<a class="screen-row" href="/watch/${f.slug}"><span>${esc(f.title)}<small>${esc(f.ref)}</small></span><span>${label}</span></a>`).join('')
   if(path==='/watch/riplinger-study') return view('G. A. Riplinger · New Age Bible Versions',`<p class="crumb"><a href="/library">Library</a> · Independent edition</p><h1>G. A. Riplinger</h1>${riplingerGuide(gb,true)}`)
-  if(path==='/watch') return view('Lecture Hall',`<h1>Lecture Hall</h1><p><a href="/watch/hall">Interactive Lecture Hall</a> · <a href="/watch/pulpit">Sermon library</a></p>
+  if(path==='/watch') return view('Lecture Hall',`<h1>Lecture Hall</h1><p><a href="/watch/hall">Illustrated studies</a> · <a href="/watch/pulpit">Sermon library</a></p>
     <p>Keep the passage open as you watch. Each silent film includes a reading copy below the player.</p>
     <p><a href="/watch/riplinger-study#study">G. A. Riplinger · New Age Bible Versions study guide</a></p>
     <h2 class="part" id="films">Silent films</h2>${rows(films.filter(f=>f.silent),'Watch')}

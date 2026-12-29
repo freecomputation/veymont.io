@@ -27,7 +27,7 @@ export function curateDirectory(directory){
 
 // Apply the publication decision before a router can decode or rewrite a path.
 // The bound rejects ambiguous residual escapes instead of decoding forever.
-function canonicalPath(path){
+export function canonicalPath(path){
  if(typeof path!=='string'||path.length>8192||!path.startsWith('/'))return null;
  let p=path;const variants=[p];
  try{

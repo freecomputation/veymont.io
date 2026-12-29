@@ -2,17 +2,6 @@
 .vm .lecture-hall{max-width:1040px}
 .vm .lecture-welcome{padding-bottom:.5rem}
 .vm .lecture-welcome h1{font-size:clamp(3.1rem,7vw,4.65rem);margin-bottom:.27em}
-.vm .lecture-hall .lecture-intro{max-width:42rem;margin:0;font-size:1.22rem;line-height:1.6}
-/* These collections share folio navigation markup. Keep the global tab row
-   from flattening each card's title, description and count into one line. */
-.vm .lecture-hall .lecture-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:1rem;margin:2rem 0 1.7rem;padding:0;border:0}
-.vm .theatre.lecture-hall .lecture-paths>a{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:.35rem .8rem;align-content:start;align-items:start;min-width:0;min-height:11rem;padding:1.3rem 1.4rem;border:1px solid #c5ae8a;border-top:3px double #94744e;background:#fffaf15e;text-decoration:none;color:#42291b;transition:background-color .15s ease,border-color .15s ease}
-.vm .theatre.lecture-hall .lecture-paths>a:hover{background:#fffaf1b8;border-color:#8e6740}
-.vm .lecture-paths a:focus-visible{outline:3px solid #8a412a;outline-offset:3px}
-.vm .lecture-paths .lecture-path-number{grid-column:1;grid-row:1/4;font:italic 1.1rem/1.65 Georgia,serif;color:#8a5836}
-.vm .lecture-paths strong{grid-column:2;font:700 1.8rem/1.15 Veymont,Georgia,serif;letter-spacing:-.02em}
-.vm .lecture-paths .lecture-path-description{grid-column:2;font-size:1.03rem;line-height:1.5;color:#594231}
-.vm .lecture-paths small{grid-column:2;margin-top:.25rem;font-size:.88rem;color:#70513a}
 .vm .lecture-finding{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.6rem 2.4rem;align-items:start;border-block:1px solid #bfa680;padding:1.35rem 0 1.1rem}
 .vm .lecture-hall #watch-search{display:block;min-width:0}
 .vm .lecture-hall #watch-search label{display:block;font-size:1.05rem;font-weight:bold;margin-bottom:.55rem;color:#4f3020}
@@ -75,8 +64,6 @@
  .vm .lecture-catalogues{border-left:0;border-top:1px solid #d3bf9c;padding:1rem 0 0}
  .vm .lecture-hall .lecture-section{margin-top:2.8rem;padding-top:1.4rem}
  .vm .lecture-section-head h2{font-size:2.2rem}
- .vm .theatre.lecture-hall .lecture-paths>a{padding:1.15rem 1rem;gap:.35rem .55rem}
- .vm .lecture-paths strong{font-size:1.6rem}
  .vm .lecture-feature{padding:1.15rem;gap:1rem}
  .vm .lecture-hall #programme .screen-row{gap:.25rem;flex-wrap:wrap;padding:.8rem .25rem}
  .vm .lecture-hall #programme .screen-row>span:first-child{flex:1 0 100%}
@@ -84,10 +71,6 @@
  .vm .lecture-manuscripts{padding:1.1rem}
 }
 @media(max-width:520px){
- .vm .lecture-hall .lecture-paths{grid-template-columns:1fr;gap:.65rem;margin:1.5rem 0}
- .vm .theatre.lecture-hall .lecture-paths>a{min-height:0;grid-template-columns:1.45rem minmax(0,1fr);padding:1rem 1.05rem}
- .vm .lecture-paths strong{font-size:1.6rem}
- .vm .lecture-paths .lecture-path-description{font-size:1rem}
  .vm .lecture-hall .lecture-intro{font-size:1.13rem}
  .vm .lecture-feature{grid-template-columns:1fr;gap:.5rem}
  .vm .lecture-feature>a{border-left:0;border-top:1px solid #a98452;padding:.8rem 0 .2rem;white-space:normal}
@@ -96,7 +79,6 @@
  .vm .lecture-shelf>summary small{font-size:.88rem}
  .vm .illustrated-studies .hall-list>.hall-entry{padding:1.15rem 1rem}
 }
-@media(prefers-reduced-motion:reduce){.vm .theatre.lecture-hall .lecture-paths>a{transition:none}}
 @media print{
  .vm .lecture-paths,.vm .lecture-finding,.vm .lecture-closing{display:none!important}
  .vm .lecture-hall .lecture-section{margin-top:1.5rem;padding-top:1rem}
@@ -117,3 +99,71 @@
 .vm .teacher-library .publisher-reminder input{margin-inline-start:.4rem;padding:.5rem .75rem;border:1px solid #a58c66;border-radius:2px;background:#fffbf3;color:#42291b;font-variant-numeric:tabular-nums}
 .vm .teacher-library .publisher-reminder input[aria-invalid=true]{border:2px solid #8a412a}
 .vm .teacher-library #publisher-place{font-variant-numeric:tabular-nums}
+
+/* The featured film is a first-party plate. Load a player only on its own page. */
+.vm .lecture-hall .lecture-welcome h1{font-size:clamp(3rem,5vw,4rem);margin-bottom:.32em}
+.vm .vm-screening{position:relative;isolation:isolate;overflow:hidden;background:#24130d;box-shadow:0 6px 20px #4019082e;margin:0 0 1.45rem;border:1px solid #765130}
+.vm .vm-screening::after{content:'';position:absolute;inset:7px;pointer-events:none;border:1px solid #d8b87b8c}
+.vm .vm-screening img{position:absolute;z-index:-2;right:0;top:0;width:73%;height:100%;max-width:none;object-fit:cover;object-position:52% 37%}
+.vm .vm-screening::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#23110b 8%,#31190ffb 27%,#31190fe0 37%,#30180855 57%,transparent 72%),linear-gradient(0deg,#1a0e08a0,transparent 24%)}
+.vm .vm-screening>div{color:#fff1d6;padding:clamp(2rem,4vw,3.15rem) 0 clamp(2rem,4vw,3.15rem) 5%;width:48%}
+.vm .vm-screening p:first-child{font:600 13px/1.5 Georgia,serif;letter-spacing:.17em;color:#f1cd87;text-transform:uppercase;margin-bottom:.8rem}
+.vm .vm-screening h2{color:#fff4d6;font:700 clamp(4.3rem,7.4vw,6.5rem)/.96 Veymont,Georgia,serif;letter-spacing:.075em;margin:0 0 .55rem}
+.vm .vm-screening h2+p{font-size:1.25rem;line-height:1.45;max-width:16em;margin:0 0 1.55rem;text-wrap:balance;text-shadow:0 1px 3px #241109}
+.vm .vm-screening a.primary{gap:.6rem;min-height:46px;background:#f1d08f;border:1px solid #efcb85;box-shadow:inset 0 0 0 3px #f1d08f,inset 0 0 0 4px #a77637;color:#331909;font:bold 17px Georgia,serif;text-decoration:none;padding:13px 22px}
+.vm .vm-screening a.primary:hover{background:#ffe7ae}
+.vm .vm-screening small{color:#f2dfc5;display:inline-block;margin-left:1rem;font-size:.93rem}
+.vm .vm-screening a.screening-credit{position:absolute;bottom:15px;right:20px;font:italic 14px/1.4 Georgia,serif;color:#fff3d7;text-decoration:none;text-shadow:0 1px 2px #28120a}
+.vm .vm-screening a.screening-credit:hover{text-decoration:underline}
+.vm .lecture-hall nav.lecture-paths{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;margin:0 0 1.5rem;padding:5px 0;gap:0 .65rem;border-block:3px double #b39359}
+.vm .theatre.lecture-hall nav.lecture-paths>a{display:flex;align-items:center;justify-content:center;min-height:43px;font:normal 1.03rem/1.2 Georgia,serif;letter-spacing:0;color:#70311b;background:none;border:0;padding:.4rem .25rem;text-decoration:none;text-align:center}
+.vm .theatre.lecture-hall nav.lecture-paths>a:hover{background:#ead9b6;text-decoration:underline;text-underline-offset:5px}
+.vm .roster-controls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:end;gap:.7rem 1rem;padding:1.1rem 0;border-bottom:3px double #b99a65}
+.vm .roster-controls :is(input,select){display:block;min-height:46px;font:1.07rem Georgia,serif;background:#fffaf0;border:1px solid #a48456;color:#391e10;padding:.6rem;width:100%;min-width:0;margin:.4rem 0 0}
+.vm #teacher-clear{min-height:46px;cursor:pointer;background:#693220;border:1px solid #693220;color:#fff5df;font:1rem Georgia,serif;padding:.6rem 1.3rem}
+.vm #teacher-count{grid-column:1/-1;font-style:italic}
+.vm .roster{margin:1.2rem 0 2rem}
+.vm .roster section{padding-top:1rem;margin:0 0 1.8rem}
+.vm .roster h2{font-size:clamp(1.8rem,3.2vw,2.3rem);margin:0 0 .5rem}
+.vm .roster ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%}
+.vm .roster li{margin:0;border-top:1px solid #c9ad81}
+.vm .roster a{display:flex;flex-direction:column;text-decoration:none;line-height:1.35;gap:.15rem;padding:1rem .4rem;height:100%}
+.vm .roster strong{font:700 1.46rem/1.18 Veymont,Georgia,serif}
+.vm .roster span{color:#3d2d1f;font-size:1.03rem}
+.vm .roster small{font-size:.93rem;font-style:italic}
+@media(max-width:870px){
+ .vm .vm-screening small{display:block;margin:.7rem 0 0}
+ .vm .roster-controls{grid-template-columns:minmax(0,1fr) auto}
+ .vm .roster-controls label:first-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+ .vm .vm-screening img{width:100%;height:70%;object-position:60% 32%}
+ .vm .vm-screening::before{background:linear-gradient(0deg,#29150e 0%,#29150e 33%,#29150ec9 47%,transparent 74%)}
+ .vm .vm-screening>div{padding:clamp(130px,43vw,220px) 1.4rem 1.6rem;width:100%}
+ .vm .vm-screening p:first-child{font-size:12px;text-shadow:0 1px 5px #150905;margin-bottom:.45rem}
+ .vm .vm-screening h2{font-size:clamp(3.7rem,17vw,5rem);text-shadow:0 1px 12px #321a0a75}
+ .vm .vm-screening h2+p{font-size:1.12rem;margin-bottom:1.1rem}
+ .vm .vm-screening small{display:none}
+ .vm .vm-screening a.screening-credit{font-size:12px;max-width:72px;text-align:right;bottom:25px}
+ .vm .lecture-hall nav.lecture-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ .vm .theatre.lecture-hall nav.lecture-paths>a{font-size:1rem;border-bottom:1px solid #cab38c80;padding:.45rem .16rem}
+ .vm .lecture-hall nav.lecture-paths a:last-child{grid-column:1/-1}
+ .vm .roster ul{grid-template-columns:1fr}
+ .vm .roster-controls label{min-width:0}
+}
+@media print{.vm .vm-screening,.vm .roster-controls{display:none}}
+
+.vm .theatre #guest-stage{width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+.vm .theatre #guest-stage iframe{min-width:0;max-width:100%}
+@media(min-width:651px){.vm .vm-screening img{object-position:52% 25%}}
+.vm .theatre #guest-stage:has(.vm-calvary){position:relative;isolation:isolate;align-items:flex-start;background:linear-gradient(125deg,#40261b,#221710 55%,#14130f);padding-left:7%;padding-right:44%;text-align:left;min-height:265px}
+.vm #guest-stage>.vm-calvary{position:absolute;inset:0 0 0 auto;width:45%;height:100%;z-index:-1;object-fit:cover;object-position:50% 7%;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.vm .theatre #guest-stage:has(.vm-calvary) #guest-info{max-width:20rem;text-wrap:pretty;line-height:1.45}
+.vm .theatre #guest-stage:has(.vm-calvary) .primary{gap:10px;min-height:48px;background:#f9e0a9}
+.vm .theatre #guest-stage:has(.vm-calvary) .primary:before{content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+@media(max-width:570px){
+ .vm .theatre #guest-stage:has(.vm-calvary){min-height:240px;gap:1rem;padding:1.3rem 39% 1.3rem 6%}
+ .vm .theatre #guest-stage:has(.vm-calvary) .primary{padding:.6rem .85rem;font-size:1rem}
+ .vm .theatre #guest-stage:has(.vm-calvary) #guest-info{font-size:.96rem;line-height:1.38}
+ .vm .theatre #guest-stage>.vm-calvary{width:45%;object-fit:cover;object-position:50% 0;mask-image:linear-gradient(90deg,transparent,#000 27%)}
+}

@@ -13,8 +13,9 @@ function excerpt(value){
  return end>82?line.slice(0,end+1):line.slice(0,161).replace(/\s+\S*$/,'').replace(/[,:;–]$/,'')+'…';
 }
 const indexes={
+ '/site-map':['Site map | Explore Veymont','Find a course, sermon, Bible film, book or study tool. Browse every main department of the school, including guest teachers and student services.'],
  '/daily':['Verse of the Day | King James Bible','Read a carefully selected KJV passage with its context, a reflection, a cross-reference and a question for study.'],
- '/watch/teachers':['Preachers and teachers | KJV Bible teaching','Explore guest sermons and Bible teaching by Peter S. Ruckman, Gene Kim, Bryan Denlinger and other teachers. Study each message alongside the King James Bible.'],
+ '/watch/teachers':['Preachers and teachers | Guest Bible teaching','Explore guest sermons and Bible teaching by Peter S. Ruckman, Gene Kim, Bryan Denlinger and other teachers. Study each message alongside the King James Bible.'],
  '/declaration':['Declaration of Faith','Read a personal declaration of faith in the Lord Jesus Christ, with King James Bible references for each affirmation.'],
  '/gospel':['What must I do to be saved? | KJV Gospel study','Follow the Philippian jailer’s question through six readings in the King James Bible on Christ, grace, faith and assurance.'],
  '/curriculum':['Independent KJV Bible curriculum','Study twelve terms, six advanced seminars and independent research. Earn three nondegree diplomas with open-book examinations.'],
@@ -37,7 +38,7 @@ const indexes={
  '/questions':['Questions of faith and Christian doctrine','Enter the debate hall to compare interpretations of Scripture. Read objections, replies and historical sources on faith, election, perseverance and more.'],
  '/watch':['Veymont films and illustrated lessons','Study the KJV with six silent films, ten short readings and the interactive lecture hall.'],
  '/music':['Instrumental music for Bible study','Choose a quiet instrumental piece to accompany your study at Veymont. Playback starts only when you choose to listen.'],
- '/about':['About the School of Scripture','Veymont is a free, KJV-only Bible school. Learn how the courses work and how the school selects its sources, artwork and red-letter readings.'],
+ '/about':['About the School of Scripture','Veymont is a free school of Scripture that teaches from the King James Bible. Learn how the courses work and how the school selects its sources, artwork and red-letter readings.'],
  '/help':['Help with Bible study and the notebook','Learn how to follow a Bible course, compare Scripture, prepare a sermon, print a study collection and keep a backup of your notebook.'],
  '/guided':['Guided Study | Daily KJV Bible lessons','Follow a whole-Bible reading plan or try a short multiple-choice study. Get hints and explanations, with no required writing.'],
  '/guided/plan':['Read the whole KJV Bible in one year or at your own pace','Read Genesis through Revelation in 365 or 730 studies, or take one chapter a day. Each chapter includes a question, a hint and a study note.'],

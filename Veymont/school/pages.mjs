@@ -1,3 +1,5 @@
+import {explore,siteMap} from './navigation.mjs';
+import {frontispiece,credits} from './art.mjs';
 import {declarationPage,gospelPage,testimony} from './faith.mjs';
 import {editorialResponse} from './curation.mjs';
 import {dailyView,dailyCard} from './daily.mjs';
@@ -21,15 +23,15 @@ import {assets,courses,books,passes,guides,films,directory} from '../.local/data
 const lessons=courses.flatMap(c=>c.lessons);
 const N=lessons.length, numerals='I II III IV V VI VII VIII IX X XI XII'.split(' ');
 const esc=x=>String(x).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
-const nav=[['/my-study','My Study'],['/bible','Holy Bible'],['/courses','Academy'],['/library','Library'],['/desk-tools','Study Desk']];
-const parentSection={Scripture:'Holy Bible',Bible:'Holy Bible',Courses:'Academy',Watch:'Library',Notebook:'Study Desk'};
+const nav=[['/my-study','My Study'],['/bible','Holy Bible'],['/courses','Academy'],['/library','Library'],['/watch','Lecture Hall'],['/desk-tools','Study Desk']];
+const parentSection={Scripture:'Holy Bible',Bible:'Holy Bible',Courses:'Academy',Watch:'Lecture Hall',Notebook:'Study Desk'};
 const icon=(path,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 const notebook=icon('M5 3h14a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V5q0-2 1-2M5 18h15M8 3v15m8-15v9l-2-2-2 2V3',20);
 const book=icon('M12 6Q7 3 1.5 4.5V19Q7 17.5 12 20q5-2.5 10.5-1V4.5Q17 3 12 6Zm0 0v14',21);
 export function header(section){
- return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${(parentSection[section]||section)===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}My Notebook</a></div></header>`
+ return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head" id="vm-top"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${(parentSection[section]||section)===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" aria-label="My Notebook" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}<span>My Notebook</span></a>${explore}</div></header>`
 }
-export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-directory"><div><strong>Daily study</strong><a href="/daily">Verse of the Day</a><a href="/curriculum">Independent diplomas</a><a href="/my-study">My Study</a><a href="/guided">Guided Study</a><a href="/old-testament">Old Testament studies</a><a href="/new-testament">New Testament studies</a><a href="/topics">Topical courses</a><a href="/seminars">Seminars</a><a href="/questions">Questions of faith</a></div><div><strong>Reading room</strong><a href="https://veymont.io/reading-room">Scholars’ Reading Room</a><a href="/watch">Lecture Hall</a><a href="/watch/hall">Illustrated studies</a><a href="/watch/pulpit">Sermon library</a><a href="/institute">Historical Research Institute</a><a href="/music">Study music</a></div><div><strong>Community</strong><a href="/gospel">The Gospel</a><a href="/declaration">Declaration of Faith</a><a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a><span>Veymont · Independent edition</span><a href="/help">Help</a></div><div><strong>About Veymont</strong><a href="/about">About the school</a><a href="/standards">Sources</a><a href="/preserve">Preserve Veymont</a><a href="/privacy">Privacy</a></div></div></footer>`;
+export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-colophon"><a class="vm-seal" href="/"><span aria-hidden="true">✝</span> Veymont</a><a href="/site-map">Site map</a><a href="/help">Help</a><a href="/standards">Sources</a><a href="/privacy">Privacy</a><a href="#vm-top">Back to top ↑</a></div></footer>`;
 const progressPanel='';
 // The two reading pages have no progress, account or activity scripts.
 function faithPage(body,form){
@@ -371,10 +373,11 @@ function about(done,help){
  <h2>Can I read on an older computer?</h2><p>The Bible and lesson readings use ordinary web pages. Writing and checking answers require JavaScript. Use your browser’s Print command for a paper copy. Some reference tools require a newer browser.</p>`:
  `<p class="eyebrow">About the school</p><h1>How to study</h1>
  <p class="lead">Read the first chapter of Genesis with a question in mind. When does God first speak to a creature, and how does that differ from speaking a thing into being? Keep your answer beside you as you read on.</p>
- <p>Our common text is the King James Bible. Give a chapter as many sittings as it needs. At one chapter a week the readings alone span nearly twenty-three years. At three each week they take more than seven years. There is no calendar to fall behind on.</p>
+ <p>We use the King James Bible exclusively for Veymont’s Scripture text. Guest teachers may use any translation. Read our <a href="/declaration-of-liberty">Declaration of Academic and Spiritual Liberty</a>.</p>
+ <p> Give a chapter as many sittings as it needs. At one chapter a week the readings alone span nearly twenty-three years. At three each week they take more than seven years. There is no calendar to fall behind on.</p>
  <p>When two readers disagree, try putting the strongest case for each in your notebook. Which words does each reader linger over? What does each find difficult to explain? The reading checks ask you to understand an argument. Your convictions are your own.</p>
  <p>Anyone may study here, free of charge. There are no enrolment forms, deadlines or degrees. The <a href="/library">library</a> is open from your first visit. Historical books and older lectures speak for their authors.</p><a class="primary" href="/courses">Course of study</a>
- <section id="art" class="unit"><h2>Art in the school</h2>
+ <section id="art" class="unit"><h2>Art in the school</h2>${credits()}
  <p>The Academy opens with Rembrandt van Rijn’s <a href="https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Scholar_at_his_Study_-_Google_Art_Project.jpg"><i>Scholar at his Study</i></a> (1634), National Gallery Prague. Public domain image via Google Art Project and Wikimedia Commons.</p>
  <p>Frederic Edwin Church painted <a href="https://commons.wikimedia.org/wiki/File:Church_Frederick_Edwin_Jerusalem_from_the_Mount_of_Olives.jpg"><i>Jerusalem from the Mount of Olives</i></a> in 1870. A band of sunlight picks out the city in the distance. The original belongs to the Nelson-Atkins Museum of Art.</p>
  <p>The home page introduces Genesis with a detail of Thomas Cole’s <a href="https://commons.wikimedia.org/wiki/File:Thomas_Cole_-_The_Garden_of_Eden_-_1828.jpg"><i>The Garden of Eden</i></a> (1828), in the Amon Carter Museum of American Art. </p>
@@ -441,7 +444,7 @@ export async function school(request,asset,store,bookAsset=asset){
  if(path==='/verse-of-the-day'||path==='/daily/')return Response.redirect(new URL('/daily'+url.search,url),308);
  if(path==='/support'||path==='/membership')return Response.redirect(new URL('/',url),302);
  const quiet=path==='/declaration'||path==='/gospel';
- const v=quiet?null:path==='/daily'?dailyView(url, new Date(), annotatedChapters, ornament()):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
+ const v=quiet?null:path==='/site-map'?siteMap():path==='/daily'?dailyView(url, new Date(), annotatedChapters, ornament()):path==='/my-study/portal'?portalPage(url):path==='/old-testament'||path.startsWith('/old-testament/')?await oldPage(path,asset,gb):path==='/curriculum'||path.startsWith('/curriculum/')?curriculum(path,url):path.startsWith('/bibliography/')?await libraryView(path,url,bookAsset,store):path==='/music'||path==='/music/study'||path==='/watch'||path.startsWith('/watch/')?theatre(path,gb):await view(path,progress,asset,gb);
  if(v){
   if(path==='/daily'&&gb&&v.status===200){v.status=451;v.body='<p class="eyebrow">Veymont · King James Bible</p><h1>Verse of the Day</h1><p>The displayed KJV passage is unavailable in this territory. Use your own King James Bible for study.</p><p><a href="/standards#rights">Scripture delivery and sources</a> · <a href="/courses">Open the courses</a></p>'}
   if(path==='/'&&!gb)v.body=v.body.replace('<div class="vm-wrap home-columns">','<div class="vm-wrap daily-home">'+dailyCard()+'</div><div class="vm-wrap home-columns">');
@@ -478,6 +481,7 @@ export async function school(request,asset,store,bookAsset=asset){
  if(/^\/(?:offline$|curriculum\/[1-4]\/[1-3]$|courses\/[a-z0-9-]+(?:\/\d+)?$|bible\/[a-z0-9-]+\/\d+$|(?:lesson|guided(?:\/plan)?)\/\d+$|(?:topics|seminary|languages)\/[a-z0-9-]+\/\d+$|(?:close-reading|new-testament)\/[a-z0-9-]+\/\d+\/[1-5]$)/.test(path)&&(!gb||!path.startsWith('/bible/'))){
   html=html.replace('</body>','<script src="'+assets['offline.js']+'" defer></script></body>');
  }
+ html=frontispiece(html,path);
  const hidden=v?.withheld||(v?.status&&v.status!==200)||(path==='/daily'&&url.searchParams.has('date'))||privateStudy(path)||path.startsWith('/bibliography/edition/')&&v?.body.includes('Request a book ·')||gb&&(/^\/bible\/[^/]+\/\d+$/.test(path)||films.some(f=>path==='/watch/'+f.slug));
  // Never forward notebook state, search terms, day numbers or a private writing path.
  const sharePage=!hidden&&/^\/(?:bible|courses|lesson|topics|close-reading|guided|questions|library|bibliography|watch|seminars)(?:\/[a-z0-9_-]+)*$/.test(path);

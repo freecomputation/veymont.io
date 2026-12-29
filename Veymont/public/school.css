@@ -2227,3 +2227,118 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .ot-journey li p{margin:.5rem 0;max-width:57ch}
 .vm .ot-journey .ot-pair{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1rem 0 0;font-size:1rem}
 @media print{.vm .ot-journey li{break-inside:avoid}}
+
+/* A single school directory for the reading room and the research archive. */
+.vm-head .vm-menu,#vm-explore{display:none}
+.vm-head .vm-older{font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@supports selector(:popover-open){
+ .vm-head .vm-older{display:none}
+ .vm-head .vm-menu{display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;border:1px solid #d0a567;border-radius:2px;min-height:43px;padding:8px 14px;background:#33190cbc;color:#fff1d3;font:17px/1.2 Georgia,serif}
+ .vm-head .vm-menu span{border-block:1.5px solid #f1c478;height:13px;width:17px;position:relative}
+ .vm-head .vm-menu span:after{content:'';background:#f1c478;height:1.5px;position:absolute;left:0;right:0;top:45%}
+ .vm-head .vm-menu:hover{background:#58351e}
+ #vm-explore:popover-open{display:block;position:fixed;inset:0;margin:auto;width:min(920px,94vw);height:fit-content;max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;color:#502715;font:17px/1.35 Georgia,serif;background:#fbf3e1 url('/grain.png');border:4px double #b48c50;box-shadow:0 16px 70px #150a0688;padding:0}
+ #vm-explore::backdrop{background:#1d0c06b3}
+}
+#vm-explore .vm-menu-title{display:flex;gap:clamp(8px,2vw,25px);align-items:center;position:sticky;top:0;background:#3b1e12 url('/walnut.jpg') center;background-blend-mode:multiply;color:#ffedc4;padding:10px 4%;z-index:1;border-bottom:2px solid #b89458}
+#vm-explore .vm-menu-title strong{font:700 clamp(20px,3vw,31px)/1.12 Veymont,Georgia,serif;margin-right:auto}
+#vm-explore .vm-menu-title a{font-size:16px;color:#ffde9a;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+#vm-explore .vm-menu-title button{cursor:pointer;border:1px solid #bd955a;background:transparent;color:inherit;min-width:43px;min-height:43px;padding:0;font:28px/1 Georgia,serif}
+.vm-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px 5%;padding:24px 4%}
+.vm-choices strong{display:block;font:700 1.6rem/1.2 Veymont,Georgia,serif;color:#3f2617;border-bottom:1px solid #b09461;padding-bottom:8px;margin-bottom:5px}
+#vm-explore .vm-choices a{display:flex;align-items:center;min-height:40px;padding-block:6px;color:#763521;overflow-wrap:anywhere}
+#vm-explore .vm-choices a:hover,.vm .vm-index section a:hover,.vm .roster a:hover{background:#efdfbd;text-decoration:underline;text-underline-offset:4px}
+.vm-foot .vm-wrap.vm-colophon{width:93%;max-width:1240px;justify-content:center;font:16px/1.5 Georgia,serif;gap:2px clamp(15px,2vw,32px);padding:26px 0}
+.vm-colophon a{display:flex;align-items:center;min-height:42px}
+.vm-foot .vm-colophon .vm-seal{color:#f2dca7;font:700 23px/1 Veymont,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;margin-right:auto}
+.vm-seal span{font:24px Georgia,serif;color:#dfb66e;margin-right:10px}
+@media screen{
+ .vm-head .vm-wrap{width:94%;max-width:1380px;gap:clamp(12px,1.6vw,28px)}
+ .vm-head .vm-book{border:none;padding-inline:4px;margin-left:auto}
+ .vm-head nav{gap:clamp(13px,1.52vw,25px);font-size:clamp(16px,1.25vw,18px);margin-inline:auto}
+ .vm-head .vm-brand{margin-right:auto;letter-spacing:.055em}
+ .vm-head .vm-book svg{display:block}
+ .vm-head .vm-menu:focus-visible,#vm-explore :focus-visible{outline:3px solid #d3994f;outline-offset:2px}
+}
+@media screen and (max-width:1300px){
+ .vm-head .vm-book span{display:none}
+ .vm-head .vm-book{justify-content:center;min-width:40px;min-height:42px}
+ .vm-head .vm-brand{font-size:27px;gap:6px}
+ .vm-head .vm-brand img{width:41px}
+}
+@media screen and (max-width:1160px){
+ .vm-head .vm-wrap{gap:5px 14px;padding:10px 0 7px}
+ .vm-head .vm-book span{display:inline}
+ .vm-head nav{display:flex;justify-content:space-between;gap:4px;order:3;width:100%;border-top:1px solid #d8ae6b45}
+ .vm-head nav a{display:flex;align-items:center;min-height:43px;white-space:nowrap;padding:5px 2px}
+}
+@media screen and (max-width:820px){
+ .vm-foot .vm-colophon .vm-seal{width:100%;justify-content:center;margin-bottom:5px}
+ .vm-head nav a:is([href="/fellowship"],[href="/desk-tools"]){display:none}
+ .vm-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:560px){
+ .vm-head .vm-wrap{gap:4px 7px;padding:7px 0 5px}
+ .vm-head .vm-brand{font-size:clamp(18px,5.9vw,25px);gap:3px;letter-spacing:.04em}
+ .vm-head .vm-brand img{width:34px}
+ .vm-head .vm-book span,.vm-head nav a[href="/library"]{display:none}
+ .vm-head .vm-menu{padding:7px 10px;font-size:16px;gap:8px}
+ .vm-head nav{font-size:clamp(14px,4vw,17px)}
+ .vm-head nav a{min-height:42px}
+ .vm-choices{gap:16px 5%;padding:20px 5%}
+ .vm-choices strong{font-size:1.3rem}
+ #vm-explore .vm-choices a{font-size:16px;min-height:44px}
+ #vm-explore .vm-menu-title a{font-size:15px}
+ .vm-foot .vm-wrap.vm-colophon{gap:0 20px;padding:16px 0}
+}
+@media screen and (max-width:360px){
+ .vm-head .vm-menu{font-size:15px;padding-inline:7px}
+ .vm-head .vm-menu span{display:none}
+ .vm-head .vm-wrap{gap:4px}
+ .vm-choices{grid-template-columns:1fr}
+}
+/* Period plates with an adjacent title and source. */
+.vm .vm-front{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:5%;margin:0 0 1.65rem;padding-bottom:1.6rem;border-bottom:3px double #bba16e;text-align:left}
+.vm .vm-front h1{font-size:clamp(2.7rem,5vw,4rem);line-height:1.04;max-width:none;margin:0 0 .24em;hyphens:auto;overflow-wrap:break-word}
+.vm .narrow .vm-front h1{font-size:clamp(2.45rem,4vw,3.4rem)}
+.vm .vm-front .lead{line-height:1.48;font-size:clamp(1.06rem,1.5vw,1.21rem)}
+.vm .vm-front :last-child{margin-bottom:0}
+.vm .vm-front>div{min-width:0}
+.vm .vm-plate,.institution figure.liberty-plate{box-sizing:border-box;margin:0;min-width:0;max-width:100%;padding:5px;border:1px solid #95703a;background:#e5d2a7;outline:1px solid #b7945f;outline-offset:-4px;box-shadow:0 7px 15px #42200822}
+.vm-plate>a{display:block;position:relative}
+.vm-plate>a>img{display:block;width:100%;height:clamp(185px,20vw,277px);object-fit:cover;object-position:center 36%;background-color:#432c1d}
+.vm-plate>a>span{display:block;position:absolute;bottom:0;inset-inline:0;color:#ffefd5;text-shadow:0 1px 2px #1b0902;background:linear-gradient(transparent,#211106ec);padding:31px 12px 9px;font:italic 14px/1.25 Georgia,serif;text-align:right}
+.vm-plate>a:hover span{text-decoration:underline;text-underline-offset:4px}
+.vm .nt .nt-opening.nt-illuminated{grid-template-columns:minmax(0,1fr) minmax(240px,.64fr);gap:2rem}
+.vm .nt-illuminated>.vm-plate{grid-area:1/2}
+.vm .nt-illuminated>div:first-of-type{grid-area:1/1}
+.vm .nt-illuminated>:last-child{grid-column:1/-1}
+.institution figure.liberty-plate{float:right;width:36%;margin:1.2rem 0 1.2rem 4%}
+.vm .vm-credits{list-style:none;margin:0 0 2rem;padding:0}
+.vm .vm-credits li{border-bottom:1px solid #d5c39e;padding:.8rem 0;scroll-margin-top:1.2rem}
+.vm .vm-credits li:target{background:#f1deb4}
+.vm .vm-credits small{display:block}
+.vm .vm-map{max-width:1120px}
+.vm .vm-map .vm-front img{height:190px;object-position:center 39%}
+.vm .vm-map-search{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.vm .vm-map-search input{flex:1;min-width:10rem;margin:0;width:auto}
+.vm .vm-map-search label{font:700 1.45rem Veymont,Georgia,serif}
+.vm #map-count{font:italic 1rem Georgia,serif;color:#714b34}
+.vm .vm-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 4%;margin-top:2.4rem}
+.vm .vm-index section{margin:0;padding:1.25rem 0 0;border-top:3px double #946d39}
+.vm .vm-index h2{font-size:2rem;margin-bottom:.2rem}
+.vm .vm-index p{font:italic 1.05rem/1.4 Georgia,serif;color:#72523a;margin-bottom:.5rem}
+.vm .vm-index a{display:block;text-decoration:none;border-bottom:1px solid #ccb893;padding:.7rem .22rem;line-height:1.3}
+.vm .vm-index a small{display:block;margin-top:.15rem;font-size:.96rem}
+@media(max-width:870px){.vm .vm-index{grid-template-columns:repeat(2,minmax(0,1fr))}.vm .nt-illuminated .vm-plate{margin-bottom:1.4rem}}
+@media(max-width:650px){
+ .vm .vm-front,.vm .vm-index{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+ .vm .vm-front h1,.vm .narrow .vm-front h1{font-size:clamp(2.35rem,10vw,3.2rem)}
+ .vm-plate>a>img,.vm .vm-map .vm-front img{height:clamp(152px,46vw,230px)}
+ .institution figure.liberty-plate{float:none;width:100%;margin:1.2rem 0}
+ .vm .vm-map-search{gap:.6rem}
+ .vm .vm-map-search label{width:100%}
+ .vm .vm-map-search input{width:100%;flex-basis:70%}
+}
+@media print{.vm .vm-plate,.liberty-plate,.vm-browse,.vm .vm-map-search{display:none!important}.vm .vm-front,.vm .nt .nt-opening.nt-illuminated{display:block}}
+.vm .vm-plate img[src$="/rules.webp"],.vm .vm-plate img[src$="/kneeling.webp"]{object-position:50% 23%}

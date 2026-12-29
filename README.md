@@ -4,26 +4,27 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 165 preservation record
+## Release 168 preservation record
 
-Veymont published release 165 on **December 28, 2026 at 08:43:36 CST** (2026-12-28 14:43:36 UTC). Deployment `appgdep_6b32758aab548191a4fa91d11ba3b550` succeeded.
+Veymont published release 168 on December 29, 2026 at 04:32:03 CST (10:32:03 UTC). Deployment `appgdep_6b338c19751081919df29121110750e5` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `067ba727bc5b3ebf3bdf81403009d6e5de8a7083` |
-| SHA-256 of `Veymont.zip` | `8ca6b41e27297342401a00f777732c05be0ab57ffc3bb7229971f3755f8d039b` |
-| Public files in the ZIP and root inventory | **654**, including `preservation.json` |
+| School source commit | `8c19723e1f5f38447fbfe43a527c1e6f4db083a5` |
+| SHA-256 of `Veymont.zip` | `c59b52ba26b022e365d4bc7601aff25d0285b9ae098fd48a9f32b32330854c85` |
+| Public files in the ZIP and root inventory | **671**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-All 654 files match the [public inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous release record](https://github.com/freecomputation/veymont.io/blob/067403e303f4ae277e0d800fb6f7b68e73969325/README.md) and [release 164 files](https://github.com/freecomputation/veymont.io/tree/067403e303f4ae277e0d800fb6f7b68e73969325).
+The 671 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/57e42f8cefc581a8918f5b03f7ba86af31cfb0da/README.md) and [release 165 files](https://github.com/freecomputation/veymont.io/tree/57e42f8cefc581a8918f5b03f7ba86af31cfb0da).
 
-A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, their source records and 22 supplementary files, along with a repeat installation and handling of conflicting files.
+A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, source records and 22 supplementary files, a repeat installation and conflict handling.
 
 ### Changes for readers
 
-- [What must I do to be saved?](https://veymont.io/gospel) is a King James Bible study. In the independent edition, open `/gospel` after completing the permitted local Scripture setup.
-- [The Declaration of Faith](https://veymont.io/declaration) is voluntary. The independent edition provides the text at `/declaration` for personal reading. You can study and earn diplomas without making a declaration.
-- The online [Observatory](https://veymont.io/observatory) displays a cumulative count of declarations. One person may use more than one browser, so the total cannot establish how many different people have responded. The independent copy has no submission service, live counter or personal declaration records.
+- Open **Explore** in the school header or visit the [site map](https://veymont.io/site-map). The independent edition has its own directory of available pages.
+- Historical paintings, prints and manuscript illuminations appear alongside the school’s study materials. The art credits at `/about#art` link to the museum or public-domain record for each work.
+- [The Declaration of Academic and Spiritual Liberty](https://veymont.io/declaration-of-liberty) affirms the King James Bible as Veymont’s exclusive Scripture text. Guest lecturers may use any translation they choose.
+- [Lecture Hall](https://veymont.io/watch) has reopened with seven departments. [JESUS](https://veymont.io/watch/jesus) is the featured guest film. Its English dialogue follows the Good News Translation. Veymont supplies the accompanying passage in the KJV.
 
 ## What this edition preserves
 
@@ -40,40 +41,31 @@ A fresh offline US recovery restored **1,275 files**. The checks covered 395 edi
 
 The music room starts only when the reader chooses playback. Its study frame maintains a player while supported school pages change, with speech priority, a sleep timer, media controls and optional offline saving. Installation and background playback depend on the device and browser; closing the app ends playback.
 
-The hosted Lecture Hall selection contains **20 public recordings**: **eleven recordings selected through publisher-transcript screening**, including **eight by Jared Shumate** and one each by James W. Knox, Jason Messer and Mark D. Campbell, plus **nine additional guest teaching recordings offered through their publishers’ players**. The nine additions belong to four teacher collections described below. **None of these 20 guest recordings is included in this offline kit.** Live-service players and LibriVox Bible streams are also omitted. Inclusion in a hosted catalogue does not grant permission to redistribute a recording.
-
 The public kit contains the daily-reading catalogue and its original study material. Its KJV passage text is supplied from the verified canonical files during permitted outside-UK setup. A clean source kit alone is not a ready full-text Bible installation.
 
 ## Guest teaching
 
-The hosted [Preachers and teachers collection](https://veymont.io/watch/teachers) groups the nine additional recordings using publisher players into these four profiles:
+The [teacher directory](https://veymont.io/watch/teachers) lists 35 teachers and ministries with 94 distinct recorded messages. Readers can search by name, ministry, message or passage. Collection headings describe selected teaching or a publisher’s tradition. Listing a guest does not imply endorsement of all the guest’s views.
 
-| Teacher profile | Selected recordings |
-| --- | --- |
-| [Peter S. Ruckman](https://veymont.io/watch/teachers/peter-ruckman) | Four archival messages published by Bible Believers Baptist Church, Jacksonville. |
-| [Gene Kim](https://veymont.io/watch/teachers/gene-kim) | One recording from REAL Bible Believers. |
-| [Bryan Denlinger](https://veymont.io/watch/teachers/bryan-denlinger) | Two recordings published by King James Video Ministries. |
-| [Old School Bible Baptist](https://veymont.io/watch/teachers/old-school-bible-baptist) | Two recordings from Roy Bell’s channel. |
+[The Pulpit](https://veymont.io/watch/pulpit) includes eight messages by Jared Shumate. The [comparative theology section](https://veymont.io/watch#comparison) pairs R. C. Sproul and Ben Witherington III on election. [Sacred Cinema](https://veymont.io/watch#film-collections) includes 24 guest productions and 26 KJV Gospel passages. Four congregations share live services.
 
-These nine recordings use the publishers’ own players. Their catalogue evidence records publisher identity and embedding availability; the eleven transcript-screened recordings above have a separate review record. The school does not claim that all 20 recordings received the same transcript review or that every spoken word was independently verified. Third-party recordings remain with their publishers and are not copied into this independent edition. The portable school retains the general notice below and links to the online teacher directory; those links require an internet connection and do not load third-party players offline.
-
-Veymont provides sermons and other teachers’ materials for study. Inclusion does not mean that Veymont adopts every interpretation or opinion expressed. The King James Bible remains the school’s standard; examine every teaching in the light of Scripture.
+Guest recordings, films and webcasts remain with their publishers and require a connection. The independent school includes its own illustrated readings, written sermons, six silent films and study music. Its links to the hosted directory do not load a guest player.
 
 ## KJV selection and historical sources
 
-Veymont uses the King James Version alone as Scripture, including readings, quotations, lessons, audio, video, search and downloads. Commentary, lexical material and dramatization must be clearly distinguished from Scripture.
+Veymont uses the King James Version exclusively in its own Bible, Scripture readings, lessons, examinations, study tools and downloads. Guest media may use other translations. Commentary, lexical material and dramatization must be clearly distinguished from Scripture.
 
 The current editorial holds cover **198 Gutenberg editions, 24 supplementary volumes, the Preacher's Complete Homiletical Commentary, The Treasury of David, the Bible Wordbook and 45 Strong's entries**. Held sources and their derivative public delivery are excluded from the current selection. The original historical files remain unchanged in the separate editorial archive; they do not belong in this public kit merely because an older release offered them.
 
 The retained New Park Street Pulpit selection is **volume six**. Volumes one through five are held. Original volume and sermon numbers remain intact, and incomplete sets must remain visibly incomplete.
 
-The source review used phrase screening and contextual inspection of relevant matches. It is not a line-by-line doctrinal endorsement of every retained work. A separate assistant review examined twelve New Testament entries. That sample covered only those entries. For the eleven transcript-screened recordings, selected Scripture readings were checked in the publishers’ transcripts for KJV wording. Publisher transcripts can contain errors; those checks do not certify every spoken word. The nine additional recordings have the separate evidence scope described above. Future live programming has not been reviewed in advance.
+The library review used phrase screening and contextual inspection. The separate New Testament commentary review sampled twelve entries. In the Lecture Hall, eleven messages have evidence for particular readings in the publishers’ transcripts. The other messages have publisher or availability checks. These checks cover neither every spoken word nor future live services.
 
 Older inventories and release descriptions remain historical records. They must not be presented as the current public book, recording or sermon selection. The current admitted catalogue and matching recovery manifest determine what this edition can restore.
 
 ## Reproduce Veymont freely
 
-The [Veymont Public Preservation License](Veymont/LICENSE) permits independent copying, repair, modification, hosting and distribution of the original Veymont materials, subject to its conditions. Read the complete licence; the principal obligations are:
+The [Veymont Public Preservation License](Veymont/LICENSE) permits independent copying, repair, modification, hosting and distribution of the original Veymont materials, subject to its conditions. Read the complete licence for all conditions.
 
 - Keep the name **Veymont**, identify independent operation and material changes, and do not imply another operator's endorsement.
 - Keep the **King James Version as the sole Scripture text** throughout the school.
@@ -85,7 +77,7 @@ The preservation licence grants only rights held in the original Veymont materia
 
 ## Check the public copy
 
-Obtain a complete release in a fresh folder. From this repository's root, check the file inventory before running the school:
+Obtain a complete release in a fresh folder. From this repository's root, check the file inventory before running the school.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -95,7 +87,7 @@ node preserve.mjs --verify
 
 On macOS, use `shasum -a 256 -c SHA256SUMS` for the first command. The root inventory covers the public `Veymont/` tree, including `preservation.json`. The internal verification checks the files recorded in that manifest.
 
-If you have also saved the original `Veymont.zip`, put its matching `Veymont.zip.sha256` beside it and check:
+If you have also saved the original `Veymont.zip`, put its matching `Veymont.zip.sha256` beside it and verify the archive.
 
 ```sh
 sha256sum -c Veymont.zip.sha256

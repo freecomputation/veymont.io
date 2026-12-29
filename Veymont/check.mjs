@@ -63,7 +63,7 @@ assert.equal(furtherRoutes.size,60)
 assert.equal(furtherEntries,1209)
 assert.equal(testament.oldNotes['genesis/1'],31)
 assert.equal(new Set([...passes,...milestones]).size,1291)
-const routes=['/gospel','/declaration','/daily','/music','/music/study','/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/exodus','/bible/exodus/4','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
+const routes=['/site-map','/declaration-of-liberty','/gospel','/declaration','/daily','/music','/music/study','/my-study/portal','/old-testament','/old-testament/genesis','/old-testament/genesis/12','/old-testament/exodus','/bible/exodus/4','/old-testament/malachi/4','/bible','/bible/matthew/1','/new-testament/matthew/1/1','/new-testament','/new-testament/plan','/new-testament/pauline','/new-testament/method','/new-testament/doctrine/5','/new-testament/romans/1/1','/new-testament/hebrews/6/4','/new-testament/revelation/22/5','/new-testament/jude/paper','/institute','/institute/desk',...new Set(institute.map(r=>'/institute/'+r.section)),...institute.map(r=>'/institute/'+r.section+'/'+r.id),'/','/courses','/courses/genesis/1','/courses/revelation/22','/bible',
   '/bible/genesis/1','/bible/revelation/22','/guided','/guided/plan','/guided/plan/1',
   '/my-study','/my-stats','/notebook','/watch','/watch/riplinger-study','/watch/voyage','/watch/waters','/watch/hall','/watch/pulpit',...lectures.series.map(x=>'/watch/'+x.slug),...lectures.sermons.map(x=>'/watch/sermon-'+x.id),
   '/library','/bibliography','/bibliography/authors','/bibliography/subjects','/bibliography/edition/pg-130','/writing','/topics','/topics/biblical-studies','/topics/homiletics/16','/topics/bibliology/exam','/topics/eschatology/paper','/sermons','/close-reading','/close-reading/genesis/1',
@@ -93,11 +93,17 @@ for (const route of routes) {
     assert.doesNotMatch(html,/href="\/fellowship"/)
   }
   if (route==='/my-stats') assert.match(html,/id="transcript"/)
+  if(route==='/site-map'){
+    assert.match(html,/id="map-query"/)
+    assert.match(html,/class="vm-index"/)
+    assert.doesNotMatch(html,/href="\/(?:fellowship|my-account|observatory|reading-room|watch\/teachers)"/)
+  }
   if (route==='/standards') {
     const guestTeaching=html.match(/<section\b[^>]*\bid="guest-teaching"[^>]*>([\s\S]*?)<\/section>/)?.[1]
     assert.ok(guestTeaching,'Sources must contain the guest-teaching notice destination')
     assert.match(guestTeaching,/Inclusion does not mean that Veymont adopts every interpretation or opinion expressed/)
-    assert.match(guestTeaching,/The King James Bible remains the school’s standard/)
+    assert.match(guestTeaching,/Guest teachers may use any Bible translation/)
+    assert.match(guestTeaching,/Veymont uses the King James Bible exclusively for its own Scripture text/)
   }
   if (route==='/watch/hall'||route==='/watch/pulpit') {
     const teacherLinks=[...html.matchAll(/href="([^"]*\/watch\/teachers)"/g)].map(([,href])=>href)

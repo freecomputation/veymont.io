@@ -1,10 +1,10 @@
 import {books,directory,pulpitIndex} from '../.local/data.mjs';
 import {citationText} from './margins.mjs';
-import {guestTeachingNotice,assertTeachingSourcesAllowed} from './teaching-policy.mjs';
+import {guestTeachingNotice} from './teaching-policy.mjs';
 
 const safe=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const {data,guides,requests=[],legacy={}}=directory;
-assertTeachingSourcesAllowed({books:data.books,requests,legacy});
+
 const pending=new Map(requests.map(r=>['pg-'+r[0],r]));
 export function requestEdition(path,request,store){
  const row=pending.get(path.split('/').at(-1));

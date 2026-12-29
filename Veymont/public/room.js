@@ -378,3 +378,46 @@
  ['pagehide','hashchange','popstate','beforeprint','storage'].forEach(function(name){window.addEventListener(name,clear)});
  window.offerLocalFile=offer
 })();
+
+// Each directory remains fully usable as a list without scripting.
+(function(){
+ var by=function(id){return document.getElementById(id)};
+ var menu=by('vm-explore');
+ if(menu?.addEventListener)menu.addEventListener('click',function(e){
+  if(e.target.closest('a')&&menu.hidePopover)menu.hidePopover();
+ });
+ function words(s){return s.toLowerCase().replace(/[’'.]/g,'').replace(/\s+/g,' ').trim()}
+ function directory(field,selector,entry,controls,status,category){
+  if(!field?.addEventListener)return;
+  var sections=Array.from(document.querySelectorAll(selector)).map(function(section){
+   var heading=section.querySelector('h2').textContent;
+   return {node:section,name:heading,items:Array.from(section.querySelectorAll(entry)).map(function(item){
+    return {node:item,text:words(heading+' '+item.textContent+' '+item.textContent.replace(/([A-Z])\.\s*(?=[A-Z]\.)/g,'$1')+' '+(item.dataset.terms||''))};
+   })};
+  });
+  function filter(){
+   var query=words(field.value).split(' '),total=0;
+   sections.forEach(function(group){
+    var visible=0;
+    group.items.forEach(function(item){
+     item.node.hidden=!!(category&&category.value&&group.name!==category.value)||!query.every(function(part){return item.text.includes(part)});
+     if(!item.node.hidden)visible++;
+    });
+    group.node.hidden=!visible;
+    total+=visible;
+   });
+   status.textContent=total?total+(total===1?' result':' results'):'No matches. Try a shorter search.';
+  }
+  document.querySelector(controls).hidden=false;
+  field.addEventListener('input',filter);
+  if(category){
+   category.addEventListener('change',filter);
+   by('teacher-clear').addEventListener('click',function(){
+    field.value='';category.value='';filter();field.focus();
+   });
+  }
+  filter();
+ }
+ directory(by('map-query'),'.vm-index section','a','.vm-map-search',by('map-count'));
+ directory(by('teacher-query'),'.roster section','li','[data-roster-tools]',by('teacher-count'),by('teacher-group'));
+})();
