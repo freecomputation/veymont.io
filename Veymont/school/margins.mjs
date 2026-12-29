@@ -1,3 +1,4 @@
+import {viewingGuide} from '../.local/data.mjs';
 import {books,red,shelves,guides,closeReadings,aramaic,lamInitials,voices,stanzas,proverbPairs} from '../.local/data.mjs';
 import {words} from './reading.mjs';
 const volumes=new Map(shelves.flatMap(s=>s[2]).map(([id,title,author])=>[id,{title,author}]));
@@ -58,6 +59,18 @@ function lament(ch,first,last,reader){
  <p class="small">${description} Select a number to go to the passage. Open the verse tools and choose Hebrew to check the first word.</p>
  <nav aria-label="Initials in this reading">${items.join('')}</nav></details>`;
 }
+// Only the chapter lookup travels with a page. Load the catalogue on request.
+const viewingSpans=new Map();
+for(const row of viewingGuide.rows)for(const key of row.refs){
+ const [id,c,range]=key.split('/'),chapter=id+'/'+c;
+ const [first,last=first]=(range||'1-176').split('-').map(Number);
+ if(!viewingSpans.has(chapter))viewingSpans.set(chapter,[]);
+ const spans=viewingSpans.get(chapter);
+ if(!spans.some(([a,z])=>a===first&&z===last))spans.push([first,last]);
+}
+export function hasViewing(id,ch,v){
+ return viewingSpans.get(id+'/'+ch)?.some(([a,z])=>a<=v&&v<=z);
+}
 export function inReader(index,chapter,first=1,last=176,reader=false){
  const {id,name}=books[index],study=guides[index].studies[chapter-1];
  const isAlphabet=id==='psalms'&&+chapter===119;
@@ -71,12 +84,19 @@ export function inReader(index,chapter,first=1,last=176,reader=false){
  <button type="button" data-pane="study" aria-controls="tray-study">Study</button>
  <button type="button" data-pane="refs" aria-controls="tray-refs">References</button>
  <button type="button" data-pane="language"${lang} aria-controls="tray-language">${index<39?'Hebrew':'Greek'}</button>
- <button type="button" data-pane="note" aria-controls="tray-note">Notes</button></nav></div>
+ <button type="button" data-pane="note" aria-controls="tray-note">Notes</button>
+ <button type="button" data-pane="watch" aria-controls="tray-watch">Watch</button></nav></div>
  <div class="tray-scroll">
  <nav aria-label="Read nearby verses" class="verse-step" hidden>
  <button id="verse-before" type="button">Previous verse</button>
  <button id="verse-after" type="button">Next verse</button></nav>
  <blockquote id="tray-verse"></blockquote>
+ <button type="button" id="watch-verse" class="tray-viewing" data-spans="${safe(JSON.stringify(viewingSpans.get(id+'/'+chapter)||[]))}" hidden>Watch with this passage</button>
+ <div id="tray-watch" hidden>
+ <div class="watch-browse"><label for="watch-topic">Browse by subject</label><select id="watch-topic"></select></div>
+ <p class="small" id="watch-status" role="status"></p><div id="watch-selections"></div>
+ <p class="small">Guest speakers and films may use other translations. Veymont uses the King James Bible. Companion readings are connections selected by the school.</p>
+ <a href="/watch">Explore the Lecture Hall</a></div>
  <div id="hear-verse" class="verse-sound" hidden></div>
  ${spans?'<aside id="verse-voice" class="voice-note" data-voices="'+safe(JSON.stringify(spans))+'" hidden></aside>':''}
  <div id="tray-study">
@@ -84,7 +104,7 @@ export function inReader(index,chapter,first=1,last=176,reader=false){
  <section id="tray-term" hidden>
  <h3 id="term-name"></h3>
  <div class="quote-actions"><button id="term-quote" type="button">Quote in note</button><button id="term-clear" type="button">Clear selection</button></div>
- <div id="term-gloss"></div><div id="term-wordbook"></div>
+ <div id="watch-word" hidden></div><div id="term-gloss"></div><div id="term-wordbook"></div>
  </section>
  <div id="term-uses">
  <label for="phrase-input">Find a word or phrase</label>

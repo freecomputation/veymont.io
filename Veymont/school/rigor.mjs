@@ -1,7 +1,7 @@
 // Version 1 of the extended bank reserves form numbers 1000001–1999999.
 // Retain the order of its sources. Older interrupted papers are still marked
 // by their original selection rules, including old independent IDs up to 999999.
-import {books, guided, guides} from '../.local/data.mjs';
+import {books, guided, guides, testament} from '../.local/data.mjs';
 import {papers} from './examinations.mjs';
 import {applications} from './rigor-questions.mjs';
 
@@ -49,7 +49,7 @@ export function readingBank(){
   studies.forEach((study,i)=>{
    const [v,prompt,...choices]=study.check;
    const label=names.get(id)+' '+(i+1);
-   daily.push({prompt,choices,answer:0,why:'Check '+label+':'+v+'. '+study.note,
+   daily.push({prompt,choices,answer:0,why:'Check '+label+':'+v+'. '+(testament.reasons[id+'/'+(i+1)]||'Chapter context · '+study.note),
     source:{text:label,url:'/bible/'+id+'/'+(i+1)},read:[id,i+1,String(v)],
     practice:'/guided/plan/'+(daily.length+1)+'#check',title:label+' · Chapter review'});
   });

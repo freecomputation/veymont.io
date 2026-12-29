@@ -1,3 +1,4 @@
+import {viewingGuide,testament as commentaryData} from '../.local/data.mjs';
 import {explore,siteMap} from './navigation.mjs';
 import {frontispiece,credits} from './art.mjs';
 import {declarationPage,gospelPage,testimony} from './faith.mjs';
@@ -14,7 +15,7 @@ import {bibliography,libraryView,writingSources,requestEdition} from './bibliogr
 import {metadata,privateStudy} from './discovery.mjs';
 import {sermonChapter} from './sermons.mjs';
 import {closeLink,volumeSizes,teachingCopy} from './close.mjs';
-import {margin,marginText,inReader,verseIndex,citationTray,citationText,furtherStudy} from './margins.mjs';
+import {margin,marginText,inReader,hasViewing,verseIndex,citationTray,citationText,furtherStudy} from './margins.mjs';
 import {annotatedChapters,ornament,bookOpening,chapterCrown,chapterGrid,settings,words,stacks,bookList,psalmHeading,stanza,chapterPlayer,audioPage} from './reading.mjs';
 import {theatre,watchBeside} from './media.mjs';
 import {view,readingProgress,record,journeyNotebook} from './path.mjs';
@@ -280,6 +281,7 @@ function sourceSelect(id,hasVerse){
  <small class="f-feedback" role="status"></small></label>`;
 }
 function notesBeside(title,id,k,companion,previous,following){
+ const setting=commentaryData.settings[id];
  const rows=companion?.exposition,nt=books.findIndex(g=>g.id===id)>=39;
  // Use the companion that supplied the notes to locate the relevant reading.
  const ends=rows?companion.sessions.map(s=>Number(s.range.split('-').at(-1))):[];
@@ -288,13 +290,14 @@ function notesBeside(title,id,k,companion,previous,following){
  <div class="f-note-top"><h2>${rows?'Verse commentary':'Commentary'}</h2><button type="button" data-done-notes hidden>Close</button></div>
  ${sourceSelect(id,!!rows)}
  <section id="reading-source" class="f-reading" hidden tabindex="-1"></section>
+ ${rows&&setting?'<details class="vm-setting"><summary>Book setting · '+esc(setting.title)+'</summary><p>'+citationText(setting.text)+'</p></details>':''}
  <div class="f-leaves">${(rows||[]).map(([heading,...paragraphs],i)=>{
  const ref=title+':'+(i+1),day=ends.findIndex(x=>x>=i+1)+1;
  const lesson=nt?'/new-testament/'+id+'/'+k+'/'+day+'#v'+(i+1):'/close-reading/'+id+'/'+k+'/'+day;
  return `<section class="f-leaf" id="comment-${i+1}" tabindex="-1"><header><a class="f-reference" href="#v${i+1}">${ref}</a><h3>${esc(heading)}</h3></header>
  ${paragraphs.map(t=>'<p>'+citationText(t)+'</p>').join('')}
  ${furtherStudy(companion.further?.[i])}
- <div class="f-note-links"><a href="#note-v${i+1}">My notes</a><a href="${lesson}">Study the passage</a></div>
+ <div class="f-note-links">${hasViewing(id,k,i+1)?'<a href="#watch-v'+(i+1)+'">Watch</a>':''}<a href="#note-v${i+1}">My notes</a><a href="${lesson}">Study the passage</a></div>
  ${i===0&&previous?move(previous,annotatedChapters[previous],'Previous chapter’s commentary'):''}
  ${i===rows.length-1&&following?move(following,1,'Next chapter’s commentary'):''}
  </section>`;
@@ -362,6 +365,7 @@ function about(done,help){
  <h2>Can I check the text as I prepare a sermon?</h2><p>Enter the full book name and a chapter or verse range in <a href="/sermons">Sermon preparation</a><a href="/writing">Writing desk</a>. Open “Read the passage here” beside the preaching text or a point. You can add the passage to the pulpit copy and keep the handout brief. Only the book and chapter are requested from Veymont. Your draft stays in your browser.</p>
  <h2>Can I keep a book of my studies?</h2><p>Choose <a href="/notebook#collection">Make a study collection</a> and select your entries. You can arrange them in Bible order or move them individually, add a title and byline, then print or download a reading copy. Save the collection by name to keep the order with the latest version of each study. Back up your notebook to move your studies and saved collections to another device.</p>
  <h2>How can I read Psalm 119 in shorter sections?</h2><p>In <a href="/bible/psalms/119">Psalm 119</a>, expand “Eight verses at a time” and select a Hebrew letter. The reader highlights those eight verses and saves your place in this browser. Open any verse and choose “In context” for a question and a companion passage.</p>
+ <h2>Where can I watch a study on a verse?</h2><p>Choose a verse number in the Bible and open <strong>Watch</strong>. Choose a subject to see more. A companion reading is a connection the school suggests. A listed reading comes from the recording’s catalogue. The teacher’s profile gives the source for the tradition or ministry shown. Guest speakers may use other translations. The school’s English Scripture is the KJV.</p>
  <h2>How do I study a word or a passage?</h2><p>Tap a word in the <a href="/bible">Bible reader</a>. In the tray, tap the last word of a phrase to study the whole expression. Use the <a href="/dictionary/grammar">KJV English guide</a> to examine older forms, then compare the word in its surrounding passage. Some source scans and their transcriptions are available only in the United States. Choose a verse number with the keyboard, then use Study to choose words. In <a href="/bible/job/22#v7">Job</a>, open the speaker’s name to check a claim against another passage without leaving the verse. References shows related passages, available close readings and historical works. Notes saves your writing as you type. The links point to references detected in historical texts, so read the paragraph before using it as evidence. Bookmarks and notes appear under “My verses” in <a href="/notebook">My Notebook</a>.</p>
  <h2>How do I compare historical sources?</h2><p>Open the <a href="/institute">Historical Research Institute</a>. Save two records, then choose them at the research desk. Write down what each witness can establish and cite both in your paper. Only the paper and its selected bibliography appear on the printed copy.</p>
  <h2>How do I begin reading the original languages?</h2><p>Choose a course in the <a href="/languages">School of Biblical Languages</a>. Begin with the first lesson for the alphabet or open any passage exercise. Your best results appear on your study record.</p>
@@ -437,6 +441,10 @@ export async function school(request,asset,store,bookAsset=asset){
  if(path.startsWith('/teaching/'))return teachingCopy(path,asset,gb,request.method);
  if(path.startsWith('/guided/week/'))return readingWeek(path,asset,gb,request.method);
  if(path.startsWith('/sermons/text/'))return sermonChapter(path,gb,asset);
+ if(path==='/watch/verse-guide.json'){
+  const headers={'Content-Type':'application/json; charset=utf-8','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Cache-Control':'public, max-age=600'};
+  return new Response(request.method==='HEAD'?null:JSON.stringify(viewingGuide),{headers});
+ }
  if(path.startsWith('/margin-text/'))return marginText(path,gb,asset,request.method);
  if(path.startsWith('/margin/'))return margin(path,gb,asset,!!bookAsset);
  let html;

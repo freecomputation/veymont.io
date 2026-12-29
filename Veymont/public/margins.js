@@ -417,7 +417,7 @@
   by('tray-term').hidden=lo<0;
   if(lo<0){field.value='';resetSearch();return}
   var phrase=verseWords.slice(lo,hi+1).join(' '),term=normalized(phrase);
-  by('term-name').textContent=phrase;
+  by('term-name').textContent=phrase;wordViewing(term);
   by('term-quote').onclick=function(){
    // Copy the actual KJV punctuation between the two chosen words.
    var excerpt=document.createRange();
@@ -445,8 +445,152 @@
   while(copy.firstChild)trayVerse.appendChild(copy.firstChild);
   choose(i)
  }
+ // Video recommendations are an editorial index. The browser filters locally,
+ // without sending the selected word, the verse, or private notes to a player.
+ var viewing=by('watch-verse'),choice=by('watch-topic'),listing=by('watch-selections'),notice=by('watch-status'),
+     wordVideo=by('watch-word'),ranges=JSON.parse(viewing.getAttribute('data-spans')||'[]'),videoRequest=0;
+ function subjectChoice(term){
+  var groups={
+   'Faith':'believe believeth believed believing faith faithful',
+   'Grace':'grace gracious',
+   'New birth':'born birth',
+   'Assurance':'assurance everlasting',
+   'Salvation':'saved salvation saviour save',
+   'Love':'love loved loveth charity',
+   'Mercy':'mercy merciful',
+   'Prayer':'prayer pray prayed prayers praying',
+   'Election':'elect election chosen',
+   'Predestination':'predestinate predestinated predestination',
+   'Resurrection':'resurrection risen',
+   'Baptism':'baptism baptized baptize',
+   'Crucifixion':'crucified crucify cross',
+   'Creation':'created creator creation',
+   'Kingdom of God':'kingdom kingdoms',
+   'Repentance':'repent repentance',
+   'Forgiveness':'forgive forgiveness forgiven',
+   'Scripture':'scripture scriptures',
+   'Interpretation':'interpretation study',
+   'Redemption':'redeemed redemption',
+   'Holy Spirit':'spirit ghost',
+   'Sin':'sin sins sinner',
+   'Shepherd':'shepherd sheep',
+   'Jesus Christ':'christ jesus',
+   'Trust':'trust trusted',
+   'Fear':'fear afraid'
+  };
+  if(['holy spirit','holy ghost'].includes(term))return 'Holy Spirit';
+  if(['everlasting life','eternal life'].includes(term))return 'Assurance';
+  if(term==='born again')return 'New birth';
+  if(term==='kingdom of god')return 'Kingdom of God';
+  return Object.keys(groups).find(function(topic){return topic.toLowerCase()===term||groups[topic].split(' ').includes(term)})
+ }
+ function wordViewing(term){
+  var name=subjectChoice(term);
+  wordVideo.textContent='';wordVideo.hidden=!name;
+  if(name)wordVideo.appendChild(act('Watch · '+name,function(){show('watch',true,name);choice.focus({preventScroll:true})}))
+ }
+ function matchesVerse(row,n){
+  return row.refs.some(function(key){
+   var ref=key.split('/');if(ref[0]!==id||+ref[1]!==+c)return false;
+   if(!ref[2]||!n)return true;
+   var bounds=ref[2].split('-').map(Number);
+   return n>=bounds[0]&&n<=(bounds[1]||bounds[0])
+  })
+ }
+ function viewingEntry(row,guide){
+  var who=guide.people[row.teacher],item=make('article',''),title=make('h4','');
+  var primary=link(row.title,'/watch/'+row.slug);title.appendChild(primary);
+  var kind=row.kind+(row.duration?' · '+row.duration:'');
+  paragraph(item,kind,'view-kind');item.appendChild(title);
+  if(who){
+   var name=link(who.name,'/watch/teachers/'+row.teacher);
+   name.className='view-speaker';item.appendChild(name);
+   var scope={teacher:'Tradition',publisher:'Publisher',channel:'Channel',ministry:'Ministry',approach:'Approach'}[who.scope];
+   paragraph(item,(scope?scope+' · ':'')+who.label,'view-school');
+  }else paragraph(item,row.by,'view-school');
+  if(row.why)paragraph(item,row.why,'view-why');
+  if(who&&row.relation==='Companion')paragraph(item,'The school paired this teaching with the reading for comparison. The speaker may use a different passage.','view-school');
+  var refs=make('p',row.relation+' · ');refs.className='view-references';
+  row.refs.forEach(function(key,i){
+   var r=key.split('/');
+   if(i)refs.appendChild(document.createTextNode(' · '));
+   refs.appendChild(link(row.passages[i],'/bible/'+r[0]+'/'+r[1]+(r[2]?'#v'+r[2]:'')))
+  });
+  item.appendChild(refs);
+  if(row.slug==='jesus')paragraph(item,'English film · Good News Translation. Companion reading · KJV.','view-school');
+  return item
+ }
+ function renderViewing(guide,topic){
+  var seen=new Set(),topics=new Set(),here=[],near=[];
+  listing.textContent='';
+  guide.rows.forEach(function(row){
+   row.subjects.forEach(function(t){topics.add(t)});
+   if(matchesVerse(row,selected))here.push(row);
+   else if(matchesVerse(row,0))near.push(row);
+  });
+  choice.textContent='';
+  var current=make('option',heading+selected+' · Related studies');current.value='';choice.appendChild(current);
+  Array.from(topics).sort().forEach(function(t){var option=make('option',t);option.value=t;choice.appendChild(option)});
+  if(!topics.has(topic))topic='';
+  choice.value=topic;choice.disabled=false;
+  var entries=topic?guide.rows.filter(function(r){return r.subjects.includes(topic)}):here;
+  function section(title,items){
+   items=items.filter(function(r){if(seen.has(r.slug))return false;seen.add(r.slug);return true});
+   if(!items.length)return;
+   listing.appendChild(make('h3',title));
+   var pos=0;
+   function more(){
+    var first=pos,stop=Math.min(items.length,pos+5),next;
+    for(;pos<stop;pos++){
+     var row=viewingEntry(items[pos],guide);
+     if(pos===first)next=row;
+     listing.appendChild(row)
+    }
+    if(first&&next)next.querySelector('h4 a').focus();
+    if(pos<items.length){
+     var button=act('Show more · '+(items.length-pos)+' remaining',function(){button.remove();more()});
+     button.className='view-more';listing.appendChild(button)
+    }
+   }
+   more()
+  }
+  var related=new Set();
+  here.forEach(function(row){row.subjects.forEach(function(t){related.add(t)})});
+  if(related.size){
+   var routes=make('div','');routes.className='view-subjects';
+   Array.from(related).slice(0,6).forEach(function(t){
+    var option=act(t,function(){renderViewing(guide,t===topic?'':t);choice.focus({preventScroll:true});scroll.scrollTop=0});
+    option.setAttribute('aria-pressed',String(t===topic));routes.appendChild(option)
+   });
+   listing.appendChild(routes)
+  }
+  notice.textContent=topic?entries.length+(entries.length===1?' selection':' selections')+' on '+topic+'.':
+   entries.length?'Choose a title to open it. Select a teacher for background and sources.':'No selection for this verse yet. Choose a subject to explore the collection.';
+  section('Teachers on video',entries.filter(function(r){return r.kind.indexOf('Video')===0}));
+  section('Films and studies',entries.filter(function(r){return !r.teacher}));
+  section('Listen',entries.filter(function(r){return r.kind==='Audio sermon'}));
+  if(!topic&&!here.length)section('Elsewhere in this chapter',near);
+  if(topic){
+   var back=act('Return to '+heading+selected,function(){renderViewing(guide,'');choice.focus({preventScroll:true});scroll.scrollTop=0});
+   back.className='view-more';listing.prepend(back)
+  }
+ }
+ function readViewing(topic){
+  var ticket=++videoRequest,n=selected;
+  choice.disabled=true;choice.textContent='';listing.textContent='';notice.textContent='Opening the study guide…';
+  loadJSON('/watch/verse-guide.json').then(function(guide){
+   if(ticket===videoRequest&&n===selected&&activePane==='watch')renderViewing(guide,topic)
+  }).catch(function(){
+   if(ticket!==videoRequest||n!==selected||activePane!=='watch')return;
+   notice.textContent='The viewing guide could not load. Check your connection or open the Lecture Hall.';
+   listing.appendChild(act('Try again',function(){readViewing(topic)}))
+  })
+ }
+ choice.onchange=function(){readViewing(choice.value)};
+ viewing.onclick=function(){show('watch');choice.focus({preventScroll:true})};
+
  var activePane='',before=by('verse-before'),after=by('verse-after');
- function show(which,reset){
+ function show(which,reset,topic){
   activePane=which;
   Array.prototype.forEach.call(paneButtons,function(button){
    var k=button.getAttribute('data-pane');
@@ -454,6 +598,9 @@
    button.setAttribute('aria-pressed',String(k===which))
   });
   if(reset!==false)scroll.scrollTop=0;
+  viewing.hidden=which==='watch'||which==='note'||!ranges.some(function(span){return selected>=span[0]&&selected<=span[1]});
+  if(which==='watch')readViewing(topic);
+  by('hear-verse').classList.toggle('viewing-hidden',which==='watch');
   if(which==='refs'&&!collection.firstChild)references();
   if(which==='language'&&!by('tray-language').firstChild)language()
  }
@@ -497,7 +644,7 @@
   row.classList.add('annotating');
   copyVerse(n,i==null?-1:i);
   panel.dispatchEvent(new CustomEvent('versechange',{detail:n}));
-  show(step?activePane:(focus||entry&&entry.note&&i==null?'note':i==null?'refs':'study'));
+  show(step?activePane:focus==='watch'?'watch':(focus||entry&&entry.note&&i==null?'note':i==null?'refs':'study'));
   if(/^#note-v[1-9]\d*$/.test(location.hash)){
    try{history.replaceState(history.state,'','#note-v'+n)}catch(e){}
   }
@@ -512,7 +659,8 @@
   if(panel.showModal)panel.showModal();else panel.setAttribute('open','');
   document.documentElement.classList.add('tray-open');
   scroll.scrollTop=0;
-  if(focus)note.focus()
+  if(focus==='watch')panel.querySelector('[data-pane="watch"]').focus({preventScroll:true});
+  else if(focus)note.focus()
  }
  before.onclick=function(){open(selected-1,false,null,-1)};
  after.onclick=function(){open(selected+1,false,null,1)};
@@ -1583,11 +1731,22 @@
  by('margin-help').hidden=false;
  function follow(){
   if(location.hash==='#alphabet'&&by('alphabet'))by('alphabet').open=true;
+  var watch=location.hash.match(/^#watch-v([1-9]\d{0,2})$/);
+  if(watch&&buttons[+watch[1]]){
+   if(selected!==+watch[1])open(+watch[1],'watch');else show('watch');
+   return
+  }
   var m=location.hash.match(/^#note-v([1-9]\d{0,2})$/);
   if(!m||!buttons[+m[1]])return;
   if(selected!==+m[1])open(+m[1],false);
   by('v'+m[1]).scrollIntoView()
  }
+ document.querySelectorAll('a[href^="#watch-v"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();open(+a.hash.slice(8),'watch')
+  })
+ });
  follow();window.addEventListener('hashchange',follow);
  window.addEventListener('pageshow',function(e){if(e.persisted)refresh()});
  window.addEventListener('storage',function(e){if(e.key===storage||e.key===null)refresh()});

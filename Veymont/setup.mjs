@@ -17,7 +17,7 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 const load = f => JSON.parse(readFileSync(join(root, f),'utf8'))
 const hash = data => createHash('sha256').update(JSON.stringify(data)).digest('hex')
 const sha = load('kjv-sha256.json')
-const keys = ['aramaic','books','closeReadings','courses','directory','films','guided',
+const keys = ['viewingGuide','aramaic','books','closeReadings','courses','directory','films','guided',
   'guides','lamInitials','lectures','proverbPairs','psalter','red','shelves','stanzas',
   'testament','institute','themes','seminary','languageCourses','pulpitIndex','tutorials','voices']
 const data = Object.fromEntries(keys.map(k=>[k,load('curriculum/'+k+'.json')]))

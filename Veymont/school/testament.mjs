@@ -213,7 +213,7 @@ function examine(w,n){
  function check(wk,isCase,lead){
   const a=weeks[wk-1],q=isCase?testament.cases[wk-1]:(testament.checks[a.g.id+'/'+a.c]||a.s.check);
   const [v,ask,yes,no,other,why]=q;
-  return [lead+' · '+display(a),ask,[yes,no,other],display(a)+':'+v,why||'Read the verse aloud, then name the person speaking and the one addressed.'];
+  return [lead+' · '+display(a),ask,[yes,no,other],display(a)+':'+v,why||testament.reasons[a.g.id+'/'+a.c]];
  }
  const items=[check(n,false,'Text'),check(n,true,'Doctrine')];
  if(n>1)items.push(check(n-1,true,'Previous chapter'));

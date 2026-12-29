@@ -392,15 +392,25 @@
   var sections=Array.from(document.querySelectorAll(selector)).map(function(section){
    var heading=section.querySelector('h2').textContent;
    return {node:section,name:heading,items:Array.from(section.querySelectorAll(entry)).map(function(item){
-    return {node:item,text:words(heading+' '+item.textContent+' '+item.textContent.replace(/([A-Z])\.\s*(?=[A-Z]\.)/g,'$1')+' '+(item.dataset.terms||''))};
+    return {node:item,passages:words(item.dataset.readings||'').split('|'),text:words(heading+' '+item.textContent+' '+item.textContent.replace(/([A-Z])\.\s*(?=[A-Z]\.)/g,'$1')+' '+(item.dataset.terms||''))};
    })};
   });
   function filter(){
    var query=words(field.value).split(' '),total=0;
+   var ref=category&&words(field.value).match(/^((?:[123] )?[a-z ]+?)\s+(\d+)(?:\s*:\s*(\d+)(?:[-–](\d+))?)?$/);
+   function matches(item){
+    if(ref&&(+ref[2]<1||ref[3]&&(+ref[3]<1||+ref[4]<+ref[3])))return false;
+    if(!ref)return query.every(function(part){return item.text.includes(part)});
+    return item.passages.some(function(text){
+     var part=text.match(/^(.+) (\d+)(?::(\d+)(?:[-–](\d+))?)?$/);
+     if(!part||part[1]!==ref[1].replace(/^psalms$/,'psalm')||+part[2]!==+ref[2])return false;
+     return !ref[3]||!part[3]||(+ref[3]<=+(part[4]||part[3])&&+(ref[4]||ref[3])>=+part[3])
+    })
+   }
    sections.forEach(function(group){
     var visible=0;
     group.items.forEach(function(item){
-     item.node.hidden=!!(category&&category.value&&group.name!==category.value)||!query.every(function(part){return item.text.includes(part)});
+     item.node.hidden=!!(category&&category.value&&group.name!==category.value)||!matches(item);
      if(!item.node.hidden)visible++;
     });
     group.node.hidden=!visible;

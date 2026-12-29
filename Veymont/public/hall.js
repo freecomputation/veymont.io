@@ -291,7 +291,7 @@ function pulpitSearch(finder,one,all){
  }
  function row(node){
   const d=node.dataset;
-  const refs=d.refs.split(' ').filter(Boolean).map(key=>{
+  const refs=(d.readings||d.refs).split(' ').filter(Boolean).map(key=>{
    const [id,c,v='']=key.split('/'),[a,z=a]=v.split('-').map(Number);
    return {id,c,a,z};
   });
