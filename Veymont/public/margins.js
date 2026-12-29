@@ -497,9 +497,22 @@
    return n>=bounds[0]&&n<=(bounds[1]||bounds[0])
   })
  }
+ function viewingRows(guide){
+  var rows=[];
+  guide.rows.forEach(function(row){
+   if(!row.scenes){rows.push(row);return}
+   row.scenes.forEach(function(scene){
+    rows.push({slug:row.slug,by:row.by,kind:'Film scene · JESUS',title:scene.title,why:scene.why,
+     refs:scene.refs,subjects:scene.subjects,passages:scene.passages,relation:row.relation,scene:scene})
+   })
+  });
+  return rows
+ }
  function viewingEntry(row,guide){
   var who=guide.people[row.teacher],item=make('article',''),title=make('h4','');
-  var primary=link(row.title,'/watch/'+row.slug);title.appendChild(primary);
+  var primary=link(row.title,row.scene?row.scene.url:'/watch/'+row.slug);
+  if(row.scene){primary.target='_blank';primary.rel='noreferrer';primary.setAttribute('aria-label',row.title+' · Watch at Jesus Film Project in a new tab')}
+  title.appendChild(primary);
   var kind=row.kind+(row.duration?' · '+row.duration:'');
   paragraph(item,kind,'view-kind');item.appendChild(title);
   if(who){
@@ -517,13 +530,18 @@
    refs.appendChild(link(row.passages[i],'/bible/'+r[0]+'/'+r[1]+(r[2]?'#v'+r[2]:'')))
   });
   item.appendChild(refs);
-  if(row.slug==='jesus')paragraph(item,'English film · Good News Translation. Companion reading · KJV.','view-school');
+  if(row.scene){
+   paragraph(item,'The scene opens at Jesus Film Project in a new tab. English film · Good News Translation. Reading · KJV.','view-school');
+   var full=link('Watch the full film on Veymont','/watch/jesus');
+   full.className='view-full-film';item.appendChild(full)
+  }else if(row.slug==='jesus')paragraph(item,'English film · Good News Translation. Companion reading · KJV.','view-school');
   return item
  }
  function renderViewing(guide,topic){
   var seen=new Set(),topics=new Set(),here=[],near=[];
   listing.textContent='';
-  guide.rows.forEach(function(row){
+  var catalogue=viewingRows(guide);
+  catalogue.forEach(function(row){
    row.subjects.forEach(function(t){topics.add(t)});
    if(matchesVerse(row,selected))here.push(row);
    else if(matchesVerse(row,0))near.push(row);
@@ -533,9 +551,9 @@
   Array.from(topics).sort().forEach(function(t){var option=make('option',t);option.value=t;choice.appendChild(option)});
   if(!topics.has(topic))topic='';
   choice.value=topic;choice.disabled=false;
-  var entries=topic?guide.rows.filter(function(r){return r.subjects.includes(topic)}):here;
+  var entries=topic?catalogue.filter(function(r){return r.subjects.includes(topic)}):here;
   function section(title,items){
-   items=items.filter(function(r){if(seen.has(r.slug))return false;seen.add(r.slug);return true});
+   items=items.filter(function(r){var key=r.scene?r.scene.url:r.slug;if(seen.has(key))return false;seen.add(key);return true});
    if(!items.length)return;
    listing.appendChild(make('h3',title));
    var pos=0;

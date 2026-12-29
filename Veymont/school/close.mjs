@@ -34,6 +34,7 @@ function shelf(){
  <label>Section<select id="course-part"><option value="">Chapter outline</option><option value="1">First reading</option><option value="2">Second reading</option><option value="3">Third reading</option><option value="4">Chapter exercise</option></select></label>
  <button class="primary">Open</button></form>
  <a hidden id="last-close" class="return-to"></a>
+ <h2>Choose a book</h2>
  ${volumes.map(g=>companion(g)).join('')}
  <p>For a single lesson per chapter and a final paper for each book, see <a href="/courses">all 66 book courses</a>.</p>`)
 }
@@ -115,7 +116,7 @@ function discussion(row,id){
   return '<a href="'+path+'">'+text(label)+'</a>';
  };
  return `<details class="workshop voice-note" id="discussion">
- <summary>For discussion · ${text(d.title)}</summary>
+ <summary><h2>For discussion · ${text(d.title)}</h2></summary>
  <p class="lead">${citationText(d.intro)}</p>
  <p class="small">Read the passages aloud. Give everyone a chance to answer before you open the leader’s notes. This discussion is optional.</p>
  ${d.sessions.map((s,i)=>`<section><h3>${i+1}. ${text(s.title)}</h3>

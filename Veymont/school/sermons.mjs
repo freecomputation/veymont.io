@@ -61,7 +61,7 @@ export function sermons(gb=false){
  <div id="s-sources"></div>
  <section id="s-review" hidden aria-labelledby="s-name">
  <button type="button" class="text-button" id="s-back">Back to results</button>
- <h3 id="s-name"></h3>
+ <h2 id="s-name"></h2>
  <a id="s-original" class="small" target="_blank" rel="noopener noreferrer">Open the original in a new tab</a>
  <label for="s-excerpt">Select a passage from your writing</label>
  <p id="s-hint" class="small">This copy is read-only. Drag across a passage, use the selection handles on a phone, or hold Shift and use the arrow keys.</p>

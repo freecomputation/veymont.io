@@ -706,10 +706,68 @@ ${table(['Reading date','Chapters'],days)}</main>
    }
    return item.book.includes(q)||item.title.includes(q);
   }
+  const tools=get('lesson-tools'),all=get('lesson-all'),pager=get('lesson-pager');
+  const references=search.dataset?.passages?JSON.parse(search.dataset.passages):null;
+  const batch=2;
+  let page=0,expanded=false,groups=[],total=0;
+  function passageLink(query,book){
+   const links=get('lesson-reading');
+   if(!references||!links)return false;
+   links.hidden=true;
+   const ref=query.match(/^(.+?)\s*(\d+)(?:\s*:\s*(\d+)(?:\s*-\s*(\d+))?)?$/);
+   if(!ref)return false;
+   const candidates=Array.from(bookFilter.options).slice(1).map((entry,i)=>({name:normalize(entry.textContent),i}));
+   const exact=candidates.find(item=>item.name===ref[1]);
+   const close=candidates.filter(item=>item.name.startsWith(ref[1]));
+   const chosen=exact||(close.length===1?close[0]:null);
+   if(!chosen||book&&chosen.name!==book)return false;
+   const [id,lengths]=references.chapters[chosen.i],c=+ref[2],a=+ref[3],z=+(ref[4]||ref[3]);
+   if(!lengths[c-1]||ref[3]&&(!a||z<a||z>lengths[c-1]))return false;
+   const chapter='/bible/'+id+'/'+c;
+   const name=id==='psalms'?'Psalm':bookFilter.options[chosen.i+1].textContent;
+   const range=ref[3]?a+(a===z?'':'-'+z):'';
+   const bible=get('lesson-bible'),daily=get('lesson-daily'),watch=get('lesson-watch');
+   bible.href=chapter+(range?'#v'+range:'');
+   bible.textContent='Read '+name+' '+c+(range?':'+range.replace('-','–'):'');
+   const n=references.chapters.slice(0,chosen.i).reduce((sum,b)=>sum+b[1].length,c);
+   daily.href='/guided/plan/'+n;
+   watch.hidden=!a||!references.entries.some(key=>{
+    const [b,number,span]=key.split('/');
+    if(b!==id||+number!==c)return false;
+    if(!span)return true;
+    const [first,last=first]=span.split('-').map(Number);
+    return a>=first&&a<=last;
+   });
+   if(!watch.hidden)watch.href=chapter+'#watch-v'+a;
+   links.hidden=false;
+   return true;
+  }
+  function draw(){
+   const pages=Math.ceil(groups.length/batch);
+   page=Math.max(0,Math.min(pages-1,page));
+   const canPage=pages>1&&total>15;
+   const paged=!!pager&&!expanded&&canPage;
+   let start=0,shown=0;
+   groups.forEach(({unit,count},index)=>{
+    unit.hidden=paged&&Math.floor(index/batch)!==page;
+    if(!unit.hidden)shown+=count;
+    else if(index<page*batch)start+=count;
+   });
+   get('lesson-status').textContent=!total?(get('lesson-reading')?.hidden===false?'No short lessons match. Open the passage or its daily reading above.':'No short lessons match. Try a different passage or clear the filters.'):
+    paged?'Lessons '+(start+1)+'–'+(start+shown)+' of '+total:total+(total===1?' lesson':' lessons')+' shown';
+   if(!pager)return;
+   tools.hidden=false;
+   all.hidden=!canPage;
+   all.textContent=expanded?'Show fewer lessons':'Show all '+total+' lessons';
+   pager.hidden=!paged;
+   get('lesson-prev').disabled=page===0;
+   get('lesson-next').disabled=page>=pages-1;
+   get('lesson-page').textContent='Page '+(page+1)+' of '+pages;
+  }
   function filter(){
    const input=normalize(search.value),book=normalize(bookFilter.value);
    const q=book&&/^\d+(?:\s*:|$)/.test(input)?book+' '+input:input;
-   let total=0;
+   groups=[];total=0;
    for(const {unit,lessons} of units){
     let count=0;
     for(const item of lessons){
@@ -718,24 +776,59 @@ ${table(['Reading date','Chapters'],days)}</main>
      if(show)count++;
     }
     unit.hidden=!count;
+    if(count)groups.push({unit,count});
     total+=count;
    }
-   get('lesson-status').textContent=total===size?'':!total?'No short lessons match. Try a different passage or clear the filters.':total+(total===1?' lesson':' lessons')+' shown';
-   get('lesson-path').hidden=!!total;
+   const reading=passageLink(q,book);
+   get('lesson-path').hidden=!!total||reading;
    get('lesson-reset').hidden=!book&&!search.value&&!pending.checked;
+   draw();
   }
-  search.addEventListener('input',filter);
-  bookFilter.addEventListener('change',filter);
-  pending.addEventListener('change',filter);
+  function clearAnchor(){
+   if(/^#unit-\d+$/.test(location.hash)&&window.history?.replaceState)
+    window.history.replaceState(window.history.state,'',location.pathname+location.search);
+  }
+  function restart(){
+   page=0;expanded=false;clearAnchor();filter();
+  }
+  function clearFilters(){
+   bookFilter.value='';search.value='';pending.checked=false;
+  }
+  search.addEventListener('input',restart);
+  bookFilter.addEventListener('change',restart);
+  pending.addEventListener('change',restart);
   get('lesson-reset').addEventListener('click',()=>{
-   bookFilter.value='';search.value='';pending.checked=false;filter();search.focus();
+   clearFilters();restart();search.focus();
   });
   finder.hidden=false;
+  function reveal(unit){
+   unit.scrollIntoView({block:'start'});
+   const title=unit.querySelector('h2');
+   title.tabIndex=-1;title.focus({preventScroll:true});
+  }
+  if(pager){
+   function turn(delta){
+    page+=delta;clearAnchor();draw();
+    const group=groups[page*batch];
+    if(group)reveal(group.unit);
+   }
+   get('lesson-prev').addEventListener('click',()=>turn(-1));
+   get('lesson-next').addEventListener('click',()=>turn(1));
+   all.addEventListener('click',()=>{
+    expanded=!expanded;page=0;clearAnchor();draw();
+   });
+  }
   function followBooks(){
    const path=get('by-book');
    if(path&&location.hash==='#by-book'){path.open=true;path.scrollIntoView({block:'start'})}
+   const match=location.hash.match(/^#unit-([1-9]\d*)$/);
+   if(!pager||!match||!units[+match[1]-1])return;
+   const target=units[+match[1]-1].unit;
+   clearFilters();expanded=false;page=Math.floor((+match[1]-1)/batch);
+   filter();reveal(target);
   }
-  followBooks();window.addEventListener('hashchange',followBooks);
+  window.addEventListener('hashchange',followBooks);
+
   function update(){
    const state=load(),{done,first}=statistics(state),last=state.last;
    let target=first;
@@ -785,7 +878,7 @@ ${table(['Reading date','Chapters'],days)}</main>
    });
    filter();
   }
-  update();window.addEventListener('pageshow',update);
+  update();followBooks();window.addEventListener('pageshow',update);
   window.addEventListener('storage',e=>{if(e.key===storeKey||e.key===null)update()});
   return;
  }

@@ -65,7 +65,7 @@ export function openLevel(n){
  <p>${n===1?'Mark the 144 weekly readings, study the six cases and pass the twelve department checks, six case exams, four annual exams and comprehensive final.':'Read and mark each study, then pass each examination and the combined final. You can study now. Your diploma also requires Level '+roman[n-1]+'.'} Writing is optional.</p>
  <p class="small">Open book &nbsp; · &nbsp; 90% on every examination &nbsp; · &nbsp; Unlimited retakes</p>
  ${n===1?`<h2>Four years of Bible study</h2><p>${href('/curriculum#years','See all four years')} &nbsp; · &nbsp; ${href('/curriculum/record','Annual exams & reading record')}</p>
- <h2>Department examinations</h2>${group(items.slice(0,12))}<h2>Six ministry cases</h2><p>Practise making decisions in fictional situations. No placement or partner is needed.</p>${group(items.slice(12))}`:group(items)}
+ <h2>Department examinations</h2>${group(items.slice(0,12))}<h2>Six ministry cases</h2><p>Practise making decisions in fictional situations. No placement or partner is needed.</p>${group(items.slice(12))}`:'<h2>Studies and examinations</h2>'+group(items)}
  <h2>Final examination</h2><p>${n===1?`<a data-exam-link="5" href="/curriculum/final">Comprehensive examination</a> <span data-score="5"></span>`:examLink('final-'+n,'Level '+roman[n]+' final')+' '+result('final-'+n)}</p>
  ${paper(n)}<div class="actions">${href(root+'/awards','View diploma requirements')}${n<3?href(levelPath(n+1),'Explore Level '+roman[n+1]):room}</div>`;
 }

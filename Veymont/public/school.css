@@ -967,6 +967,27 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm #guest-switch{min-height:44px;margin-bottom:.75rem}
 .vm .film-passage{margin:2rem auto 1rem;border-block:3px double #ab8d68;padding:1.5rem 0;font-size:1.18rem}
 .vm .film-passage h2{font-size:2rem}
+.vm .film-scenes{scroll-margin-block-start:5.5rem;margin-block:1.7rem 2rem}
+.vm .film-scenes h2{margin-bottom:.55rem}
+.vm .film-scenes details{padding:0;border:0;border-top:1px solid #bc9d70;background:transparent}
+.vm .film-scenes details:last-child{border-bottom:3px double #bc9d70}
+.vm .film-scenes summary{font-weight:bold;line-height:1.35;cursor:pointer;padding:1rem .1rem}
+.vm .film-scenes summary span,.vm .film-scenes li::marker{font-variant-numeric:tabular-nums;color:#81552e}
+.vm .film-scenes summary span{display:inline-block;margin-right:.72rem}
+.vm .film-scenes ol{padding-left:2.25rem;margin:0 0 .65rem}
+.vm .film-scenes li{margin:.1rem 0 0;padding:.25rem 0 .5rem .22rem;border-top:1px dotted #c7ac82}
+.vm .film-scenes li p{line-height:1.5;margin:.08rem 0}
+.vm .scene-readings{display:flex;flex-wrap:wrap;gap:0 1rem;font-size:1rem}
+.vm .film-scenes a,.vm .scene-guide-link a,.vm #watch-selections .view-full-film,.vm #daily-answer .daily-links a{display:inline-flex;align-items:center;min-height:44px;line-height:1.35}
+.vm .scene-link{font-weight:bold;font-size:1.15rem}
+.vm .scene-link::after{content:"↗";font-weight:normal;margin-left:.4em;font-size:.95rem}
+.vm .scene-guide-link{margin:.4rem 0}
+.vm #scene-search{margin:1rem 0}
+.vm #scene-search label{display:block;font-weight:bold;color:#51311d;margin-bottom:.4rem}
+.vm #scene-query{display:block;box-sizing:border-box;width:100%;min-height:48px;background:#fffaf0;border:1px solid #a28a5e;border-radius:.2rem;font:inherit;color:#35281d;padding:.5rem .65rem}
+.vm #scene-count{font-size:1rem;margin:.4rem 0}
+.vm #scene-count:empty{display:none}
+.vm .daily-reason{margin-bottom:.35rem}
 .vm .guest-film h1{font-size:clamp(2.25rem,6vw,3.9rem);overflow-wrap:anywhere}
 .vm #watch-search{display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
 .vm #find-film{flex:1 1 13rem;min-width:0;background:#fffaf0;border:1px solid #ad906e;padding:.65rem .8rem;min-height:46px;border-radius:3px}
@@ -1025,6 +1046,7 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .workshop>section{border-top:1px solid #b9a07877;padding:.55rem 0 1.2rem}
 .vm .workshop details{padding-left:1rem;border-left:2px solid #b9a07888}
 .vm .workshop summary{cursor:pointer;padding:.55rem 0}
+.vm .workshop>summary h2{display:inline;font:inherit;letter-spacing:inherit;color:inherit;margin:0}
 .vm .workshop h3{margin:1rem auto .4rem}
 .vm .workshop p{margin:.65rem auto}
 
@@ -1128,7 +1150,7 @@ html.tray-open{overflow:hidden;scrollbar-gutter:stable}
 .vm .sermons .s-find :is(input,select){margin-top:.35rem;min-height:3.1rem}
 .vm .sermons #s-found,.vm .sermons #s-hint,.vm .sermons #s-feedback{margin:.75rem 0 0}
 .vm .sermons #s-review{margin-top:1rem;padding-top:1rem;border-top:1px solid #c6ae82;overflow-wrap:anywhere}
-.vm .sermons #s-review h3{margin:.9rem 0 .4rem;line-height:1.3}
+.vm .sermons #s-review :is(h2,h3){font-size:1.8rem;margin:.9rem 0 .4rem;line-height:1.3}
 .vm .sermons #s-review textarea{resize:vertical;background:#fffdf5;line-height:1.6;max-height:65vh;min-height:9rem}
 .vm .sermons #s-review .s-buttons{margin:.65rem 0 0}
 .vm .sermons #s-review button,.vm #s-sources button{min-height:44px}
@@ -2382,3 +2404,86 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .vm-setting summary{font:1rem/1.44 Georgia,serif;cursor:pointer;padding:.52rem 0;color:var(--f-red)}
 .vm .vm-setting p{font:1.06rem/1.58 Georgia,serif;margin:.5rem 0 .7rem}
 .vm #watch-selections .view-more{margin-top:.4rem}
+
+/* Keep today's reading, resume and search together before the lesson catalogue. */
+.vm .guided:has(#guided-shelf){padding-block:clamp(1.3rem,4vw,3rem) 3rem}
+.vm #guided-shelf .guided-open{display:grid;grid-template-columns:minmax(0,1fr) clamp(8rem,19vw,11.5rem);gap:6%;align-items:center}
+.vm #guided-shelf .daily-art{display:block;text-align:center;align-self:center}
+.vm #guided-shelf .daily-art img{display:block;width:100%;height:auto;margin:0 auto}
+.vm #guided-shelf .daily-art figcaption{margin-top:.65rem;font-size:.94rem}
+.vm #guided-shelf h1{margin:0 0 .32em;font-size:clamp(2.2rem,5.6vw,3.6rem)}
+.vm #guided-shelf .daily-card{background:none;border:0;margin:0;padding:0}
+.vm #guided-shelf #daily-date{margin:0 0 .45rem;font-size:.82rem;letter-spacing:.07em}
+.vm #guided-shelf #daily-range{margin:.25rem 0 .4rem;font-size:clamp(1.55rem,3vw,2.2rem)}
+.vm #guided-shelf #daily-copy{font-size:1.04rem;line-height:1.45;max-width:41ch;margin:0}
+.vm #guided-shelf .daily-card .actions,.vm .lesson-head,.vm .lesson-reading,.vm .lesson-list-tools,.vm .lesson-pager{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.1rem}
+.vm #guided-shelf .actions{margin:.85rem 0 0;font-size:1.04rem}
+.vm #guided-shelf :is(.actions a,.lesson-continue,.lesson-reading a,.text-button,.guided-progress a){min-height:44px;display:inline-flex;align-items:center}
+.vm #guided-shelf .actions .primary{padding:.62rem 1.15rem;justify-content:center;text-align:center;width:fit-content;max-width:100%}
+.vm #guided-shelf #daily-warning:empty{display:none}
+.vm #guided-shelf .short-lessons{border-top:3px double #ad8e63;margin:1.55rem 0 0;padding-top:1.05rem}
+.vm #guided-shelf .lesson-head,.vm .lesson-list-tools,.vm .lesson-pager{justify-content:space-between}
+.vm #guided-shelf #lesson-heading{margin:0;font-size:clamp(1.6rem,3vw,2.05rem)}
+.vm .lesson-continue{font-weight:bold;font-size:1.03rem}
+.vm .lesson-continue:after,.vm #lesson-next:after{content:"";width:.45rem;height:.45rem;transform:rotate(45deg);border:solid currentColor;border-width:1.5px 1.5px 0 0;margin-inline:.6rem .2rem}
+.vm #lesson-prev:before{content:"";width:.45rem;height:.45rem;transform:rotate(225deg);border:solid currentColor;border-width:1.5px 1.5px 0 0;margin-inline:.2rem .6rem}
+.vm #guided-shelf .lesson-intro{font-size:1rem;margin:.25rem 0 .7rem}
+.vm #guided-shelf #lesson-finder{margin-top:0}
+.vm #guided-shelf .note-filters{gap:.15rem 1rem;align-items:flex-end}
+.vm #guided-shelf .note-filters label{font-size:1rem;padding:0}
+.vm #guided-shelf .note-filters :is(input[type=search],select){display:block;margin:.25rem 0 0;min-height:44px;font-size:1rem;line-height:1.4}
+.vm #guided-shelf .lesson-unfinished{min-height:44px;display:inline-flex;align-items:center;gap:.45rem;cursor:pointer}
+.vm .lesson-unfinished input{margin:0;width:1.08rem;height:1.08rem}
+.vm .lesson-reading{font-size:1rem;margin:.6rem 0 0;border-top:1px solid #b69b6c}
+.vm #guided-shelf .guided-progress{margin:.55rem 0 0;gap:.3rem 1rem;font-size:1rem;flex-wrap:wrap}
+.vm #guided-shelf .book-path{margin:.4rem 0 0;padding:.1rem 0;border-color:#bba482}
+.vm #guided-shelf .book-path summary{font-size:1.06rem;min-height:44px}
+.vm .lesson-list-tools{margin-top:.45rem;min-height:44px}
+.vm #guided-shelf #lesson-status{font-size:1rem;margin:0}
+.vm #guided-shelf .text-button{padding:.25rem 0;font-size:1rem}
+.vm #guided-shelf .text-button:disabled{opacity:.7;text-decoration:none;cursor:default}
+.vm #guided-shelf .guided-units{margin:.25rem 0 1.4rem;row-gap:2rem}
+.vm #guided-shelf .guided-unit{padding-top:1rem}
+.vm #guided-shelf .guided-unit>p:not(.eyebrow){font-size:1.04rem}
+.vm #guided-shelf .lesson-pager{margin:0 auto 1.15rem;max-width:30rem;gap:.2rem .6rem;font-size:1rem}
+.vm #guided-shelf #guided-storage{margin-top:1rem}
+.vm #guided-shelf #guided-storage a{display:inline-block}
+.vm #guided-shelf :is(a,button,summary,input,select,h2):focus-visible{outline:3px solid #894e25;outline-offset:3px}
+@media(max-width:43rem){
+ .vm #guided-shelf .guided-open{grid-template-columns:minmax(0,1fr) clamp(4.55rem,21vw,7.45rem);column-gap:1rem;row-gap:0;align-items:start}
+ .vm #guided-shelf .guided-open>div,.vm #guided-shelf .daily-card{display:contents}
+ .vm #guided-shelf .daily-art{grid-column:2;grid-row:1/5}
+ .vm #guided-shelf .daily-art figcaption{font-size:.85rem;line-height:1.3}
+ .vm #guided-shelf .daily-art :is(i,span){position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .vm #guided-shelf :is(h1,#daily-date,#daily-range,#daily-copy){grid-column:1}
+ .vm #guided-shelf #daily-date{font-size:.76rem;line-height:1.45;letter-spacing:.045em;margin-bottom:.1rem}
+ .vm #guided-shelf #daily-copy{font-size:1rem}
+ .vm #guided-shelf .actions,.vm #guided-shelf #daily-warning{grid-column:1/-1}
+ .vm #guided-shelf .actions{justify-content:flex-start;margin-top:.7rem;gap:.05rem 1rem;font-size:1rem}
+ .vm #guided-shelf .short-lessons{margin-top:1rem;padding-top:.7rem}
+ .vm #guided-shelf .lesson-head{gap:0 .7rem}
+ .vm #guided-shelf .lesson-continue{font-size:1rem}
+ .vm #guided-shelf .lesson-intro{margin:.22rem 0 .55rem;font-size:.97rem}
+ .vm #guided-shelf .note-filters{row-gap:.38rem}
+ .vm #guided-shelf .lesson-query{flex:1 0 100%}
+ .vm #guided-shelf .lesson-book{flex:1 1 8.5rem}
+ .vm #guided-shelf .guided-progress{gap:.2rem .55rem;line-height:1.3}
+ .vm #guided-shelf .guided-progress progress{min-width:2.5rem}
+ .vm #guided-shelf .lesson-pager .text-button{font-size:.96rem}
+}
+@media(max-width:31rem){
+ .vm #guided-shelf .actions{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+ .vm #guided-shelf .actions .primary{grid-column:1/-1;width:100%;font-size:1.08rem}
+ .vm #guided-shelf .actions a{justify-content:center}
+ .vm #guided-shelf .short-lessons{margin-top:.48rem}
+}
+@media(max-width:23rem){
+ .vm #guided-shelf h1{font-size:1.97rem}
+ .vm #guided-shelf .note-filters{column-gap:.6rem}
+ .vm #guided-shelf .lesson-book{flex:1 1 100%}
+ .vm #guided-shelf .lesson-continue{min-height:44px}
+ .vm #guided-shelf #path-count{display:block}
+}
+@media print{
+ .vm #guided-shelf :is(.lesson-list-tools,.lesson-pager,.lesson-reading,#guided-storage){display:none!important}
+}

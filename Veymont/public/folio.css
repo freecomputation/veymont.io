@@ -269,3 +269,21 @@
 .vm .f-outline nav a:is(:hover,:focus-visible,[aria-current]){background:var(--f-wash);text-decoration:underline;text-underline-offset:.2em}
 .vm .f-outline nav a[aria-current]{box-shadow:inset 3px 0 var(--f-gilt)}
 .vm .f-reader .f-link-chapter{display:block;padding:.6rem 0;min-height:44px;box-sizing:border-box}
+
+/* Keep tap targets separate in the margins. The visible play ring stays small. */
+@media screen and (max-width:960px), screen and (pointer:coarse){
+ .vm .f-reader #scripture>p{padding-left:max(35px,2.15rem);min-height:88px}
+ .vm .f-reader #scripture>p:has(.f-pen){padding-right:max(35px,2.15rem)}
+ .vm.quiet-view .f-reader #scripture>p:has(.f-pen){padding-right:0}
+ .vm .f-reader #scripture>p>sup,.vm .f-reader #scripture>p:has(.f-pen)>sup{display:block;inset:-5px auto auto -11px;width:calc(100% + 22px);height:auto;pointer-events:none;text-align:left;margin:0}
+ .vm .f-reader #scripture>p>sup>*{pointer-events:auto}
+ .vm .f-reader #scripture>p>sup button:not(.verse-play),
+ .vm .f-reader #scripture>p>sup button.verse-play,
+ .vm .f-reader #scripture>p:has(.f-pen) .f-pen{width:44px;height:44px;min-width:44px;min-height:44px;margin:0;box-sizing:border-box}
+ .vm .f-reader #scripture>p>sup button:not(.verse-play){display:block;text-align:center}
+ .vm .f-reader #scripture>p>sup button:not(.verse-play):before{content:none}
+ .vm .f-reader #scripture>p>sup button.verse-play{position:absolute;inset:44px auto auto 0;display:grid;place-content:center;border:0}
+ .vm .f-reader #scripture>p>sup button.verse-play:before{inset:8px;border:1px solid var(--f-rule);border-radius:50%;pointer-events:none}
+ .vm .f-reader #scripture>p:has(.f-pen) .f-pen{inset:0 0 auto auto}
+ .vm .f-reader .f-turn button,.vm .f-reader .f-note-top button{min-height:44px}
+}

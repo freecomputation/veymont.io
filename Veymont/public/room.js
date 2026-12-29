@@ -38,6 +38,40 @@
   guide.hidden=false;
   guide.onclick=function(){window.print()};
  }
+ function sceneMatches(item,term){
+  var ref=term.match(/^([1-3]?\s*[a-z ]+?)\s*(\d+)(?:\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?)?$/);
+  if(!ref)return (item.textContent+' '+item.dataset.topics).toLowerCase().includes(term);
+  var book=ref[1].trim().replace(/\s+/g,'-').replace(/^psalm$/,'psalms');
+  var start=Number(ref[3]),end=Number(ref[4]||ref[3]);
+  return item.dataset.passages.split(' ').some(function(key){
+   var parts=key.split('/'),range=parts[2].split('-').map(Number);
+   return book===parts[0]&&+ref[2]===+parts[1]&&(!ref[3]||start>0&&end>=start&&end>=range[0]&&start<=(range[1]||range[0]));
+  });
+ }
+ var sceneQuery=by('scene-query');
+ if(sceneQuery){
+  var sets=Array.from(by('scenes').querySelectorAll('details')).map(function(el){
+   return {el:el,items:Array.from(el.querySelectorAll('li')),opened:el.open}
+  }),filtering=false;
+  by('scene-search').hidden=false;
+  sceneQuery.oninput=function(){
+   var term=sceneQuery.value.trim().toLowerCase(),total=0;
+   sets.forEach(function(group){
+    if(!filtering)group.opened=group.el.open;
+    var n=0;
+    group.items.forEach(function(row){
+     row.hidden=!!term&&!sceneMatches(row,term);
+     if(!row.hidden)n++;
+    });
+    total+=n;
+    group.el.hidden=!n;
+    group.el.open=term?!!n:group.opened;
+   });
+   filtering=!!term;
+   by('scene-count').textContent=!term?'':total?total+(total===1?' scene':' scenes'):'No matching scene. Try a subject or a shorter reference.';
+  };
+  sceneQuery.oninput();
+ }
  function get(key){try{return localStorage.getItem('vm-'+key)}catch(e){return null}}
  function save(key,value){try{localStorage.setItem('vm-'+key,value)}catch(e){/* preferences are optional */}}
  var prefs=by('reader-prefs'),size=Number(get('type'))||21,red=get('red')!=='no';

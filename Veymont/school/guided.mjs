@@ -1,6 +1,6 @@
-import {guided,books,assets,guides,themes} from '../.local/data.mjs';
+import {guided,books,assets,guides,themes,viewingGuide,testament} from '../.local/data.mjs';
 import {words,psalmHeading,stanza,chapterPlayer} from './reading.mjs';
-import {inReader} from './margins.mjs';
+import {inReader,hasViewing} from './margins.mjs';
 import {closeLink} from './close.mjs';
 
 const safe=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -42,7 +42,7 @@ export function readerPractice(id,c){
   (options?'<details><summary>Short lessons on this chapter</summary><p>Three questions with hints. These lessons are separate from the daily plan.</p><ul>'+options+'</ul></details>':'')+
   '</nav>';
 }
-const art=`<figure class="daily-art"><img src="/anna.jpg" alt="Light catches the open book and the hand of a woman in a red cloak" width="1225" height="1536"><figcaption><a href="https://www.rijksmuseum.nl/en/collection/object/Old-Woman-Reading-Probably-the-Prophetess-Anna--c40e58abcb8b5d2d29343e130836d538" rel="noreferrer">Rembrandt · <i>Old Woman Reading</i></a><span>1631 · Rijksmuseum</span></figcaption></figure>`;
+const art=`<figure class="daily-art"><img src="/anna.jpg" alt="Light catches the open book and the hand of a woman in a red cloak" width="1225" height="1536"><figcaption><a href="https://www.rijksmuseum.nl/en/collection/object/Old-Woman-Reading-Probably-the-Prophetess-Anna--c40e58abcb8b5d2d29343e130836d538" rel="noreferrer">Rembrandt<i> · Old Woman Reading</i></a><span>1631 · Rijksmuseum</span></figcaption></figure>`;
 export function dailyCard(){
  return `<section id="daily-card" class="daily-card" data-books="${safe(JSON.stringify(dailyCanon))}">
  <p class="eyebrow" id="daily-date">From Genesis to Revelation</p>
@@ -110,6 +110,14 @@ async function dailyReading(n,asset,gb){
  const lines=book?book[c-1]:[];
  const {ix,choices}=dailyChoices(n,study.check);
  const ref=label+':'+v,chapter='/bible/'+id+'/'+c;
+ const key=id+'/'+c,why=testament.reasons[key];
+ const explanation=why?'<p class="daily-reason">'+safe(why)+'</p>':'';
+ const annotated=testament.notes[key]||testament.oldNotes[key];
+ const nextSteps=gb?'':[
+  annotated?'<a href="'+chapter+'#comment-'+v+'">Commentary on '+ref+'</a>':'',
+  hasViewing(id,c,v)?'<a href="'+chapter+'#watch-v'+v+'">Watch with '+ref+'</a>':''
+ ].filter(Boolean).join('');
+ const related=nextSteps?'<nav class="daily-links" aria-label="Study the answer">'+nextSteps+'</nav>':'';
  const hint=gb?'Look at verse '+v+' in your Bible.':'Look back at <a href="#v'+v+'">verse '+v+'</a>.';
  const next=n<chapters.length?'<a href="'+planRoot+'/'+(n+1)+'">Read '+chapters[n].label+'</a>':'';
  return render(label+' · Daily reading',study.question,`
@@ -130,11 +138,12 @@ async function dailyReading(n,asset,gb){
  <div id="daily-answer" hidden>
  <p><strong>${safe(right)}</strong> · ${ref}</p>
  ${gb?'':`<blockquote>${words(id,c,v,lines[v-1])}</blockquote>`}
+ ${explanation}${related}
  <h3>One thing to notice</h3><p>${safe(study.note)}</p>
  <div class="daily-end"><h2 tabindex="-1" id="daily-result"></h2><p id="daily-next-line"></p>
  <div class="actions"><a class="primary" id="daily-continue" href="${planRoot}">My schedule</a><a id="daily-extra" href="/my-study">My Study</a></div></div></div>
  <p id="daily-warning" class="small" role="status"></p>
- <noscript><details><summary>Read the answer</summary><p>${safe(right)} · ${ref}</p><p>${safe(study.note)}</p></details>${next}</noscript></section>
+ <noscript><details><summary>Read the answer</summary><p>${safe(right)} · ${ref}</p>${explanation}<p>${safe(study.note)}</p></details>${next}</noscript></section>
  <nav class="daily-links"><a href="${chapter}">Bible reader</a><a href="/courses/${id}/${c}">Chapter study</a>${closeLink(id,c)}<a href="/my-stats">Study record</a></nav></article>`);
 }
 // Preserve all historical lesson IDs, including cross-book units. The first
@@ -152,6 +161,11 @@ function bookPath(){
  <a class="primary" id="path-resume" href="/guided/1">Start with Genesis</a>
  <ol>${list}</ol></details>`;
 }
+// Only references and counts are sent to the finder. No verse text or reading history.
+const passageIndex=safe(JSON.stringify({
+ chapters:guides.map(g=>[g.id,g.studies.map(s=>s.length)]),
+ entries:[...new Set(viewingGuide.rows.flatMap(r=>r.refs))]
+}));
 function shelf(){
  const included=new Set(course.map(l=>l.ref.split('/')[0]));
  const choices=books.filter(b=>included.has(b.id)).map(b=>`<option>${safe(b.name)}</option>`).join('');
@@ -162,28 +176,35 @@ function shelf(){
   <ol class="lesson-list" start="${n+1}">${unit.lessons.map(l=>`
    <li><a href="${url(++n)}" data-lesson="${n}" data-title="${safe(l.title)}"><span class="number">${n}.</span><span>${safe(l.title)}<small>${passage(l.ref).label}</small></span><span class="state">Open</span></a></li>`).join('')}</ol>
  </section>`).join('');
- return render('Guided Study','',`<p class="crumb"><a href="/courses">Courses</a></p>
- <div id="guided-shelf" data-size="${course.length}">
- <section class="guided-open"><div><h1>Guided Study</h1>${dailyCard()}</div>${art}</section>
- <section class="short-lessons"><div><p class="eyebrow">At your own pace &nbsp; · &nbsp; ${course.length} short lessons</p>
- <h2>Study a few verses</h2><p>Choose a passage and try three questions with hints. These lessons are independent of your daily plan.</p>
- <div class="actions"><a id="guided-resume" class="primary" href="/guided/1">Begin the first lesson</a><a href="#by-book">Follow all 66 books</a><a href="#lessons">Choose a lesson</a><a href="/my-stats">Study record</a></div>
- </div></section>
- <div class="guided-progress"><span id="guided-count">All lessons are open</span><progress id="guided-meter" value="0" max="${course.length}" aria-label="Lessons complete"></progress></div>
- <p class="small" id="guided-storage">No writing, grades or time limits. Your place stays in this browser and travels with your <a href="/notebook">notebook backup</a>.</p>
- ${bookPath()}
- <div id="lessons">
+ return render('Guided Study','',`<div id="guided-shelf" data-size="${course.length}">
+ <div class="guided-open"><div><h1>Guided Study</h1>${dailyCard()}</div>${art}</div>
+ <section id="lessons" class="short-lessons" aria-labelledby="lesson-heading">
+ <div class="lesson-head"><h2 id="lesson-heading">Short lessons</h2>
+ <a id="guided-resume" class="lesson-continue" href="/guided/1">Begin the first lesson</a></div>
+ <p class="small lesson-intro">Choose a passage for three questions with hints. Short lessons are separate from the daily plan.</p>
  <div id="lesson-finder" hidden>
- <div class="note-filters">
+ <div class="note-filters" role="search" aria-label="Short lessons">
+ <label class="lesson-query">Find a lesson or passage<input type="search" id="lesson-search" placeholder="Try Romans 9:16 or a title" aria-controls="lesson-results" autocomplete="off" maxlength="140" data-passages="${passageIndex}"></label>
  <label class="lesson-book">Book<select id="lesson-book" aria-controls="lesson-results"><option value="">All books</option>${choices}</select></label>
- <label class="lesson-query">Find a short lesson<input type="search" id="lesson-search" placeholder="Book, passage or title" aria-controls="lesson-results" autocomplete="off" maxlength="140"></label>
- <label class="lesson-unfinished"><input id="lesson-unfinished" type="checkbox"> Unfinished only</label>
- <button type="button" class="text-button" id="lesson-reset" hidden>Clear filters</button>
- </div>
- <p class="small" role="status" id="lesson-status"></p>
+ <label class="lesson-unfinished"><input id="lesson-unfinished" type="checkbox" aria-controls="lesson-results"> Unfinished only</label>
+ <button type="button" class="text-button" id="lesson-reset" hidden>Clear filters</button></div>
+ <nav class="lesson-reading" id="lesson-reading" hidden aria-label="Read this passage"><a id="lesson-bible"></a><a id="lesson-watch" hidden>Watch with this verse</a><a id="lesson-daily">Daily reading</a></nav>
  <p class="small" id="lesson-path" hidden>Every chapter has a reading and a question in the <a href="/guided/plan#schedule">daily plan</a>.</p>
  </div>
- <div class="guided-units" id="lesson-results">${units}</div></div></div>`);
+ <div class="guided-progress"><span id="guided-count">All ${course.length} lessons are open</span><progress id="guided-meter" value="0" max="${course.length}" aria-label="Lessons complete"></progress><a href="/my-stats">Study record</a></div>
+ ${bookPath()}
+ <div class="lesson-list-tools" hidden id="lesson-tools">
+ <p class="small" role="status" id="lesson-status" aria-atomic="true"></p>
+ <button type="button" class="text-button" id="lesson-all" aria-controls="lesson-results" hidden>Show all lessons</button>
+ </div>
+ <div class="guided-units" id="lesson-results">${units}</div>
+ <nav class="lesson-pager" aria-label="Lesson pages" id="lesson-pager" hidden>
+ <button type="button" class="text-button" id="lesson-prev" aria-controls="lesson-results">Previous</button>
+ <span id="lesson-page"></span>
+ <button type="button" class="text-button" id="lesson-next" aria-controls="lesson-results">Next</button>
+ </nav>
+ <p class="small" id="guided-storage" role="status">Your place stays in this browser and travels with your <a href="/notebook">notebook backup</a>. <a href="/courses">All courses</a></p>
+ </section></div>`);
 }
 
 function question(step,i,n){
