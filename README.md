@@ -4,23 +4,24 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 168 preservation record
+## Release 169 preservation record
 
-Veymont published release 168 on December 29, 2026 at 04:32:03 CST (10:32:03 UTC). Deployment `appgdep_6b338c19751081919df29121110750e5` succeeded.
+Veymont published release 169 on December 29, 2026 at 04:45:34 CST (10:45:34 UTC). Deployment `appgdep_6b338f434d0481919f607ec8a34c203c` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `8c19723e1f5f38447fbfe43a527c1e6f4db083a5` |
-| SHA-256 of `Veymont.zip` | `c59b52ba26b022e365d4bc7601aff25d0285b9ae098fd48a9f32b32330854c85` |
+| School source commit | `2f9ca635a67e9b71a79d25bff57204d392000a66` |
+| SHA-256 of `Veymont.zip` | `371302b934ed40ad2a9ad0b3b7a5d05409edb41b07a224fc03ff09f228689808` |
 | Public files in the ZIP and root inventory | **671**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-The 671 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/57e42f8cefc581a8918f5b03f7ba86af31cfb0da/README.md) and [release 165 files](https://github.com/freecomputation/veymont.io/tree/57e42f8cefc581a8918f5b03f7ba86af31cfb0da).
+The 671 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/0986f2aaca4540dd8229102eff61447d74dfbdcd/README.md) and [release 168 files](https://github.com/freecomputation/veymont.io/tree/0986f2aaca4540dd8229102eff61447d74dfbdcd).
 
 A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, source records and 22 supplementary files, a repeat installation and conflict handling.
 
 ### Changes for readers
 
+- The footer now centers the navigation links. The school name and cross remain in the header.
 - Open **Explore** in the school header or visit the [site map](https://veymont.io/site-map). The independent edition has its own directory of available pages.
 - Historical paintings, prints and manuscript illuminations appear alongside the school’s study materials. The art credits at `/about#art` link to the museum or public-domain record for each work.
 - [The Declaration of Academic and Spiritual Liberty](https://veymont.io/declaration-of-liberty) affirms the King James Bible as Veymont’s exclusive Scripture text. Guest lecturers may use any translation they choose.

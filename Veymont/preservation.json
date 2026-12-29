@@ -2434,8 +2434,8 @@
       "sha256": "46097a9caa0841494177a623f21313cb829a038c5bc82e740496d48e00b9914f"
     },
     "public/school.css": {
-      "bytes": 175172,
-      "sha256": "e72b28df183134ce873b8e69a301ff23ccc4767f165672fbe3aca2cc0d46a143"
+      "bytes": 174869,
+      "sha256": "59c8767f72a71b2d63af73381dfe71095ca280fc5adeb281f8c654d6beabeece"
     },
     "public/scripture/LICENSE.txt": {
       "bytes": 1066,
@@ -2594,8 +2594,8 @@
       "sha256": "5e323fdc7358f2f4c16e52ad5842123d8318f851655a46e221131e48b0de6c87"
     },
     "school/pages.mjs": {
-      "bytes": 61399,
-      "sha256": "33bddaadc0847387909581e797b451f17ee6bdaa800581566cf5a2f93ef93689"
+      "bytes": 61324,
+      "sha256": "52e277dcbccd33c10914452bf6406ea65bd9ff7c2fe77a548f3791acec38aaae"
     },
     "school/path.mjs": {
       "bytes": 29425,

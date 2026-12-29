@@ -31,7 +31,7 @@ const book=icon('M12 6Q7 3 1.5 4.5V19Q7 17.5 12 20q5-2.5 10.5-1V4.5Q17 3 12 6Zm0
 export function header(section){
  return `<a class="vm-skip" href="#main">Skip to content</a><header class="vm-head" id="vm-top"><div class="vm-wrap"><a class="vm-brand" href="/"><img alt="" src="/mark.svg" width="55" height="55">Veymont</a><nav aria-label="School">${nav.map(([u,t])=>`<a href="${u}"${(parentSection[section]||section)===t?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="vm-book" aria-label="My Notebook" href="/notebook"${section==='Notebook'?' aria-current="page"':''}>${notebook}<span>My Notebook</span></a>${explore}</div></header>`
 }
-export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-colophon"><a class="vm-seal" href="/"><span aria-hidden="true">✝</span> Veymont</a><a href="/site-map">Site map</a><a href="/help">Help</a><a href="/standards">Sources</a><a href="/privacy">Privacy</a><a href="#vm-top">Back to top ↑</a></div></footer>`;
+export const footer=`<footer class="vm-foot"><div class="vm-wrap vm-colophon"><a href="/site-map">Site map</a><a href="/help">Help</a><a href="/standards">Sources</a><a href="/privacy">Privacy</a><a href="#vm-top">Back to top ↑</a></div></footer>`;
 const progressPanel='';
 // The two reading pages have no progress, account or activity scripts.
 function faithPage(body,form){
