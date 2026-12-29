@@ -30,7 +30,7 @@ export function chapterPlayer(id,n,chapters,permitted){
  <div class="reading-actions" id="reading-actions" hidden>
  <button class="hear-chapter" type="button" id="play-chapter"><span class="hear-icon" aria-hidden="true"></span>Play chapter</button>
  <button class="hear-all" type="button" id="play-endless" aria-describedby="endless-help"><span aria-hidden="true">∞</span> Endless</button>
- <button id="listen-0-resume" type="button" hidden class="text-button"></button>
+ <button id="listen-0-resume" type="button" hidden class="text-button">Resume chapter</button>
  <details><summary>Options</summary>
  <div class="listening-tools" id="listen-0-places" hidden>
  <p class="small" id="listen-0-status" role="status"></p></div>

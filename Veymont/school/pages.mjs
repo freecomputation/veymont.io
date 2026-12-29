@@ -160,7 +160,7 @@ function notebookPage(marks,progress){
  <div id="exchange-rows"></div>
  <div class="actions"><button type="button" class="text-button" id="exchange-more">Show more</button>
  <button type="button" class="text-button" id="exchange-safety" hidden>Download originals before replacing</button>
- <button type="button" class="primary" id="exchange-apply" disabled></button>
+ <button type="button" class="primary" id="exchange-apply" disabled>Apply selection</button>
  <button type="button" class="text-button" id="exchange-cancel">Cancel</button></div>
  </section></details>
  ${journeyNotebook(progress)}${verseIndex()}<section class="work" id="my-seminars"><p class="eyebrow">Seminars &nbsp; · &nbsp; ${done} of ${N} lessons complete</p><h2>${done===N?'Seminars complete':'Your seminar studies'}</h2>
@@ -234,9 +234,12 @@ async function readingPassages(path,asset,bookAsset,gb,params){
  try{
   if(group?.[1]==='bible'){
    const {sessions}=await asset('/companions/'+id+'-'+k+'.json');
-   return reply(sessions.map(({range,title,paragraphs})=>{
+   return reply(sessions.map(({range,title,paragraphs,paired},index)=>{
     const [a,z=a]=range.split('-').map(Number);
-    return {a,z,title,paragraphs};
+    const [book,chapter,span]=paired.split('/');
+    const name=books.find(g=>g.id===book).name;
+    const compare={name:name+' '+chapter+':'+span.replace('-','–'),href:'/bible/'+book+'/'+chapter+'#v'+span};
+    return {a,z,title,paragraphs,compare,study:'/close-reading/'+id+'/'+k+'/'+(index+1)};
    }));
   }
   if(!bookAsset)return reply([],404);
@@ -290,7 +293,7 @@ function notesBeside(title,id,k,companion,previous,following){
  <div class="f-note-top"><h2>${rows?'Verse commentary':'Commentary'}</h2><button type="button" data-done-notes hidden>Close</button></div>
  ${sourceSelect(id,!!rows)}
  <section id="reading-source" class="f-reading" hidden tabindex="-1"></section>
- ${rows&&setting?'<details class="vm-setting"><summary>Book setting · '+esc(setting.title)+'</summary><p>'+citationText(setting.text)+'</p></details>':''}
+ ${setting?'<details class="vm-setting"><summary>Book setting · '+esc(setting.title)+'</summary><p>'+citationText(setting.text)+'</p></details>':''}
  <div class="f-leaves">${(rows||[]).map(([heading,...paragraphs],i)=>{
  const ref=title+':'+(i+1),day=ends.findIndex(x=>x>=i+1)+1;
  const lesson=nt?'/new-testament/'+id+'/'+k+'/'+day+'#v'+(i+1):'/close-reading/'+id+'/'+k+'/'+day;

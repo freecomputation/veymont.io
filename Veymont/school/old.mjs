@@ -1,4 +1,4 @@
-import {guides,books,testament} from '../.local/data.mjs';
+import {guides,books,testament,viewingGuide} from '../.local/data.mjs';
 
 const old=guides.slice(0,39);
 const root='/old-testament';
@@ -85,6 +85,7 @@ function index(){
  <p><a href="/new-testament">Continue to New Testament studies</a></p></section>`);
 }
 function exodusReadings(){
+ const online=Object.keys(viewingGuide.people||{}).length>0;
  const readings=[
   ['The midwives and the king',17,'Whom did Shiphrah and Puah fear? Compare their decision with the choice Moses’ parents made.','hebrews/11/23'],
   ['A cry from Egypt',24,'What covenant did God remember when he heard Israel groan? Find the promise he had made to Abram.','genesis/15/13-16'],
@@ -98,7 +99,17 @@ function exodusReadings(){
  <ol>${readings.map(([name,v,question,paired],i)=>`<li><div><a class="ot-chapter" href="/bible/exodus/${i+1}">Exodus ${i+1}</a>
  <h3>${escape(name)}</h3><p>${escape(question)}</p>
  <p class="ot-pair">${link('/bible/exodus/'+(i+1)+'#comment-'+v,'Note on verse '+v)} <span>Compare ${ref(paired)}</span></p></div></li>`).join('')}</ol>
- <p>Follow Joseph’s request to ${ref('exodus/13/19')}. What did Moses take with him when Israel left Egypt?</p></section>`;
+ <p>Follow Joseph’s request to ${ref('exodus/13/19')}. When Israel leaves Egypt, Moses takes Joseph’s bones with him.</p>
+ <details><summary>Continue through Exodus 5–40</summary>
+ ${[
+  [5,11,1,'Pharaoh and the burdens of Israel','The demand for straw introduces the conflict over whom Israel will serve. Watch how the signs distinguish the people in Goshen.'],
+  [12,18,13,'From the Passover to the wilderness','The blood marks the houses in Egypt. The song by the sea looks back on deliverance and forward to a sanctuary.'],
+  [19,24,5,'The covenant at Sinai','Distinguish the words the people hear from the mountain, the judgments given through Moses and the book read before the people.'],
+  [25,31,8,'Instructions for the sanctuary','The directions begin with the gifts and the purpose of the sanctuary. Work outward from the ark to the court.'],
+  [32,34,11,'The calf and the renewed covenant','Moses appeals to the promises made to the fathers. The broken tables and their replacements mark the breach and the renewal.'],
+  [35,40,21,'From freewill offerings to the cloud','Compare the craftsmen’s work with the instructions. The last scene explains why the next book opens with a voice from inside the tent.']
+ ].map(([first,last,v,name,text])=>`<h3>${name} · Exodus ${first}–${last}</h3><p>${text}</p><p class="ot-pair">${link('/bible/exodus/'+first+'#comment-'+v,'Note on Exodus '+first+':'+v)} ${online?link('/watch/passages#exodus/'+first+'/'+v,'Watch the lesson'):''}</p>`).join('')}
+ </details></section>`;
 }
 function book(g){
  const [a,b,topic,prompt,...context]=seminars[g.number-1];

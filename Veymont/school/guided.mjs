@@ -114,7 +114,7 @@ async function dailyReading(n,asset,gb){
  const explanation=why?'<p class="daily-reason">'+safe(why)+'</p>':'';
  const annotated=testament.notes[key]||testament.oldNotes[key];
  const nextSteps=gb?'':[
-  annotated?'<a href="'+chapter+'#comment-'+v+'">Commentary on '+ref+'</a>':'',
+  '<a href="'+chapter+'#comment-'+v+'">'+(annotated?'Commentary on ':'Passage study for ')+ref+'</a>',
   hasViewing(id,c,v)?'<a href="'+chapter+'#watch-v'+v+'">Watch with '+ref+'</a>':''
  ].filter(Boolean).join('');
  const related=nextSteps?'<nav class="daily-links" aria-label="Study the answer">'+nextSteps+'</nav>':'';

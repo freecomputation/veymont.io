@@ -4,24 +4,30 @@ Veymont is a free, independent school of the **King James Bible**. This reposito
 
 The public school is at [veymont.io](https://veymont.io). Its [preservation page](https://veymont.io/preserve) provides the portable download. A GitHub copy and a downloaded ZIP should be treated as the same release only after their inventories and checksums have been compared.
 
-## Release 173 preservation record
+## Release 174 preservation record
 
-Veymont published release 173 on December 29, 2026 at 06:35:51 CST (12:35:51 UTC). Deployment `appgdep_6b33a91c3e648191bf700521998c2cf1` succeeded.
+Veymont published release 174 on December 29, 2026 at 07:17:08 CST (13:17:08 UTC). Deployment `appgdep_6b33b2c966e481919f576c455c1f02cd` succeeded.
 
 | Release identity | Value |
 | --- | --- |
-| School source commit | `448446896b8d571d47e18779114f37ec77c99edd` |
-| SHA-256 of `Veymont.zip` | `144666c7075658a0c13147073f15e3623dcee98a131e4f1a5812d07dbe4cb9a5` |
-| Public files in the ZIP and root inventory | **672**, including `preservation.json` |
+| School source commit | `c7679d41b103567122eb5fc2ed73364737c80012` |
+| SHA-256 of `Veymont.zip` | `6646a8765ce255930f484667eb5d5c384ea2a38cd2e1d501d5871c77708ccb54` |
+| Public files in the ZIP and root inventory | **708**, including `preservation.json` |
 | Library and supplementary recovery groups | 40 library parts and 3 supplementary parts |
 
-The 672 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/9618b4431124e6d1c30c7ac5bba11d3f6bb33665/README.md) and [release 172 files](https://github.com/freecomputation/veymont.io/tree/9618b4431124e6d1c30c7ac5bba11d3f6bb33665).
+The 708 files in the public download match the [inventory](SHA256SUMS). The archive matches [Veymont.zip.sha256](Veymont.zip.sha256). GitHub retains the [previous preservation record](https://github.com/freecomputation/veymont.io/blob/f8ca56070030934a7e701088e0727cc11cec176c/README.md) and [release 173 files](https://github.com/freecomputation/veymont.io/tree/f8ca56070030934a7e701088e0727cc11cec176c).
 
 A fresh offline US recovery restored **1,275 files**. The checks covered 395 editions, source records and 22 supplementary files, a repeat installation and conflict handling.
 
 ### Changes for readers
 
-- Release 173 adds links to 85 transcripts at the publishing ministries. On [the lesson for James 2:14–26](https://veymont.io/watch/lbm-james-2-2#reading/james/2/21), open the transcript directly or choose the ministry’s Listen option. Publishers control these materials and may use their own translations.
+- [Choose a book, chapter, verse or subject](https://veymont.io/watch/passages). The 830 additional videos bring a lesson within reach of all 31,102 verses across the 66 books. Passage labels distinguish a whole chapter or group of chapters from a shorter reading. A verse link opens the relevant lesson at the publisher’s player. It does not designate a time within that recording.
+- The [Passover reading](https://veymont.io/bible/exodus/12#comment-13) is one of 1,113 new verse notes. [Exodus](https://veymont.io/old-testament/exodus#first-readings) now has 1,213, bringing the total to 10,703 individual notes across 350 chapters. The school also revised 256 previous notes and seven further studies. All 66 books have historical introductions and the remaining 839 chapters have passage studies with a paired KJV reading.
+- The [Isaiah 53:5 lesson](https://veymont.io/watch/passages#isaiah/53/5) illustrates how to return to a reading and check the teacher’s tradition. The online school links to 914 guest transcripts at their publishing ministries. The portable copy keeps the local commentary and lessons independent of guest servers.
+
+### Release 173
+
+- Release 173 added links to 85 transcripts at the publishing ministries. On [the lesson for James 2:14–26](https://veymont.io/watch/lbm-james-2-2#reading/james/2/21), open the transcript directly or choose the ministry’s Listen option. Publishers control these materials and may use their own translations.
 - A viewer can reload an embedded teaching video without leaving the page. The player offers help during sustained buffering or after a reported error. Transcripts and guest recordings require an internet connection.
 
 ### Release 172
@@ -40,8 +46,8 @@ A fresh offline US recovery restored **1,275 files**. The checks covered 395 edi
 ### Earlier improvements
 
 - Select a verse and choose **Watch** to browse teaching, films and illustrated studies. [Romans 9:16](https://veymont.io/bible/romans/9#watch-v16) illustrates the distinction between a lecture on a passage and a companion reading that the school selected for comparison. Each teacher profile links to the source for its description.
-- The hosted guide indexes 258 selections under 167 subjects. The portable guide includes 20 local studies and omits guest media and profiles.
-- All 29 books with individual verse commentary now have historical introductions. Release 170 revised 200 main explanations and six further studies, including every verse of Genesis 1, John 3, Romans 9 and Ephesians 2. It also revised headings throughout both collections.
+- The hosted guide indexes 1,088 selections under 172 subjects. The portable guide includes 20 local studies and omits guest media and profiles.
+- The first 29 historical introductions accompanied the books with individual notes. Release 170 revised 200 main explanations and six further studies, including every verse of Genesis 1, John 3, Romans 9 and Ephesians 2. It also revised headings throughout both collections.
 - The New Testament course now explains each chapter check. The independent examinations include corrected feedback on Genesis 2:15, Psalm 41:1 and Revelation 21:4.
 - The footer now centers the navigation links. The school name and cross remain in the header.
 - Open **Explore** in the school header or visit the [site map](https://veymont.io/site-map). The independent edition has its own directory of available pages.
@@ -54,7 +60,7 @@ A fresh offline US recovery restored **1,275 files**. The checks covered 395 edi
 | Area | Scope |
 | --- | --- |
 | Scripture study | Courses and chapter studies across all 66 books. Permitted setup verifies the KJV's 1,189 chapters and 31,102 verses. |
-| Individual verse commentary | **1,533 notes for Genesis 1–50**, **100 for Exodus 1–4** and **7,957 for the entire New Testament**. Chapter studies cover the remaining Old Testament passages. |
+| Individual verse commentary | **1,533 notes for Genesis 1–50**, **1,213 for Exodus 1–40** and **7,957 for the entire New Testament**. Chapter studies cover the remaining Old Testament passages. |
 | Verse of the Day | **84 curated readings** in twelve themes, with dated links, context, reflection, a question and a companion KJV passage. The cycle follows America/Chicago dates. |
 | Gospel study and personal declaration | The KJV Gospel study and the text of the declaration are available offline. Submission and counting are available only at the online school. |
 | Optional sustained review | **Review and remember** uses the existing study bank, weak-subject priority and one-, seven- and thirty-day intervals. It creates no new diploma requirement and cannot change examination marks or awards. |
@@ -68,7 +74,7 @@ The public kit contains the daily-reading catalogue and its original study mater
 
 ## Guest teaching
 
-The [teacher directory](https://veymont.io/watch/teachers) lists 37 teachers and ministries with 188 distinct recorded messages. Readers can search by name, ministry, message or passage. Collection headings describe selected teaching or a publisher’s tradition. Listing a guest does not imply endorsement of all the guest’s views.
+The [teacher directory](https://veymont.io/watch/teachers) lists 37 teachers and ministries with 1,018 distinct recorded messages. Readers can search by name, ministry, message or passage. Collection headings describe selected teaching or a publisher’s tradition. Listing a guest does not imply endorsement of all the guest’s views.
 
 [The Pulpit](https://veymont.io/watch/pulpit) includes eight messages by Jared Shumate. The [comparative theology section](https://veymont.io/watch#comparison) pairs R. C. Sproul and Ben Witherington III on election. [Sacred Cinema](https://veymont.io/watch#film-collections) includes 24 guest productions and 26 KJV Gospel passages. Four congregations share live services.
 

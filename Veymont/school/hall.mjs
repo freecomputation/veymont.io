@@ -1,4 +1,4 @@
-import {books,lectures,listening,pulpitIndex,viewingGuide} from '../.local/data.mjs';
+import {books,guides,lectures,listening,pulpitIndex,viewingGuide} from '../.local/data.mjs';
 import {listeningChapter} from './reading.mjs';
 import {musicTracks} from './music-tracks.mjs';
 import {guestTeachingNotice} from './teaching-policy.mjs';
@@ -110,9 +110,16 @@ function pulpit(talks){
   const citation=ref==='Hebrews 4 · Psalm 23:2'?key:verses?key+'/'+verses[1].replace('–','-'):key;
   const related=studyRefs.get(slug);
   const companion=related?.relation==='Companion'&&!key;
-  const label=companion?'KJV companion · '+related.passages.join(', '):ref;
+  const label=companion?'KJV companion · '+related.passages.join(', '):related?.scope?related.passages.join(', '):ref;
+  // Only lessons with confirmed full chapters receive the actual KJV bounds.
+  // Keep a chapter-only sermon reference searchable at chapter level.
+  const ranges=companion?[]:(related?.refs||[]).map(key=>{
+   const [id,c,span]=key.split('/');
+   if(span||!related.scope)return key;
+   return key+'/1-'+guides.find(g=>g.id===id).studies[+c-1].length;
+  });
   const original=ref==='Hebrews 4 · Psalm 23:2'?[citation,'psalms/23/2']:citation?[citation]:[];
-  return present('/watch/'+slug,title,name+' · '+label+' · '+topic,length,'talk',topic,name,original,collection||'',collection,/king-james/.test(slug)?['Scripture']:[],'',companion?[]:related?.refs||[]);
+  return present('/watch/'+slug,title,name+' · '+label+' · '+topic,length,'talk',topic,name,original,collection||'',collection,/king-james/.test(slug)?['Scripture']:[],'',ranges);
  });
  const modern=sermons.map(s=>present(paper(s),s.title,reference(s.ref)+' · '+s.topic,'Read','paper',s.topic,'Veymont',[s.ref],[...s.tags,...s.paragraphs,s.question].join(' ')));
  const historic=index.map(([id,start,title,author,series,volume,refs,subject,topic,tags,type,explicit])=>{

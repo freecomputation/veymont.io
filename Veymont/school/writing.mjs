@@ -17,7 +17,7 @@ export function writingDesk(){
   <div id="wd-manage" class="wd-panel" hidden>
    <p>Change the title on the page to rename a document. Up to 100 documents can be kept here, subject to your browser’s storage limit.</p>
    <div class="wd-line"><button id="wd-rename">Rename</button><button id="wd-backup">Back up this document</button>
-    <button id="wd-import">Open a backup</button><input type="file" id="wd-file" accept=".json,application/json" hidden>
+    <button id="wd-import">Open a backup</button><input type="file" id="wd-file" accept=".json,application/json" aria-label="Writing backup file" hidden>
     <button id="wd-delete">Delete this document</button></div>
    <p class="small">Private JSON backups include delivery notes. Opening one creates a new copy. Use the <a href="/notebook">notebook</a> to back up everything.</p>
   </div>

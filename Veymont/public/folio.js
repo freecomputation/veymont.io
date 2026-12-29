@@ -118,10 +118,16 @@
     const section=add(other,'div','','f-passage');
     add(section,'h4',ref+(row.title?' · '+row.title:''),'f-range');
     textRows(section,row.paragraphs);
+    if(local&&row.compare)contextLink('Compare '+row.compare.name,row.compare.href);
+    if(local&&row.study)contextLink('Read the full study of '+ref,row.study);
     if(row.anchor)contextLink('Open the full edition at '+ref,url+(luther?'?paragraph='+row.anchor:'')+'#'+row.anchor);
    }
    if(!narrow.matches&&book.getBoundingClientRect().top<0)align(n);
-   if(local)contextLink('Open the chapter study','/courses/'+volume+'/'+number);
+   if(local){
+    if(by('watch-compare'))contextLink('Watch with '+title+':'+n,'#watch-v'+n);
+    contextLink('My notes on '+title+':'+n,'#note-v'+n);
+    contextLink('Open the chapter study','/courses/'+volume+'/'+number);
+   }
    else if(!hits.length)contextLink('Check the chapter in the library',url);
   }catch{
    if(seq!==revision||current!==n)return;

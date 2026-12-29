@@ -514,7 +514,7 @@
   var primary=link(row.title,row.scene?row.scene.url:'/watch/'+row.slug+origin);
   if(row.scene){primary.target='_blank';primary.rel='noreferrer';primary.setAttribute('aria-label',row.title+' · Watch at Jesus Film Project in a new tab')}
   title.appendChild(primary);
-  var kind=row.kind+(row.duration?' · '+row.duration:'');
+  var kind=row.kind+(row.scope?' · '+row.scope:'')+(row.duration?' · '+row.duration:'');
   paragraph(item,kind,'view-kind');item.appendChild(title);
   if(who){
    var name=link(who.name,'/watch/teachers/'+row.teacher);

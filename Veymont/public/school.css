@@ -2234,6 +2234,8 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .teacher-card{border:1px solid #c1a878;padding:1.25rem;min-width:0;background:#fffbef}
 .vm .teacher-card h2{margin:.25rem 0 .7rem;font-size:1.85rem}
 .vm .teacher-card p{line-height:1.65}
+.vm .survey-books{padding-inline-start:clamp(.4rem,2vw,1.3rem);border-inline-start:1px solid #c8af85}
+.vm .survey-books summary{padding-block:.6rem;line-height:1.45}
 .vm .teacher-library .teacher-source,.vm .teacher-series{margin:1.5rem 0}
 .vm .teacher-library .hall-head h1{overflow-wrap:anywhere}
 .vm .teacher-series li{padding:.45rem 0}
@@ -2496,6 +2498,15 @@ button.resume-media[hidden],#listen-0-resume[hidden],#film-resume[hidden]{displa
 .vm .pg-search label{display:block;color:#5e311b;font-size:1rem;font-weight:700;line-height:1.38}
 .vm .pg-query-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;margin-top:.3rem}
 .vm .pg-search input[type=search],.vm .pg-search select{display:block;box-sizing:border-box;font:inherit;font-size:1.04rem;font-weight:400;background:#fffbf1;color:#36231a;width:100%;min-width:0;min-height:46px;padding:.5rem .63rem;border:1px solid #a98b60;border-radius:.17rem}
+.vm .pg-picker{border:0;margin:.4rem 0 0}
+.vm .pg-picker summary{padding:.55rem 0;color:#6a321c;cursor:pointer;line-height:1.4}
+.vm .pg-selectors{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr);gap:.65rem;padding:.35rem 0 .8rem;border-bottom:1px solid #c4a677}
+.vm .pg-selectors label:last-child{grid-column:1/-1}
+.vm .pg-selectors select{margin-top:.25rem;text-overflow:ellipsis}
+@media(max-width:550px){
+ .vm .pg-selectors{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vm .pg-selectors label:first-child{grid-column:1/-1}
+}
 .vm .pg-filters{display:grid;grid-template-columns:1fr 1.35fr;gap:.62rem 1rem;margin-top:.8rem}
 .vm .pg-filters>label{min-width:0}
 .vm .pg-filters select{margin-top:.28rem;text-overflow:ellipsis}
